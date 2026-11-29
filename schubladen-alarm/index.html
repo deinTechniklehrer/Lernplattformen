@@ -867,6 +867,48 @@ path.lg-ledg,path.lg-ledo,path.lg-ledy{stroke:var(--lg-ink);stroke-width:3}
 .gfb .gfb-tx{flex:1;min-width:0}
 .gfb-card h5 .gfb-ico,.gfb-card h5 .gfb-ico svg{width:40px;height:40px}
 .gfb-src{margin:12px 0 0;font-size:.85rem;color:var(--muted)}
+/* Baustein „Fehlersuche mit Vermutung“ (fehlersuche.js). Nutzt nur allgemeine Variablen mit Rückfallfarben, passt in alle Bauarten. */
+.fs{display:flex;flex-direction:column;gap:12px}
+.fs h4.fs-step{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:1.02rem}
+.fs .fs-ic{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c,var(--accent,#1f6fb2));color:#fff;font-weight:800;font-size:.9rem;flex:none}
+.fs .fs-bild{border:2px solid var(--line,#d5dde3);border-radius:12px;padding:12px;background:var(--surface,var(--card,#fff))}
+.fs .fs-bild p{margin:.2em 0 .5em}
+.fs .fs-fig{overflow-x:auto}
+.fs .fs-fig svg{max-width:100%;height:auto;display:block}
+.fs .fs-blk{border-left:4px solid var(--c,var(--accent,#1f6fb2));padding:4px 0 4px 12px}
+.fs .fs-now{border-left-color:var(--muted,#6b7a85)}
+.fs .fs-res{background:color-mix(in srgb,var(--c,var(--accent,#1f6fb2)) 8%,transparent);border-radius:0 10px 10px 0;padding:10px 12px}
+.fs .fs-res h5,.fs .fs-prot h5{margin:0 0 6px;font-size:.95rem}
+.fs .fs-opts{display:flex;flex-direction:column;gap:6px}
+.fs .fs-opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1.5px solid var(--line,#d5dde3);border-radius:10px;cursor:pointer;background:var(--surface,var(--card,#fff))}
+.fs .fs-opt input{margin-top:3px;flex:none;width:18px;height:18px}
+.fs .fs-opt:has(input:checked){border-color:var(--c,var(--accent,#1f6fb2));box-shadow:0 0 0 1px var(--c,var(--accent,#1f6fb2))}
+.fs .fs-opt.off{opacity:.45;text-decoration:line-through;cursor:default}
+.fs .fs-why{display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:.95rem}
+.fs .fs-why input{font:inherit;padding:8px 10px;border:1.5px solid var(--line,#d5dde3);border-radius:8px;background:var(--surface,var(--card,#fff));color:inherit;width:100%;box-sizing:border-box}
+.fs .fs-hint{font-size:.92rem;color:var(--muted,#56676b);margin:.2em 0 .5em}
+.fs .fs-pk{font-weight:700}
+.fs .fs-pw{color:var(--muted,#56676b)}
+.fs .fs-link{background:none;border:0;color:var(--c,var(--accent,#1f6fb2));text-decoration:underline;cursor:pointer;font:inherit;margin-left:8px;padding:0}
+.fs .fs-prot{border:1.5px dashed var(--line,#c3ccd2);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.fs .fs-prot ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
+.fs .fs-prot li.hit{font-weight:600}
+.fs .fs-done{font-weight:700;color:var(--ok,#1f8a4c)}
+.fs .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+@media (max-width:560px){.fs .fs-blk{padding-left:9px}.fs .row .btn{flex:1 1 auto}}
+.fs .fs-tab{border-collapse:collapse;font-size:.95rem;margin:.3em 0}
+.fs .fs-tab th,.fs .fs-tab td{border:1px solid var(--line,#d5dde3);padding:5px 9px;text-align:left}
+.fs .fs-tab tr.bad td{background:color-mix(in srgb,#d9534f 14%,transparent)}
+.fs .fs-prot li.neu{margin-top:6px}
+.fs .fs-pn{display:block;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#56676b);margin-bottom:2px}
+.fs .fs-tab td:not(:first-child){white-space:nowrap}
+.fs .fs-tab th{hyphens:auto;overflow-wrap:anywhere}
+.fs .fs-tab td:first-child{min-width:5.5em}
+.fs .fs-tab{max-width:100%}
+.fs .fs-bild,.fs .fs-opt,.fs .fs-why input{color:var(--ink,inherit)}
+.fs,.fs .fs-bild,.fs .fs-fig,.fs .fs-res{min-width:0;max-width:100%;box-sizing:border-box}
+.fs .fs-res{overflow-x:auto}
+@media (max-width:440px){.fs .fs-tab{font-size:.88rem}.fs .fs-tab th,.fs .fs-tab td{padding:4px 6px}}
 
 </style><link rel="stylesheet" href="../assets/lp-shell.css"><script src="../assets/lp-shell.js"></script></head><body>
 <div class="app">
@@ -2120,7 +2162,7 @@ Object.assign(T,TV);
 const KC={'RS16-A':'KC Technik RS 2010, S. 16 (Planen, Konstruieren und Herstellen): erstellen einen Anforderungskatalog','RS16-M':'KC Technik RS 2010, S. 16 (Planen, Konstruieren und Herstellen): erstellen Materiallisten','RS16-P':'KC Technik RS 2010, S. 16 (Planen, Konstruieren und Herstellen): planen einen Arbeitsablauf','RS16-U':'KC Technik RS 2010, S. 16 (Planen, Konstruieren und Herstellen): überprüfen die Teillösungen hinsichtlich der technischen Anforderungen','RS22-F2':'KC Technik RS 2010, S. 22: beschreiben die elektrischen Eigenschaften von Widerständen, Leuchtdioden, Sensoren und Transistoren','RS22-F3':'KC Technik RS 2010, S. 22: beschreiben das Zusammenwirken verschiedener elektronischer Bauteile in einer Schaltung','RS22-E4':'KC Technik RS 2010, S. 22: entwerfen und stellen elektronische Schaltungen her','PT21-F':'CV Profil Technik RS 2011, S. 21: benennen Schaltzeichen; beschreiben die Eigenschaften von Widerständen, Kondensatoren und Halbleitern','RS22-E3':'KC Technik RS 2010, S. 22: messen Spannungen und Stromstärken und berechnen aus den Messergebnissen weitere Eigenschaften','S11-S':'KC Technik RS 2010, S. 11 (Zur Sicherheit im Technikunterricht): Sicherheitsbewusstsein und Bereitschaft zur Verhütung von Gefahren und Unfällen; RiSU 2023 (Gefährdungsbeurteilung)'};
 
 const RATE=CFG_W.rate,RATE_L=['noch nicht','mit Hilfe','meistens','sicher'];
-const OPS={'untersuchen':'analysieren/untersuchen: Materialien, Sachverhalte oder Räume beschreiben, kriterienorientiert oder aspektgeleitet erschließen und strukturiert darstellen (KC AWT IGS 2024, Anhang A1).','planen':'Entwicklung des Herstellungsweges eines Produktes.','berechnen':'Ergebnisse von einem Ansatz ausgehend durch Rechenoperationen gewinnen (KC Technik RS 2010, Anhang).','nennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erläuterung aufzählen.','benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erläuterung aufzählen.','beschreiben':'Strukturiert und fachsprachlich angemessen Materialien vorstellen und/oder Sachverhalte darlegen.','zuordnen':'Begründet für ein Objekt eine Gruppe, eine Position oder ein Material zuweisen oder einen Sachverhalt begründet in einen Zusammenhang stellen.','ordnen':'Etwas kriteriengeleitet in eine bestimmte Systematik oder Reihenfolge bringen.','erklären':'Sachverhalte so darstellen, dass Bedingungen, Ursachen, Gesetzmäßigkeiten und/oder Funktionszusammenhänge verständlich werden.','ermitteln':'Einen Zusammenhang oder eine Lösung finden und das Ergebnis formulieren.','überprüfen':'Inhalte oder Aussagen auf ihre sachliche Richtigkeit bzw. innere Logik hin untersuchen.','erstellen':'Fachpraktischer Operator: einen Sachverhalt, ein Produkt oder einen Plan nach Vorgaben ausarbeiten, z. B. eine Liste, einen Katalog oder einen Ablauf.','schätzen':'Keine Bewertung: Diese Schätzfrage dient nur der Einschätzung deines Vorwissens. Es gibt kein Richtig oder Falsch.'};
+const OPS={'untersuchen':'analysieren/untersuchen: Materialien, Sachverhalte oder Räume beschreiben, kriterienorientiert oder aspektgeleitet erschließen und strukturiert darstellen (KC AWT IGS 2024, Anhang A1).','planen':'Entwicklung des Herstellungsweges eines Produktes.','berechnen':'Ergebnisse von einem Ansatz ausgehend durch Rechenoperationen gewinnen (KC Technik RS 2010, Anhang).','nennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erläuterung aufzählen.','benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erläuterung aufzählen.','beschreiben':'Strukturiert und fachsprachlich angemessen Materialien vorstellen und/oder Sachverhalte darlegen.','zuordnen':'Begründet für ein Objekt eine Gruppe, eine Position oder ein Material zuweisen oder einen Sachverhalt begründet in einen Zusammenhang stellen.','ordnen':'Etwas kriteriengeleitet in eine bestimmte Systematik oder Reihenfolge bringen.','erklären':'Sachverhalte so darstellen, dass Bedingungen, Ursachen, Gesetzmäßigkeiten und/oder Funktionszusammenhänge verständlich werden.','ermitteln':'Einen Zusammenhang oder eine Lösung finden und das Ergebnis formulieren.','überprüfen':'Inhalte oder Aussagen auf ihre sachliche Richtigkeit bzw. innere Logik hin untersuchen.','erstellen':'Fachpraktischer Operator: einen Sachverhalt, ein Produkt oder einen Plan nach Vorgaben ausarbeiten, z. B. eine Liste, einen Katalog oder einen Ablauf.','schätzen':'Keine Bewertung: Diese Schätzfrage dient nur der Einschätzung deines Vorwissens. Es gibt kein Richtig oder Falsch.','eine Hypothese aufstellen':'Begründete Vermutung auf der Grundlage von Vorwissen, Beobachtungen oder Aussagen formulieren (KC Technik RS 2010, Anhang 6.1, S. 31).'};
 
 /* ---------- Zustand ---------- */
 let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){S=null;}
@@ -2481,6 +2523,169 @@ function gfbSummary(t, v) {
     return { t: h.t, sel: sel.map(function (i) { return h.m[i].t; }), r: sel.length ? GFB_R[gfbRate(h, sel).r] : '' }; });
 }
 
+/* Baustein „Fehlersuche mit Vermutung“ (fehler), seit 29.11.2026. Gemeinsam für alle Bauarten, Pilot Dunkelschaltung und Preis-Werkstatt.
+   Ablauf wie die SRL-Karte „Fehlersuche“: Fehlerbild → Vermutung wählen (Begründung freiwillig) → passenden Test wählen → Ergebnis ansehen
+   → „Stimmt deine Vermutung?“ → bei Nein neue Vermutung (höchstens t.max Runden, Standard 3) → Abhilfe wählen.
+   Gelöst, wenn der Fehler gefunden und die Abhilfe richtig ist. Ein Test, der nicht zur Vermutung passt, bekommt eine Rückmeldung, keinen Fehlversuch.
+   Fehlversuche (LP.result false): falsch beurteiltes Testergebnis, falsche Abhilfe, alle Runden ohne Treffer.
+   Aufgabe in T:
+     {type:'fehler', kc, help:{tip, teil}, bild:'HTML' oder function() → HTML (Fehlerbild), was:'Beschreibung des Fehlerbilds',
+      v:[['Vermutung', stimmt (true|false), [Nummern der Tests, die sie prüfen]] …],
+      tests:[{t:'Test', html:'Ergebnis als HTML' oder function() → HTML, kurz:'Ergebnis in einem Satz (für das Protokoll und die PDF)'} …],
+      ab:[['Abhilfe', richtig (true|false), 'Begründung'] …], max:3}
+   Kern unabhängig von der Bauart: fsMount(box, t, st, H) mit Zustand st und H = {save(), ok(fb), fail(fb), uid}.
+   Anschluss Häppchen-Bauarten (hw-kern, Löten- und Elektronik-Vorlage): wFehler(id, t, w, art) nutzt S, save(), report(), label, LP.
+   PDF: fsPdfLines(t, st) → [{t:'Text', b:fett, i:Einzug}] für das Protokoll.
+   Speicher: {r:[{v, w, t, ok}], c:{v, w, t, s:'v'|'t'|'j'}, a:Abhilfe|null, fin:bool, n:Anzahl Durchgänge}. */
+function fsEl(tag, at) {
+  var e = document.createElement(tag), k;
+  if (at) for (k in at) { var v = at[k]; if (v == null || v === false) continue;
+    if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k.indexOf('on') === 0) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v); }
+  for (var i = 2; i < arguments.length; i++) { var c = arguments[i]; if (c == null || c === false) continue;
+    if (Array.isArray(c)) c.forEach(function (x) { if (x != null && x !== false) e.append(x.nodeType ? x : document.createTextNode(x)); });
+    else e.append(c.nodeType ? c : document.createTextNode(c)); }
+  return e;
+}
+function fsWeil(w) { w = String(w || '').trim(); return /^weil\b/i.test(w) ? w : 'weil ' + w; }
+function fsHtml(x) { return typeof x === 'function' ? x() : (x || ''); }
+function fsNorm(st) {
+  if (!st || typeof st !== 'object' || Array.isArray(st)) st = {};
+  st.r = Array.isArray(st.r) ? st.r : []; st.c = st.c && typeof st.c === 'object' ? st.c : { s: 'v' }; if (!st.c.s) st.c.s = 'v';
+  if (st.a === undefined) st.a = null; st.fin = !!st.fin; st.n = st.n || 1; return st;
+}
+function fsFb(fb, cls, head, body) {
+  fb.hidden = false; fb.className = 'fb ' + cls;
+  fb.replaceChildren(fsEl('p', { class: 'lvl' }, head), body ? fsEl('p', {}, body) : null);
+}
+function fsMount(box, t, st, H) {
+  var max = t.max || 3, uid = H.uid || ('fs' + Math.random().toString(36).slice(2, 7));
+  box.classList.add('fs');
+  function vText(i) { return t.v[i] ? t.v[i][0] : ''; }
+  function cur() { return st.r.filter(function (r) { return (r.n || 1) === st.n; }); }
+  function tested() { return cur().map(function (r) { return r.v; }); }
+  function radios(name, items, sel, onpick, disabled) {
+    return fsEl('div', { class: 'fs-opts', role: 'radiogroup' }, items.map(function (it) {
+      var inp = fsEl('input', { type: 'radio', name: uid + '-' + name, value: String(it.i) });
+      inp.checked = sel === it.i; inp.disabled = !!(disabled && disabled(it.i));
+      inp.onchange = function () { onpick(it.i); };
+      return fsEl('label', { class: 'fs-opt' + (inp.disabled ? ' off' : '') }, inp, fsEl('span', {}, it.t));
+    }));
+  }
+  function protocol() {
+    if (!st.r.length) return null;
+    return fsEl('div', { class: 'fs-prot' }, fsEl('h5', {}, 'Dein Protokoll'),
+      fsEl('ol', {}, st.r.map(function (r, k) {
+        var neu = k > 0 && (r.n || 1) !== (st.r[k - 1].n || 1);
+        return fsEl('li', { class: (r.ok ? 'hit' : '') + (neu ? ' neu' : '') }, neu ? fsEl('span', { class: 'fs-pn' }, 'Neue Suche') : null,
+          fsEl('span', { class: 'fs-pk' }, 'Ich vermute: '), vText(r.v), r.w ? fsEl('span', { class: 'fs-pw' }, ' (' + fsWeil(r.w) + ')') : null, fsEl('br'),
+          fsEl('span', { class: 'fs-pk' }, 'Ich teste: '), t.tests[r.t].t, fsEl('br'),
+          fsEl('span', { class: 'fs-pk' }, 'Ergebnis: '), t.tests[r.t].kurz, fsEl('br'),
+          fsEl('span', { class: 'fs-pk' }, 'Stimmt? '), r.ok ? 'Ja, Fehler gefunden.' : 'Nein.');
+      })),
+      st.a != null && st.fin ? fsEl('p', { class: 'fs-pab' }, fsEl('span', { class: 'fs-pk' }, 'Behoben durch: '), t.ab[st.a][0]) : null);
+  }
+  function stepHead(n, txt, icon) { return fsEl('h4', { class: 'fs-step' }, fsEl('span', { class: 'fs-ic', 'aria-hidden': 'true' }, icon), 'Schritt ' + n + ': ' + txt); }
+  function draw() {
+    var fb = fsEl('div', { class: 'fb', hidden: true, 'aria-live': 'polite' }), body = [];
+    body.push(fsEl('div', { class: 'fs-bild' }, fsEl('h4', { class: 'fs-step' }, fsEl('span', { class: 'fs-ic', 'aria-hidden': 'true' }, '!'), 'Was geht nicht?'),
+      t.was ? fsEl('p', {}, t.was) : null, t.bild ? fsEl('div', { class: 'fs-fig', html: fsHtml(t.bild) }) : null));
+    var prot = protocol(); if (prot) body.push(prot);
+    var c = st.c;
+    if (st.fin) {
+      body.push(fsEl('p', { class: 'fs-done' }, 'Fehler gefunden und behoben. Gut gemacht!'));
+      body.push(fsEl('div', { class: 'row' }, fsEl('button', { class: 'btn', type: 'button', onclick: function () { reset(true); } }, 'Noch einmal von vorn')));
+    } else if (c.s === 'v') {
+      var free = t.v.map(function (v, i) { return { i: i, t: v[0] }; });
+      body.push(fsEl('div', { class: 'fs-blk' }, stepHead(1, cur().length ? 'Stell eine neue Vermutung auf' : 'Stell eine Vermutung auf', '?'),
+        cur().length ? fsEl('p', { class: 'fs-hint' }, 'Runde ' + (cur().length + 1) + ' von ' + max + '. Vermutungen, die du schon widerlegt hast, sind ausgegraut.') : null,
+        radios('v', free, c.v, function (i) { c.v = i; H.save(); }, function (i) { return tested().indexOf(i) >= 0; }),
+        fsEl('label', { class: 'fs-why' }, fsEl('span', {}, 'Ich vermute das, weil … (freiwillig)'),
+          (function () { var ta = fsEl('input', { type: 'text', maxlength: '160', autocomplete: 'off' }); ta.value = c.w || ''; ta.oninput = function () { c.w = ta.value; H.save(); }; return ta; })()),
+        fsEl('div', { class: 'row' }, fsEl('button', { class: 'btn accent', type: 'button', onclick: function () {
+          if (c.v == null || tested().indexOf(c.v) >= 0) { fsFb(fb, 'mid', 'Noch nicht fertig', 'Wähle zuerst eine Vermutung.'); return; }
+          c.s = 't'; c.t = null; H.save(); draw(); } }, 'Vermutung festlegen'))));
+    } else if (c.s === 't' || c.s === 'j') {
+      body.push(fsEl('div', { class: 'fs-blk fs-now' }, fsEl('p', {}, fsEl('span', { class: 'fs-pk' }, 'Deine Vermutung: '), vText(c.v),
+        fsEl('button', { class: 'fs-link', type: 'button', onclick: function () { c.s = 'v'; c.t = null; H.save(); draw(); } }, 'ändern'))));
+      var tl = t.tests.map(function (x, i) { return { i: i, t: x.t }; });
+      body.push(fsEl('div', { class: 'fs-blk' }, stepHead(2, 'Wähle einen Test, der deine Vermutung prüft', '⚲'),
+        radios('t', tl, c.t, function (i) { c.t = i; if (c.s === 'j') c.s = 't'; H.save(); draw(); }),
+        c.s === 't' ? fsEl('div', { class: 'row' }, fsEl('button', { class: 'btn accent', type: 'button', onclick: function () {
+          if (c.t == null) { fsFb(fb, 'mid', 'Noch nicht fertig', 'Wähle zuerst einen Test.'); return; }
+          if ((t.v[c.v][2] || []).indexOf(c.t) < 0) { fsFb(fb, 'mid', 'Dieser Test passt nicht zu deiner Vermutung',
+            'Sein Ergebnis sagt nichts darüber, ob „' + vText(c.v) + '“ stimmt. Such einen Test, der deine Vermutung bestätigen oder widerlegen kann.'); return; }
+          c.s = 'j'; H.save(); draw(); } }, 'Test durchführen')) : null));
+      if (c.s === 'j') {
+        body.push(fsEl('div', { class: 'fs-blk fs-res' }, fsEl('h5', {}, 'Ergebnis: ' + t.tests[c.t].t), fsEl('div', { html: fsHtml(t.tests[c.t].html) })));
+        body.push(fsEl('div', { class: 'fs-blk' }, stepHead(3, 'Stimmt deine Vermutung?', '✓'),
+          fsEl('div', { class: 'row' },
+            fsEl('button', { class: 'btn', type: 'button', onclick: function () { judge(true, fb); } }, 'Ja, das ist der Fehler'),
+            fsEl('button', { class: 'btn', type: 'button', onclick: function () { judge(false, fb); } }, 'Nein, das ist es nicht'))));
+      }
+    } else if (c.s === 'x') {
+      body.push(fsEl('div', { class: 'fs-blk' }, fsEl('p', { class: 'fs-hint' }, max + ' Vermutungen ohne Treffer. Lies die Hilfe an der Aufgabe und den Infotext noch einmal, dann starte eine neue Suche.'),
+        fsEl('div', { class: 'row' }, fsEl('button', { class: 'btn accent', type: 'button', onclick: function () { reset(false); } }, 'Neue Suche starten'))));
+    } else if (c.s === 'a') {
+      var al = t.ab.map(function (x, i) { return { i: i, t: x[0] }; });
+      body.push(fsEl('div', { class: 'fs-blk' }, stepHead(4, 'Wähle die passende Abhilfe', '⚒'),
+        radios('a', al, st.a, function (i) { st.a = i; H.save(); }),
+        fsEl('div', { class: 'row' }, fsEl('button', { class: 'btn accent', type: 'button', onclick: function () {
+          if (st.a == null) { fsFb(fb, 'mid', 'Noch nicht fertig', 'Wähle zuerst eine Abhilfe.'); return; }
+          var a = t.ab[st.a];
+          if (a[1]) { st.fin = true; H.save(); draw(); var f2 = box.querySelector('.fb'); fsFb(f2, 'ok', 'Richtig: Fehler gefunden und behoben!', a[2] || ''); H.ok(f2); }
+          else { fsFb(fb, 'err', 'Diese Abhilfe behebt den Fehler nicht', a[2] || 'Überlege, was genau du beim Test gefunden hast.'); H.fail(fb); } } }, 'Prüfen'))));
+    }
+    box.replaceChildren.apply(box, body.concat([fb]));
+  }
+  function judge(yes, fb) {
+    var c = st.c, truth = !!t.v[c.v][1];
+    if (yes !== truth) {
+      fsFb(fb, 'err', 'Schau dir das Ergebnis noch einmal an', yes ? 'Das Testergebnis passt nicht zu deiner Vermutung. Was zeigt der Test wirklich?' : 'Das Testergebnis bestätigt deine Vermutung. Lies es noch einmal genau.');
+      H.fail(fb); return;
+    }
+    st.r.push({ v: c.v, w: (c.w || '').trim(), t: c.t, ok: truth, n: st.n });
+    if (truth) { st.c = { s: 'a' }; H.save(); draw(); return; }
+    if (cur().length >= max) {
+      st.c = { s: 'x' }; H.save(); draw(); var f2 = box.querySelector('.fb');
+      fsFb(f2, 'err', max + ' Vermutungen ohne Treffer', 'Deine Vermutungen hast du richtig geprüft, aber der Fehler steckt woanders.');
+      H.fail(f2); return;
+    }
+    st.c = { s: 'v' }; H.save(); draw();
+    var f3 = box.querySelector('.fb'); fsFb(f3, 'mid', 'Gut geprüft: Diese Vermutung stimmt nicht', 'Damit hast du eine Ursache ausgeschlossen. Stell eine neue Vermutung auf.');
+  }
+  function reset(full) { if (full) { st.r = []; st.fin = false; } st.c = { s: 'v' }; st.a = null; st.n = (st.n || 1) + 1; H.save(); draw(); }
+  draw();
+}
+/* Anschluss an die Häppchen-Bauarten (S, save, report, label, LP aus dem umgebenden Skript) */
+function wFehler(id, t, w, art) {
+  var st = S.a[id] = fsNorm(S.a[id]);
+  fsMount(w, t, st, { uid: 'fs-' + id, save: function () { save(); },
+    ok: function (fb) { report(id, true, art, fb); },
+    fail: function (fb) { if (window.LP) LP.result(id, false, label[id], art, fb); } });
+}
+/* Protokoll für die Ergebnis-PDF */
+function fsPdfLines(t, st) {
+  st = fsNorm(st); var out = [];
+  if (!st.r.length) { out.push({ t: 'Noch keine Vermutung geprüft.', i: 0 }); return out; }
+  st.r.forEach(function (r, k) {
+    if (k > 0 && (r.n || 1) !== (st.r[k - 1].n || 1)) out.push({ t: 'Neue Suche', b: 1, i: 0 });
+    out.push({ t: 'Runde ' + (k + 1) + ': Ich vermute: ' + t.v[r.v][0] + (r.w ? ' (' + fsWeil(r.w) + ')' : ''), b: 1, i: 0 });
+    out.push({ t: 'Ich teste: ' + t.tests[r.t].t + ' – Ergebnis: ' + t.tests[r.t].kurz, i: 4 });
+    out.push({ t: 'Stimmt? ' + (r.ok ? 'Ja, Fehler gefunden.' : 'Nein.'), i: 4 });
+  });
+  if (st.fin && st.a != null) out.push({ t: 'Behoben durch: ' + t.ab[st.a][0], b: 1, i: 0 });
+  return out;
+}
+/* Anzeige eines Messgeräts (ohne Marke) für Fehlerbilder: fsAnzeige('0.00', 'mA', 'Strom in Reihe') */
+function fsAnzeige(wert, einheit, zeile) {
+  return '<svg viewBox="0 0 260 150" role="img" aria-label="Messgerät zeigt ' + wert + ' ' + einheit + '" style="max-width:260px">' +
+    '<rect x="4" y="4" width="252" height="142" rx="18" fill="#f2c230" stroke="#3a3a3a" stroke-width="3"/>' +
+    '<rect x="22" y="20" width="216" height="70" rx="8" fill="#c9d6c2" stroke="#3a3a3a" stroke-width="2"/>' +
+    '<text x="214" y="72" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="44" font-weight="700" fill="#1d2a1d">' + wert + '</text>' +
+    '<text x="228" y="86" text-anchor="end" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#1d2a1d">' + einheit + '</text>' +
+    (zeile ? '<text x="130" y="124" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="#2b2b2b">' + zeile + '</text>' : '') + '</svg>';
+}
+
 
 /* ---------- Eigene Bausteine ---------- */
 function wEst(id,t,w,art){
@@ -2583,7 +2788,7 @@ function addHelp(id,t,art){if(!t.help)return;const tb=el('div',{class:'hbox',hid
   const b1=el('button',{class:'btn soft',type:'button'},'Tipp anzeigen');const b2=el('button',{class:'btn soft',type:'button',hidden:!S.help[id]},'Teillösung anzeigen');
   b1.onclick=()=>{S.help[id]=Math.max(1,S.help[id]|0);tb.hidden=false;b2.hidden=false;save();};
   b2.onclick=()=>{S.help[id]=2;pb.hidden=false;save();if(window.LP&&LP.assist)LP.assist(id);};
-  const fb=$('.fb',art);art.insertBefore(el('div',{class:'help2'},el('div',{class:'row'},b1,b2),tb,pb),fb);}
+  const fb=[...art.children].find(c=>c.classList.contains('fb'))||(t.type==='fehler'?$('.w',art):null);art.insertBefore(el('div',{class:'help2'},el('div',{class:'row'},b1,b2),tb,pb),fb);}
 
 /* Bewertung des Produkts mit dem eigenen Anforderungskatalog */
 const BEW_COLS=['Ich','M1','M2','M3'],BEW_V=[['',  '–'],['+','+'],['o','o'],['-','−']];
@@ -2593,7 +2798,7 @@ function paintBew(){const box=$('#bew');if(!box)return;const cs=crits();
   const tb=el('tbody');cs.forEach(([i,txt])=>{const tr=el('tr',{},el('td',{},txt));BEW_COLS.forEach((c,ci)=>{const k=i+'.'+ci;const s=el('select',{'aria-label':c+': '+txt},...BEW_V.map(x=>el('option',{value:x[0]},x[1])));s.value=S.bew[k]||'';s.onchange=()=>{S.bew[k]=s.value;save();};tr.append(el('td',{},s));});tb.append(tr);});
   box.replaceChildren(el('table',{},el('thead',{},el('tr',{},el('th',{},'Anforderung'),...BEW_COLS.map(c=>el('th',{},c)))),tb),el('p',{class:'hint'},'+ erfüllt · o teilweise erfüllt · − nicht erfüllt. M1 bis M3: drei Mitschüler:innen testen dein Produkt.'));}
 
-$$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],art=w.closest('.task');({seg:wSeg,quiz:wQuiz,multi:wMulti,order:wOrder,open:wOpen,gap:wGap,pair:wPair,mark:wMark,num:wNum,label:wLabel,grid:wGrid,est:wEst,drill:wDrill,crit:wCrit,bom:wBom,gfb:wGfb,rv:wRv,bridge:wBridge})[t.type](id,t,w,art);addHelp(id,t,art);});
+$$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],art=w.closest('.task');({seg:wSeg,quiz:wQuiz,multi:wMulti,order:wOrder,open:wOpen,gap:wGap,pair:wPair,mark:wMark,num:wNum,label:wLabel,grid:wGrid,est:wEst,drill:wDrill,crit:wCrit,bom:wBom,gfb:wGfb,rv:wRv,bridge:wBridge,fehler:wFehler})[t.type](id,t,w,art);addHelp(id,t,art);});
 paintBew();paintMess();
 
 /* Grafiken */
@@ -2782,6 +2987,10 @@ async function buildMappe(){
   if(opens.length){y+=6;if(y>250)y=newPage();y=head('Meine Antworten',y);y+=2;
     opens.forEach(o=>{font(1,10);const lt=split(o[0],CW),ad=split(o[1]||'(noch keine Antwort)',CW-6);const h=lt.length*4.3+ad.length*4.3+8;if(y+h>282)y=newPage();
       font(1,10);d.text(lt,M,y+4);y+=lt.length*4.3+1.5;d.setDrawColor(...GR);d.rect(M,y,CW,ad.length*4.3+4);font(0,10,o[1]?INK:MUT);d.text(ad,M+3,y+4.6);y+=ad.length*4.3+4;if(o[2]){y=note('Mit Musterlösung verglichen.',y+3.5);}y+=3;});}
+  const fsIds=TASK_IDS.filter(id=>T[id].type==='fehler');
+  if(fsIds.length&&typeof fsPdfLines==='function'){y+=6;if(y>250)y=newPage();y=head('Meine Fehlersuche',y);y+=2;
+    fsIds.forEach(id=>{const lt=split(label[id].replace(/^Kapitel \d+ · /,''),CW);if(y+lt.length*4.3+10>282)y=newPage();font(1,10);d.text(lt,M,y+4);y+=lt.length*4.3+1.5;
+      fsPdfLines(T[id],S.a[id]).forEach(r=>{font(r.b?1:0,9.5);const ls=split(r.t,CW-4-r.i);if(y+ls.length*4.1+1>282)y=newPage();d.text(ls,M+3+r.i,y+4);y+=ls.length*4.1+0.8;});y+=3;});}
   y+=4;if(y+12+RATE.length*9>282)y=newPage();
   y=head('Selbsteinschätzung',y);y=cellRow(y,[{w:98,t:'Das kann ich'}].concat(RATE_L.map(t=>({w:20,t:t,center:1}))),8,{fill:1,bold:1,fs:8.5});
   RATE.forEach((t,i)=>{const h=rowH(t,98,10,9);y=cellRow(y,[{w:98,t:t}].concat(RATE_L.map((x,k)=>({w:20,t:S.rate[i]===k?'X':'',center:1,mid:1,b:1,fs:12}))),h);});
