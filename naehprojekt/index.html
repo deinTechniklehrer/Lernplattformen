@@ -706,6 +706,10 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
 .srt-card{font:inherit;font-size:15px;font-weight:600;text-align:left;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg,var(--surface));color:var(--ink);cursor:pointer;min-height:42px}
 .srt-card[aria-pressed="true"]{outline:3px solid var(--c);outline-offset:1px}
 .srt-card.s-ok{border-color:#1f8a4c;border-width:2.5px}.srt-card.s-bad{border-color:#c23b2e;border-width:2.5px}
+
+/* Bildunterschrift unter Animationen, Simulatoren und Rechnern (seit 29.11.2026, Lernplattform-Check 25.11.2026, Punkte 23–26) */
+.hw-capfig{margin:0 0 14px;min-width:0}
+.hw-capfig>figcaption{font-size:14px;line-height:1.4;color:var(--muted);padding:6px 4px 0}
 /* Nähprojekt Utensilo: Grafikfarben (hell/dunkel) und eigene Bausteine, Stand 25.11.2026 */
 :root{--n-line:#22303a;--n-papier:#fffdf6;--n-aussen:#4a4fa8;--n-aussenl:#b9bce6;--n-futter:#f0b93a;--n-futterl:#f8e3ad;--n-naht:#c8402e;--n-weg:#e4e7e8;--n-stoff:#3f8f6b;--n-stoffl:#cfe6da;--n-acc:#b05a00}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--n-line:#e3eaee;--n-papier:#2a3032;--n-aussen:#7f85e6;--n-aussenl:#4a4d78;--n-futter:#e0a92a;--n-futterl:#6b5a2a;--n-naht:#ff8a75;--n-weg:#1d2325;--n-stoff:#5fc097;--n-stoffl:#33574a;--n-acc:#ffb45e}}
@@ -1146,7 +1150,7 @@ var NP = (function () {
     <h3>Dein eigenes Maß</h3>
     <p>Das A3-Muster ergibt ein hohes, schmales Utensilo. Mit dem Rechner probierst du andere Größen aus. Was du hier einstellst, steht später in deiner Planungsmappe. Die Aufgaben auf dieser Seite rechnen mit den Maßen, die in der Aufgabe stehen.</p>
   </div>
-  <div data-nprech></div>
+  <figure class="hw-capfig"><div data-nprech></div><figcaption>Rechner „Mein Utensilo“: Die Zeichnung zeigt das Schnittmuster mit deinen Maßen, darunter stehen die fertigen Maße des Utensilos.</figcaption></figure>
   <article class="task">
     <header><span class="num"></span><h3>Aus einer alten Tischdecke</h3><button class="op" data-op="ermitteln" type="button">ermitteln</button></header>
     <p class="q">Eine alte Tischdecke ist 130 cm breit und 70 cm lang. Ein Zuschnitt nach dem A3-Muster ist 29,7 cm breit und 32 cm lang. Alle Zuschnitte liegen in derselben Richtung. Ermittle, wie viele ganze Zuschnitte du aus der Tischdecke bekommst.</p>
@@ -1218,7 +1222,7 @@ var NP = (function () {
     <h3>So entsteht das Utensilo</h3>
     <p>Die Animation zeigt den Ablauf vom Zuschnitt bis zum Wenden. Du kannst sie abspielen, anhalten oder mit dem Regler Schritt für Schritt ansehen.</p>
   </div>
-  <div data-npanim></div>
+  <figure class="hw-capfig"><div data-npanim></div><figcaption>So entsteht das Utensilo: der Nähablauf in sechs Szenen, vom zugeschnittenen Stoff bis zum fertigen Korb mit umgeschlagenem Rand.</figcaption></figure>
   <div class="info">
     <h3>Fünf Regeln für jede Naht</h3>
     <p>Was zusammengenäht wird, liegt <b>rechts auf rechts</b>. So verschwindet die Naht nach dem Wenden im Inneren. Die Lagen hältst du mit Stecknadeln zusammen, die <b>quer zur Naht</b> stecken: Ihre Köpfe schauen über den Rand hinaus, und du ziehst sie beim Nähen eine nach der anderen heraus.</p>
@@ -1663,7 +1667,7 @@ function gfbSummary(t, v) {
 const OPS_AWT={'benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erläuterung aufzählen.','beschreiben':'Strukturiert und fachsprachlich angemessen Materialien vorstellen und/oder Sachverhalte darlegen.','darstellen':'Sachverhalte detailliert und fachsprachlich angemessen aufzeigen.','zusammenstellen':'Begriffe, Elemente nach vorgegebenen oder selbst festgelegten Gesichtspunkten sammeln.','recherchieren':'Etwas ermitteln, erkunden, untersuchen, erforschen.','untersuchen':'analysieren/untersuchen: Materialien oder Sachverhalte beschreiben, kriterienorientiert erschließen und strukturiert darstellen.','zuordnen':'Begründet für ein Objekt eine Gruppe, eine Position oder ein Material zuweisen oder einen Sachverhalt begründet in einen Zusammenhang stellen.','erklären':'Sachverhalte so darstellen, dass Bedingungen, Ursachen, Gesetzmäßigkeiten und/oder Funktionszusammenhänge verständlich werden.','erläutern':'Sachverhalte erklären und in ihren Beziehungen an Beispielen verdeutlichen.','ermitteln':'Einen Zusammenhang oder eine Lösung finden und das Ergebnis formulieren.','erstellen':'Einen Text oder einen Plan ausarbeiten.','herausarbeiten':'Materialien auf bestimmte, nicht unbedingt genannte Sachverhalte hin untersuchen und Zusammenhänge herstellen.','ordnen':'Etwas kriteriengeleitet in eine bestimmte Systematik oder Reihenfolge bringen.','unterscheiden':'Etwas im Hinblick auf seine besonderen Merkmale erkennen und von Alternativen abgrenzen.','vergleichen':'Gemeinsamkeiten, Ähnlichkeiten und Unterschiede von Sachverhalten kriterienorientiert darlegen.','beurteilen':'Den Stellenwert von Sachverhalten in einem Zusammenhang bestimmen, um kriterienorientiert zu einem begründeten Sachurteil zu gelangen.','bewerten':'Einen Gegenstand an erkennbaren Wertkategorien oder an bekannten Beurteilungskriterien messen.','Stellung nehmen':'Beurteilung mit eigenen Wertmaßstäben, die zu einem begründeten eigenen Werturteil führt.','überprüfen':'Inhalte oder Aussagen auf ihre sachliche Richtigkeit bzw. innere Logik hin untersuchen.','messen':'Physikalische Größen mit geeigneten Methoden quantifizieren (fachpraktischer Operator).','schätzen':'Kein Operator aus dem Kerncurriculum. Hier gibt es kein Richtig oder Falsch: Die Frage zeigt dir, was du schon weißt.'};
 
 /* Nähprojekt Utensilo: Kapitel, Aufgaben, eigene Bausteine (Anforderungskatalog, Materialliste, Bewertung, Laufzettel). Textil Jg. 6–8. Stand 25.11.2026.
-   Grundlage: KC AWT IGS 2024, 6-1 (S. 22/23), KC Textiles Gestalten RS 2012, Themenbereich 2 (S. 12), RiSU 2023, II-6.4,
+   Grundlage: KC AWT IGS 2024, 6-1 (S. 22/23), KC Textiles Gestalten HS und RS 2012, Themenbereich 2 (S. 12), RiSU 2023, II-6.4,
    Betriebsanweisungen Nähmaschinen, Dampfbügeleisen, Scheren und Rollschneider (Vorlagen Daniel Beyrodt 2026).
    Muster: T-Form auf A3 (Körper 29,7 × 22 cm, Eckquadrate 10 cm), Nahtzugabe 1 cm. Nähablauf: Beutel mit abgenähten Ecken, Futter mit Wendeöffnung. */
 const CFG_W={key:'naehprojekt-v1',title:'Nähprojekt Utensilo',pdfTitle:'Planungsmappe Nähprojekt Utensilo',fach:'Textil',pdfCol:[176,90,0],
@@ -1749,7 +1753,7 @@ t17:{type:'bewert',kc:'AWT23',from:'t5',
 t18:{type:'open',kc:'AWT23',min:140,checks:[['Anforderung genannt',/anforderung|steht|naht|ecke|kante|rand|boden|verriegel|wendeöffnung|stoff/i],['erfüllt oder nicht',/erfüllt|geschafft|gelungen|geklappt|nicht|gut|schlecht/i],['Messwert oder Beobachtung',/\d|gemessen|gerade|schief|gleich|unterschied/i],['Verbesserung',/nächste|besser|verbesser|anders|würde|genauer/i]],
   muster:['Mein Utensilo steht von allein und alle Nähte sind verriegelt. Diese Anforderungen sind erfüllt.','Die Naht an der oberen Kante weicht an einer Stelle 5 mm ab, erlaubt waren 3 mm. Diese Anforderung ist nur teilweise erfüllt.','Die beiden Bodenecken sind 1 cm verschieden breit, weil die Seitennaht nicht genau auf der Bodennaht lag.','Beim nächsten Mal stecke ich die Ecken mit zwei Stecknadeln fest und nähe an der Kante langsamer.']}
 };
-const KC={'AWT23':'KC AWT IGS 2024, 6-1 Bekleidung, S. 23: planen und erstellen ein Produkt, z. B. Tasche, Schürze, Stofftier','AWT22':'KC AWT IGS 2024, 6-1 Bekleidung, S. 22: wenden Nahttechniken an','TG12':'KC Textiles Gestalten RS 2012, Themenbereich 2, S. 12: sachgerechter Umgang mit der Nähmaschine (Verriegeln, Ecken) und Fachbegriffe (Nahtzugabe)','RISU':'RiSU 2023, II-6.4, und Betriebsanweisungen Nähmaschinen, Dampfbügeleisen, Scheren und Rollschneider'};
+const KC={'AWT23':'KC AWT IGS 2024, 6-1 Bekleidung, S. 23: planen und erstellen ein Produkt, z. B. Tasche, Schürze, Stofftier','AWT22':'KC AWT IGS 2024, 6-1 Bekleidung, S. 22: wenden Nahttechniken an','TG12':'KC Textiles Gestalten HS und RS 2012, Themenbereich 2, S. 12: sachgerechter Umgang mit der Nähmaschine (Verriegeln, Ecken) und Fachbegriffe (Nahtzugabe)','RISU':'RiSU 2023, II-6.4, und Betriebsanweisungen Nähmaschinen, Dampfbügeleisen, Scheren und Rollschneider'};
 const OPS={'benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erläuterung aufzählen.','zuordnen':'Begründet für ein Objekt eine Gruppe, eine Position oder ein Material zuweisen oder einen Sachverhalt begründet in einen Zusammenhang stellen.','ordnen':'Etwas kriteriengeleitet in eine bestimmte Systematik oder Reihenfolge bringen.','erklären':'Sachverhalte so darstellen, dass Bedingungen, Ursachen, Gesetzmäßigkeiten und/oder Funktionszusammenhänge verständlich werden.','ermitteln':'Einen Zusammenhang oder eine Lösung finden und das Ergebnis formulieren.','herausarbeiten':'Materialien auf bestimmte, nicht unbedingt genannte Sachverhalte hin untersuchen und Zusammenhänge herstellen.','vergleichen':'Gemeinsamkeiten, Ähnlichkeiten und Unterschiede von Sachverhalten kriterienorientiert darlegen.','erstellen':'Fachpraktischer Operator: einen Sachverhalt, ein Produkt oder einen Plan nach Vorgaben ausarbeiten, z. B. eine Liste, einen Katalog oder einen Ablauf.','bewerten':'Einen Gegenstand an erkennbaren Wertkategorien oder bekannten Beurteilungskriterien messen.','schätzen':'Keine Bewertung: Diese Schätzfrage dient nur der Einschätzung deines Vorwissens. Es gibt kein Richtig oder Falsch.'};
 const LZ=[['Probenaht über Eck','Zwei Reststücke rechts auf rechts stecken. Über Eck 1 cm vom Rand nähen, an der Ecke mit der Nadel im Stoff drehen, Anfang und Ende verriegeln.'],['Muster und Zuschnitt','Das Muster auf Papier zeichnen und ausschneiden. Den Stoff doppelt legen, das Muster im Fadenlauf feststecken. Vor dem Schneiden der Lehrkraft zeigen.'],['Außenbeutel','Seitennähte und Bodennaht mit 1 cm Nahtzugabe nähen, Anfang und Ende verriegeln.'],['Ecken','Die Seitennaht genau auf die Bodennaht legen, feststecken und quer abnähen. Beide Ecken.'],['Futterbeutel','Wie den Außenbeutel nähen. In einer Seitennaht 8 cm für die Wendeöffnung offen lassen.'],['Zusammennähen','Den Außenbeutel wenden und rechts auf rechts in das Futter stecken. Die obere Kante rundherum nähen.'],['Wenden und fertigstellen','Durch die Wendeöffnung wenden und die Öffnung zunähen. Die obere Kante bügeln und absteppen, den Rand umschlagen.']];
 Object.assign(GFB_IC,{
@@ -1876,7 +1880,7 @@ function platformPdfAfter(ci,P){const nr=CFG_W.ch[ci][0];
 /* Gemeinsamer Kern der Häppchen-Plattformen Nähmaschine und Haushalts-Check (seit 24.11.2026).
    Abgeleitet aus Elektronik-Grundlagen (Schülerfassung). Die Plattform liefert vor diesem Kern:
    CFG_W {key,title,fach,ch:[[nr,kurz,lang]…],rate:[…]}, T (Aufgaben), KC, OPS, FIGLIB {svg,FIG,POS,tile(key)},
-   Aufgabentypen des Kerns: est, figsel, drill, draw (Zeichenfelder). Optional platformWidgets() → {typ: funktion}, platformInit(), platformSum(li), platformPdf(ci, api), platformPdfTask(id, t, api) nach jeder geprüften Aufgabe, platformPdfAfter(ci, api) nach jedem Kapitel; CFG_W.pdfTitle als Titel der PDF.
+   Aufgabentypen des Kerns: est, figsel, drill, draw (Zeichenfelder), fehler (aus fehlersuche.js, wenn make_hw.py es einbindet). Optional platformWidgets() → {typ: funktion}, platformInit(), platformSum(li), platformPdf(ci, api), platformPdfTask(id, t, api) nach jeder geprüften Aufgabe, platformPdfAfter(ci, api) nach jedem Kapitel; CFG_W.pdfTitle als Titel der PDF.
    Zwischen Teil A und Teil B setzt make_*.py haeppchen-widgets.js, gfb-icons.js, gfb.js und die eigenen Bausteine ein. */
 /*@@A@@*/
 const KEY=CFG_W.key;
@@ -2005,11 +2009,11 @@ function addHelp(id,t,art){if(!t.help)return;const tb=el('div',{class:'hbox',hid
   const b1=el('button',{class:'btn soft',type:'button'},'Tipp anzeigen');const b2=el('button',{class:'btn soft',type:'button',hidden:!S.help[id]},'Teillösung anzeigen');
   b1.onclick=()=>{S.help[id]=Math.max(1,S.help[id]|0);tb.hidden=false;b2.hidden=false;save();};
   b2.onclick=()=>{S.help[id]=2;pb.hidden=false;save();if(window.LP&&LP.assist)LP.assist(id);};
-  const fb=$('.fb',art);art.insertBefore(el('div',{class:'help2'},el('div',{class:'row'},b1,b2),tb,pb),fb);}
+  const fb=[...art.children].find(c=>c.classList.contains('fb'))||(t.type==='fehler'?$('.w',art):null);art.insertBefore(el('div',{class:'help2'},el('div',{class:'row'},b1,b2),tb,pb),fb);}
 if(typeof platformInit==='function')platformInit();
-const WMAP=Object.assign({seg:wSeg,quiz:wQuiz,multi:wMulti,order:wOrder,open:wOpen,gap:wGap,pair:wPair,mark:wMark,num:wNum,label:wLabel,grid:wGrid,est:wEst,figsel:wFigsel,drill:wDrill,gfb:wGfb,draw:wDraw,sort:wSort},typeof platformWidgets==='function'?platformWidgets():{});
-/* Wurde eine Aufgabe auf den Typ mark umgebaut, passt ein alter gespeicherter Stand nicht mehr: verwerfen statt falsch anzeigen. */
-$$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],v=S.a[id];if(t.type==='mark'&&v!=null&&!(Array.isArray(v)&&v.length===t.parts.length&&v.every(x=>typeof x==='boolean'))){delete S.a[id];if(S.ok)delete S.ok[id];}});
+const WMAP=Object.assign({seg:wSeg,quiz:wQuiz,multi:wMulti,order:wOrder,open:wOpen,gap:wGap,pair:wPair,mark:wMark,num:wNum,label:wLabel,grid:wGrid,est:wEst,figsel:wFigsel,drill:wDrill,gfb:wGfb,draw:wDraw,sort:wSort},typeof wFehler==='function'?{fehler:wFehler}:{},typeof platformWidgets==='function'?platformWidgets():{});
+/* Wurde eine Aufgabe auf den Typ mark oder pair umgebaut, passt ein alter gespeicherter Stand nicht mehr: verwerfen statt falsch anzeigen. */
+$$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],v=S.a[id];if(t.type==='pair'&&v!=null&&!(Array.isArray(v)&&v.length===t.left.length&&v.every(x=>Number.isInteger(x)&&x>=-1&&x<t.right.length))){delete S.a[id];if(S.ok)delete S.ok[id];}if(t.type==='mark'&&v!=null&&!(Array.isArray(v)&&v.length===t.parts.length&&v.every(x=>typeof x==='boolean'))){delete S.a[id];if(S.ok)delete S.ok[id];}});
 $$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],art=w.closest('.task');WMAP[t.type](id,t,w,art);addHelp(id,t,art);});
 
 /* Selbsteinschätzung */
@@ -2083,6 +2087,7 @@ $('#pdfBtn').onclick=()=>{const note=$('#pdfNote');note.hidden=false;
       else if(t.type==='est'){txt(l+': meine Schätzung '+(S.a[id]!=null?de(S.a[id])+' '+t.unit:'–'),{ind:0});}
       else{const ok=!!S.ok[id];d.setFont('helvetica','bold');d.setFontSize(10.5);d.setTextColor(ok?31:194,ok?138:59,ok?76:46);need(5.5);d.text(ok?'gelöst':'offen',M,y);txt(l+(S.help[id]===2?' (mit Teillösung)':S.help[id]?' (mit Tipp)':''),{ind:16});
         if(t.type==='gfb'){const sm=gfbSummary(t,S.a[id]);if(sm)sm.forEach(r=>{txt(r.t+(r.r?': '+r.r:''),{ind:16,size:9.5,b:1});if(r.sel.length)txt('Maßnahmen: '+r.sel.join('; '),{ind:20,size:9});});}
+        if(t.type==='fehler'&&typeof fsPdfLines==='function')fsPdfLines(t,S.a[id]).forEach(r=>txt(r.t,{ind:16+(r.i||0),size:9.5,b:r.b}));
         if(typeof platformPdfTask==='function')platformPdfTask(id,t,PA);}});
     if(typeof platformPdfAfter==='function')platformPdfAfter(ci,PA);});
   need(20);y+=4;txt('Selbsteinschätzung',{b:1,size:13,col:COL,lh:6.5});

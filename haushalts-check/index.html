@@ -706,6 +706,10 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
 .srt-card{font:inherit;font-size:15px;font-weight:600;text-align:left;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg,var(--surface));color:var(--ink);cursor:pointer;min-height:42px}
 .srt-card[aria-pressed="true"]{outline:3px solid var(--c);outline-offset:1px}
 .srt-card.s-ok{border-color:#1f8a4c;border-width:2.5px}.srt-card.s-bad{border-color:#c23b2e;border-width:2.5px}
+
+/* Bildunterschrift unter Animationen, Simulatoren und Rechnern (seit 29.11.2026, Lernplattform-Check 25.11.2026, Punkte 23–26) */
+.hw-capfig{margin:0 0 14px;min-width:0}
+.hw-capfig>figcaption{font-size:14px;line-height:1.4;color:var(--muted);padding:6px 4px 0}
 /* Haushalts-Check: Grafikfarben (hell/dunkel), Haushalts-Cockpit, Stand 24.11.2026 */
 :root{--h-line:#22303a;--h-plate:#e7ebee;--h-lab:#fff;--h-acc:#3d8f2f;--h-a:#1f63a8;--h-b:#d9480f;--h-grid:#d3dbe0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--h-line:#e3eaee;--h-plate:#2b3439;--h-lab:#f4f6f7;--h-acc:#79c96b;--h-a:#7fb6ff;--h-b:#ff9a66;--h-grid:#3a464c}}
@@ -734,8 +738,8 @@ svg .hg-lab~.hg-t,svg .hg-lab~text.hg-t{fill:#18221e}
 .pfrow{display:grid;gap:10px;margin:8px 0}
 .pfrow figure{margin:0;display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 .hg-fig{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;max-width:480px}
-.figsel{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-.figsel .ft svg{max-width:330px}
+.figsel{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.figsel .ft svg{max-width:380px}
 /* Cockpit */
 .hr{border:2px solid var(--h-acc);border-radius:16px;background:var(--surface);padding:12px;display:grid;gap:12px;margin:10px 0}
 .hr-tabs{display:flex;flex-wrap:wrap;gap:6px}
@@ -765,6 +769,14 @@ svg .hg-lab~.hg-t,svg .hg-lab~text.hg-t{fill:#18221e}
 .hr>*,.hr-panel>*{min-width:0}.hr-panel{display:grid;gap:10px}
 @media (max-width:440px){.mi-row>span{flex:0 0 auto}}
 svg .hg-lab~text.hg-klw{fill:#fff}
+
+/* Etikett in Worten, ohne Zeichen (seit 25.11.2026); bleibt wie ein echtes Etikett hell */
+.hg-tag{fill:#fffdf6;stroke:#22303a;stroke-width:2}
+.hg-tagf{fill:#e9e4d6}
+.hg-stitch{fill:none;stroke:#8a8f94;stroke-width:1.5;stroke-dasharray:5 4}
+.hg-bul{fill:#22303a}
+.hg-et{font:700 20px var(--body);fill:#18221e}
+.hg-ett{font:800 18.5px var(--body);fill:#18221e;text-anchor:middle;letter-spacing:.08em;text-transform:uppercase}
 .szl{list-style:none;padding:0;margin:8px 0;display:grid;gap:10px}.szl li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}.szi{display:inline-flex;gap:6px;min-width:44px}.szl .szi{flex-direction:column;width:44px}.szi svg,.szi .gfb-ico{width:44px;height:44px;flex:none}
 </style>
 <script>/* Sicherheitszeichen aus dem Tech-Board (Repo Unterrichtsboard, tech-board/index.html, TB_RULES/TB_HAZ).
@@ -811,7 +823,7 @@ function hwKey(u, ks) { if (u <= ks[0][0]) return ks[0][1]; for (var i = 0; i < 
 
 /* Grafiken der Lernplattform Haushalts-Check (HG), selbst gezeichnet, CC BY-NC-SA 4.0, Stand 24.11.2026.
    Energielabel: vereinfachte Nachzeichnung nach dem Muster der Delegierten VO (EU) 2019/2014, Anhang III, mit erfundenen Werten.
-   Pflegesymbole: nach GINETEX (eingetragene Marke) vereinfacht nachgezeichnet, nur zu Lernzwecken; verbindlich ist das Etikett im Textil.
+   Pflegeetiketten seit 25.11.2026 nur in Worten: keine GINETEX-Pflegesymbole (Marke) und keine Ersatzzeichen (Entscheidung Daniel).
    GHS-Gefahrenpiktogramme GHS02, GHS05, GHS09 vereinfacht nachgezeichnet (UN-GHS, gemeinfrei); GHS07 aus sicherheitszeichen.js. */
 var HG = (function () {
   function svg(vb, body, aria, cls) { return '<svg class="hg ' + (cls || '') + '" viewBox="' + vb + '" role="img" aria-label="' + (aria || '') + '">' + body + '</svg>'; }
@@ -843,34 +855,23 @@ var HG = (function () {
     return { vb: '0 0 320 490', body: b };
   }
   var POS_LAB = { qr: [228, 50], klasse: [306, 132], kwh100: [44, 322], kapazitaet: [44, 412], dauer: [138, 412], wasser: [240, 412], schleuder: [44, 466], laerm: [212, 466] };
-  /* ---------- Pflegesymbole ---------- */
-  function cross() { return '<path class="hg-x" d="M8 8l44 44M52 8L8 52"/>'; }
-  function tub(t, bars, hand, no) {
-    var s = '<path class="hg-l" d="M6 20q5-6 12 0t12 0t12 0t12 0M8 20l6 26h32l6-26"/>';
-    if (t) s += '<text class="hg-st" x="30" y="40">' + t + '</text>';
-    if (hand) s += '<path class="hg-l" d="M22 42v-10c0-2 3-2 3 0v6v-9c0-2 3-2 3 0v9v-8c0-2 3-2 3 0v8v-6c0-2 3-2 3 0v10c0 3-3 4-6 4h-2c-3 0-4-2-4-4z" stroke-width="1.6"/>';
-    for (var i = 0; i < (bars || 0); i++) s += '<path class="hg-l" d="M12 ' + (52 + i * 5) + 'h36" />';
-    return s + (no ? cross() : '');
-  }
-  function bleach(no) { return '<path class="hg-l" d="M30 8l24 42H6z"/>' + (no ? cross() : ''); }
-  function tumble(d, no) { var s = '<rect class="hg-l" x="7" y="7" width="46" height="46"/><circle class="hg-l" cx="30" cy="30" r="17"/>'; for (var i = 0; i < (d || 0); i++) s += '<circle class="hg-dot" cx="' + (30 + (i - (d - 1) / 2) * 9) + '" cy="30" r="3"/>'; return s + (no ? cross() : ''); }
-  function iron(d, no) { var s = '<path class="hg-l" d="M6 46h48c0-14-8-24-22-24H22c-4 0-6 2-7 6M16 22h14"/>'; for (var i = 0; i < (d || 0); i++) s += '<circle class="hg-dot" cx="' + (34 + (i - (d - 1) / 2) * 9) + '" cy="37" r="3"/>'; return s + (no ? cross() : ''); }
-  function prof(ch, no) { return '<circle class="hg-l" cx="30" cy="30" r="22"/>' + (ch ? '<text class="hg-st" x="30" y="38">' + ch + '</text>' : '') + (no ? cross() : ''); }
-  function sym(code) {
+  /* ---------- Etikett in Worten, ohne Zeichen (seit 25.11.2026) ----------
+     Keine Pflegesymbole (Marke der GINETEX), auch nicht nachgezeichnet, und keine erfundenen Ersatzzeichen (Entscheidung Daniel, 25.11.2026).
+     Die Symbole zeichnen die Schüler:innen selbst (Aufgabentyp draw im Kern). Kürzel: w30 / w30- (schonend) / w30-- (sehr schonend),
+     hand, nw, b, nb, t1, t2, nt, i1–i3, ni, P, np. Wortlaut nah an „Textilpflegesymbole nach GINETEX“ (IKW, Stand September 2025). */
+  function zeile(code) {
     var m;
-    if ((m = code.match(/^w(\d+)(-*)$/))) return tub(m[1], m[2].length);
-    if (code === 'hand') return tub('', 0, true);
-    if (code === 'nw') return tub('', 0, false, true);
-    if (code === 'b') return bleach(); if (code === 'nb') return bleach(true);
-    if ((m = code.match(/^t(\d)$/))) return tumble(+m[1]); if (code === 'nt') return tumble(0, true);
-    if ((m = code.match(/^i(\d)$/))) return iron(+m[1]); if (code === 'ni') return iron(0, true);
-    if (code === 'P' || code === 'F') return prof(code); if (code === 'np') return prof('', true);
-    return '';
+    if ((m = code.match(/^w(\d+)(-*)$/))) return 'Waschen bis ' + m[1] + ' °C' + (m[2].length === 1 ? ', schonend' : m[2].length > 1 ? ', sehr schonend' : '');
+    if ((m = code.match(/^i(\d)$/))) return ['', 'Bügeln mit geringer Hitze', 'Bügeln mit mittlerer Hitze', 'Heiß bügeln'][+m[1]];
+    return { hand: 'Nur Handwäsche', nw: 'Nicht waschen', b: 'Bleichen erlaubt', nb: 'Nicht bleichen', t1: 'Trockner: niedrige Temperatur', t2: 'Trockner: normale Temperatur',
+      nt: 'Nicht in den Trockner', ni: 'Nicht bügeln', P: 'Profi-Reinigung möglich', F: 'Profi-Reinigung möglich', np: 'Keine Profi-Reinigung' }[code] || code;
   }
-  function pflege(codes) {
-    var c = codes.split(' '), b = '';
-    c.forEach(function (k, i) { b += '<g transform="translate(' + (i * 64 + 4) + ',4)">' + sym(k) + '</g>'; });
-    return { vb: '0 0 ' + (c.length * 64 + 4) + ' 74', body: b };
+  function etikett(codes) {
+    var c = codes.split(' '), H = 62 + c.length * 34, b = '';
+    b += '<path class="hg-tag" d="M10 18h360v' + (H - 26) + 'q0 8-8 8H18q-8 0-8-8z"/><path class="hg-tagf" d="M10 18h360v22H10z"/><path class="hg-stitch" d="M18 48h344v' + (H - 62) + 'H18z"/>';
+    b += '<text class="hg-ett" x="190" y="35.5">Pflege</text>';
+    c.forEach(function (k, n) { b += '<circle class="hg-bul" cx="36" cy="' + (68 + n * 34) + '" r="3.5"/><text class="hg-et" x="50" y="' + (75 + n * 34) + '">' + zeile(k) + '</text>'; });
+    return { vb: '0 0 380 ' + (H + 4), body: b };
   }
   /* ---------- GHS-Piktogramme ---------- */
   function ghsFrame(inner) { return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4L96 50L50 96L4 50Z" fill="#fff" stroke="#e3000b" stroke-width="7" stroke-linejoin="round"/>' + inner + '</svg>'; }
@@ -880,7 +881,7 @@ var HG = (function () {
     SZ.ghs09 = ghsFrame('<g fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"><path d="M34 70V38M34 46l-8-8M34 52l8-10M34 60l-7-5"/><path d="M22 72h30"/><path d="M50 62c6-6 18-6 24 0-6 6-18 6-24 0zM74 62l6-4v8z"/></g><path d="M58 60h.1" stroke="#000" stroke-width="3"/><path d="M56 66l14-6" stroke="#000" stroke-width="2"/>');
   }
   function ghs(k) { return typeof SZ !== 'undefined' && SZ[k] ? SZ[k].replace('<svg ', '<svg class="hg-ghs" ') : ''; }
-  return { svg: svg, typenschild: typenschild, POS_TS: POS_TS, label: label, POS_LAB: POS_LAB, pflege: pflege, ghs: ghs };
+  return { svg: svg, typenschild: typenschild, POS_TS: POS_TS, label: label, POS_LAB: POS_LAB, etikett: etikett, ghs: ghs };
 })();
 
 /* Haushalts-Cockpit (HR) der Lernplattform Haushalts-Check, Stand 24.11.2026. Vorbild: Reichweiten- und Kostenrechner der Motorentechnik.
@@ -987,7 +988,7 @@ var HR = (function () {
       s += '<path class="hr-la" d="M' + sx(0) + ' ' + sy(pa) + 'L' + sx(y) + ' ' + sy(pa + ya * y) + '"/><path class="hr-lb" d="M' + sx(0) + ' ' + sy(pb) + 'L' + sx(y) + ' ' + sy(pb + yb * y) + '"/>';
       s += '<text class="hr-ax hr-axa" x="' + (sx(0) + 6) + '" y="' + (sy(pa) - 6) + '">A</text><text class="hr-ax hr-axb" x="' + (sx(0) + 6) + '" y="' + (sy(pb) + 16) + '">B</text>';
       s += '<text class="hr-ax" x="' + (W - 10) + '" y="' + (H - 10 - 14) + '" text-anchor="end">Jahre</text><text class="hr-ax" x="' + (L + 6) + '" y="14">Kosten in €</text></svg>';
-      return '<div class="hr-cw">' + s + '</div>';
+      return '<figure class="hr-cw hw-capfig">' + s + '<figcaption>Gesamtkosten der Geräte A und B über die Jahre: Jede Linie beginnt beim Kaufpreis und steigt jedes Jahr um die Stromkosten. Wo sich die Linien kreuzen, hat das sparsamere Gerät seinen höheren Preis eingespart.</figcaption></figure>';
     }
     draw();
   }
@@ -1119,24 +1120,38 @@ var HR = (function () {
 <section class="station c-luxus" data-ch="3" hidden>
   <div class="info">
     <h3>Pflegeetiketten lesen</h3>
-    <p>In jedem Kleidungsstück steckt ein Etikett mit <b>Pflegesymbolen</b>. Sie sagen, wie du das Textil höchstens behandeln darfst. Schonender geht immer.</p>
-    <ul>
-      <li><b>Waschbottich:</b> Die Zahl ist die höchste Waschtemperatur in °C. Ein Strich darunter heißt schonend waschen (Pflegeleicht), zwei Striche sehr schonend (Feinwäsche). Eine <b>Hand</b> im Bottich heißt Handwäsche. Ist der Bottich durchgestrichen, darfst du nicht waschen.</li>
-      <li><b>Dreieck:</b> Bleichen erlaubt, durchgestrichen nicht bleichen.</li>
-      <li><b>Quadrat mit Kreis:</b> Trockner. Ein Punkt heißt niedrige Temperatur, zwei Punkte normale. Durchgestrichen: nicht in den Trockner.</li>
-      <li><b>Bügeleisen:</b> ein Punkt bis etwa 110 °C, zwei Punkte bis 150 °C, drei Punkte bis 200 °C.</li>
-      <li><b>Kreis:</b> professionelle Reinigung, zum Beispiel chemisch mit dem Buchstaben P.</li>
-    </ul>
-    <p class="hint">Die Symbole sind hier vereinfacht gezeichnet. Sie sind eine eingetragene Marke der GINETEX.</p>
+    <p>In jedem Kleidungsstück steckt ein <b>Pflegeetikett</b>. Es sagt, wie du das Textil höchstens behandeln darfst. Schonender geht immer. Auf dem Etikett stehen fünf <b>Pflegesymbole</b>, immer in derselben Reihenfolge. Jedes Symbol hat eine Grundform:</p>
+    <ol>
+      <li><b>Waschbottich</b> für das Waschen. Die Zahl im Bottich nennt die höchste Waschtemperatur in °C. Ein Strich unter dem Bottich heißt schonend waschen (Pflegeleicht), zwei Striche heißen sehr schonend (Fein- und Wollwäsche). Steckt eine Hand im Bottich, darfst du das Teil nur mit der Hand waschen.</li>
+      <li><b>Dreieck</b> für das Bleichen. Ein leeres Dreieck erlaubt jedes Bleichmittel, zwei schräge Striche im Dreieck erlauben nur Sauerstoffbleiche.</li>
+      <li><b>Quadrat mit einem Kreis darin</b> für den Wäschetrockner. Ein Punkt im Kreis steht für niedrige Temperatur, zwei Punkte für normale Temperatur.</li>
+      <li><b>Bügeleisen</b> für das Bügeln. Ein Punkt heißt geringe Hitze (bis etwa 120 °C), zwei Punkte mittlere Hitze (bis 160 °C), drei Punkte heiß (bis 210 °C).</li>
+      <li><b>Kreis</b> für die professionelle Reinigung. Ein Buchstabe im Kreis sagt der Reinigung, welches Mittel sie nehmen darf.</li>
+    </ol>
+    <p>Ist ein Symbol mit einem <b>Kreuz</b> durchgestrichen, ist diese Behandlung verboten: nicht waschen, nicht bleichen, nicht in den Trockner, nicht bügeln, keine Reinigung.</p>
+    <p>Als Faustregel: <b>Baumwolle</b> ist robust und verträgt 60 °C, Trockner und heißes Bügeln. <b>Polyester</b> wäschst du mit 30 bis 40 °C schonend. <b>Wolle</b> und <b>Seide</b> brauchen Handwäsche oder Feinwäsche. Polyester und Wolle bügelst du höchstens mit mittlerer Hitze, das sind zwei Punkte im Bügeleisen. Ein Wintermantel kommt oft nur in die Reinigung.</p>
+    <p>Die Pflegesymbole sind eine geschützte Marke. Deshalb zeigt dir diese Lernplattform keine Bilder davon, du zeichnest sie selbst. Wie sie aussehen, siehst du auf dem Etikett in deiner Kleidung und in der Übersicht von GINETEX Germany: <a href="http://ginetex.de/pflegekennzeichnung/" target="_blank" rel="noopener">Pflegesymbole erklärt (ginetex.de)</a>.</p>
   </div>
   <article class="task">
     <header><span class="num"></span><h3>Etikett und Kleidungsstück</h3><button class="op" data-op="zuordnen" type="button">zuordnen</button></header>
     <p class="q">Ordne jedem Pflegeetikett das passende Kleidungsstück zu. Eine Antwort bleibt übrig.</p>
     <div class="w" data-t="t6"></div>
   </article>
+  <article class="task">
+    <header><span class="num"></span><h3>Etikett für den Wollpullover</h3><button class="op" data-op="darstellen" type="button">darstellen</button></header>
+    <p class="q">Auf dem Etikett von Bens Wollpullover soll stehen: nur Handwäsche, nicht bleichen, nicht in den Trockner, mit mittlerer Hitze bügeln, keine Reinigung. Stelle das Etikett mit den fünf Pflegesymbolen dar.</p>
+    <p class="hint">Zeichne mit Stift oder Finger in die Felder. Die Zeichnung kommt in deine Ergebnis-PDF.</p>
+    <div class="w" data-t="t21"></div>
+  </article>
+  <article class="task">
+    <header><span class="num"></span><h3>Dein eigenes Etikett</h3><button class="op" data-op="darstellen" type="button">darstellen</button></header>
+    <p class="q">Stelle die Pflegesymbole vom Etikett eines eigenen Kleidungsstücks mit ihrer Bedeutung dar.</p>
+    <p class="hint">Das Etikett steckt meist in der Seitennaht oder im Nacken. Links ist Platz für das Symbol, rechts für die Bedeutung in Worten.</p>
+    <div class="w" data-t="t22"></div>
+  </article>
   <div class="info">
     <h3>Wäsche sortieren</h3>
-    <p>Vor dem Waschen sortierst du die Wäsche <b>nach Farbe</b> und <b>nach Pflege</b>. Weiße Wäsche wäschst du getrennt, sonst wird sie grau. Bunte und dunkle Teile kommen zusammen, neue farbige Teile färben oft noch ab. Wolle und Seide mit Handwäsche- oder Feinwäsche-Symbol kommen in ein eigenes Schonprogramm.</p>
+    <p>Vor dem Waschen sortierst du die Wäsche <b>nach Farbe</b> und <b>nach Pflege</b>. Weiße Wäsche wäschst du getrennt, sonst wird sie grau. Bunte und dunkle Teile kommen zusammen, neue farbige Teile färben oft noch ab. Wolle und Seide, auf deren Etikett Handwäsche oder Feinwäsche steht, kommen in ein eigenes Schonprogramm.</p>
   </div>
   <article class="task">
     <header><span class="num"></span><h3>Wäsche sortieren</h3><button class="op" data-op="zuordnen" type="button">zuordnen</button></header>
@@ -1322,7 +1337,7 @@ var HR = (function () {
   </details>
 </section>
   </main>
-  <p class="lic">Haushalts-Check · Daniel Beyrodt · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · Alle Grafiken selbst gezeichnet, Energielabel und Pflegesymbole vereinfacht. Zahlen mit Quelle und Stand auf der Seite Lizenzen.</p>
+  <p class="lic">Haushalts-Check · Daniel Beyrodt · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · Alle Grafiken selbst gezeichnet, Energielabel vereinfacht. Pflegesymbole zeigt die Plattform nicht. Zahlen mit Quelle und Stand auf der Seite Lizenzen.</p>
 </div>
 <div class="pop" id="pop" role="dialog" aria-modal="false" hidden>
   <button class="x" id="popX" type="button" aria-label="Schließen">×</button>
@@ -1684,13 +1699,13 @@ function gfbSummary(t, v) {
 /* Operatoren aus dem KC AWT IGS 2024, Anhang A1 (S. 45/46), Beschreibungen leicht gekürzt. Gemeinsam für neue Plattformen aus make_hw.py (seit 25.11.2026). */
 const OPS_AWT={'benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erläuterung aufzählen.','beschreiben':'Strukturiert und fachsprachlich angemessen Materialien vorstellen und/oder Sachverhalte darlegen.','darstellen':'Sachverhalte detailliert und fachsprachlich angemessen aufzeigen.','zusammenstellen':'Begriffe, Elemente nach vorgegebenen oder selbst festgelegten Gesichtspunkten sammeln.','recherchieren':'Etwas ermitteln, erkunden, untersuchen, erforschen.','untersuchen':'analysieren/untersuchen: Materialien oder Sachverhalte beschreiben, kriterienorientiert erschließen und strukturiert darstellen.','zuordnen':'Begründet für ein Objekt eine Gruppe, eine Position oder ein Material zuweisen oder einen Sachverhalt begründet in einen Zusammenhang stellen.','erklären':'Sachverhalte so darstellen, dass Bedingungen, Ursachen, Gesetzmäßigkeiten und/oder Funktionszusammenhänge verständlich werden.','erläutern':'Sachverhalte erklären und in ihren Beziehungen an Beispielen verdeutlichen.','ermitteln':'Einen Zusammenhang oder eine Lösung finden und das Ergebnis formulieren.','erstellen':'Einen Text oder einen Plan ausarbeiten.','herausarbeiten':'Materialien auf bestimmte, nicht unbedingt genannte Sachverhalte hin untersuchen und Zusammenhänge herstellen.','ordnen':'Etwas kriteriengeleitet in eine bestimmte Systematik oder Reihenfolge bringen.','unterscheiden':'Etwas im Hinblick auf seine besonderen Merkmale erkennen und von Alternativen abgrenzen.','vergleichen':'Gemeinsamkeiten, Ähnlichkeiten und Unterschiede von Sachverhalten kriterienorientiert darlegen.','beurteilen':'Den Stellenwert von Sachverhalten in einem Zusammenhang bestimmen, um kriterienorientiert zu einem begründeten Sachurteil zu gelangen.','bewerten':'Einen Gegenstand an erkennbaren Wertkategorien oder an bekannten Beurteilungskriterien messen.','Stellung nehmen':'Beurteilung mit eigenen Wertmaßstäben, die zu einem begründeten eigenen Werturteil führt.','überprüfen':'Inhalte oder Aussagen auf ihre sachliche Richtigkeit bzw. innere Logik hin untersuchen.','messen':'Physikalische Größen mit geeigneten Methoden quantifizieren (fachpraktischer Operator).','schätzen':'Kein Operator aus dem Kerncurriculum. Hier gibt es kein Richtig oder Falsch: Die Frage zeigt dir, was du schon weißt.'};
 
-/* Haushalts-Check: Kapitel, Aufgaben, eigene Bausteine. Fall „Milas WG“. Kapitel 6 (Kühlen und Kochen) folgt später. Stand 24.11.2026.
+/* Haushalts-Check: Kapitel, Aufgaben, eigene Bausteine. Fall „Milas WG“. Kapitel 6 (Kühlen und Kochen) folgt später. Stand 25.11.2026 (Kapitel 3: Pflegesymbole selbst zeichnen, t21 und t22).
    Die Lösungen der Rechenaufgaben rechnet die Seite mit dem Modell aus haushalt-rechner.js (HR) und den Voreinstellungen. */
 const CFG_W={key:'haushalts-check-v1',title:'Haushalts-Check',fach:'Hauswirtschaft',pdfCol:[46,110,38],
   ch:[[0,'Start','Milas WG'],[1,'Strom','Strom, Leistung, Kosten'],[2,'Label','Das Energielabel'],[3,'Waschen','Waschen'],[4,'Trocknen','Trocknen'],[5,'Spülen','Spülen und Reinigen'],[7,'Kaufen','Kaufen, behalten, reparieren'],[8,'Selbsttest','Selbsttest'],[9,'Abgabe','Abgabe']],
-  rate:['Ich kann Leistung, Energie und Stromkosten berechnen.','Ich kann ein Typenschild und ein Energielabel lesen.','Ich kann Wäsche nach Pflegesymbolen sortieren und sparsam waschen.','Ich kann Trockenwege nach Strom und Kosten vergleichen.','Ich kann von Hand abwaschen und Reiniger sicher benutzen.','Ich kann beurteilen, ob sich ein sparsameres Gerät lohnt.']};
+  rate:['Ich kann Leistung, Energie und Stromkosten berechnen.','Ich kann ein Typenschild und ein Energielabel lesen.','Ich kann Pflegeetiketten lesen, Wäsche sortieren und sparsam waschen.','Ich kann Trockenwege nach Strom und Kosten vergleichen.','Ich kann von Hand abwaschen und Reiniger sicher benutzen.','Ich kann beurteilen, ob sich ein sparsameres Gerät lohnt.']};
 const FIGLIB={svg:(vb,body,aria)=>HG.svg(vb,body,aria),FIG:{typenschild:()=>HG.typenschild(),label:()=>HG.label()},POS:{typenschild:HG.POS_TS,label:HG.POS_LAB},
-  tile:k=>{const g=HG.pflege(k);return HG.svg(g.vb,g.body,'Pflegeetikett');}};
+  tile:k=>{const g=HG.etikett(k);return HG.svg(g.vb,g.body,'Pflegeetikett in Worten');}};
 const PR=HR.P0.strom/100;
 const SOL={
   t5:47/100*200*PR,
@@ -1715,9 +1730,13 @@ t4:{type:'label',fig:'label',kc:'HW24',aria:'Vereinfachtes Energielabel einer Wa
   terms:[['Energieeffizienzklasse','klasse'],['Wasser je Waschgang','wasser'],['Kaufpreis','x'],['QR-Code zur EU-Datenbank','qr'],['Füllmenge in kg','kapazitaet'],['Strom je 100 Waschgänge','kwh100'],['Schleuderklasse','schleuder']]},
 t5:{type:'num',kc:'AWT25',unit:'€',answer:SOL.t5,tol:0.05,why:'47 kWh : 100 · 200 = 94 kWh im Jahr. 94 kWh · 0,373 €/kWh = '+de2(SOL.t5)+' €.',
   help:{tip:'Teile die kWh durch 100, dann hast du den Strom für einen Waschgang. Mal 200 Waschgänge, mal 0,373 € je kWh.',teil:'Strom im Jahr: 47 : 100 · 200 = 94 kWh.'}},
-t6:{type:'figsel',kc:'AWT23',tileName:'Etikett',opts:['weiße Geschirrtücher aus Baumwolle','Sportshirt aus Polyester','Wollpullover','Wintermantel, nur zur Reinigung','Jeans, die man mit 40 °C wäscht'],figs:[['w30- nb nt i1 np',1],['nw nb nt i2 P',3],['w60 b t2 i3 P',0],['hand nb nt i1 np',2]],
-  help:{tip:'Schau zuerst auf den Waschbottich: Welche Temperatur, wie viele Striche, Hand oder durchgestrichen? Dann passt meist nur ein Kleidungsstück.',teil:'Etikett 3 erlaubt 60 °C, Trockner und heißes Bügeln: Das verträgt nur robuste Baumwolle wie Geschirrtücher.'}},
-t7:{type:'seg',kc:'AWT23',cats:['Weißwäsche','Bunt und dunkel','Fein und Wolle'],items:[['weiße Geschirrtücher aus Baumwolle',0],['dunkelblaue Jeans',1],['Wollpullover mit Handwäsche-Symbol',2],['weiße Unterhemden aus Baumwolle',0],['rotes T-Shirt, neu, färbt noch ab',1],['Seidenschal',2],['schwarzes Sportshirt',1]]},
+t6:{type:'figsel',kc:'AWT23',tileName:'Etikett',opts:['weiße Geschirrtücher aus Baumwolle','Sportshirt aus Polyester','Wollpullover','Wintermantel, nur zur Reinigung','Jeans, die man mit 40 °C wäscht'],figs:[['w30- nb nt i2 np',1],['nw nb nt i2 P',3],['w60 b t2 i3 P',0],['hand nb nt i2 np',2]],
+  help:{tip:'Lies zuerst die Zeile Waschen: Welche Temperatur, schonend, nur Handwäsche oder gar nicht? Dann passt meist nur ein Kleidungsstück.',teil:'Etikett 3 erlaubt Waschen bis 60 °C, Trockner und heißes Bügeln: Das verträgt nur robuste Baumwolle wie Geschirrtücher.'}},
+t21:{type:'draw',kc:'AWT23',fields:['1 Waschen','2 Bleichen','3 Trockner','4 Bügeln','5 Reinigung'],need:5,
+  denk:['Waschen: ein Waschbottich mit einer Hand darin','Bleichen: ein Dreieck, mit einem Kreuz durchgestrichen','Trockner: ein Quadrat mit einem Kreis darin, mit einem Kreuz durchgestrichen','Bügeln: ein Bügeleisen mit zwei Punkten','Reinigung: ein Kreis, mit einem Kreuz durchgestrichen']},
+t22:{type:'draw',kc:'AWT23',fields:['1 Waschen','2 Bleichen','3 Trockner','4 Bügeln','5 Reinigung'],text:true,need:3,denkOffen:true,ph:'Das bedeutet …',
+  denk:['Die Symbole stehen in der Reihenfolge deines Etiketts.','Zahl, Punkte und Striche sind genau abgezeichnet.','Was verboten ist, hat ein Kreuz.','Zu jedem Symbol steht die Bedeutung in Worten.']},
+t7:{type:'seg',kc:'AWT23',cats:['Weißwäsche','Bunt und dunkel','Fein und Wolle'],items:[['weiße Geschirrtücher aus Baumwolle',0],['dunkelblaue Jeans',1],['Wollpullover, Etikett: nur Handwäsche',2],['weiße Unterhemden aus Baumwolle',0],['rotes T-Shirt, neu, färbt noch ab',1],['Seidenschal',2],['schwarzes Sportshirt',1]]},
 t8:{type:'num',kc:'AWT25',unit:'€',answer:SOL.t8,tol:0.1,why:'208 Waschgänge: 60 °C '+HR.fmt(HR.washE('b60'))+' kWh, 30 °C '+HR.fmt(HR.washE('b30'))+' kWh je Waschgang. Unterschied '+HR.fmt((HR.washE('b60')-HR.washE('b30'))*208,1)+' kWh im Jahr, das sind '+de2(SOL.t8)+' € und '+HR.fmt((HR.washE('b60')-HR.washE('b30'))*208*HR.P0.co2/1000,1)+' kg CO₂. Das Wasser bleibt gleich.',
   help:{tip:'Stell im Cockpit Programm A auf Baumwolle 60 °C, Programm B auf Baumwolle 30 °C und 4 Waschgänge je Woche. Lies die Ersparnis im Jahr ab.',teil:'Viermal in der Woche sind 4 · 52 = 208 Waschgänge im Jahr.'}},
 t9:{type:'gap',kc:'HW16',text:'Den meisten Strom braucht die Waschmaschine zum {0} des Wassers. Je {1} die Temperatur, desto mehr Strom. Mit 40 statt 60 °C spart man etwa {2} der Energie. Gegen Keime in der Maschine wäscht man etwa {3} mit 60 °C. Eco 40-60 spart Strom, weil es {4} wäscht.',
@@ -1764,8 +1783,8 @@ t19:{type:'open',kc:'HW24',min:160,checks:[['Kaufpreis',/preis|€|euro|teur|gü
 t20:{type:'open',kc:'HW24',min:160,checks:[['Herstellung',/herstell|rohstoff|produktion/i],['Stromverbrauch',/strom|sparsam|verbrauch/i],['Reparieren',/repar/i],['Nutzungsdauer',/lange|jahre|nutzungsdauer|alt/i],['eigene Meinung',/ich finde|meiner meinung|ich meine|ich stimme|stimmt nicht|stimmt nur|teilweise/i]],
   muster:['Bens Aussage stimmt nur teilweise.','Ein neues Gerät braucht oft weniger Strom, besonders statt eines alten Trockners ohne Wärmepumpe. Dann spart es im Betrieb viel CO₂.','Für die Herstellung eines neuen Geräts werden aber Rohstoffe und Energie verbraucht, und das alte Gerät wird zu Abfall.','Das Umweltbundesamt rät, Geräte so lange wie möglich zu nutzen und reparieren zu lassen. Meist lohnt sich das für Geldbeutel und Klima.','Meine Meinung: Ein Gerät, das funktioniert, behalte ich und lasse es reparieren. Ersetzen lohnt sich vor allem bei sehr alten Geräten mit hohem Stromverbrauch.']}
 };
-const KC={'AWT25':'KC AWT IGS 2024, S. 25: untersuchen den Energiebedarf eines Elektrogerätes unter dem Kostenaspekt','AWT23':'KC AWT IGS 2024, S. 23: ermitteln aus den Pflegekennzeichen Zusammensetzung, Herkunft, Pflege; KC Textiles Gestalten RS 2012, S. 14: Pflegekennzeichnungen','HW16':'KC Hauswirtschaft RS 2010, Themenfeld 1, S. 16: Grundregeln zum sicherheitsbewussten und energiesparenden Umgang mit technischen Geräten, Geräteeinsatz abwägen, Abwaschen von Hand','HW24':'KC Hauswirtschaft RS 2010, Themenfeld 5, S. 24: Anschaffung eines Haushaltsgroßgerätes vergleichen, Fixkosten und variable Kosten','PT20':'CV Profil Technik RS 2011, S. 20: Energiebedarf häuslicher Verbraucher hinsichtlich Leistung und Nutzungsdauer','RISU':'RiSU 2023 und Betriebsanweisungen der Lehrküche'};
-const OPS={'benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erläuterung aufzählen.','zuordnen':'Begründet für ein Objekt eine Gruppe, eine Position oder ein Material zuweisen oder einen Sachverhalt begründet in einen Zusammenhang stellen.','ordnen':'Etwas kriteriengeleitet in eine bestimmte Systematik oder Reihenfolge bringen.','erklären':'Sachverhalte so darstellen, dass Bedingungen, Ursachen, Gesetzmäßigkeiten und/oder Funktionszusammenhänge verständlich werden.','ermitteln':'Einen Zusammenhang oder eine Lösung finden und das Ergebnis formulieren.','herausarbeiten':'Materialien auf bestimmte, nicht unbedingt genannte Sachverhalte hin untersuchen und Zusammenhänge herstellen.','überprüfen':'Inhalte oder Aussagen auf ihre sachliche Richtigkeit bzw. innere Logik hin untersuchen.','vergleichen':'Gemeinsamkeiten, Ähnlichkeiten und Unterschiede von Sachverhalten kriterienorientiert darlegen.','erstellen':'Fachpraktischer Operator: einen Sachverhalt, ein Produkt oder einen Plan nach Vorgaben ausarbeiten, z. B. eine Liste, einen Katalog oder einen Ablauf.','beurteilen':'Den Stellenwert von Sachverhalten bestimmen, um kriterienorientiert zu einem begründeten Sachurteil zu gelangen.','Stellung nehmen':'Beurteilung mit zusätzlicher Reflexion eigener Wertmaßstäbe, die zu einem begründeten eigenen Werturteil führt.','schätzen':'Keine Bewertung: Diese Schätzfrage dient nur der Einschätzung deines Vorwissens. Es gibt kein Richtig oder Falsch.'};
+const KC={'AWT25':'KC AWT IGS 2024, S. 25: untersuchen den Energiebedarf eines Elektrogerätes unter dem Kostenaspekt','AWT23':'KC AWT IGS 2024, S. 23: ermitteln aus den Pflegekennzeichen Zusammensetzung, Herkunft, Pflege; KC Textiles Gestalten HS und RS 2012, S. 14: Pflegekennzeichnungen','HW16':'KC Hauswirtschaft HS und RS 2010, Themenfeld 1, S. 16: Grundregeln zum sicherheitsbewussten und energiesparenden Umgang mit technischen Geräten, Geräteeinsatz abwägen, Abwaschen von Hand','HW24':'KC Hauswirtschaft HS und RS 2010, Themenfeld 5, S. 24: Anschaffung eines Haushaltsgroßgerätes vergleichen, Fixkosten und variable Kosten','PT20':'CV Profil Technik RS 2011, S. 20: Energiebedarf häuslicher Verbraucher hinsichtlich Leistung und Nutzungsdauer','RISU':'RiSU 2023 und Betriebsanweisungen der Lehrküche'};
+const OPS={'darstellen':'Sachverhalte detailliert und fachsprachlich angemessen aufzeigen.','benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erläuterung aufzählen.','zuordnen':'Begründet für ein Objekt eine Gruppe, eine Position oder ein Material zuweisen oder einen Sachverhalt begründet in einen Zusammenhang stellen.','ordnen':'Etwas kriteriengeleitet in eine bestimmte Systematik oder Reihenfolge bringen.','erklären':'Sachverhalte so darstellen, dass Bedingungen, Ursachen, Gesetzmäßigkeiten und/oder Funktionszusammenhänge verständlich werden.','ermitteln':'Einen Zusammenhang oder eine Lösung finden und das Ergebnis formulieren.','herausarbeiten':'Materialien auf bestimmte, nicht unbedingt genannte Sachverhalte hin untersuchen und Zusammenhänge herstellen.','überprüfen':'Inhalte oder Aussagen auf ihre sachliche Richtigkeit bzw. innere Logik hin untersuchen.','vergleichen':'Gemeinsamkeiten, Ähnlichkeiten und Unterschiede von Sachverhalten kriterienorientiert darlegen.','erstellen':'Fachpraktischer Operator: einen Sachverhalt, ein Produkt oder einen Plan nach Vorgaben ausarbeiten, z. B. eine Liste, einen Katalog oder einen Ablauf.','beurteilen':'Den Stellenwert von Sachverhalten bestimmen, um kriterienorientiert zu einem begründeten Sachurteil zu gelangen.','Stellung nehmen':'Beurteilung mit zusätzlicher Reflexion eigener Wertmaßstäbe, die zu einem begründeten eigenen Werturteil führt.','schätzen':'Keine Bewertung: Diese Schätzfrage dient nur der Einschätzung deines Vorwissens. Es gibt kein Richtig oder Falsch.'};
 Object.assign(GFB_IC,{
   tuer:'<rect x="8" y="30" width="30" height="8" rx="2"/><path d="M8 30V10h30v20"/><path d="M30 20c4 0 6 3 8 6l6 4" stroke-width="2"/><path d="M14 44h28" stroke-width="2"/>',
   sofort:'<rect x="8" y="10" width="26" height="30" rx="3"/><path d="M8 30h26"/><path d="M38 24c3-3-3-5 0-8s-3-5 0-8M43 26c3-3-3-5 0-8" stroke-width="2"/><path d="M14 18h14" stroke-width="2"/>',
@@ -1789,7 +1808,7 @@ function platformInit(){
 /* Gemeinsamer Kern der Häppchen-Plattformen Nähmaschine und Haushalts-Check (seit 24.11.2026).
    Abgeleitet aus Elektronik-Grundlagen (Schülerfassung). Die Plattform liefert vor diesem Kern:
    CFG_W {key,title,fach,ch:[[nr,kurz,lang]…],rate:[…]}, T (Aufgaben), KC, OPS, FIGLIB {svg,FIG,POS,tile(key)},
-   Aufgabentypen des Kerns: est, figsel, drill, draw (Zeichenfelder). Optional platformWidgets() → {typ: funktion}, platformInit(), platformSum(li), platformPdf(ci, api), platformPdfTask(id, t, api) nach jeder geprüften Aufgabe, platformPdfAfter(ci, api) nach jedem Kapitel; CFG_W.pdfTitle als Titel der PDF.
+   Aufgabentypen des Kerns: est, figsel, drill, draw (Zeichenfelder), fehler (aus fehlersuche.js, wenn make_hw.py es einbindet). Optional platformWidgets() → {typ: funktion}, platformInit(), platformSum(li), platformPdf(ci, api), platformPdfTask(id, t, api) nach jeder geprüften Aufgabe, platformPdfAfter(ci, api) nach jedem Kapitel; CFG_W.pdfTitle als Titel der PDF.
    Zwischen Teil A und Teil B setzt make_*.py haeppchen-widgets.js, gfb-icons.js, gfb.js und die eigenen Bausteine ein. */
 /*@@A@@*/
 const KEY=CFG_W.key;
@@ -1918,11 +1937,11 @@ function addHelp(id,t,art){if(!t.help)return;const tb=el('div',{class:'hbox',hid
   const b1=el('button',{class:'btn soft',type:'button'},'Tipp anzeigen');const b2=el('button',{class:'btn soft',type:'button',hidden:!S.help[id]},'Teillösung anzeigen');
   b1.onclick=()=>{S.help[id]=Math.max(1,S.help[id]|0);tb.hidden=false;b2.hidden=false;save();};
   b2.onclick=()=>{S.help[id]=2;pb.hidden=false;save();if(window.LP&&LP.assist)LP.assist(id);};
-  const fb=$('.fb',art);art.insertBefore(el('div',{class:'help2'},el('div',{class:'row'},b1,b2),tb,pb),fb);}
+  const fb=[...art.children].find(c=>c.classList.contains('fb'))||(t.type==='fehler'?$('.w',art):null);art.insertBefore(el('div',{class:'help2'},el('div',{class:'row'},b1,b2),tb,pb),fb);}
 if(typeof platformInit==='function')platformInit();
-const WMAP=Object.assign({seg:wSeg,quiz:wQuiz,multi:wMulti,order:wOrder,open:wOpen,gap:wGap,pair:wPair,mark:wMark,num:wNum,label:wLabel,grid:wGrid,est:wEst,figsel:wFigsel,drill:wDrill,gfb:wGfb,draw:wDraw,sort:wSort},typeof platformWidgets==='function'?platformWidgets():{});
-/* Wurde eine Aufgabe auf den Typ mark umgebaut, passt ein alter gespeicherter Stand nicht mehr: verwerfen statt falsch anzeigen. */
-$$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],v=S.a[id];if(t.type==='mark'&&v!=null&&!(Array.isArray(v)&&v.length===t.parts.length&&v.every(x=>typeof x==='boolean'))){delete S.a[id];if(S.ok)delete S.ok[id];}});
+const WMAP=Object.assign({seg:wSeg,quiz:wQuiz,multi:wMulti,order:wOrder,open:wOpen,gap:wGap,pair:wPair,mark:wMark,num:wNum,label:wLabel,grid:wGrid,est:wEst,figsel:wFigsel,drill:wDrill,gfb:wGfb,draw:wDraw,sort:wSort},typeof wFehler==='function'?{fehler:wFehler}:{},typeof platformWidgets==='function'?platformWidgets():{});
+/* Wurde eine Aufgabe auf den Typ mark oder pair umgebaut, passt ein alter gespeicherter Stand nicht mehr: verwerfen statt falsch anzeigen. */
+$$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],v=S.a[id];if(t.type==='pair'&&v!=null&&!(Array.isArray(v)&&v.length===t.left.length&&v.every(x=>Number.isInteger(x)&&x>=-1&&x<t.right.length))){delete S.a[id];if(S.ok)delete S.ok[id];}if(t.type==='mark'&&v!=null&&!(Array.isArray(v)&&v.length===t.parts.length&&v.every(x=>typeof x==='boolean'))){delete S.a[id];if(S.ok)delete S.ok[id];}});
 $$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],art=w.closest('.task');WMAP[t.type](id,t,w,art);addHelp(id,t,art);});
 
 /* Selbsteinschätzung */
@@ -1996,6 +2015,7 @@ $('#pdfBtn').onclick=()=>{const note=$('#pdfNote');note.hidden=false;
       else if(t.type==='est'){txt(l+': meine Schätzung '+(S.a[id]!=null?de(S.a[id])+' '+t.unit:'–'),{ind:0});}
       else{const ok=!!S.ok[id];d.setFont('helvetica','bold');d.setFontSize(10.5);d.setTextColor(ok?31:194,ok?138:59,ok?76:46);need(5.5);d.text(ok?'gelöst':'offen',M,y);txt(l+(S.help[id]===2?' (mit Teillösung)':S.help[id]?' (mit Tipp)':''),{ind:16});
         if(t.type==='gfb'){const sm=gfbSummary(t,S.a[id]);if(sm)sm.forEach(r=>{txt(r.t+(r.r?': '+r.r:''),{ind:16,size:9.5,b:1});if(r.sel.length)txt('Maßnahmen: '+r.sel.join('; '),{ind:20,size:9});});}
+        if(t.type==='fehler'&&typeof fsPdfLines==='function')fsPdfLines(t,S.a[id]).forEach(r=>txt(r.t,{ind:16+(r.i||0),size:9.5,b:r.b}));
         if(typeof platformPdfTask==='function')platformPdfTask(id,t,PA);}});
     if(typeof platformPdfAfter==='function')platformPdfAfter(ci,PA);});
   need(20);y+=4;txt('Selbsteinschätzung',{b:1,size:13,col:COL,lh:6.5});

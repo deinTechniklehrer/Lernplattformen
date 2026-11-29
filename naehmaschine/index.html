@@ -706,6 +706,10 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
 .srt-card{font:inherit;font-size:15px;font-weight:600;text-align:left;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg,var(--surface));color:var(--ink);cursor:pointer;min-height:42px}
 .srt-card[aria-pressed="true"]{outline:3px solid var(--c);outline-offset:1px}
 .srt-card.s-ok{border-color:#1f8a4c;border-width:2.5px}.srt-card.s-bad{border-color:#c23b2e;border-width:2.5px}
+
+/* Bildunterschrift unter Animationen, Simulatoren und Rechnern (seit 29.11.2026, Lernplattform-Check 25.11.2026, Punkte 23–26) */
+.hw-capfig{margin:0 0 14px;min-width:0}
+.hw-capfig>figcaption{font-size:14px;line-height:1.4;color:var(--muted);padding:6px 4px 0}
 /* Nähmaschine: Grafikfarben (hell/dunkel) und eigene Bausteine, Stand 24.11.2026 */
 :root{--n-line:#22303a;--n-m:#f4f1ea;--n-m2:#d9d4c8;--n-plate:#aab4bb;--n-ot:#c8402e;--n-ut:#1f63a8;--n-stoff:#ecdcae;--n-stoff2:#f6eccd;--n-desk:#c9b48f;--n-bgr:#fbfaf6;--n-acc:#e07b00}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--n-line:#e3eaee;--n-m:#2a3430;--n-m2:#3a4641;--n-plate:#7d8a91;--n-ot:#ff7a66;--n-ut:#7fb6ff;--n-stoff:#6b5d3a;--n-stoff2:#4f4630;--n-desk:#5b4b33;--n-bgr:#1b2420;--n-acc:#ffb347}}
@@ -1229,7 +1233,7 @@ var NG = (function () {
     <p>Bei jeder Umdrehung des Handrads passiert dasselbe: Die Nadel nimmt den Oberfaden mit nach unten durch den Stoff. Geht sie ein kleines Stück wieder hoch, bleibt der Oberfaden unter dem Stoff als <b>Schlinge</b> zurück. Die Spitze des <b>Greifers</b> fängt die Schlinge, solange die Nadel noch unter dem Stoff ist, und führt sie einmal um die Spulenkapsel herum, dabei legt sich die Schlinge um den Unterfaden. Dann zieht der <b>Fadenhebel</b> den Oberfaden nach oben, und die Verschlingung rutscht in den Stoff. Zum Schluss schiebt der <b>Transporteur</b> den Stoff um eine Stichlänge weiter.</p>
     <p>Schau dir die Bewegung an: Tippe auf „Abspielen“ oder schieb den Regler. Oberfaden rot, Unterfaden blau.</p>
   </div>
-  <div data-stich></div>
+  <figure class="hw-capfig"><div data-stich></div><figcaption>So entsteht der Doppelsteppstich: Die Nadel führt den Oberfaden (rot) durch den Stoff nach unten, darunter verschlingt er sich mit dem Unterfaden (blau).</figcaption></figure>
   <article class="task">
     <header><span class="num"></span><h3>Fehler in der Erklärung</h3><button class="op" data-op="herausarbeiten" type="button">herausarbeiten</button></header>
     <p class="q">Lina erklärt, wie ein Stich entsteht. Arbeite heraus, welche Sätze nicht stimmen. Tippe diese Sätze an.</p>
@@ -1257,7 +1261,7 @@ var NG = (function () {
       <li>Zuletzt fädelst du ihn durch das <b>Nadelöhr</b>, immer von vorn nach hinten. Leg ihn danach unter dem Nähfuß nach hinten.</li>
     </ol>
   </div>
-  <div data-fadenanim></div>
+  <figure class="hw-capfig"><div data-fadenanim></div><figcaption>Der Weg des Oberfadens: Der rote Faden läuft von der Garnrolle über die nummerierten Stationen 1 bis 6 bis ins Nadelöhr.</figcaption></figure>
   <article class="task">
     <header><span class="num"></span><h3>Der Weg des Oberfadens</h3><button class="op" data-op="ordnen" type="button">ordnen</button></header>
     <p class="q">Ordne die Stationen des Oberfadens: Tippe sie an der Maschine in der Reihenfolge an, in der du einfädelst. Beginne an der Garnrolle.</p>
@@ -1277,7 +1281,7 @@ var NG = (function () {
     </ol>
     <div class="tipbox"><h4>Andere Maschine, andere Spule?</h4><p>Bei manchen Nähmaschinen gibt es keine Spulenkapsel. Dort legst du die Spule <b>von oben</b> in eine Mulde unter einer durchsichtigen Klappe und ziehst den Faden durch eine Rille. Wie genau, steht in der Bedienungsanleitung deiner Maschine.</p></div>
   </div>
-  <div data-unterfaden></div>
+  <figure class="hw-capfig"><div data-unterfaden></div><figcaption>Der Unterfaden in vier Schritten: Spule aufspulen, Spule in die Kapsel legen, Kapsel einsetzen und den Unterfaden heraufholen.</figcaption></figure>
   <article class="task">
     <header><span class="num"></span><h3>Fehler beim Einfädeln</h3><button class="op" data-op="herausarbeiten" type="button">herausarbeiten</button></header>
     <p class="q">Lea fädelt ein. Arbeite heraus, an welchen Stellen sie einen Fehler macht. Tippe diese Sätze an.</p>
@@ -1322,7 +1326,7 @@ var NG = (function () {
     <p>Beim <b>Zickzackstich</b> springt die Nadel bei jedem Stich nach links und rechts. Die <b>Stichbreite</b> sagt, wie weit. Mit dem Zickzackstich <b>versäuberst</b> du Schnittkanten: Der Stich legt sich über die Kante, und der Stoff franst nicht mehr aus. Er dehnt sich auch etwas mit, darum passt er für dehnbare Stoffe.</p>
     <p>Probier es aus: Stell Stichlänge und Stichbreite ein und schau, wie die Naht von oben aussieht.</p>
   </div>
-  <div data-naht></div>
+  <figure class="hw-capfig"><div data-naht></div><figcaption>Simulator Stichlänge und Stichbreite: Mit den Reglern änderst du, wie lang die Stiche sind und wie weit der Zickzackstich ausschlägt.</figcaption></figure>
   <div class="info">
     <h3>Nähen wie die Profis</h3>
     <ul>
@@ -1913,7 +1917,7 @@ t18:{type:'open',kc:'AWT22-NM',min:100,checks:[['Nähfuß heben',/fu(ß|ss)|heb/
 t19:{type:'open',kc:'AWT22-NT',min:160,checks:[['gerade Naht',/gerade|schief/i],['gleicher Abstand',/abstand|kante|schwank/i],['verriegelt',/verriegel/i],['Fadenspannung',/spannung|schlaufe/i],['Ecke',/ecke/i],['Tipp',/tipp|nächste|sollte|besser|achte/i]],
   muster:['Tom: Die Naht ist gerade, der Abstand gleichmäßig 1,5 cm, Anfang und Ende sind verriegelt, die Stiche sind gleich lang. Nur die Ecke ist rund. Insgesamt eine gute Nähprobe.','Tipp für Tom: An der Ecke die Nadel im Stoff stecken lassen, den Nähfuß heben und den Stoff drehen.','Aylin: Der Abstand schwankt, das Ende ist nicht verriegelt, unten hängen Schlaufen, also ist der Oberfaden zu locker. Die Ecke ist gelungen. Die Nähprobe ist noch nicht gelungen.','Tipp für Aylin: Den Oberfaden mit gehobenem Nähfuß neu einfädeln, den Abstand an den Linien der Stichplatte ablesen und Anfang und Ende verriegeln.']}
 };
-const KC={'AWT22-NM':'KC AWT IGS 2024, S. 22: erläutern mithilfe von Bedienungsanleitungen Möglichkeiten einer Nähmaschine','AWT22-NT':'KC AWT IGS 2024, S. 22: wenden Nahttechniken wie Schnittkantenversäuberung und Wäschesaum an','TG12':'KC Textiles Gestalten RS 2012, Themenbereich 2, S. 12: sachgerechter Umgang mit der Nähmaschine (Einfädeln, Spulen, Verriegeln, Versäubern, Ecken, Rundungen, Säume) und Fachbegriffe','RISU':'RiSU 2023 und Betriebsanweisungen Nähmaschinen und Dampfbügeleisen'};
+const KC={'AWT22-NM':'KC AWT IGS 2024, S. 22: erläutern mithilfe von Bedienungsanleitungen Möglichkeiten einer Nähmaschine','AWT22-NT':'KC AWT IGS 2024, S. 22: wenden Nahttechniken wie Schnittkantenversäuberung und Wäschesaum an','TG12':'KC Textiles Gestalten HS und RS 2012, Themenbereich 2, S. 12: sachgerechter Umgang mit der Nähmaschine (Einfädeln, Spulen, Verriegeln, Versäubern, Ecken, Rundungen, Säume) und Fachbegriffe','RISU':'RiSU 2023 und Betriebsanweisungen Nähmaschinen und Dampfbügeleisen'};
 const OPS={'benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erläuterung aufzählen.','beschreiben':'Strukturiert und fachsprachlich angemessen Materialien vorstellen und/oder Sachverhalte darlegen.','zuordnen':'Begründet für ein Objekt eine Gruppe, eine Position oder ein Material zuweisen oder einen Sachverhalt begründet in einen Zusammenhang stellen.','ordnen':'Etwas kriteriengeleitet in eine bestimmte Systematik oder Reihenfolge bringen.','erklären':'Sachverhalte so darstellen, dass Bedingungen, Ursachen, Gesetzmäßigkeiten und/oder Funktionszusammenhänge verständlich werden.','ermitteln':'Einen Zusammenhang oder eine Lösung finden und das Ergebnis formulieren.','herausarbeiten':'Materialien auf bestimmte, nicht unbedingt genannte Sachverhalte hin untersuchen und Zusammenhänge herstellen.','überprüfen':'Inhalte oder Aussagen auf ihre sachliche Richtigkeit bzw. innere Logik hin untersuchen.','erstellen':'Fachpraktischer Operator: einen Sachverhalt, ein Produkt oder einen Plan nach Vorgaben ausarbeiten, z. B. eine Liste, einen Katalog oder einen Ablauf.','bewerten':'Einen Gegenstand an erkennbaren Wertkategorien oder bekannten Beurteilungskriterien messen.','schätzen':'Keine Bewertung: Diese Schätzfrage dient nur der Einschätzung deines Vorwissens. Es gibt kein Richtig oder Falsch.'};
 const LZ=[['Ohne Faden nähen','Auf den Übungsblättern ohne Faden Geraden, Ecken und Kurven nachnähen. Langsam treten, Hände flach neben dem Nähfuß.'],['Unterfaden spulen und einsetzen','Eine Spule aufspulen, in die Spulenkapsel legen und die Kapsel einsetzen.'],['Oberfaden einfädeln','Den Oberfaden einfädeln und den Unterfaden heraufholen.'],['Gerade Naht mit Verriegeln','Auf einem Stoffrest eine gerade Naht mit 1,5 cm Abstand zur Kante nähen, Anfang und Ende verriegeln.'],['Ecke und Rundung','Eine Ecke und eine Rundung nähen, der Abstand zur Kante bleibt gleich.'],['Kante versäubern','Eine Schnittkante mit dem Zickzackstich versäubern.'],['Wäschesaum','Eine Kante zweimal umschlagen, feststecken und knapp an der Kante absteppen.'],['Aufräumen','Maschine ausschalten, Netzstecker ziehen, Platz aufräumen.']];
 /* eigene Piktogramme für die Gefährdungsbeurteilung (48 × 48, Linien) */
@@ -1994,7 +1998,7 @@ function platformPdf(ci,P){if(CFG_W.ch[ci][0]!==7)return false;P.H2('Kapitel 7: 
 /* Gemeinsamer Kern der Häppchen-Plattformen Nähmaschine und Haushalts-Check (seit 24.11.2026).
    Abgeleitet aus Elektronik-Grundlagen (Schülerfassung). Die Plattform liefert vor diesem Kern:
    CFG_W {key,title,fach,ch:[[nr,kurz,lang]…],rate:[…]}, T (Aufgaben), KC, OPS, FIGLIB {svg,FIG,POS,tile(key)},
-   Aufgabentypen des Kerns: est, figsel, drill, draw (Zeichenfelder). Optional platformWidgets() → {typ: funktion}, platformInit(), platformSum(li), platformPdf(ci, api), platformPdfTask(id, t, api) nach jeder geprüften Aufgabe, platformPdfAfter(ci, api) nach jedem Kapitel; CFG_W.pdfTitle als Titel der PDF.
+   Aufgabentypen des Kerns: est, figsel, drill, draw (Zeichenfelder), fehler (aus fehlersuche.js, wenn make_hw.py es einbindet). Optional platformWidgets() → {typ: funktion}, platformInit(), platformSum(li), platformPdf(ci, api), platformPdfTask(id, t, api) nach jeder geprüften Aufgabe, platformPdfAfter(ci, api) nach jedem Kapitel; CFG_W.pdfTitle als Titel der PDF.
    Zwischen Teil A und Teil B setzt make_*.py haeppchen-widgets.js, gfb-icons.js, gfb.js und die eigenen Bausteine ein. */
 /*@@A@@*/
 const KEY=CFG_W.key;
@@ -2123,11 +2127,11 @@ function addHelp(id,t,art){if(!t.help)return;const tb=el('div',{class:'hbox',hid
   const b1=el('button',{class:'btn soft',type:'button'},'Tipp anzeigen');const b2=el('button',{class:'btn soft',type:'button',hidden:!S.help[id]},'Teillösung anzeigen');
   b1.onclick=()=>{S.help[id]=Math.max(1,S.help[id]|0);tb.hidden=false;b2.hidden=false;save();};
   b2.onclick=()=>{S.help[id]=2;pb.hidden=false;save();if(window.LP&&LP.assist)LP.assist(id);};
-  const fb=$('.fb',art);art.insertBefore(el('div',{class:'help2'},el('div',{class:'row'},b1,b2),tb,pb),fb);}
+  const fb=[...art.children].find(c=>c.classList.contains('fb'))||(t.type==='fehler'?$('.w',art):null);art.insertBefore(el('div',{class:'help2'},el('div',{class:'row'},b1,b2),tb,pb),fb);}
 if(typeof platformInit==='function')platformInit();
-const WMAP=Object.assign({seg:wSeg,quiz:wQuiz,multi:wMulti,order:wOrder,open:wOpen,gap:wGap,pair:wPair,mark:wMark,num:wNum,label:wLabel,grid:wGrid,est:wEst,figsel:wFigsel,drill:wDrill,gfb:wGfb,draw:wDraw,sort:wSort},typeof platformWidgets==='function'?platformWidgets():{});
-/* Wurde eine Aufgabe auf den Typ mark umgebaut, passt ein alter gespeicherter Stand nicht mehr: verwerfen statt falsch anzeigen. */
-$$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],v=S.a[id];if(t.type==='mark'&&v!=null&&!(Array.isArray(v)&&v.length===t.parts.length&&v.every(x=>typeof x==='boolean'))){delete S.a[id];if(S.ok)delete S.ok[id];}});
+const WMAP=Object.assign({seg:wSeg,quiz:wQuiz,multi:wMulti,order:wOrder,open:wOpen,gap:wGap,pair:wPair,mark:wMark,num:wNum,label:wLabel,grid:wGrid,est:wEst,figsel:wFigsel,drill:wDrill,gfb:wGfb,draw:wDraw,sort:wSort},typeof wFehler==='function'?{fehler:wFehler}:{},typeof platformWidgets==='function'?platformWidgets():{});
+/* Wurde eine Aufgabe auf den Typ mark oder pair umgebaut, passt ein alter gespeicherter Stand nicht mehr: verwerfen statt falsch anzeigen. */
+$$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],v=S.a[id];if(t.type==='pair'&&v!=null&&!(Array.isArray(v)&&v.length===t.left.length&&v.every(x=>Number.isInteger(x)&&x>=-1&&x<t.right.length))){delete S.a[id];if(S.ok)delete S.ok[id];}if(t.type==='mark'&&v!=null&&!(Array.isArray(v)&&v.length===t.parts.length&&v.every(x=>typeof x==='boolean'))){delete S.a[id];if(S.ok)delete S.ok[id];}});
 $$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],art=w.closest('.task');WMAP[t.type](id,t,w,art);addHelp(id,t,art);});
 
 /* Selbsteinschätzung */
@@ -2201,6 +2205,7 @@ $('#pdfBtn').onclick=()=>{const note=$('#pdfNote');note.hidden=false;
       else if(t.type==='est'){txt(l+': meine Schätzung '+(S.a[id]!=null?de(S.a[id])+' '+t.unit:'–'),{ind:0});}
       else{const ok=!!S.ok[id];d.setFont('helvetica','bold');d.setFontSize(10.5);d.setTextColor(ok?31:194,ok?138:59,ok?76:46);need(5.5);d.text(ok?'gelöst':'offen',M,y);txt(l+(S.help[id]===2?' (mit Teillösung)':S.help[id]?' (mit Tipp)':''),{ind:16});
         if(t.type==='gfb'){const sm=gfbSummary(t,S.a[id]);if(sm)sm.forEach(r=>{txt(r.t+(r.r?': '+r.r:''),{ind:16,size:9.5,b:1});if(r.sel.length)txt('Maßnahmen: '+r.sel.join('; '),{ind:20,size:9});});}
+        if(t.type==='fehler'&&typeof fsPdfLines==='function')fsPdfLines(t,S.a[id]).forEach(r=>txt(r.t,{ind:16+(r.i||0),size:9.5,b:r.b}));
         if(typeof platformPdfTask==='function')platformPdfTask(id,t,PA);}});
     if(typeof platformPdfAfter==='function')platformPdfAfter(ci,PA);});
   need(20);y+=4;txt('Selbsteinschätzung',{b:1,size:13,col:COL,lh:6.5});

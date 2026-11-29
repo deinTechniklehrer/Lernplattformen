@@ -706,6 +706,10 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
 .srt-card{font:inherit;font-size:15px;font-weight:600;text-align:left;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg,var(--surface));color:var(--ink);cursor:pointer;min-height:42px}
 .srt-card[aria-pressed="true"]{outline:3px solid var(--c);outline-offset:1px}
 .srt-card.s-ok{border-color:#1f8a4c;border-width:2.5px}.srt-card.s-bad{border-color:#c23b2e;border-width:2.5px}
+
+/* Bildunterschrift unter Animationen, Simulatoren und Rechnern (seit 29.11.2026, Lernplattform-Check 25.11.2026, Punkte 23–26) */
+.hw-capfig{margin:0 0 14px;min-width:0}
+.hw-capfig>figcaption{font-size:14px;line-height:1.4;color:var(--muted);padding:6px 4px 0}
 /* Lebensmittel retten: Grafikfarben (hell/dunkel) und eigene Bausteine, Stand 25.11.2026 */
 :root{--l-line:#22303a;--l-body:#eef1f2;--l-cold:#1f6fb5;--l-fach:#ffffff;--l-bar:#c8402e}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--l-line:#e3eaee;--l-body:#2a3234;--l-cold:#5aa9ee;--l-fach:#1b2224;--l-bar:#ff7a66}}
@@ -1522,7 +1526,7 @@ t14:{type:'quiz',kc:'AWT27',qs:[
 t15:{type:'open',kc:'AWT27',min:150,checks:[['Mindesthaltbarkeitsdatum',/mindesthaltbar|mhd|mindestens haltbar/i],['Verbrauchsdatum',/verbrauchsdatum|zu verbrauchen/i],['prüfen mit den Sinnen',/riech|schmeck|probier|ansehen|gucken|prüf/i],['Folgen des Wegwerfens',/geld|müll|abfall|verschwend|umwelt|kost|tonne/i],['eigene Meinung',/ich finde|meiner meinung|ich meine|stimmt nur|teilweise|stimmt nicht|recht/i]],
   muster:['Lenas Aussage stimmt nur zum Teil.','Bei „zu verbrauchen bis“ hat sie recht: Hackfleisch oder frisches Geflügel isst man nach dem Datum nicht mehr.','Bei „mindestens haltbar bis“ hat sie nicht recht. Das Datum sagt nur, wie lange der Hersteller für Geschmack und Aussehen einsteht.','Danach prüfe ich selbst: ansehen, riechen, eine kleine Menge probieren.','Wer alles wegwirft, verschwendet Geld und Lebensmittel. Ich finde: erst prüfen, dann entscheiden.']}
 };
-const KC={'AWT27':'KC AWT IGS 2024, 7-1 Grundnahrungsmittel, S. 27 (Wegwerfgesellschaft, Mindesthaltbarkeit, Reste verwerten)','HW19':'KC Hauswirtschaft RS 2010, Themenfeld 3, S. 19/20 (u. a. Temperaturzonen im Kühlschrank)'};
+const KC={'AWT27':'KC AWT IGS 2024, 7-1 Grundnahrungsmittel, S. 27 (Wegwerfgesellschaft, Mindesthaltbarkeit, Reste verwerten)','HW19':'KC Hauswirtschaft HS und RS 2010, Themenfeld 3, S. 19/20 (u. a. Temperaturzonen im Kühlschrank)'};
 const OPS1={'benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erläuterung aufzählen.','zuordnen':'Begründet für ein Objekt eine Gruppe, eine Position oder ein Material zuweisen oder einen Sachverhalt begründet in einen Zusammenhang stellen.','ordnen':'Etwas kriteriengeleitet in eine bestimmte Systematik oder Reihenfolge bringen.','erklären':'Sachverhalte so darstellen, dass Bedingungen, Ursachen, Gesetzmäßigkeiten und/oder Funktionszusammenhänge verständlich werden.','ermitteln':'Einen Zusammenhang oder eine Lösung finden und das Ergebnis formulieren.','herausarbeiten':'Materialien auf bestimmte, nicht unbedingt genannte Sachverhalte hin untersuchen und Zusammenhänge herstellen.','überprüfen':'Inhalte oder Aussagen auf ihre sachliche Richtigkeit bzw. innere Logik hin untersuchen.','vergleichen':'Gemeinsamkeiten, Ähnlichkeiten und Unterschiede von Sachverhalten kriterienorientiert darlegen.','erstellen':'Fachpraktischer Operator: einen Sachverhalt, ein Produkt oder einen Plan nach Vorgaben ausarbeiten, z. B. eine Liste, einen Katalog oder einen Ablauf.','beurteilen':'Den Stellenwert von Sachverhalten bestimmen, um kriterienorientiert zu einem begründeten Sachurteil zu gelangen.','Stellung nehmen':'Beurteilung mit zusätzlicher Reflexion eigener Wertmaßstäbe, die zu einem begründeten eigenen Werturteil führt.','schätzen':'Keine Bewertung: Diese Schätzfrage dient nur der Einschätzung deines Vorwissens. Es gibt kein Richtig oder Falsch.'};
 const OPS=OPS1;
 function platformInit(){
@@ -1534,7 +1538,7 @@ function platformInit(){
 /* Gemeinsamer Kern der Häppchen-Plattformen Nähmaschine und Haushalts-Check (seit 24.11.2026).
    Abgeleitet aus Elektronik-Grundlagen (Schülerfassung). Die Plattform liefert vor diesem Kern:
    CFG_W {key,title,fach,ch:[[nr,kurz,lang]…],rate:[…]}, T (Aufgaben), KC, OPS, FIGLIB {svg,FIG,POS,tile(key)},
-   Aufgabentypen des Kerns: est, figsel, drill, draw (Zeichenfelder). Optional platformWidgets() → {typ: funktion}, platformInit(), platformSum(li), platformPdf(ci, api), platformPdfTask(id, t, api) nach jeder geprüften Aufgabe, platformPdfAfter(ci, api) nach jedem Kapitel; CFG_W.pdfTitle als Titel der PDF.
+   Aufgabentypen des Kerns: est, figsel, drill, draw (Zeichenfelder), fehler (aus fehlersuche.js, wenn make_hw.py es einbindet). Optional platformWidgets() → {typ: funktion}, platformInit(), platformSum(li), platformPdf(ci, api), platformPdfTask(id, t, api) nach jeder geprüften Aufgabe, platformPdfAfter(ci, api) nach jedem Kapitel; CFG_W.pdfTitle als Titel der PDF.
    Zwischen Teil A und Teil B setzt make_*.py haeppchen-widgets.js, gfb-icons.js, gfb.js und die eigenen Bausteine ein. */
 /*@@A@@*/
 const KEY=CFG_W.key;
@@ -1663,11 +1667,11 @@ function addHelp(id,t,art){if(!t.help)return;const tb=el('div',{class:'hbox',hid
   const b1=el('button',{class:'btn soft',type:'button'},'Tipp anzeigen');const b2=el('button',{class:'btn soft',type:'button',hidden:!S.help[id]},'Teillösung anzeigen');
   b1.onclick=()=>{S.help[id]=Math.max(1,S.help[id]|0);tb.hidden=false;b2.hidden=false;save();};
   b2.onclick=()=>{S.help[id]=2;pb.hidden=false;save();if(window.LP&&LP.assist)LP.assist(id);};
-  const fb=$('.fb',art);art.insertBefore(el('div',{class:'help2'},el('div',{class:'row'},b1,b2),tb,pb),fb);}
+  const fb=[...art.children].find(c=>c.classList.contains('fb'))||(t.type==='fehler'?$('.w',art):null);art.insertBefore(el('div',{class:'help2'},el('div',{class:'row'},b1,b2),tb,pb),fb);}
 if(typeof platformInit==='function')platformInit();
-const WMAP=Object.assign({seg:wSeg,quiz:wQuiz,multi:wMulti,order:wOrder,open:wOpen,gap:wGap,pair:wPair,mark:wMark,num:wNum,label:wLabel,grid:wGrid,est:wEst,figsel:wFigsel,drill:wDrill,gfb:wGfb,draw:wDraw,sort:wSort},typeof platformWidgets==='function'?platformWidgets():{});
-/* Wurde eine Aufgabe auf den Typ mark umgebaut, passt ein alter gespeicherter Stand nicht mehr: verwerfen statt falsch anzeigen. */
-$$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],v=S.a[id];if(t.type==='mark'&&v!=null&&!(Array.isArray(v)&&v.length===t.parts.length&&v.every(x=>typeof x==='boolean'))){delete S.a[id];if(S.ok)delete S.ok[id];}});
+const WMAP=Object.assign({seg:wSeg,quiz:wQuiz,multi:wMulti,order:wOrder,open:wOpen,gap:wGap,pair:wPair,mark:wMark,num:wNum,label:wLabel,grid:wGrid,est:wEst,figsel:wFigsel,drill:wDrill,gfb:wGfb,draw:wDraw,sort:wSort},typeof wFehler==='function'?{fehler:wFehler}:{},typeof platformWidgets==='function'?platformWidgets():{});
+/* Wurde eine Aufgabe auf den Typ mark oder pair umgebaut, passt ein alter gespeicherter Stand nicht mehr: verwerfen statt falsch anzeigen. */
+$$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],v=S.a[id];if(t.type==='pair'&&v!=null&&!(Array.isArray(v)&&v.length===t.left.length&&v.every(x=>Number.isInteger(x)&&x>=-1&&x<t.right.length))){delete S.a[id];if(S.ok)delete S.ok[id];}if(t.type==='mark'&&v!=null&&!(Array.isArray(v)&&v.length===t.parts.length&&v.every(x=>typeof x==='boolean'))){delete S.a[id];if(S.ok)delete S.ok[id];}});
 $$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],art=w.closest('.task');WMAP[t.type](id,t,w,art);addHelp(id,t,art);});
 
 /* Selbsteinschätzung */
@@ -1741,6 +1745,7 @@ $('#pdfBtn').onclick=()=>{const note=$('#pdfNote');note.hidden=false;
       else if(t.type==='est'){txt(l+': meine Schätzung '+(S.a[id]!=null?de(S.a[id])+' '+t.unit:'–'),{ind:0});}
       else{const ok=!!S.ok[id];d.setFont('helvetica','bold');d.setFontSize(10.5);d.setTextColor(ok?31:194,ok?138:59,ok?76:46);need(5.5);d.text(ok?'gelöst':'offen',M,y);txt(l+(S.help[id]===2?' (mit Teillösung)':S.help[id]?' (mit Tipp)':''),{ind:16});
         if(t.type==='gfb'){const sm=gfbSummary(t,S.a[id]);if(sm)sm.forEach(r=>{txt(r.t+(r.r?': '+r.r:''),{ind:16,size:9.5,b:1});if(r.sel.length)txt('Maßnahmen: '+r.sel.join('; '),{ind:20,size:9});});}
+        if(t.type==='fehler'&&typeof fsPdfLines==='function')fsPdfLines(t,S.a[id]).forEach(r=>txt(r.t,{ind:16+(r.i||0),size:9.5,b:r.b}));
         if(typeof platformPdfTask==='function')platformPdfTask(id,t,PA);}});
     if(typeof platformPdfAfter==='function')platformPdfAfter(ci,PA);});
   need(20);y+=4;txt('Selbsteinschätzung',{b:1,size:13,col:COL,lh:6.5});

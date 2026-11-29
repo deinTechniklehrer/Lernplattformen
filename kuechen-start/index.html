@@ -706,6 +706,10 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
 .srt-card{font:inherit;font-size:15px;font-weight:600;text-align:left;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg,var(--surface));color:var(--ink);cursor:pointer;min-height:42px}
 .srt-card[aria-pressed="true"]{outline:3px solid var(--c);outline-offset:1px}
 .srt-card.s-ok{border-color:#1f8a4c;border-width:2.5px}.srt-card.s-bad{border-color:#c23b2e;border-width:2.5px}
+
+/* Bildunterschrift unter Animationen, Simulatoren und Rechnern (seit 29.11.2026, Lernplattform-Check 25.11.2026, Punkte 23–26) */
+.hw-capfig{margin:0 0 14px;min-width:0}
+.hw-capfig>figcaption{font-size:14px;line-height:1.4;color:var(--muted);padding:6px 4px 0}
 /* Küchen-Start: Grafikfarben (hell/dunkel), Stand 25.11.2026 */
 :root{--k-line:#22303a;--k-tisch:#e9e4d8;--k-mat:#9bb7c9;--k-brett:#f1dfb9;--k-gurke:#5e9a3c;--k-scheibe:#cfe6a8;--k-tomate:#d24a36;--k-klinge:#c5ccd1;--k-griff:#3b3f44;--k-schale:#ffffff;--k-schale2:#f3f1ea;--k-abfall:#d9c9a8;--k-hand:#f6ead6;--k-kart:#d8b56a;--k-herd:#2f3539;--k-zone:#5b2a22;--k-pfanne:#8a9299}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k-line:#e3eaee;--k-tisch:#2a302d;--k-mat:#3f5b6c;--k-brett:#6a5a3a;--k-gurke:#6fae48;--k-scheibe:#9fbf78;--k-tomate:#e2604c;--k-klinge:#aab3b9;--k-griff:#15181a;--k-schale:#cfd4d6;--k-schale2:#aeb5b8;--k-abfall:#7c6d4f;--k-hand:#b9aa90;--k-kart:#a98a48;--k-herd:#15181a;--k-zone:#7a362b;--k-pfanne:#6d757b}}
@@ -1015,7 +1019,7 @@ var KG = (function () {
     <p>Die Hand, die das Lebensmittel hält, ist beim Schneiden am meisten in Gefahr. Beim <b>Krallengriff</b> rollst du die Finger ein wie eine Kralle: Die Fingerkuppen zeigen nach hinten, der Daumen liegt hinter den Fingern. Vorn stehen nur die mittleren Fingerglieder. An ihnen gleitet die flache Seite der Klinge entlang. So kann die Schneide die Fingerkuppen nicht erreichen.</p>
     <p>Mit dem Krallengriff schneidest du alles, was flach und fest auf dem Brett liegt, in Scheiben, Stifte oder Würfel. Spiel die Animation ab und achte auf die Hand: Nach jedem Schnitt rückt sie ein Stück zurück.</p>
   </div>
-  <div data-kralle></div>
+  <figure class="hw-capfig"><div data-kralle></div><figcaption>Der Krallengriff in drei Schritten: Die Finger sind eingerollt, das Messer schneidet dicht an den Fingerknöcheln, und nach jedem Schnitt rückt die Hand ein Stück zurück.</figcaption></figure>
   <div class="info">
     <h3>Der Tunnelgriff</h3>
     <p>Runde Lebensmittel rollen weg. Bevor du sie in Scheiben schneiden kannst, halbierst du sie mit dem <b>Tunnelgriff</b>: Daumen auf der einen Seite, die Finger auf der anderen, die Hand bildet eine Brücke über dem Lebensmittel. Das Messer schneidet <b>unter der Brücke</b> hindurch, also durch den Tunnel. Danach legst du die Hälften mit der Schnittfläche nach unten auf das Brett. Jetzt liegen sie fest, und du schneidest mit dem Krallengriff weiter.</p>
@@ -1606,7 +1610,7 @@ t15:{type:'open',kc:'HW16',min:120,checks:[['Deckel',/deckel/i],['Herd aus',/aus
 t16:{type:'open',kc:'HW16',min:140,checks:[['Hitze',/hitze|heiß|verbrenn/i],['nasses Tuch',/nass|feucht/i],['verrutschen',/rutsch|halt|greif|griff/i],['Regel der Lehrküche',/regel|küchenordnung|lehrküche|vorschrift|erlaubt/i],['Urteil mit Begründung',/deshalb|darum|also|weil|stimmt nicht|falsch|recht|ich finde/i]],
   muster:['Tims Aussage stimmt nicht.','Ein nasses Geschirrtuch leitet die Hitze sofort weiter, man verbrennt sich daran.','Topflappen bedecken nur einen Teil der Hand und verrutschen leicht, dann fällt der heiße Topf.','Topfhandschuhe schützen die ganze Hand bis zum Handgelenk. Deshalb sind sie in der Lehrküche vorgeschrieben.','Mein Urteil: Topfhandschuhe sind nicht übertrieben, sondern der sichere Weg.']}
 };
-const KC={'AWT26':'KC AWT IGS 2024, 7-1 Grundnahrungsmittel, S. 26/27 (Hygiene, Umgang mit Lebensmitteln)','HW15':'KC Hauswirtschaft RS 2010, Themenfeld 1, S. 15–17','HW16':'KC Hauswirtschaft RS 2010, Themenfeld 1, S. 16: Grundregeln zum sicherheitsbewussten Umgang mit technischen Geräten; Arbeitsablauf beim Abwaschen von Hand','RISU':'RiSU 2023, II-6.1 bis 6.3, und Betriebsanweisungen'};
+const KC={'AWT26':'KC AWT IGS 2024, 7-1 Grundnahrungsmittel, S. 26/27 (Hygiene, Umgang mit Lebensmitteln)','HW15':'KC Hauswirtschaft HS und RS 2010, Themenfeld 1, S. 15–17','HW16':'KC Hauswirtschaft HS und RS 2010, Themenfeld 1, S. 16: Grundregeln zum sicherheitsbewussten Umgang mit technischen Geräten; Arbeitsablauf beim Abwaschen von Hand','RISU':'RiSU 2023, II-6.1 bis 6.3, und Betriebsanweisungen'};
 const OPS1={'benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erläuterung aufzählen.','zuordnen':'Begründet für ein Objekt eine Gruppe, eine Position oder ein Material zuweisen oder einen Sachverhalt begründet in einen Zusammenhang stellen.','ordnen':'Etwas kriteriengeleitet in eine bestimmte Systematik oder Reihenfolge bringen.','erklären':'Sachverhalte so darstellen, dass Bedingungen, Ursachen, Gesetzmäßigkeiten und/oder Funktionszusammenhänge verständlich werden.','ermitteln':'Einen Zusammenhang oder eine Lösung finden und das Ergebnis formulieren.','herausarbeiten':'Materialien auf bestimmte, nicht unbedingt genannte Sachverhalte hin untersuchen und Zusammenhänge herstellen.','überprüfen':'Inhalte oder Aussagen auf ihre sachliche Richtigkeit bzw. innere Logik hin untersuchen.','vergleichen':'Gemeinsamkeiten, Ähnlichkeiten und Unterschiede von Sachverhalten kriterienorientiert darlegen.','erstellen':'Fachpraktischer Operator: einen Sachverhalt, ein Produkt oder einen Plan nach Vorgaben ausarbeiten, z. B. eine Liste, einen Katalog oder einen Ablauf.','beurteilen':'Den Stellenwert von Sachverhalten bestimmen, um kriterienorientiert zu einem begründeten Sachurteil zu gelangen.','Stellung nehmen':'Beurteilung mit zusätzlicher Reflexion eigener Wertmaßstäbe, die zu einem begründeten eigenen Werturteil führt.','schätzen':'Keine Bewertung: Diese Schätzfrage dient nur der Einschätzung deines Vorwissens. Es gibt kein Richtig oder Falsch.'};
 const OPS2={'benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erläuterung aufzählen.','beschreiben':'Strukturiert und fachsprachlich angemessen Materialien vorstellen und/oder Sachverhalte darlegen.','zuordnen':'Begründet für ein Objekt eine Gruppe, eine Position oder ein Material zuweisen oder einen Sachverhalt begründet in einen Zusammenhang stellen.','ordnen':'Etwas kriteriengeleitet in eine bestimmte Systematik oder Reihenfolge bringen.','erklären':'Sachverhalte so darstellen, dass Bedingungen, Ursachen, Gesetzmäßigkeiten und/oder Funktionszusammenhänge verständlich werden.','ermitteln':'Einen Zusammenhang oder eine Lösung finden und das Ergebnis formulieren.','herausarbeiten':'Materialien auf bestimmte, nicht unbedingt genannte Sachverhalte hin untersuchen und Zusammenhänge herstellen.','überprüfen':'Inhalte oder Aussagen auf ihre sachliche Richtigkeit bzw. innere Logik hin untersuchen.','erstellen':'Fachpraktischer Operator: einen Sachverhalt, ein Produkt oder einen Plan nach Vorgaben ausarbeiten, z. B. eine Liste, einen Katalog oder einen Ablauf.','bewerten':'Einen Gegenstand an erkennbaren Wertkategorien oder bekannten Beurteilungskriterien messen.','schätzen':'Keine Bewertung: Diese Schätzfrage dient nur der Einschätzung deines Vorwissens. Es gibt kein Richtig oder Falsch.'};
 const OPS=Object.assign({},OPS1,OPS2);
@@ -1640,7 +1644,7 @@ function platformPdf(ci,P){if(CFG_W.ch[ci][0]!==7)return false;P.H2('Kapitel 7: 
 /* Gemeinsamer Kern der Häppchen-Plattformen Nähmaschine und Haushalts-Check (seit 24.11.2026).
    Abgeleitet aus Elektronik-Grundlagen (Schülerfassung). Die Plattform liefert vor diesem Kern:
    CFG_W {key,title,fach,ch:[[nr,kurz,lang]…],rate:[…]}, T (Aufgaben), KC, OPS, FIGLIB {svg,FIG,POS,tile(key)},
-   Aufgabentypen des Kerns: est, figsel, drill, draw (Zeichenfelder). Optional platformWidgets() → {typ: funktion}, platformInit(), platformSum(li), platformPdf(ci, api), platformPdfTask(id, t, api) nach jeder geprüften Aufgabe, platformPdfAfter(ci, api) nach jedem Kapitel; CFG_W.pdfTitle als Titel der PDF.
+   Aufgabentypen des Kerns: est, figsel, drill, draw (Zeichenfelder), fehler (aus fehlersuche.js, wenn make_hw.py es einbindet). Optional platformWidgets() → {typ: funktion}, platformInit(), platformSum(li), platformPdf(ci, api), platformPdfTask(id, t, api) nach jeder geprüften Aufgabe, platformPdfAfter(ci, api) nach jedem Kapitel; CFG_W.pdfTitle als Titel der PDF.
    Zwischen Teil A und Teil B setzt make_*.py haeppchen-widgets.js, gfb-icons.js, gfb.js und die eigenen Bausteine ein. */
 /*@@A@@*/
 const KEY=CFG_W.key;
@@ -1769,11 +1773,11 @@ function addHelp(id,t,art){if(!t.help)return;const tb=el('div',{class:'hbox',hid
   const b1=el('button',{class:'btn soft',type:'button'},'Tipp anzeigen');const b2=el('button',{class:'btn soft',type:'button',hidden:!S.help[id]},'Teillösung anzeigen');
   b1.onclick=()=>{S.help[id]=Math.max(1,S.help[id]|0);tb.hidden=false;b2.hidden=false;save();};
   b2.onclick=()=>{S.help[id]=2;pb.hidden=false;save();if(window.LP&&LP.assist)LP.assist(id);};
-  const fb=$('.fb',art);art.insertBefore(el('div',{class:'help2'},el('div',{class:'row'},b1,b2),tb,pb),fb);}
+  const fb=[...art.children].find(c=>c.classList.contains('fb'))||(t.type==='fehler'?$('.w',art):null);art.insertBefore(el('div',{class:'help2'},el('div',{class:'row'},b1,b2),tb,pb),fb);}
 if(typeof platformInit==='function')platformInit();
-const WMAP=Object.assign({seg:wSeg,quiz:wQuiz,multi:wMulti,order:wOrder,open:wOpen,gap:wGap,pair:wPair,mark:wMark,num:wNum,label:wLabel,grid:wGrid,est:wEst,figsel:wFigsel,drill:wDrill,gfb:wGfb,draw:wDraw,sort:wSort},typeof platformWidgets==='function'?platformWidgets():{});
-/* Wurde eine Aufgabe auf den Typ mark umgebaut, passt ein alter gespeicherter Stand nicht mehr: verwerfen statt falsch anzeigen. */
-$$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],v=S.a[id];if(t.type==='mark'&&v!=null&&!(Array.isArray(v)&&v.length===t.parts.length&&v.every(x=>typeof x==='boolean'))){delete S.a[id];if(S.ok)delete S.ok[id];}});
+const WMAP=Object.assign({seg:wSeg,quiz:wQuiz,multi:wMulti,order:wOrder,open:wOpen,gap:wGap,pair:wPair,mark:wMark,num:wNum,label:wLabel,grid:wGrid,est:wEst,figsel:wFigsel,drill:wDrill,gfb:wGfb,draw:wDraw,sort:wSort},typeof wFehler==='function'?{fehler:wFehler}:{},typeof platformWidgets==='function'?platformWidgets():{});
+/* Wurde eine Aufgabe auf den Typ mark oder pair umgebaut, passt ein alter gespeicherter Stand nicht mehr: verwerfen statt falsch anzeigen. */
+$$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],v=S.a[id];if(t.type==='pair'&&v!=null&&!(Array.isArray(v)&&v.length===t.left.length&&v.every(x=>Number.isInteger(x)&&x>=-1&&x<t.right.length))){delete S.a[id];if(S.ok)delete S.ok[id];}if(t.type==='mark'&&v!=null&&!(Array.isArray(v)&&v.length===t.parts.length&&v.every(x=>typeof x==='boolean'))){delete S.a[id];if(S.ok)delete S.ok[id];}});
 $$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],art=w.closest('.task');WMAP[t.type](id,t,w,art);addHelp(id,t,art);});
 
 /* Selbsteinschätzung */
@@ -1847,6 +1851,7 @@ $('#pdfBtn').onclick=()=>{const note=$('#pdfNote');note.hidden=false;
       else if(t.type==='est'){txt(l+': meine Schätzung '+(S.a[id]!=null?de(S.a[id])+' '+t.unit:'–'),{ind:0});}
       else{const ok=!!S.ok[id];d.setFont('helvetica','bold');d.setFontSize(10.5);d.setTextColor(ok?31:194,ok?138:59,ok?76:46);need(5.5);d.text(ok?'gelöst':'offen',M,y);txt(l+(S.help[id]===2?' (mit Teillösung)':S.help[id]?' (mit Tipp)':''),{ind:16});
         if(t.type==='gfb'){const sm=gfbSummary(t,S.a[id]);if(sm)sm.forEach(r=>{txt(r.t+(r.r?': '+r.r:''),{ind:16,size:9.5,b:1});if(r.sel.length)txt('Maßnahmen: '+r.sel.join('; '),{ind:20,size:9});});}
+        if(t.type==='fehler'&&typeof fsPdfLines==='function')fsPdfLines(t,S.a[id]).forEach(r=>txt(r.t,{ind:16+(r.i||0),size:9.5,b:r.b}));
         if(typeof platformPdfTask==='function')platformPdfTask(id,t,PA);}});
     if(typeof platformPdfAfter==='function')platformPdfAfter(ci,PA);});
   need(20);y+=4;txt('Selbsteinschätzung',{b:1,size:13,col:COL,lh:6.5});
