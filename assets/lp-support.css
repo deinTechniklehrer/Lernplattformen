@@ -62,3 +62,27 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lp-fbrow{--lp-ink:#eef3f6;--lp-mut:#a9b8c2;--lp-line:#3a4d5a;--lp-on:#5fb3cc}:root:not([data-theme="light"]) .lp-fbrow .lp-fbb[aria-pressed="true"]{color:#0b1a20}:root:not([data-theme="light"]) .lp-ask{--lp-bg:#1b2a33;--lp-ink:#eef3f6;--lp-mut:#a9b8c2;--lp-line:#3a4d5a}}
 :root[data-theme="dark"] .lp-fbrow{--lp-ink:#eef3f6;--lp-mut:#a9b8c2;--lp-line:#3a4d5a;--lp-on:#5fb3cc}:root[data-theme="dark"] .lp-fbrow .lp-fbb[aria-pressed="true"]{color:#0b1a20}:root[data-theme="dark"] .lp-ask{--lp-bg:#1b2a33;--lp-ink:#eef3f6;--lp-mut:#a9b8c2;--lp-line:#3a4d5a}
 .lp-fbrow .lp-fbb.lp-th{min-width:40px;padding:4px 8px;display:inline-flex;align-items:center;justify-content:center}
+/* Stundenziel (Karte „Mein Ziel“) */
+.lp-zchip{--lp-bg:#ffffff;--lp-ink:#14232f;--lp-line:#c9d3db;position:fixed;left:12px;bottom:calc(12px + var(--lp-b,0px) + env(safe-area-inset-bottom,0px));z-index:899;display:flex;align-items:center;gap:7px;max-width:calc(100vw - 230px);min-height:36px;padding:6px 12px 6px 9px;border-radius:999px;border:1.5px solid var(--lp-line);background:var(--lp-bg);color:var(--lp-ink);font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.14);cursor:pointer}
+.lp-zchip[hidden]{display:none}
+.lp-zchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lp-cup{width:20px;height:20px;flex:none;color:#b8860b}
+.lp-zh{display:flex;align-items:center;gap:8px;font-size:18px}
+.lp-zch{display:grid;gap:6px;max-height:34vh;overflow:auto;margin:0 0 10px}
+.lp-zch label{display:flex;gap:9px;align-items:flex-start;padding:7px 9px;border:1.5px solid var(--lp-line);border-radius:10px;font-size:15px;cursor:pointer}
+.lp-zch input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:#14566b}
+.lp-zch i{font-style:normal;color:var(--lp-mut);font-size:13px}
+.lp-zin{display:grid;gap:5px;margin:0 0 10px;font-size:14px;color:var(--lp-mut)}
+.lp-zin input{min-height:44px;padding:8px 11px;border-radius:10px;border:1.5px solid var(--lp-line);background:transparent;color:var(--lp-ink);font:500 16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;width:100%;box-sizing:border-box}
+.lp-zres{display:flex;gap:8px;margin:0 0 12px}
+.lp-zres button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--lp-line);background:transparent;color:var(--lp-ink);font:700 16px/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+.lp-zres button[aria-pressed="true"]{background:#14566b;border-color:#14566b;color:#fff}
+.lp-zprev{padding:10px 12px;margin:0 0 12px;border-radius:12px;background:rgba(184,134,11,.12)}
+.lp-zprev p{margin:0 0 10px}
+.lp-znext{font-size:15px}
+.lp-znote{min-height:1.2em;margin:0 0 8px;font-size:14px;color:#a3361d}
+.lp-zdlg .lp-askin{max-height:calc(100vh - 32px);overflow:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lp-zchip{--lp-bg:#1b2a33;--lp-ink:#eef3f6;--lp-line:#3a4d5a}:root:not([data-theme="light"]) .lp-cup{color:#f0c14b}:root:not([data-theme="light"]) .lp-znote{color:#ff9a7a}:root:not([data-theme="light"]) .lp-zres button[aria-pressed="true"]{background:#5fb3cc;border-color:#5fb3cc;color:#0b1a20}}
+:root[data-theme="dark"] .lp-zchip,.dark .lp-zchip{--lp-bg:#1b2a33;--lp-ink:#eef3f6;--lp-line:#3a4d5a}:root[data-theme="dark"] .lp-cup,.dark .lp-cup{color:#f0c14b}:root[data-theme="dark"] .lp-znote{color:#ff9a7a}:root[data-theme="dark"] .lp-zres button[aria-pressed="true"]{background:#5fb3cc;border-color:#5fb3cc;color:#0b1a20}
+.dark .lp-ask{--lp-bg:#1b2a33;--lp-ink:#eef3f6;--lp-mut:#a9b8c2;--lp-line:#3a4d5a}
+@media print{.lp-zchip{display:none}}

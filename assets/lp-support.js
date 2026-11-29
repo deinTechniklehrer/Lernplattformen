@@ -210,7 +210,7 @@
     return L;
   }
   function stateCode() {
-    var ls = {}; (C.keys || []).concat([EK, FK]).forEach(function (k) { try { var v = localStorage.getItem(k); if (v != null) ls[k] = v; } catch (e) { } });
+    var ls = {}; (C.keys || []).concat([EK, FK], ZON ? [ZK] : []).forEach(function (k) { try { var v = localStorage.getItem(k); if (v != null) ls[k] = v; } catch (e) { } });
     return 'LPS0.' + b64u(JSON.stringify({ s: SLUG, d: new Date().toISOString(), ls: ls }));
   }
   function htmlSummary() {
@@ -222,6 +222,8 @@
       h += '<div style="display:flex;align-items:center;gap:12px;margin:8px 0"><div style="flex:0 0 260px;height:16px;border-radius:9px;background:#e4e8ea;overflow:hidden"><div style="height:100%;width:' + p + '%;background:' + col + '"></div></div><b>' + p + ' %</b> <span>(' + zoneTxt(p) + ')</span></div>';
       h += s.length ? '<p><b>Hier hat es gehakt:</b></p><ul>' + s.map(function (r) { return '<li>' + esc(r.l) + ' (' + stuckTxt(r) + ')</li>'; }).join('') + '</ul>' : '<p>Keine Aufgabe mit mehreren Fehlversuchen.</p>';
     }
+    if (ZON && Z.log.length) h += '<h2>Meine Ziele</h2><table style="border-collapse:collapse;font-size:14px"><tr><th style="text-align:left;padding:4px 8px">Datum</th><th style="text-align:left;padding:4px 8px">Ziel</th><th style="text-align:left;padding:4px 8px">Ergebnis</th><th style="text-align:left;padding:4px 8px">Nächstes Mal</th></tr>' + zRows(10).map(function (g) { return '<tr><td style="padding:4px 8px;border-top:1px solid #ccc">' + dm(g.d) + '</td><td style="padding:4px 8px;border-top:1px solid #ccc">' + esc(zText(g)) + '</td><td style="padding:4px 8px;border-top:1px solid #ccc">' + (g.e ? ZE[g.e] : 'nicht eingeschätzt') + '</td><td style="padding:4px 8px;border-top:1px solid #ccc">' + esc(g.n || '') + '</td></tr>'; }).join('') + '</table>';
+    zAfterSave();
     if (C.keys && C.keys.length) setTimeout(askSend, 700);
     if (C.keys && C.keys.length) h += '<script type="application/json" id="lp-state">' + stateCode() + '<\/script><p style="font-size:12px;color:#56676b">In dieser Datei steckt dein Arbeitsstand. Du kannst sie in der Lernplattform wieder hochladen und weiterarbeiten.</p>';
     return h;
@@ -248,6 +250,18 @@
       d.setFont('helvetica', 'bold'); d.text(clean(s.length ? 'Hier hat es gehakt:' : 'Keine Aufgabe mit mehreren Fehlversuchen.'), M, y); y += u(6); d.setFont('helvetica', 'normal');
       s.forEach(function (r) { d.splitTextToSize(clean('- ' + r.l + ' (' + stuckTxt(r) + ')'), W - 2 * M - u(4)).forEach(function (l, i) { if (y > d.internal.pageSize.getHeight() - u(20)) { d.addPage(); y = u(24); } d.text(l, M + (i ? u(3) : 0), y); y += u(5); }); });
     }
+    if (ZON && Z.log.length) {
+      var H = d.internal.pageSize.getHeight(), cw = [u(18), u(78), u(26), W - 2 * M - u(122)];
+      y += u(8); if (y > H - u(40)) { d.addPage(); y = u(24); }
+      d.setFont('helvetica', 'bold'); d.setFontSize(13); d.setTextColor(3, 85, 145); d.text(clean('Meine Ziele'), M, y); y += u(7);
+      d.setFontSize(9.5); d.setTextColor(20, 35, 47); var x = M; ['Datum', 'Ziel', 'Ergebnis', 'Nächstes Mal'].forEach(function (t, i) { d.text(clean(t), x, y); x += cw[i]; }); y += u(2);
+      d.setDrawColor(200, 206, 210); d.line(M, y, W - M, y); y += u(4.5); d.setFont('helvetica', 'normal');
+      zRows(10).forEach(function (g) {
+        var cols = [dm(g.d), zText(g), g.e ? ZE[g.e] : 'nicht eingeschätzt', g.n || ''].map(function (t, i) { return d.splitTextToSize(clean(t), cw[i] - u(2)); });
+        var n = Math.max.apply(null, cols.map(function (c) { return c.length; })); if (y + n * u(4.3) > H - u(18)) { d.addPage(); y = u(24); }
+        var x2 = M; cols.forEach(function (c, i) { d.text(c, x2, y); x2 += cw[i]; }); y += n * u(4.3) + u(1.5); d.line(M, y - u(3.2), W - M, y - u(3.2));
+      });
+    }
     if (C.keys && C.keys.length) { y += u(6); d.setFontSize(9); d.setTextColor(86, 103, 107); d.splitTextToSize(clean('In dieser PDF steckt dein Arbeitsstand. Über „PDF laden“ in der Lernplattform kannst du damit weiterarbeiten.'), W - 2 * M).forEach(function (l) { d.text(l, M, y); y += u(4.5); }); }
   }
   function wrapPdf() {
@@ -262,7 +276,7 @@
           var w = d.internal.pageSize.getWidth(), h = d.internal.pageSize.getHeight(), k = d.internal.scaleFactor, mm = function (v) { return v * k * 25.4 / 72; };
           if (Math.min(mm(w), mm(h)) >= 190 && Math.max(mm(w), mm(h)) >= 270) {
             if (C.pdfSection !== false) addSection(d);
-            if (C.keys && C.keys.length) { d.setProperties({ keywords: stateCode() }); setTimeout(askSend, 700); }
+            if (C.keys && C.keys.length) { d.setProperties({ keywords: stateCode() }); setTimeout(askSend, 700); zAfterSave(); }
           }
         } catch (e) { }
       };
@@ -274,6 +288,110 @@
     ns.jsPDF = J;
   }
   wrapPdf();
+
+
+  /* ---------- Stundenziel (seit 29.11.2026, Karte „Mein Ziel“) ----------
+     Einmal pro Tag und überspringbar: Kasten „Mein Ziel heute“ mit Kapiteln (aus LPShell) und freiem Feld. Beim Speichern der PDF bzw. des
+     Lernnachweises „Geschafft?“ (ja/teilweise/nein, Kapitel als Vorschlag aus dem Stand), danach freiwillig „Nächstes Mal starte ich mit …“.
+     Protokoll in lp-ziel:<kürzel> = {log:[{d:'JJJJ-MM-TT', z, k:[[id, Name]], ke:{id:1|0}, e:'j'|'t'|'n'|null, n}], seen:'JJJJ-MM-TT'}.
+     Kommt in den Arbeitsstand (LPS0). Nichts wird gesendet. Abschalten mit LP_CFG.ziel = false (Boards, Fortbildungen, AI Badge, Badge-Pass). */
+  var ZK = 'lp-ziel:' + SLUG, Z;
+  try { Z = JSON.parse(localStorage.getItem(ZK) || '{}') || {}; } catch (e) { Z = {}; }
+  Z.log = Array.isArray(Z.log) ? Z.log : [];
+  var ZON = C.ziel !== false && !!(C.keys && C.keys.length);
+  var ZE = { j: 'geschafft', t: 'teilweise', n: 'noch offen' };
+  var CUP = '<svg viewBox="0 0 24 24" aria-hidden="true" class="lp-cup"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v2H8v-2h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1.2 1.8A5 5 0 0 1 7 8V7zm10 0v1a5 5 0 0 1-.2 1.8A2 2 0 0 0 18 8V7h-1zM6 20h12v2H6z"/></svg>';
+  function saveZ() { try { localStorage.setItem(ZK, JSON.stringify(Z)); } catch (e) { } }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function dm(iso) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || ''); return m ? m[3] + '.' + m[2] + '.' : ''; }
+  function zCur() { var l = Z.log[Z.log.length - 1]; return l && l.e == null && l.d === today() ? l : null; }
+  function zPrev() { for (var i = Z.log.length - 1; i >= 0; i--) { var l = Z.log[i]; if (l.d === today()) continue; return l; } return null; }
+  function zChapters() { var L = []; try { L = window.LPShell && LPShell.chapters ? LPShell.chapters() : []; } catch (e) { } return (L || []).filter(function (c) { return c && c.total > 0 && !c.lock; }); }
+  function zChapDone(id) { var c = zChapters().filter(function (x) { return String(x.id) === String(id); })[0]; return !!(c && c.total > 0 && c.done >= c.total); }
+  function zText(g) { var k = (g.k || []).map(function (x) { return x[1]; }).join(', '); return [g.z, k ? 'Kapitel: ' + k : ''].filter(Boolean).join(' · '); }
+  var zchip = null;
+  function zPaint() {
+    if (!ZON) return; var g = zCur();
+    if (!zchip) { zchip = mk('button', 'lp-zchip'); zchip.type = 'button'; zchip.onclick = function () { zShow('view'); }; document.body.appendChild(zchip); if (C.bottom) zchip.style.setProperty('--lp-b', C.bottom + 'px'); }
+    zchip.hidden = !g; if (!g) return;
+    var t = zText(g); zchip.innerHTML = CUP + '<span>' + esc(t.length > 34 ? t.slice(0, 32) + ' …' : t) + '</span>';
+    zchip.setAttribute('aria-label', 'Mein Ziel heute: ' + t + '. Tippen zum Ansehen oder Ändern.');
+  }
+  function zDlg(inner) {
+    var old = document.querySelector('.lp-zdlg'); if (old) old.remove();
+    var box = mk('div', 'lp-ask lp-zdlg'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'lp-z-h');
+    box.innerHTML = '<div class="lp-askin">' + inner + '</div>'; document.body.appendChild(box);
+    box.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { var n = box.querySelector('[data-z="spaeter"],[data-z="zu"],[data-z="skip"]'); if (n) n.click(); } });
+    return box;
+  }
+  function zShow(mode) {
+    var prev = zPrev(), cur = zCur(), ch = zChapters(), h = '';
+    h += '<p id="lp-z-h" class="lp-zh">' + CUP + '<b>Mein Ziel heute</b></p>';
+    if (mode === 'view' && cur) {
+      h += '<p>' + esc(zText(cur)) + '</p><p class="lp-askm">Am Ende fragt die Lernplattform beim Speichern, ob du dein Ziel geschafft hast.</p>' +
+        '<div class="lp-askb"><button type="button" class="lp-ok" data-z="aendern">Ziel ändern</button><button type="button" class="lp-no" data-z="zu">Schließen</button></div>';
+    } else {
+      if (prev && prev.e !== 'j' && !cur) h += '<div class="lp-zprev"><p>Dein Ziel vom ' + dm(prev.d) + ': <b>' + esc(zText(prev)) + '</b> – ' + (prev.e === 't' ? 'teilweise geschafft' : 'noch offen') + '</p>' +
+        '<div class="lp-askb"><button type="button" class="lp-ok" data-z="weiter">Weiter daran arbeiten</button><button type="button" class="lp-no" data-z="neu">Neues Ziel</button></div></div>';
+      var last = Z.log[Z.log.length - 1];
+      if (last && last.n) h += '<p class="lp-znext">Nächstes Mal starte ich mit: <b>' + esc(last.n) + '</b></p>';
+      h += '<div class="lp-zform"' + (prev && prev.e !== 'j' && !cur ? ' hidden' : '') + '>';
+      if (ch.length) h += '<p class="lp-askm">Kapitel, die ich heute schaffen will (freiwillig):</p><div class="lp-zch">' + ch.map(function (c) {
+        var on = cur && (cur.k || []).some(function (x) { return String(x[0]) === String(c.id); });
+        return '<label><input type="checkbox" value="' + esc(c.id) + '"' + (on ? ' checked' : '') + '><span>' + esc(c.label) + (c.done >= c.total ? ' <i>(schon erledigt)</i>' : ' <i>(' + c.done + '/' + c.total + ')</i>') + '</span></label>'; }).join('') + '</div>';
+      h += '<label class="lp-zin"><span>Heute will ich …</span><input type="text" maxlength="120" autocomplete="off" value="' + esc(cur ? cur.z || '' : '') + '"></label>' +
+        '<p class="lp-znote" aria-live="polite"></p><div class="lp-askb"><button type="button" class="lp-ok" data-z="fest">Ziel festlegen</button><button type="button" class="lp-no" data-z="spaeter">Später</button></div></div>';
+    }
+    var box = zDlg(h), q = function (s) { return box.querySelector(s); };
+    var close = function () { Z.seen = today(); saveZ(); box.remove(); zPaint(); };
+    var b;
+    if ((b = q('[data-z="zu"]'))) b.onclick = function () { box.remove(); };
+    if ((b = q('[data-z="aendern"]'))) b.onclick = function () { box.remove(); zShow('start'); };
+    if ((b = q('[data-z="spaeter"]'))) b.onclick = close;
+    if ((b = q('[data-z="neu"]'))) b.onclick = function () { q('.lp-zprev').hidden = true; q('.lp-zform').hidden = false; var i = q('.lp-zin input'); if (i) i.focus(); };
+    if ((b = q('[data-z="weiter"]'))) b.onclick = function () { Z.log.push({ d: today(), z: prev.z || '', k: (prev.k || []).slice(), e: null }); Z.log = Z.log.slice(-30); close(); };
+    if ((b = q('[data-z="fest"]'))) b.onclick = function () {
+      var z = txt(q('.lp-zin input').value).slice(0, 120), k = [].map.call(box.querySelectorAll('.lp-zch input:checked'), function (i) { var c = ch.filter(function (x) { return String(x.id) === i.value; })[0]; return [i.value, c ? txt(c.label) : i.value]; });
+      if (!z && !k.length) { q('.lp-znote').textContent = 'Schreib dein Ziel auf oder hake ein Kapitel an. Oder tippe auf „Später“.'; return; }
+      if (cur) { cur.z = z; cur.k = k; } else Z.log.push({ d: today(), z: z, k: k, e: null });
+      Z.log = Z.log.slice(-30); close();
+    };
+    var f = box.querySelector('.lp-askb button'); if (f) f.focus();
+  }
+  function zRate(g, cont) {
+    var h = '<p id="lp-z-h" class="lp-zh">' + CUP + '<b>Geschafft?</b></p><p>Dein Ziel: ' + esc(zText(g)) + '</p>';
+    if ((g.k || []).length) h += '<div class="lp-zch">' + g.k.map(function (x) { return '<label><input type="checkbox" value="' + esc(x[0]) + '"' + (zChapDone(x[0]) ? ' checked' : '') + '><span>' + esc(x[1]) + ' geschafft</span></label>'; }).join('') + '</div><p class="lp-askm">Der Haken ist ein Vorschlag aus deinem Stand. Ändere ihn, wenn er nicht stimmt.</p>';
+    h += '<div class="lp-zres" role="group" aria-label="Ziel geschafft?"><button type="button" data-e="j">Ja</button><button type="button" data-e="t">Teilweise</button><button type="button" data-e="n">Nein</button></div>' +
+      '<label class="lp-zin"><span>Nächstes Mal starte ich mit … (freiwillig)</span><input type="text" maxlength="120" autocomplete="off"></label>' +
+      '<p class="lp-znote" aria-live="polite"></p><div class="lp-askb"><button type="button" class="lp-ok" data-z="ok">' + (cont ? 'Weiter zum Speichern' : 'Fertig') + '</button><button type="button" class="lp-no" data-z="skip">Überspringen</button></div>';
+    var box = zDlg(h), q = function (s) { return box.querySelector(s); }, e = null;
+    var sug = function () { var cb = box.querySelectorAll('.lp-zch input'); if (!cb.length) return; var n = [].filter.call(cb, function (c) { return c.checked; }).length; if (!g.z) setE(n === cb.length ? 'j' : n ? 't' : 'n'); };
+    var setE = function (v) { e = v; [].forEach.call(box.querySelectorAll('.lp-zres button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.e === v)); }); };
+    [].forEach.call(box.querySelectorAll('.lp-zres button'), function (b) { b.onclick = function () { setE(b.dataset.e); }; });
+    [].forEach.call(box.querySelectorAll('.lp-zch input'), function (c) { c.onchange = sug; }); sug();
+    var done = function () { box.remove(); zPaint(); if (cont) cont(); };
+    q('[data-z="skip"]').onclick = done;
+    q('[data-z="ok"]').onclick = function () {
+      if (!e) { q('.lp-znote').textContent = 'Tippe auf Ja, Teilweise oder Nein.'; return; }
+      g.e = e; g.ke = {}; [].forEach.call(box.querySelectorAll('.lp-zch input'), function (c) { g.ke[c.value] = c.checked ? 1 : 0; });
+      var n = txt(q('.lp-zin input').value).slice(0, 120); if (n) g.n = n; saveZ(); done();
+    };
+    var f = box.querySelector('.lp-zres button'); if (f) f.focus();
+  }
+  var zBusy = false, zAsked = 0;
+  document.addEventListener('click', function (ev) {
+    if (!ZON || zBusy) return;
+    var b = ev.target && ev.target.closest && ev.target.closest('button, a'); if (!b || b.closest('.lp-ask, .lp-up, .lps, .lps-side, .lp-panel')) return;
+    var t = b.textContent || '';
+    if (!(/PDF|Lernnachweis|Planungsmappe/i.test(t) && /speicher|erstell|herunter|sichern/i.test(t)) || /laden|hochladen/i.test(t)) return;
+    var g = zCur(); if (!g) return;
+    ev.preventDefault(); ev.stopImmediatePropagation(); zAsked = Date.now();
+    zRate(g, function () { zBusy = true; try { b.click(); } finally { zBusy = false; } });
+  }, true);
+  function zAfterSave() { if (!ZON || Date.now() - zAsked < 8000) return; var g = zCur(); if (g) setTimeout(function () { if (!document.querySelector('.lp-ask')) zRate(g, null); }, 900); }
+  function zRows(n) { return Z.log.slice(-(n || 10)); }
+  function zBoot() { if (!ZON) return; zPaint(); if (Z.seen !== today() && !zCur()) setTimeout(function () { if (!document.querySelector('.lp-ask')) zShow('start'); }, 900); }
 
   /* ---------- Aus PDF oder HTML weiterarbeiten ---------- */
   function codeFrom(text) {
@@ -318,11 +436,11 @@
   }
   var mt = null;
   function boot() {
-    wrapPdf(); mountAnchors(); paint(false);
+    wrapPdf(); mountAnchors(); paint(false); zBoot();
     if (C.anchors && C.anchors.length) new MutationObserver(function () { clearTimeout(mt); mt = setTimeout(mountAnchors, 120); }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   window.addEventListener('load', wrapPdf);
 
-  window.LP = { result: result, assist: assist, fb: fb, textLines: textLines, htmlSummary: htmlSummary, energy: energy, stuck: stuck, stateCode: stateCode, _codeFrom: codeFrom, _askSend: askSend, _unsent: unsent };
+  window.LP = { result: result, assist: assist, fb: fb, textLines: textLines, htmlSummary: htmlSummary, energy: energy, stuck: stuck, stateCode: stateCode, _codeFrom: codeFrom, _askSend: askSend, _unsent: unsent, ziel: { log: function () { return Z.log; }, show: function () { zShow('start'); }, rate: function () { var g = zCur(); if (g) zRate(g, null); } } };
 })();

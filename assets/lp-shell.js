@@ -104,6 +104,7 @@
   function themeBtn() { var b = el('button', { class: 'lps-btn', type: 'button', onclick: function () { var t = isDark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', t); ls(TK, t); render(true); } }); themeBtns.push(b); return b; }
 
   window.LPShell = {
+    chapters: function () { try { return A && A.chapters ? A.chapters() || [] : []; } catch (e) { return []; } },
     init: function (adapter) {
       if (A) return; A = adapter;
       if (A.bodyClass) A.bodyClass.split(' ').forEach(function (c) { if (c) document.body.classList.add(c); });
