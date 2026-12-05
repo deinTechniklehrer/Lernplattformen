@@ -378,16 +378,16 @@ a.btn{text-decoration:none}
 
 /* ---------- Badge-System, Fortbildung ---------- */
 :root{
-  --g-werk:#9A5B00;--g-print:#1F64A6;--g-design:#B0362F;--g-tech:#0F716F;--g-motor:#5546A6;--g-ki:#8A3A8F;--g-sammel:#7A5C00;--g-probe:#4A5A8C;
+  --g-werk:#9A5B00;--g-print:#1F64A6;--g-design:#B0362F;--g-tech:#0F716F;--g-motor:#5546A6;--g-ki:#8A3A8F;--g-sammel:#7A5C00;--g-probe:#4A5A8C;--g-naehen:#A85F00;--g-wirt:#007A7C;
   --lk:#1D568E;--lk-soft:#E2ECF7;--sus:#1F7A5C;--sus-soft:#E1F0E9;
   --ok:#1F7A4C;--ok-soft:#E1F1E8;--warn:#8A5A00;--warn-soft:#FBEFD5;--mono:"JetBrains Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --g-werk:#F0A64A;--g-print:#79B1EA;--g-design:#F08A7E;--g-tech:#55C6C3;--g-motor:#ADA2F2;--g-ki:#DDA0E0;--g-sammel:#E7C65A;--g-probe:#A9B6E6;
+  --g-werk:#F0A64A;--g-print:#79B1EA;--g-design:#F08A7E;--g-tech:#55C6C3;--g-motor:#ADA2F2;--g-ki:#DDA0E0;--g-sammel:#E7C65A;--g-probe:#A9B6E6;--g-naehen:#FFB547;--g-wirt:#4FC3C4;
   --lk:#9CC4EE;--lk-soft:#1A2937;--sus:#7FD3B0;--sus-soft:#1A3128;
   --ok:#6CCB97;--ok-soft:#173326;--warn:#F0C065;--warn-soft:#3A2D13;}}
 :root[data-theme="dark"]{
-  --g-werk:#F0A64A;--g-print:#79B1EA;--g-design:#F08A7E;--g-tech:#55C6C3;--g-motor:#ADA2F2;--g-ki:#DDA0E0;--g-sammel:#E7C65A;--g-probe:#A9B6E6;
+  --g-werk:#F0A64A;--g-print:#79B1EA;--g-design:#F08A7E;--g-tech:#55C6C3;--g-motor:#ADA2F2;--g-ki:#DDA0E0;--g-sammel:#E7C65A;--g-probe:#A9B6E6;--g-naehen:#FFB547;--g-wirt:#4FC3C4;
   --lk:#9CC4EE;--lk-soft:#1A2937;--sus:#7FD3B0;--sus-soft:#1A3128;
   --ok:#6CCB97;--ok-soft:#173326;--warn:#F0C065;--warn-soft:#3A2D13;}
 .brand .tlogo{height:46px;width:auto;flex:none;background:#fff;border-radius:10px;padding:4px 6px}
@@ -450,7 +450,7 @@ figure{margin:0;display:grid;gap:8px;min-width:0}
 .bd.got .medal::after{content:"✓";position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font-size:13px;display:grid;place-items:center;font-family:var(--body);box-shadow:0 0 0 2px var(--surface)}
 .bd.got .s{color:var(--ink)}
 .bd.sammel .medal{border-radius:16px}
-.g-werk{--gc:var(--g-werk)}.g-print{--gc:var(--g-print)}.g-design{--gc:var(--g-design)}.g-tech{--gc:var(--g-tech)}.g-motor{--gc:var(--g-motor)}.g-sammel{--gc:var(--g-sammel)}.g-ki{--gc:var(--g-ki)}.g-probe{--gc:var(--g-probe)}
+.g-werk{--gc:var(--g-werk)}.g-print{--gc:var(--g-print)}.g-design{--gc:var(--g-design)}.g-tech{--gc:var(--g-tech)}.g-motor{--gc:var(--g-motor)}.g-sammel{--gc:var(--g-sammel)}.g-ki{--gc:var(--g-ki)}.g-naehen{--gc:var(--g-naehen)}.g-wirt{--gc:var(--g-wirt)}.g-probe{--gc:var(--g-probe)}
 .access{border:2px solid var(--ok);border-radius:16px;padding:12px;display:grid;gap:10px;background:var(--surface);margin:0 0 12px}
 .access h3,.access h4{margin:0;font-family:var(--display);font-size:20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .access h3 span,.access h4 span{font-family:var(--body);font-size:14px;font-weight:600;color:var(--muted)}
@@ -557,6 +557,7 @@ td.c{text-align:center;font-weight:700}
 .lvt-steps span{flex:1;height:8px;border-radius:4px;background:var(--line)}
 .lvt-steps span.on{background:var(--sc)}
 
+
 </style>
 <script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["technik-badges-fortbildung-v1"], "pdfSection": false, "anchors": [], "ziel": false, "slug": "technik-badges-fortbildung", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script>
 <script src="../assets/jsqr.min.js" defer></script>
@@ -638,6 +639,9 @@ td.c{text-align:center;font-weight:700}
   </div>
   <div class="navrow"><span></span><button class="btn accent" type="button" data-go="2">Weiter: Selbst ausprobieren</button></div>
 </section>
+
+
+
 
 <!-- ================= KAPITEL 2 ================= -->
 <section class="station c-existenz" data-ch="2" aria-labelledby="h2k" hidden>
@@ -900,7 +904,8 @@ Erkläre mir in wenigen Schritten, wie ich die Seite auf meinem Weg veröffentli
 <script>
 (function(){
 'use strict';
-const KEY='technik-badges-fortbildung-v1',CHK='technik-badges-fortbildung-kapitel',SLUG='technik-badges-fortbildung',SALT='deinTechniklehrer-badges-probe|';
+const ART='technik',SLUG=ART==='awt'?'awt-badges-fortbildung':'technik-badges-fortbildung',KEY=SLUG+'-v1',CHK=SLUG+'-kapitel',SALT='deinTechniklehrer-badges-probe|';
+const PCH=2,FTITLE='Das Badge-System';
 const DEMO={"aad47351c1da9d2971fb25c7ac5ee0ecf7d336ff5f50b89f68161ccf100756a9": "P1", "bcf75bb64842fdbf49c32b8575b8145c0395156cf710f7208cfb2dd9cd870c24": "P2"};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -956,8 +961,8 @@ var BGERN = [
   {id: 'planen', t: 'planen und rechnen', k: ['EK', 'BD', 'AB', 'UN', 'BE', 'MK', 'MT']}];
 
 /* Technik-Badges aus der gemeinsamen Datenquelle (badge-data.js, seit 05.12.2026); Access in der Gruppe „Access“ */
-const GROUPS=BGROUPS.filter(g=>g.f==='technik').map(g=>({id:g.id,t:g.t})).concat([{id:'sammel',t:'Access'}]);
-const BADGES=BADGES_ALL.filter(b=>b.f==='technik').map(b=>b.n==='a'?Object.assign({},b,{g:'sammel',i:'Access: '+b.i}):b.req&&!/baut auf/.test(b.i||'')?Object.assign({},b,{i:(b.i?b.i+', ':'')+'baut auf '+b.req.join(', ')+' auf'}):b);
+const GROUPS=BGROUPS.filter(g=>ART==='awt'||g.f==='technik').map(g=>({id:g.id,t:g.t})).concat([{id:'sammel',t:'Access'}]);
+const BADGES=BADGES_ALL.filter(b=>ART==='awt'||b.f==='technik').map(b=>b.n==='a'?Object.assign({},b,{g:'sammel',i:'Access: '+b.i}):b.req&&!/baut auf/.test(b.i||'')?Object.assign({},b,{i:(b.i?b.i+', ':'')+'baut auf '+b.req.join(', ')+' auf'}):b);
 const BK={};BADGES.forEach(b=>BK[b.k]=b);
 const NW={p:'Prüfung',l:'Lernplattform',a:'Access'};
 const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
@@ -967,7 +972,7 @@ function accHtml(list,dt,hv,nm,head){return '<div class="access">'+head+'<div cl
   return '<div class="acc '+(d?'got':'open')+'"><div class="acc-top"><span class="lock">'+(d?OPEN:LOCK)+'</span><div><b>'+esc(b.t)+'</b><span>'+(d?(d===true?'freigeschaltet':'freigeschaltet am '+dStr(d)):'noch gesperrt')+'</span></div></div>'
    +'<p>'+esc(b.x)+'</p><div class="req">'+b.all.map(k=>'<span class="'+(hv(k)?'ok':'')+'">'+k+(hv(k)?' ✓':'')+' '+esc(nm(k))+'</span>').join('')+'</div>'
    +(b.plus?(()=>{const on=d&&b.plus.all.every(hv);return '<div class="plus'+(on?' on':'')+'"><div class="plus-top"><b>Zusatz '+esc(b.plus.all.map(k=>BK[k].t).join(' & '))+'</b><span>'+(on?'freigeschaltet':'noch gesperrt')+'</span></div><p>'+esc(b.plus.x)+'</p><div class="req">'+b.plus.all.map(k=>'<span class="'+(hv(k)?'ok':'')+'">'+k+(hv(k)?' ✓':'')+' '+esc(nm(k))+'</span>').join('')+'</div></div>';})():'')+'</div>';}).join('')+'</div></div>';}
-const EXAMPLE=['BH','BM','D1','L1','TC','AR','K1','DO1','DO2'];
+const EXAMPLE=['BH','BM','D1','L1','TC','AR','K1','DO1','DO2'].concat(ART==='awt'?['NT','BD','EK']:[]);
 /* Symbole der Badges (Technik-Badges und Badge-Pass AWT; seit 05.12.2026 auch NT, NM und die Wirtschafts-Badges BD, EK, AB, UN, BE, MK), selbst gezeichnet (CC BY-NC-SA 4.0), viewBox 0 0 48 48, Linien in currentColor.
    Stand 28.11.2026 (DO1–DO5 Dobot-Level statt DO; seit 27.11.2026 Access MS, PF, DH, TL = Schlüssel + Raumpiktogramm der Türschilder; RL entfernt). Eingebaut über den Platzhalter BICON in Technik-Badges und Fortbildung, PDF-Downloads über make_badges_fortbildung.py. */
 var BICON = (function () {
@@ -1051,10 +1056,10 @@ function eq(b){return bdHtml(b,false,'').replace('class="bd ','class="bd solid '
 ['MS','PF','DH','TL'].forEach(k=>{$('#eq'+k).innerHTML=eq(BK[k]);});
 
 /* ---------- Kapitel ---------- */
-const CHN=['So nutzen wir es','Selbst ausprobieren','Organisation','Nachbauen'],CC=['c-kultur','c-existenz','c-luxus','c-sichern'];
-let cur=1;try{cur=Math.min(4,Math.max(1,parseInt(localStorage.getItem(CHK),10)||1));}catch(e){}
+const CHN=ART==='awt'?['So nutzen wir es','Roadmap','Selbst ausprobieren','Organisation','Nachbauen']:['So nutzen wir es','Selbst ausprobieren','Organisation','Nachbauen'],CC=ART==='awt'?['c-kultur','c-verstehen','c-existenz','c-luxus','c-sichern']:['c-kultur','c-existenz','c-luxus','c-sichern'];
+let cur=1;try{cur=Math.min(CHN.length,Math.max(1,parseInt(localStorage.getItem(CHK),10)||1));}catch(e){}
 function nav(){$('#nav').innerHTML=CHN.map((t,i)=>'<button class="st-btn '+CC[i]+'" type="button" data-go="'+(i+1)+'"'+(cur===i+1?' aria-current="step"':'')+'><span class="n">'+(i+1)+'</span>'+esc(t)+'</button>').join('');}
-function go(n,scroll){cur=n;$$('.station').forEach(s=>s.hidden=+s.dataset.ch!==n);nav();try{localStorage.setItem(CHK,String(n));}catch(e){}if(scroll)window.scrollTo({top:0,behavior:'auto'});if(n!==2)stopCam();}
+function go(n,scroll){cur=n;$$('.station').forEach(s=>s.hidden=+s.dataset.ch!==n);nav();try{localStorage.setItem(CHK,String(n));}catch(e){}if(scroll)window.scrollTo({top:0,behavior:'auto'});if(n!==PCH)stopCam();}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(+b.dataset.go,true);}});
 
 /* ---------- Probier-Pass (Kapitel 2) ---------- */
@@ -1108,7 +1113,7 @@ async function useCode(raw,via){if(busy)return;busy=true;try{
   if(c.length<6){say('#msgGet','bad','<p>Das ist kein vollständiger Code. Ein Probe-Code sieht so aus: <b>P2-DEMO-LOET</b>.</p>');return;}
   let h;try{h=await sha(SALT+c);}catch(e){say('#msgGet','bad','<p>Der Browser kann den Code hier nicht prüfen. Öffne die Seite über https.</p>');return;}
   const k=DEMO[h];
-  if(!k){say('#msgGet','bad','<p>Dieser Code ist kein Probe-Code. Echte Codes der Technik-Badges funktionieren hier nicht, und Probe-Codes nicht auf der echten Seite.</p>');return;}
+  if(!k){say('#msgGet','bad','<p>Dieser Code ist kein Probe-Code. Echte Codes der '+(ART==='awt'?'Badges':'Technik-Badges')+' funktionieren hier nicht, und Probe-Codes nicht auf der echten Seite.</p>');return;}
   if(has(k)){say('#msgGet','warn','<p><b>'+k+' '+esc(PK[k].t)+'</b> steht schon im Probier-Pass. Probier den anderen Code.</p>');return;}
   const pmBefore=!!got('PM');
   S.pass.b[k]={d:new Date().toISOString(),via:via};if(!save()){delete S.pass.b[k];say('#msgGet','bad','<p>Speichern im Browser ist hier nicht möglich.</p>');return;}
@@ -1117,9 +1122,9 @@ async function useCode(raw,via){if(busy)return;busy=true;try{
 }finally{busy=false;}}
 $('#codeGo').onclick=()=>useCode($('#codeIn').value,'code');
 $('#codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')useCode($('#codeIn').value,'code');});
-const PEND='technik-badges-fortbildung-code';
+const PEND=SLUG+'-code';
 function hashCode(){const m=location.hash.match(/c=([A-Za-z0-9-]+)/);if(m){try{sessionStorage.setItem(PEND,m[1]);}catch(e){}history.replaceState(null,'',location.pathname+location.search);return true;}return false;}
-function pending(){let c=null;try{c=sessionStorage.getItem(PEND);}catch(e){}if(!c)return;go(2,false);
+function pending(){let c=null;try{c=sessionStorage.getItem(PEND);}catch(e){}if(!c)return;go(PCH,false);
   if(!S.pass){say('#msgNew','warn','<p><b>Du hast einen Probe-QR-Code gescannt.</b> Leg zuerst einen Probier-Pass an. Danach wird das Probe-Badge eingetragen.</p>');return;}
   try{sessionStorage.removeItem(PEND);}catch(e){}useCode(c,'link');}
 window.addEventListener('hashchange',()=>{if(hashCode())pending();});
@@ -1147,12 +1152,12 @@ $$('input[type=file][data-up]').forEach(inp=>inp.addEventListener('change',()=>{
   f.arrayBuffer().then(buf=>{
     const o=window.LP&&LP._codeFrom?LP._codeFrom(new TextDecoder('latin1').decode(new Uint8Array(buf))):null;
     if(!o){say(w,'bad','<p>In dieser Datei steckt kein Probier-Pass. Das klappt nur mit der Original-PDF, die du hier gespeichert hast.</p>');return;}
-    if(o.s!==SLUG){say(w,'warn','<p>Diese Datei gehört zu einer anderen Seite'+(o.s==='technik-badges'?' (echter Badge-Pass der Technik-Badges)':'')+'. Hier lädst du nur den Probier-Pass.</p>');return;}
+    if(o.s!==SLUG){say(w,'warn','<p>Diese Datei gehört zu einer anderen Seite'+(o.s==='technik-badges'?' (echter Badge-Pass der Technik-Badges)':o.s==='awt-badges'?' (echter Badge-Pass AWT)':'')+'. Hier lädst du nur den Probier-Pass.</p>');return;}
     let np=null;try{np=JSON.parse((o.ls||{})[KEY]||'null');}catch(e){}
     if(!np||!np.pass){say(w,'bad','<p>In dieser PDF steckt kein lesbarer Probier-Pass.</p>');return;}
     np.st=np.st||{};np.st.load=true;np.pass.b=np.pass.b||{};S=np;
     if(!save()){say(w,'bad','<p>Speichern im Browser ist hier nicht möglich.</p>');return;}
-    render();if(top)go(2,false);say('#msgSave','ok','<p><b>Probier-Pass geladen:</b> '+esc(S.pass.name)+', gespeichert am '+dStr(o.d)+' um '+tStr(o.d)+' Uhr. So holen Schüler:innen ihren Pass zurück.</p>');if(top)clr('#msgTop');
+    render();if(top)go(PCH,false);say('#msgSave','ok','<p><b>Probier-Pass geladen:</b> '+esc(S.pass.name)+', gespeichert am '+dStr(o.d)+' um '+tStr(o.d)+' Uhr. So holen Schüler:innen ihren Pass zurück.</p>');if(top)clr('#msgTop');
     $('#cSave').scrollIntoView({block:'nearest'});checkBA();
   }).catch(()=>say(w,'bad','<p>Die Datei konnte nicht gelesen werden.</p>'));
 }));
@@ -1166,7 +1171,7 @@ $('#pdfGo').onclick=()=>{
   const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),W=210,M=16,now=new Date().toISOString();
   const txt=(s,x,y,o)=>{o=o||{};d.setFont('helvetica',o.b?'bold':'normal');d.setFontSize(o.size||10);const c=o.c||[24,34,30];d.setTextColor(c[0],c[1],c[2]);d.text(clean(s),x,y,o.al?{align:o.al}:undefined);};
   const logo=$('.tlogo');try{d.addImage(logo.src,'PNG',W-M-30,10,30,30*logo.naturalHeight/(logo.naturalWidth||1),'logo','FAST');}catch(e){}
-  txt('Probier-Pass · Badge-System',M,20,{b:1,size:19});txt(S.pass.name,M,29,{b:1,size:14});
+  txt('Probier-Pass · '+(ART==='awt'?'Badge-Pass AWT':'Badge-System'),M,20,{b:1,size:19});txt(S.pass.name,M,29,{b:1,size:14});
   txt('Fortbildung für Lehrkräfte · Stand: '+dStr(now)+', '+tStr(now)+' Uhr · kein echter Badge-Pass',M,35.5,{size:10,c:[86,100,93]});
   d.setDrawColor(211,221,214);d.line(M,41,W-M,41);
   {const b=PK.PM,dt=got('PM'),x0=M,w=W-2*M,ln=d.splitTextToSize(clean(b.x),w-8),h=15+ln.length*3.9;
@@ -1189,8 +1194,8 @@ $('#pdfGo').onclick=()=>{
    'Eine aus Notability neu exportierte PDF oder ein Bildschirmfoto enthält den Code meist nicht. Die Schüler:innen heben deshalb die Original-PDF auf.',
    'Verbindlich ist im echten System die Liste im Fachraum. Ein Badge ersetzt nicht die Regeln der RiSU und die Aufsicht der Lehrkraft.']
    .forEach(p=>{d.splitTextToSize(clean(p),W-2*M).forEach(l=>{d.text(l,M,y);y+=4.6;});y+=2;});
-  txt('Das Badge-System · deintechniklehrer.github.io/Lernplattformen/technik-badges-fortbildung/ · CC BY-NC-SA 4.0 · Daniel Beyrodt',W/2,289,{size:7.5,c:[86,100,93],al:'center'});
-  d.setProperties({title:clean('Probier-Pass – '+S.pass.name),author:'Das Badge-System'});
+  txt(FTITLE+' · deintechniklehrer.github.io/Lernplattformen/'+SLUG+'/ · CC BY-NC-SA 4.0 · Daniel Beyrodt',W/2,289,{size:7.5,c:[86,100,93],al:'center'});
+  d.setProperties({title:clean('Probier-Pass – '+S.pass.name),author:FTITLE});
   const blob=d.output('blob'),fn='Probier-Pass_'+clean(S.pass.name).replace(/[^A-Za-z0-9ÄÖÜäöüß-]+/g,'_')+'_'+now.slice(0,10)+'.pdf';
   Promise.resolve(window.claude&&window.claude.use?window.claude.use('downloads'):null).then(dl=>{if(dl)return dl.save({filename:fn,data:blob});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);})
     .then(()=>say('#msgSave','ok','<p><b>Gespeichert:</b> '+esc(fn)+'. Lade sie jetzt rechts wieder.</p>'))
@@ -1202,7 +1207,7 @@ $('#cpGo').onclick=async()=>{const t=$('#prompt');try{await navigator.clipboard.
   catch(e){t.focus();t.select();$('#cpMsg').textContent='Der Text ist markiert. Kopiere ihn mit Kopieren im Menü.';}};
 
 window.__TBF={PROBE,normCode};
-nav();const hc=hashCode();go(hc?2:cur,false);render();pending();
+nav();const hc=hashCode();go(hc?PCH:cur,false);render();pending();
 })();
 </script>
 <script>window.LPH_DOM={"nav": "#nav", "counted": false};

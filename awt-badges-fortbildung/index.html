@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="de"><head><script>/* Lernplattformen auf GitHub Pages: Speichern ohne claude.ai */
+(function(){if(window.claude)return;var T={pdf:'application/pdf',txt:'text/plain;charset=utf-8',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',json:'application/json',csv:'text/csv;charset=utf-8',html:'text/html;charset=utf-8',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',ino:'text/plain;charset=utf-8'};
+var dl={save:function(o){return new Promise(function(res,rej){try{var n=(o&&o.filename)||'datei',x=(n.split('.').pop()||'').toLowerCase(),d=o.data,b=d instanceof Blob?d:new Blob([d],{type:T[x]||'application/octet-stream'});var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u);},4000);res();}catch(e){rej({code:'failed',message:String(e)});}});}};
+window.claude={use:function(n){return Promise.resolve(n==='downloads'?dl:null);}};})();</script><meta property="og:type" content="website"><meta property="og:title" content="Badge-Pass AWT (Fortbildung)"><meta property="og:description" content="Fortbildung für Lehrkräfte aller AWT-Fächer zum Badge-Pass AWT: Badges aus Technik, Textil und Wirtschaft, Fächer wählen, Roadmap mit Meilensteinen und Rückschau nach dem selbstregulierten Lernen, Probier-Pass mit QR-Code, Organisation in der Fachgruppe, Liste und Kürzel zum Herunterladen."><meta property="og:url" content="https://deintechniklehrer.github.io/Lernplattformen/awt-badges-fortbildung/"><meta property="og:image" content="https://deintechniklehrer.github.io/Lernplattformen/vorschau/Vorschau_AWT-Badges-Fortbildung.jpg?v=fb9c8094"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Fortbildung für Lehrkräfte aller AWT-Fächer zum Badge-Pass AWT: Badges aus Technik, Textil und Wirtschaft, Fächer wählen, Roadmap mit Meilensteinen und Rückschau nach dem selbstregulierten Lernen, Probier-Pass mit QR-Code, Organisation in der Fachgruppe, Liste und Kürzel zum Herunterladen."><script>try{var t=localStorage.getItem('lp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Das Badge-System – Fortbildung</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+
+:root{
+  --bg:#F3F6F2; --surface:#FFFFFF; --surface-2:#E9EFEA; --ink:#18221E; --muted:#56645D; --line:#D3DDD6;
+  --on-accent:#FFFFFF;
+  --existenz:#1F7A5C; --existenz-soft:#E1F0E9; --existenz-ink:#165C45;
+  --kultur:#2A6FB0;   --kultur-soft:#E2ECF7;   --kultur-ink:#1D568E;
+  --luxus:#B8841A;    --luxus-soft:#F6ECD6;    --luxus-ink:#7A5308;
+  --entdecken:#2A7F9E; --entdecken-soft:#DFEFF5; --entdecken-ink:#1B6380;
+  --sichern:#744690;  --sichern-soft:#EEE5F4;  --sichern-ink:#5B3175;
+  --bad:#B4483C; --bad-soft:#F6E1DE; --bad-ink:#8E3228;
+  --shadow:0 10px 30px rgb(24 34 30 / .14);
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#101613; --surface:#18201C; --surface-2:#212B26; --ink:#E5ECE8; --muted:#9AA9A1; --line:#2F3B35;
+    --on-accent:#0F1512;
+    --existenz:#53BB91; --existenz-soft:#1A3128; --existenz-ink:#7FD3B0;
+    --kultur:#6FA8E2;   --kultur-soft:#1A2937;   --kultur-ink:#9CC4EE;
+    --luxus:#E2B458;    --luxus-soft:#372C15;    --luxus-ink:#EDCB86;
+    --entdecken:#5FB4D2; --entdecken-soft:#172F38; --entdecken-ink:#8FCDE3;
+    --sichern:#B690D0;  --sichern-soft:#2A2134;  --sichern-ink:#CFB2E2;
+    --bad:#E27E71; --bad-soft:#3A201C; --bad-ink:#F0A79D;
+    --shadow:0 10px 30px rgb(0 0 0 / .45);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#101613; --surface:#18201C; --surface-2:#212B26; --ink:#E5ECE8; --muted:#9AA9A1; --line:#2F3B35;
+  --on-accent:#0F1512;
+  --existenz:#53BB91; --existenz-soft:#1A3128; --existenz-ink:#7FD3B0;
+  --kultur:#6FA8E2;   --kultur-soft:#1A2937;   --kultur-ink:#9CC4EE;
+  --luxus:#E2B458;    --luxus-soft:#372C15;    --luxus-ink:#EDCB86;
+  --entdecken:#5FB4D2; --entdecken-soft:#172F38; --entdecken-ink:#8FCDE3;
+  --sichern:#B690D0;  --sichern-soft:#2A2134;  --sichern-ink:#CFB2E2;
+  --bad:#E27E71; --bad-soft:#3A201C; --bad-ink:#F0A79D;
+  --shadow:0 10px 30px rgb(0 0 0 / .45);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.app{max-width:980px;margin:0 auto;padding-inline:16px;padding-block:20px 110px}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;line-height:1.15}
+.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--kultur);outline-offset:2px}
+
+/* Kopf */
+.top{display:grid;grid-template-columns:1fr minmax(170px,240px);gap:10px 24px;align-items:center}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:48px;height:48px;flex:none}
+.brand h1{margin:0;font-weight:800;font-size:clamp(25px,4.2vw,34px);letter-spacing:-.015em}
+.brand p{margin:0;color:var(--muted);font-size:14px}
+.meter{display:grid;gap:6px}
+.meter-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--existenz),var(--kultur) 55%,var(--luxus));transition:width .5s ease}
+.ki-pill{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:5px 12px 5px 9px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+.ki-pill .i{width:16px;height:16px}
+.ki-pill.on{background:var(--sichern-soft);color:var(--sichern-ink)}
+@media (max-width:620px){.top{grid-template-columns:1fr}}
+
+/* Stationen-Navigation */
+.stations{display:flex;gap:8px;margin:18px 0 20px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.st-btn{flex:1 0 auto;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;min-height:48px}
+.st-btn .n{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--c-soft);color:var(--c-ink);font-size:13px;font-variant-numeric:tabular-nums}
+.st-btn[aria-current="step"]{background:var(--c);border-color:var(--c);color:var(--on-accent)}
+.st-btn[aria-current="step"] .n{background:rgb(255 255 255 / .22);color:inherit}
+.st-btn .ok{display:none;width:18px;height:18px;color:var(--existenz)}
+.st-btn.done .ok{display:block}
+.st-btn[aria-current="step"].done .ok{color:inherit}
+
+/* Farbräume */
+.c-entdecken{--c:var(--entdecken);--c-soft:var(--entdecken-soft);--c-ink:var(--entdecken-ink)}
+.c-verstehen,.c-existenz{--c:var(--existenz);--c-soft:var(--existenz-soft);--c-ink:var(--existenz-ink)}
+.c-ordnen,.c-kultur{--c:var(--kultur);--c-soft:var(--kultur-soft);--c-ink:var(--kultur-ink)}
+.c-bewerten,.c-luxus{--c:var(--luxus);--c-soft:var(--luxus-soft);--c-ink:var(--luxus-ink)}
+.c-sichern{--c:var(--sichern);--c-soft:var(--sichern-soft);--c-ink:var(--sichern-ink)}
+
+/* Station */
+.station{display:grid;gap:16px}
+.st-head{display:flex;gap:16px;align-items:center;padding:20px 22px;border-radius:18px;background:var(--c);color:var(--on-accent)}
+.st-icon{width:58px;height:58px;flex:none;border-radius:16px;background:rgb(255 255 255 / .2);display:grid;place-items:center}
+.st-icon .i{width:32px;height:32px}
+.eyebrow{margin:0;text-transform:uppercase;letter-spacing:.09em;font-size:12px;font-weight:700;opacity:.92}
+.st-head h2{margin:2px 0 4px;font-size:clamp(23px,3.6vw,31px);font-weight:800}
+.goal{margin:0;font-size:15px}
+.lead{margin:0;max-width:65ch}
+
+.task{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+.task>header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num{width:34px;height:34px;flex:none;border-radius:10px;background:var(--c);color:var(--on-accent);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-variant-numeric:tabular-nums}
+.task h3{margin:0;font-size:19px;flex:1;min-width:12ch}
+.op{font:inherit;font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;border:0;background:var(--c-soft);color:var(--c-ink);cursor:pointer}
+.q{margin:0;max-width:68ch}
+.hint{margin:0;font-size:14px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+.btn{font:inherit;font-size:16px;font-weight:700;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;min-height:46px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.soft{background:var(--surface-2);color:var(--ink)}
+.btn.accent{background:var(--c);color:var(--on-accent)}
+.btn.ki{background:var(--sichern);color:var(--on-accent)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn .i{width:19px;height:19px}
+
+textarea,input[type=text],input[type=number],select{font:inherit;font-size:16px;width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:112px;resize:vertical;line-height:1.5}
+select{appearance:auto;min-height:46px}
+
+/* Karten sortieren */
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:8px;padding:12px;border:2px dashed var(--line);border-radius:14px;min-height:70px}
+.tray.empty::after{content:"Alle Karten sind einsortiert. Tippe eine Karte an, um sie zu verschieben.";grid-column:1/-1;color:var(--muted);font-size:14px}
+.nc{display:flex;align-items:center;gap:9px;padding:9px 11px;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;line-height:1.25;text-align:left;cursor:pointer;touch-action:manipulation;position:relative}
+.nc .e{font-size:24px;line-height:1}
+.nc[aria-pressed="true"]{outline:3px solid var(--c);outline-offset:2px;box-shadow:var(--shadow)}
+.nc .st{margin-left:auto;font-size:13px;font-weight:800;width:22px;height:22px;border-radius:99px;display:none;place-items:center;flex:none}
+.nc.s-ok{border-color:var(--existenz)} .nc.s-ok .st{display:grid;background:var(--existenz);color:var(--on-accent)}
+.nc.s-alt{border-color:var(--luxus);border-style:dashed} .nc.s-alt .st{display:grid;background:var(--luxus);color:var(--on-accent)}
+.nc.s-bad{border-color:var(--bad)} .nc.s-bad .st{display:grid;background:var(--bad);color:var(--on-accent)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:680px){.cols{grid-template-columns:1fr}}
+.col{border-radius:14px;background:var(--c-soft);border:2px solid transparent;padding:10px;display:grid;gap:8px;align-content:start;min-height:150px;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.col.armed{border-color:var(--c);border-style:dashed}
+.col.over{border-color:var(--c);border-style:solid}
+.col h4{margin:0;padding:9px 11px;border-radius:10px;background:var(--c);color:var(--on-accent);font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.col h4 small{font-family:var(--body);font-weight:700;font-variant-numeric:tabular-nums;opacity:.9}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:99px;display:inline-block}
+
+/* Offene Aufgaben */
+.open{display:grid;gap:10px}
+.open-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.qc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.qc b{font-size:13px;color:var(--muted);margin-right:2px}
+.qc span{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+.qc span.on{background:var(--existenz-soft);color:var(--existenz-ink)}
+.qc span.on::before{content:"✓ "}
+.fb{border-radius:14px;padding:14px 16px;background:var(--surface-2);display:grid;gap:6px}
+.fb p{margin:0;max-width:68ch}
+.fb .lvl{display:flex;align-items:center;gap:8px;font-weight:800;font-family:var(--display);font-size:17px}
+.fb .lvl .i{width:18px;height:18px}
+.fb.stark{background:var(--existenz-soft)} .fb.stark .lvl{color:var(--existenz-ink)}
+.fb.solide{background:var(--kultur-soft)} .fb.solide .lvl{color:var(--kultur-ink)}
+.fb.ausbaufaehig{background:var(--luxus-soft)} .fb.ausbaufaehig .lvl{color:var(--luxus-ink)}
+.fb.fehlt,.fb.err{background:var(--bad-soft)} .fb.fehlt .lvl,.fb.err .lvl{color:var(--bad-ink)}
+.fb .stale{font-size:13px;color:var(--muted)}
+.fb.wait .lvl{color:var(--muted)}
+.fb.ok{background:var(--existenz-soft)} .fb.ok .lvl{color:var(--existenz-ink)}
+.fb.mid{background:var(--luxus-soft)} .fb.mid .lvl{color:var(--luxus-ink)}
+.dots::after{content:"";animation:dots 1.4s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+@media (prefers-reduced-motion:reduce){.dots::after{animation:none;content:" …"}.bar i{transition:none}}
+
+/* Infotext */
+.info{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:grid;gap:12px}
+.info p{margin:0;max-width:66ch}
+.info h3{margin:0;font-size:21px}
+.term{font:inherit;background:none;border:0;padding:0 1px;color:var(--c-ink);font-weight:700;text-decoration:underline dotted 2px;text-underline-offset:4px;cursor:pointer}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:680px){.tiers{grid-template-columns:1fr}}
+.tier{border-radius:14px;padding:14px;background:var(--c-soft);border:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer;display:grid;gap:4px;align-content:start;min-height:112px}
+.tier b{font-family:var(--display);font-size:18px;color:var(--c-ink)}
+.tier .tag{font-size:13px;font-weight:700;color:var(--c-ink)}
+.tier .more{display:none;font-size:15px}
+.tier[aria-expanded="true"] .more{display:block}
+.tier .tap{font-size:13px;color:var(--muted)}
+.tier[aria-expanded="true"] .tap{display:none}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
+.fstep{border-radius:14px;padding:12px 14px;background:var(--surface-2);display:grid;gap:2px;align-content:start}
+.fstep b{font-family:var(--display);font-size:18px}
+.fstep small{font-size:14px;color:var(--muted)}
+.farr{display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted);text-align:center;max-width:110px}
+@media (max-width:680px){.flow{grid-template-columns:1fr}.farr{max-width:none}}
+
+/* Materiell / immateriell */
+.mi{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.mi-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 8px 8px 12px;border-radius:12px;background:var(--surface-2);border:1.5px solid transparent}
+.mi-row.s-ok{border-color:var(--existenz)} .mi-row.s-bad{border-color:var(--bad)}
+.seg{display:inline-flex;border-radius:10px;overflow:hidden;border:1.5px solid var(--line);flex:none}
+.seg button{font:inherit;font-size:14px;font-weight:700;padding:7px 10px;border:0;background:var(--surface);color:var(--muted);cursor:pointer;min-height:38px}
+.seg button[aria-pressed="true"]{background:var(--c);color:var(--on-accent)}
+
+/* Lückentext */
+.cloze{line-height:2.4;max-width:70ch;margin:0}
+.cloze select{width:auto;display:inline-block;padding:6px 10px;min-height:40px;font-weight:700;margin:0 2px}
+.cloze select.s-ok{border-color:var(--existenz);background:var(--existenz-soft)}
+.cloze select.s-bad{border-color:var(--bad);background:var(--bad-soft)}
+
+/* Pyramide */
+.pyr-wrap{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:18px;align-items:center}
+@media (max-width:680px){.pyr-wrap{grid-template-columns:1fr}}
+.pyr{width:100%;max-width:300px;height:auto;justify-self:center}
+.pyr polygon{cursor:pointer;stroke:var(--surface);stroke-width:4}
+.pyr .p-l{fill:var(--luxus)} .pyr .p-k{fill:var(--kultur)} .pyr .p-e{fill:var(--existenz)}
+.pyr text{fill:var(--on-accent);font-family:var(--display);font-weight:800;font-size:15px;text-anchor:middle;pointer-events:none}
+.pyr text.s{font-family:var(--body);font-weight:700;font-size:11px}
+.pyr-in{display:grid;gap:10px}
+.pyr-row{border-radius:14px;padding:10px 12px;background:var(--c-soft);display:grid;gap:8px}
+.pyr-row h4{margin:0;font-size:16px;color:var(--c-ink)}
+.pyr-row .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:420px){.pyr-row .two{grid-template-columns:1fr}}
+
+/* Fallbeispiel */
+.story{border-radius:16px;padding:18px 20px;background:var(--luxus-soft);display:grid;gap:12px}
+.story h3{margin:0;font-size:20px;color:var(--luxus-ink)}
+.story p{margin:0;max-width:68ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.price{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:var(--surface);font-weight:700;font-size:15px}
+.price .e{font-size:20px}
+.price.wallet{background:var(--ink);color:var(--bg)}
+.budget{position:relative;height:46px;border-radius:12px;background:var(--surface-2);display:flex;overflow:visible;margin-top:24px}
+.bseg{height:100%;display:grid;place-items:center;color:var(--on-accent);font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;padding-inline:4px}
+.bseg:first-child{border-radius:12px 0 0 12px}.bseg:last-child{border-radius:0 12px 12px 0}
+.bseg.cut{background-image:repeating-linear-gradient(45deg,rgb(255 255 255 / .35) 0 6px,transparent 6px 12px)}
+.bmark{position:absolute;top:-24px;bottom:-6px;border-left:3px solid var(--ink);padding-left:6px;font-size:13px;font-weight:800;white-space:nowrap}
+.jt{display:grid;gap:8px}
+.jt-row{display:grid;grid-template-columns:1fr minmax(160px,220px);gap:10px;align-items:center;padding:8px 8px 8px 12px;border-radius:12px;background:var(--surface-2);border:1.5px solid transparent}
+.jt-row.s-ok{border-color:var(--existenz)} .jt-row.s-alt{border-color:var(--luxus);border-style:dashed} .jt-row.s-bad{border-color:var(--bad)}
+@media (max-width:480px){.jt-row{grid-template-columns:1fr}}
+.gap-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gap-in input{width:120px}
+
+/* Rangfolge */
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rank li{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:12px;background:var(--surface-2)}
+.rank .pos{width:30px;height:30px;border-radius:9px;background:var(--c);color:var(--on-accent);display:grid;place-items:center;font-weight:800;flex:none;font-variant-numeric:tabular-nums}
+.rank .e{font-size:22px}
+.rank .lbl{flex:1;font-weight:700;line-height:1.25}
+.rank .lbl small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.mv{font:inherit;width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.mv:disabled{opacity:.35;cursor:default}
+.think{border-radius:14px;padding:12px 14px;border:1.5px dashed var(--luxus);display:flex;gap:10px;align-items:flex-start}
+.think p{margin:0}
+.think .i{color:var(--luxus-ink);margin-top:2px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+@media (max-width:560px){.scale{grid-template-columns:1fr}}
+.scale label{display:grid;place-items:center;text-align:center;gap:4px;padding:10px 6px;border-radius:12px;background:var(--surface-2);border:1.5px solid transparent;cursor:pointer;font-size:14px;font-weight:700;min-height:56px}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.scale label:has(input:checked){background:var(--c);color:var(--on-accent)}
+.scale label:has(input:focus-visible){outline:3px solid var(--kultur);outline-offset:2px}
+.bonus{border-radius:16px;padding:18px;border:2px solid var(--luxus);background:var(--surface);display:grid;gap:12px}
+.bonus h3{margin:0;font-size:19px;display:flex;gap:8px;align-items:center}
+.bonus .star{color:var(--luxus)}
+
+/* Sichern */
+.trio{display:grid;gap:10px}
+.trio-row{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start}
+.big{width:52px;height:52px;border-radius:14px;background:var(--c);color:var(--on-accent);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:26px}
+.trio-row .fields{display:grid;gap:8px}
+.trio-row .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:560px){.trio-row .three{grid-template-columns:1fr}}
+.trio-row input.s-ok{border-color:var(--existenz);background:var(--existenz-soft)}
+.trio-row input.s-bad{border-color:var(--luxus)}
+.over-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.ov{border-radius:12px;padding:12px;background:var(--c-soft);display:grid;gap:4px}
+.ov b{font-family:var(--display);color:var(--c-ink)}
+.ov span{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:13px;min-height:90px;word-break:break-all}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:720px){.split{grid-template-columns:1fr}}
+.half{border-radius:14px;background:var(--c-soft);padding:14px;display:grid;gap:10px;align-content:start;min-width:0}
+.half h4{margin:0;font-size:17px;color:var(--c-ink)}
+
+/* Popover */
+.pop{position:absolute;z-index:60;width:min(340px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;box-shadow:var(--shadow);display:grid;gap:6px}
+.pop h4{margin:0;font-size:18px;padding-right:34px}
+.pop p{margin:0;font-size:15px}
+.pop .x{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:9px;border:0;background:var(--surface-2);color:var(--ink);font:inherit;font-size:18px;cursor:pointer}
+@media (max-width:560px){.pop{position:fixed;left:12px!important;right:12px;top:auto!important;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:auto}}
+
+/* Blättern */
+.pager{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.pager-in{max-width:980px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pager-in .where{font-size:14px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+
+/* Einkommens-Werkstatt: Ergänzungen */
+:root{--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;--free:#D3DDD6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#008300;--free:#2F3B35}}
+:root[data-theme="dark"]{--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#008300;--free:#2F3B35}
+.srcs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (max-width:620px){.srcs{grid-template-columns:1fr}}
+.srcs .tier .e{font-size:26px;line-height:1}
+.srcs .tier b{font-size:17px}
+.mi-row{flex-wrap:wrap}
+#srcSort{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+#srcSort .mi-row{flex-direction:column;align-items:stretch;gap:6px}
+.seg4{display:grid;grid-template-columns:repeat(4,1fr)}
+.seg4 button{padding:7px 4px;font-size:13.5px}
+.rule{border-radius:12px;padding:12px 14px;background:var(--surface-2);display:grid;gap:4px}
+.rule p{margin:0}
+.src{font-size:13px;color:var(--muted)}
+p.src{margin:0}
+.law blockquote{margin:0;padding:10px 14px;border-left:4px solid var(--sichern);background:var(--sichern-soft);border-radius:0 12px 12px 0;font-style:italic;max-width:68ch}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;max-width:420px}
+table.tg{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.tg th,.tg td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tg th{background:var(--surface-2);font-size:13px;color:var(--muted)}
+.tg tr:last-child td{border-bottom:0}
+.tg tbody tr:nth-child(3){background:var(--c-soft);font-weight:700}
+.cases{display:grid;gap:8px}
+.case{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:10px 10px 10px 14px;border-radius:12px;background:var(--surface-2);border:1.5px solid transparent}
+.case p{margin:0}
+.case .why{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.case.s-ok{border-color:var(--existenz)} .case.s-bad{border-color:var(--bad)}
+@media (max-width:520px){.case{grid-template-columns:1fr}}
+.pe{font-size:20px}
+.eur{display:inline-flex;align-items:center;gap:6px}
+.eur input{width:96px}
+.jt-row .eur{justify-self:start}
+.jt-row .eur input{width:110px}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.plan{grid-template-columns:1fr}}
+.plan-col{display:grid;gap:10px;min-width:0}
+.plan h4{margin:6px 0 0;font-size:16px;color:var(--c-ink)}
+.money{display:grid;gap:6px}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 12px;border-radius:12px;background:var(--surface-2)}
+.ml{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.mctl{display:inline-flex;align-items:center;gap:6px}
+.mctl .mv{width:38px;height:38px;font-size:18px;font-weight:800}
+.mctl input{width:72px;text-align:right;padding:8px 10px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:4px;flex:none}
+.sw.free{background:var(--free)}
+.goalrow{display:flex;gap:8px;flex-wrap:wrap}
+.goalrow input[type=text]{flex:1;min-width:150px}
+.pstat{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--surface-2)}
+.pstat b{display:block;font-family:var(--display);font-size:17px}
+.pstat span{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pstat .pico{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;flex:none}
+.pstat.ok{background:var(--existenz-soft)} .pstat.ok .pico{background:var(--existenz);color:var(--on-accent)}
+.pstat.mid{background:var(--luxus-soft)} .pstat.mid .pico{background:var(--luxus);color:var(--on-accent)}
+.pstat.bad{background:var(--bad-soft)} .pstat.bad .pico{background:var(--bad);color:var(--on-accent)}
+.stack{display:flex;gap:2px;height:30px;border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg-b{height:100%;min-width:3px}
+.seg-b:first-child{border-radius:4px 0 0 4px}.seg-b:last-child{border-radius:0 4px 4px 0}
+.seg-b.free{background:var(--free)}
+table.legend-t{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.legend-t td{padding:5px 4px;border-bottom:1px solid var(--line)}
+.legend-t td:first-child{display:flex;align-items:center;gap:8px}
+.legend-t td.v,.legend-t td.p{text-align:right;white-space:nowrap}
+.legend-t td.p{color:var(--muted);width:56px}
+.quiz{display:grid;gap:10px}
+.qz{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px 12px;margin:0;display:grid;gap:6px}
+.qz legend{font-weight:700;padding:0 4px}
+.qz label{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:9px;cursor:pointer}
+.qz label:has(input:checked){background:var(--c-soft)}
+.qz input{width:18px;height:18px;accent-color:var(--c)}
+.qz.s-ok{border-color:var(--existenz)} .qz.s-bad{border-color:var(--bad)}
+.fbox{border-radius:12px;border:1.5px dashed var(--sichern);background:var(--surface)}
+.fbox.has{border-style:solid;background:var(--sichern-soft)}
+.fbox>summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--sichern-ink);list-style:none;display:flex;align-items:center;gap:8px}
+.fbox>summary::-webkit-details-marker{display:none}
+.fbox>summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+.fbox[open]>summary::before{transform:rotate(45deg)}
+.fbox-in{padding:0 14px 14px;display:grid;gap:10px}
+.fbl{font-size:14px;font-weight:700;color:var(--muted)}
+.fbin{min-height:80px}
+a.btn{text-decoration:none}
+.resume{background:var(--surface)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:720px){.split{grid-template-columns:1fr}}
+.half{border-radius:14px;background:var(--c-soft);padding:14px;display:grid;gap:10px;align-content:start;min-width:0}
+.half h4{margin:0;font-size:17px;color:var(--c-ink)}
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:680px){.howto{grid-template-columns:1fr}}
+.howto div{border-radius:12px;padding:10px 12px;background:var(--sichern-soft);font-size:15px}
+.howto b{display:block;color:var(--sichern-ink);font-family:var(--display)}
+
+/* ---------- Badge-System, Fortbildung ---------- */
+:root{
+  --g-werk:#9A5B00;--g-print:#1F64A6;--g-design:#B0362F;--g-tech:#0F716F;--g-motor:#5546A6;--g-ki:#8A3A8F;--g-sammel:#7A5C00;--g-probe:#4A5A8C;--g-naehen:#A85F00;--g-wirt:#007A7C;
+  --lk:#1D568E;--lk-soft:#E2ECF7;--sus:#1F7A5C;--sus-soft:#E1F0E9;
+  --ok:#1F7A4C;--ok-soft:#E1F1E8;--warn:#8A5A00;--warn-soft:#FBEFD5;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --g-werk:#F0A64A;--g-print:#79B1EA;--g-design:#F08A7E;--g-tech:#55C6C3;--g-motor:#ADA2F2;--g-ki:#DDA0E0;--g-sammel:#E7C65A;--g-probe:#A9B6E6;--g-naehen:#FFB547;--g-wirt:#4FC3C4;
+  --lk:#9CC4EE;--lk-soft:#1A2937;--sus:#7FD3B0;--sus-soft:#1A3128;
+  --ok:#6CCB97;--ok-soft:#173326;--warn:#F0C065;--warn-soft:#3A2D13;}}
+:root[data-theme="dark"]{
+  --g-werk:#F0A64A;--g-print:#79B1EA;--g-design:#F08A7E;--g-tech:#55C6C3;--g-motor:#ADA2F2;--g-ki:#DDA0E0;--g-sammel:#E7C65A;--g-probe:#A9B6E6;--g-naehen:#FFB547;--g-wirt:#4FC3C4;
+  --lk:#9CC4EE;--lk-soft:#1A2937;--sus:#7FD3B0;--sus-soft:#1A3128;
+  --ok:#6CCB97;--ok-soft:#173326;--warn:#F0C065;--warn-soft:#3A2D13;}
+.brand .tlogo{height:46px;width:auto;flex:none;background:#fff;border-radius:10px;padding:4px 6px}
+main{display:grid;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px;min-width:0}
+.card h3{margin:0;font-size:20px}
+.card h4{margin:6px 0 0;font-size:17px}
+.card p,.card ul,.card ol{margin:0}
+.card ul,.card ol{padding-left:22px;display:grid;gap:4px}
+.lead{max-width:68ch}
+.muted{color:var(--muted)}.small{font-size:14px}
+.cap{margin:0;font-size:14px;color:var(--muted)}
+.src{font-size:14px;color:var(--muted)}
+.src a,a{color:var(--kultur-ink)}
+figure{margin:0;display:grid;gap:8px;min-width:0}
+/* Kapitel-Kopf */
+.chead{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:18px;background:var(--c);color:var(--on-accent)}
+.chead .n{width:52px;height:52px;flex:none;border-radius:14px;background:rgb(255 255 255 / .2);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:26px}
+.chead h2{margin:0;font-size:clamp(22px,3.4vw,29px);font-weight:800}
+.chead p{margin:2px 0 0;font-size:15px}
+.navrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* Bausteine */
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.parts{grid-template-columns:1fr 1fr}}
+.part{border-radius:14px;background:var(--surface-2);padding:12px;display:grid;gap:6px;align-content:start;min-width:0}
+.part svg{width:40px;height:40px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.part b{font-family:var(--display);font-size:16px}
+.part span{font-size:14px;color:var(--muted);line-height:1.35}
+/* Ablauf in zwei Bahnen */
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;position:relative}
+.lane-h{font-family:var(--display);font-weight:800;font-size:15px;padding:8px 12px;border-radius:10px;text-align:center}
+.lane-h.lk{background:var(--lk-soft);color:var(--lk)}.lane-h.sus{background:var(--sus-soft);color:var(--sus)}
+.stp{position:relative;margin-top:22px;border-radius:12px;padding:10px 12px 10px 48px;border:2px solid var(--rc);background:var(--surface);font-size:15px;line-height:1.35;min-height:54px;display:grid;align-content:center}
+.stp::before{content:attr(data-n);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--rc);color:var(--surface);font-weight:800;display:grid;place-items:center;font-size:15px}
+.stp b{display:block}
+.stp .rl{display:none;font-size:13px;font-weight:700;color:var(--rc)}
+.stp.lk{--rc:var(--lk);grid-column:1}.stp.sus{--rc:var(--sus);grid-column:2}
+.stp:not(:last-child)::after{content:"";position:absolute;left:23px;bottom:-21px;width:2px;height:18px;background:var(--muted)}
+.stp.nx::after{display:none}
+.arrow{grid-column:1/-1;height:0}
+@media (max-width:640px){
+  .lanes{grid-template-columns:1fr}.lane-h{display:none}
+  .stp.lk,.stp.sus{grid-column:1}.stp .rl{display:block}.stp.nx::after{display:block}
+}
+.legend2{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.legend2 span{display:inline-flex;gap:6px;align-items:center}
+.legend2 i{width:14px;height:14px;border-radius:4px;display:inline-block}
+/* Badges */
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.grp{border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:8px;align-content:start;min-width:0}
+.grp h4{margin:0;font-size:15px;display:flex;align-items:center;gap:8px}
+.grp h4::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--gc)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.bd{display:grid;justify-items:center;text-align:center;gap:4px;padding:6px 2px;border-radius:12px;min-width:0}
+.medal{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px;border:2.5px dashed var(--line);color:var(--muted);background:var(--surface);position:relative}
+.bd .t{font-size:14px;line-height:1.2;font-weight:700;overflow-wrap:anywhere}
+.bd .s{font-size:13px;line-height:1.25;color:var(--muted)}
+.bd.got .medal,.bd.solid .medal{border:3px solid var(--gc);background:var(--gc);color:var(--on-accent)}
+.bd.got .medal{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--gc);margin:3px 0 5px}
+.bd.got .medal::after{content:"✓";position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font-size:13px;display:grid;place-items:center;font-family:var(--body);box-shadow:0 0 0 2px var(--surface)}
+.bd.got .s{color:var(--ink)}
+.bd.sammel .medal{border-radius:16px}
+.g-werk{--gc:var(--g-werk)}.g-print{--gc:var(--g-print)}.g-design{--gc:var(--g-design)}.g-tech{--gc:var(--g-tech)}.g-motor{--gc:var(--g-motor)}.g-sammel{--gc:var(--g-sammel)}.g-ki{--gc:var(--g-ki)}.g-naehen{--gc:var(--g-naehen)}.g-wirt{--gc:var(--g-wirt)}.g-probe{--gc:var(--g-probe)}
+.access{border:2px solid var(--ok);border-radius:16px;padding:12px;display:grid;gap:10px;background:var(--surface);margin:0 0 12px}
+.access h3,.access h4{margin:0;font-family:var(--display);font-size:20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.access h3 span,.access h4 span{font-family:var(--body);font-size:14px;font-weight:600;color:var(--muted)}
+.accs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.acc{border:2px dashed var(--line);border-radius:14px;padding:12px;display:grid;gap:8px;align-content:start}
+.acc.got{border:2px solid var(--ok);background:var(--ok-soft)}
+.acc-top{display:flex;gap:10px;align-items:center}
+.lock{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;background:var(--surface-2);color:var(--muted)}
+.lock svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.acc.got .lock{background:var(--ok);color:var(--on-accent)}
+.acc-top b{display:block;font-family:var(--display);font-size:19px;line-height:1.15}
+.acc-top div>span{font-size:14px;color:var(--muted)}
+.acc.got .acc-top div>span{color:var(--ok);font-weight:700}
+.acc p{margin:0;font-size:15px}
+.acc.open p{color:var(--muted)}
+.req{display:flex;flex-wrap:wrap;gap:6px}
+.req span{font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;border:1.5px dashed var(--line);color:var(--muted)}
+.req span.ok{border:1.5px solid var(--ok);color:var(--ok)}
+.acc .plus{border-top:1.5px dashed var(--line);padding-top:8px;display:grid;gap:6px}
+.acc .plus-top b{display:block;font-size:15px}.acc .plus-top span{font-size:14px;color:var(--muted)}.acc .plus.on .plus-top span{color:var(--ok);font-weight:700}
+.acc .plus p{margin:0;font-size:14px}
+
+/* Access-Gleichung */
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.eq .op{font-family:var(--display);font-weight:800;font-size:22px;color:var(--muted);background:none;padding:0;cursor:default}
+.eq .bd{padding:0}
+/* Tabellen */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface-2);font-size:14px}
+tr:last-child td{border-bottom:0}
+td.c{text-align:center;font-weight:700}
+/* Ausprobieren */
+.todo{list-style:none;padding:0!important;display:grid;gap:8px}
+.todo li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:16px}
+.todo li .ck{width:26px;height:26px;border-radius:50%;flex:none;border:2.5px solid var(--muted);display:grid;place-items:center;font-weight:800;color:transparent}
+.todo li.done{background:var(--ok-soft)}
+.todo li.done .ck{border-color:var(--ok);background:var(--ok);color:#fff}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:760px){.split{grid-template-columns:1fr}}
+.box{border-radius:14px;background:var(--surface-2);padding:14px;display:grid;gap:10px;min-width:0}
+.box h4{margin:0}
+.topup{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:-6px 0 18px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.topup span{font-size:15px}
+.topup .btn.soft{background:var(--surface-2)}
+.box .btn.soft{background:var(--surface);border:1.5px solid var(--line)}
+.qrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.qrs{grid-template-columns:1fr}}
+.qr{background:#fff;color:#111;border-radius:12px;padding:10px;display:grid;justify-items:center;gap:4px;text-align:center}
+.qr svg{width:150px;height:150px}
+.qr b{font-family:var(--display);font-size:18px}
+.qr code{font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.04em}
+.qr span{font-size:13px}
+.fileb{position:relative;overflow:hidden}
+.fileb input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.fileb:focus-within{outline:3px solid var(--kultur);outline-offset:2px}
+.codein{display:flex;gap:8px}
+.codein input{font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;min-width:0}
+.cam{position:relative;width:100%;max-width:360px;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#000;justify-self:center}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam .frame{position:absolute;inset:16%;border:3px solid rgb(255 255 255 / .9);border-radius:16px;box-shadow:0 0 0 999px rgb(0 0 0 / .35)}
+.form{display:grid;gap:4px}
+.form label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.msg{border-radius:12px;padding:12px 14px;display:grid;gap:6px;font-size:16px;border-left:5px solid var(--muted);background:var(--surface-2)}
+.msg p{margin:0}
+.msg.ok{border-color:var(--ok);background:var(--ok-soft)}.msg.warn{border-color:var(--warn);background:var(--warn-soft)}.msg.bad{border-color:var(--bad);background:var(--bad-soft)}
+.note{border-radius:12px;padding:12px 14px;background:var(--warn-soft);border-left:5px solid var(--warn);display:grid;gap:6px}
+.note.info{background:var(--lk-soft);border-left-color:var(--lk)}
+.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgb(0 0 0 / .55)}
+.ovbox{background:var(--surface);color:var(--ink);border-radius:22px;padding:24px 20px;max-width:440px;width:100%;display:grid;gap:12px;justify-items:center;text-align:center;box-shadow:var(--shadow)}
+.ovbox .medal{width:104px;height:104px;font-size:36px}
+.medal .bi{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;--bi-bg:var(--surface)}
+.medal .mk{font-size:12px;line-height:1;margin-top:1px}
+.medal:has(.bi){grid-template-rows:auto auto;align-content:center;gap:0}
+.bd.got .medal .bi,.bd.solid .medal .bi{--bi-bg:var(--gc)}
+.ovbox .medal .bi{width:58px;height:58px}.ovbox .medal .mk{font-size:20px}
+
+.ovbox h2{margin:0;font-size:24px}.ovbox p{margin:0}
+.when{font-family:var(--display);font-size:19px;font-weight:800}
+/* Nachbauen */
+.prompt{width:100%;min-height:420px;font-family:var(--mono);font-size:14px;line-height:1.5;white-space:pre-wrap}
+.ph{background:var(--warn-soft);color:var(--warn);font-weight:700;border-radius:4px;padding:0 3px}
+.steps4{counter-reset:s;list-style:none;padding:0!important;display:grid;gap:8px}
+.steps4 li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.steps4 li::before{content:counter(s);width:30px;height:30px;border-radius:9px;background:var(--c);color:var(--on-accent);display:grid;place-items:center;font-weight:800;font-family:var(--display)}
+.danger{background:var(--bad);color:#fff}
+.lic{font-size:14px;color:var(--muted);text-align:center;margin:8px 0 0}
+.lic a{color:inherit}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.dl{display:grid;gap:10px}.dli{display:grid;gap:8px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface)}.dli p{margin:4px 0 0}.dli .row{display:flex;flex-wrap:wrap;gap:8px}.dli .btn{text-decoration:none}
+/* Level-Kacheln der Technik-Badges (badge-level.js) */
+.lvt{border:2px dashed var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:8px;min-width:0;background:var(--surface)}
+.lvt.on{border:2px solid var(--lc)}
+.lvt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+.lvt-t{font-family:var(--display);font-weight:800;font-size:20px}
+.lvt-pill{font-family:var(--display);font-weight:800;font-size:19px;line-height:1.1;padding:5px 12px;border-radius:999px;border:2px dashed var(--line);color:var(--muted)}
+.lvt.on .lvt-pill{background:var(--lc);color:var(--li);border:2px solid var(--lc)}
+.lvt-kann{margin:0;font-size:15px}
+.lvt-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.lvt-next{margin:0;font-size:14px;color:var(--muted)}
+.lvt-next b{color:var(--ink)}
+.lvt-steps{display:flex;gap:4px}
+.lvt-steps span{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.lvt-steps span.on{background:var(--sc)}
+
+
+/* Badge-Pass AWT: Kreislauf und Beispiel-Weg in Kapitel 2 */
+.srl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
+.srl-s{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:4px;justify-items:center;text-align:center;background:var(--surface-2)}
+.srl-s svg{width:46px;height:46px;fill:none;stroke:var(--accent,#0F716F);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.srl-s span{font-size:14px;color:var(--muted)}
+.srl-a{align-self:center;font-size:24px;color:var(--muted)}
+@media (max-width:700px){.srl{grid-template-columns:minmax(0,1fr)}.srl-a{justify-self:center;transform:rotate(90deg)}}
+.pathdemo{width:100%;max-width:350px;height:auto;display:block;margin:0 auto;overflow:visible}
+.pathdemo .way{fill:none;stroke:var(--line);stroke-width:6;stroke-linecap:round}
+.pathdemo .st circle{fill:var(--surface);stroke:var(--muted);stroke-width:2.5;stroke-dasharray:4 3}
+.pathdemo .st.got circle:first-child{fill:var(--g-design);stroke:var(--g-design);stroke-dasharray:none}
+.pathdemo .st.next circle:first-child{stroke:var(--g-design);stroke-width:5;stroke-dasharray:none}
+.pathdemo .halo{fill:none!important;stroke:var(--g-design)!important;stroke-width:2!important;stroke-dasharray:3 3!important;opacity:.7}
+.pathdemo .k{font:800 15px var(--display,inherit);text-anchor:middle;fill:var(--muted)}
+.pathdemo .got .k{fill:#fff}.pathdemo .next .k{fill:var(--ink)}
+.pathdemo .lb{font:600 15px var(--body,inherit);text-anchor:middle;fill:var(--ink)}.pathdemo .open .lb{fill:var(--muted)}
+.pathdemo .ck{fill:var(--ok,#1f7a4c)!important;stroke:var(--surface)!important;stroke-width:2!important;stroke-dasharray:none!important}
+.pathdemo .ckp{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pathdemo .got .k{fill:#0b1a20}}
+:root[data-theme="dark"] .pathdemo .got .k{fill:#0b1a20}
+
+</style>
+<script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["awt-badges-fortbildung-v1"], "pdfSection": false, "anchors": [], "ziel": false, "slug": "awt-badges-fortbildung", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script>
+<script src="../assets/jsqr.min.js" defer></script>
+<link rel="stylesheet" href="../assets/lp-shell.css"><script src="../assets/lp-shell.js"></script></head><body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <img class="tlogo" src="data:image/png;base64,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" alt="AWT-Logo mit den Piktogrammen der Fächer">
+      <div>
+        <h1>Badge-Pass AWT</h1>
+        <p>Fortbildung für Lehrkräfte · Technik, Textil, Hauswirtschaft, Wirtschaft · Badges und Roadmap</p>
+      </div>
+    </div>
+    <div class="meter" aria-label="Ausprobiert">
+      <div class="meter-row"><span>Ausprobiert</span><span id="progTxt">0 von 4</span></div>
+      <div class="bar"><i id="progBar"></i></div>
+    </div>
+  </header>
+
+  <nav class="stations" id="nav" aria-label="Kapitel"></nav>
+  <div class="topup"><span><b>Schon einen Probier-Pass?</b> Lade die Pass-PDF, die du in Kapitel 3 gespeichert hast.</span><label class="btn soft fileb">Pass-PDF laden<input type="file" accept=".pdf,application/pdf" data-up="top"></label></div>
+  <div id="msgTop" aria-live="polite" style="margin:-8px 0 18px"></div>
+
+  <main id="main">
+
+<!-- ================= KAPITEL 1 ================= -->
+<section class="station c-kultur" data-ch="1" aria-labelledby="h1k">
+  <div class="chead"><span class="n">1</span><div><h2 id="h1k">So nutzen wir den Badge-Pass AWT</h2><p>Pass, Fächer, QR-Code nach der Prüfung, Liste im Fachraum, Kürzel und Access</p></div></div>
+  <div class="card">
+    <p class="lead">Schüler:innen sammeln in allen AWT-Fächern <b>Badges</b>: in Technik, Textil, Wirtschaft und später in Hauswirtschaft. Ein Badge zeigt, dass eine Einheit abgeschlossen oder eine praktische Prüfung bestanden ist. In Technik sind bestimmte Badges Voraussetzung für die Arbeit an Maschinen und in den Fachräumen. Alles steht in einem Pass, dem <b>Badge-Pass AWT</b>. Dazu planen die Schüler:innen mit einer Roadmap, welche Badges sie als Nächstes holen (Kapitel 2). Das System läuft über mehrere Schuljahre und braucht keine gepflegte Schülerliste.</p>
+    <figure>
+      <div class="parts" role="img" aria-label="Die vier Bausteine: Badge-Pass auf dem iPad, Badge-Seite im Browser, QR-Codes der Lehrkräfte und Liste im Fachraum.">
+        <div class="part"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="5" width="28" height="38" rx="4"/><circle cx="24" cy="18" r="5"/><path d="M16 31c1.5-4 4.5-6 8-6s6.5 2 8 6M17 37h14"/></svg><b>Badge-Pass</b><span>PDF auf dem iPad der Schüler:innen: Name, Klasse, alle Badges mit Datum</span></div>
+        <div class="part"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="28" rx="3"/><path d="M5 16h38M17 43h14M24 37v6"/><circle cx="16" cy="26" r="4"/><path d="M24 24h12M24 29h8"/></svg><b>Badge-Seite</b><span>Webseite ohne Konten und ohne Server. Liest Pass und Ergebnis-PDFs, trägt Badges ein</span></div>
+        <div class="part"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="13" height="13"/><rect x="28" y="7" width="13" height="13"/><rect x="7" y="28" width="13" height="13"/><path d="M28 28h5v5h-5zM36 36h5v5h-5zM36 28h5M28 41h5"/></svg><b>QR-Codes</b><span>Ein Code je Badge mit Prüfung. Nur die Lehrkräfte haben ihn, er wechselt jedes Schuljahr</span></div>
+        <div class="part"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="3"/><path d="M15 14h18M15 21h18M15 28h18M15 35h10"/><path d="m29 33 3 3 5-6"/></svg><b>Liste im Fachraum</b><span>Handschriftlich je Schuljahr: Datum, Name, Klasse, Kürzel, Unterschrift. Der verbindliche Nachweis</span></div>
+      </div>
+      <figcaption class="cap">Die vier Bausteine des Badge-Systems.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card">
+    <h3>Ablauf einer Prüfung</h3>
+    <figure>
+      <div class="lanes" role="img" aria-label="Ablauf in sieben Schritten: 1 Lehrkraft nimmt die Prüfung ab, 2 Lehrkraft zeigt den QR-Code, 3 Schüler:in scannt ihn auf der Badge-Seite, 4 der Pass zeigt Kürzel, Datum und Uhrzeit, 5 Lehrkraft trägt die Prüfung in die Liste ein, 6 Schüler:in speichert den Pass als PDF, 7 an der Maschine zeigt die Schüler:in den Pass und die Lehrkraft sieht, was erlaubt ist.">
+        <div class="lane-h lk">Lehrkraft</div><div class="lane-h sus">Schüler:in</div>
+        <div class="stp lk nx" data-n="1"><span class="rl">Lehrkraft</span><b>Prüfung abnehmen</b>an der Maschine, nach euren Kriterien</div>
+        <div class="stp lk nx" data-n="2" style="grid-row:3"><span class="rl">Lehrkraft</span><b>QR-Code zeigen</b>vom Codeblatt im Ordner</div>
+        <div class="stp sus nx" data-n="3" style="grid-row:4"><span class="rl">Schüler:in</span><b>QR-Code scannen</b>oder den Code eintippen, die Lehrkraft schaut zu</div>
+        <div class="stp sus nx" data-n="4" style="grid-row:5"><span class="rl">Schüler:in</span><b>Badge steht im Pass</b>mit Kürzel, Datum und Uhrzeit</div>
+        <div class="stp lk nx" data-n="5" style="grid-row:6"><span class="rl">Lehrkraft</span><b>Eintrag in die Liste</b>Datum, Name, Klasse, Kürzel, Unterschrift</div>
+        <div class="stp sus nx" data-n="6" style="grid-row:7"><span class="rl">Schüler:in</span><b>Pass als PDF speichern</b>im AWT-Ordner auf dem iPad</div>
+        <div class="stp lk" data-n="7" style="grid-row:8;grid-column:1/-1;--rc:var(--ink)"><span class="rl">beide</span><b>An der Maschine: Pass zeigen</b>Die Lehrkraft sieht mit einem Blick, was erlaubt ist.</div>
+      </div>
+      <figcaption class="cap">Ablauf einer Prüfung. Blau: Lehrkraft, grün: Schüler:in.</figcaption>
+    </figure>
+    <div class="note info"><p><b>Badges aus Lernplattformen</b> brauchen keinen QR-Code und keinen Eintrag in die Liste: in Technik AR Arduino, CA Calliope, MT Motorentechnik Theorie, RT Robotcademy und K1 bis K3 für die Level des AI Badge, in Textil NT Nähmaschine Theorie, in Wirtschaft je Werkstatt ein Badge (BD, EK, AB, UN, BE, MK). Die Schüler:innen laden die Ergebnis-PDF der Lernplattform in die Badge-Seite. Ist die Einheit abgeschlossen, steht das Badge im Pass. Eine Prüfung mit QR-Code gibt es in Technik und für NM Nähmaschine Praxis.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>Kürzel und Badges</h3>
+    <p>Jedes Badge hat ein Kürzel aus zwei Zeichen, die Dobot-Level aus drei (DO1 bis DO5). Das Kürzel steht auf dem QR-Code, im Pass und in der Liste. Gestufte Badges bauen aufeinander auf: D2 setzt D1 voraus, L2 setzt L1 voraus, NM Nähmaschine Praxis setzt NT Nähmaschine Theorie voraus. So sehen die Badges im Pass aus, erworbene farbig mit Haken. Im Pass sehen die Schüler:innen nur die Fächer, die sie gewählt haben:</p>
+    <div class="groups" id="allBadges"></div>
+    <div class="tw"><table><thead><tr><th>Kürzel</th><th>Badge</th><th>Inhalt</th><th>Nachweis</th></tr></thead><tbody id="kTab"></tbody></table></div>
+  </div>
+
+  <div class="card c-luxus">
+    <h3>Access: was die Badges erlauben</h3>
+    <p>Ein <b>Access</b> zeigt eine Erlaubnis, zum Beispiel für die Arbeit im MakerSpace. Es erscheint von selbst, sobald alle nötigen Badges im Pass stehen, und steht im Pass deutlich abgesetzt ganz oben, mit dem Satz, was die Schüler:in damit darf. Es braucht keinen eigenen Code und keinen eigenen Eintrag in die Liste.</p>
+    <figure>
+      <div class="eq" id="eqMS" role="img" aria-label="MakerSpace Access MS ergibt sich aus Lötstation LT, Bohrmaschine Holz BH und Bohrmaschine Metall BM."></div>
+      <div class="eq" id="eqPF" role="img" aria-label="Print Fab Access PF ergibt sich aus 3D-Druck warten D2."></div>
+      <div class="eq" id="eqDH" role="img" aria-label="Design Hub Access DH ergibt sich aus Lasercutter Stufe 2 L2, Plotter PL und Transferpresse TP."></div>
+      <div class="eq" id="eqTL" role="img" aria-label="Tech Lab Access TL ergibt sich aus Dobot Basic DO2."></div>
+      <figcaption class="cap">Die vier Access der Technik-Badges, je Raum einer.</figcaption>
+    </figure>
+    <p>Die Access folgen den Räumen des Fachraumsystems: Werkstatt mit MakerSpace, Print Fab, Design Hub und Tech Lab. In Print Fab, Design Hub und Tech Lab arbeiten alle Schüler:innen. Der Access regelt nur, wer dort ohne Nachfragen selbstständig an den Geräten arbeitet. Den MakerSpace nutzen Schüler:innen mit MakerSpace Access, wenn eine Lehrkraft in der Werkstatt nebenan ist.</p>
+    <p>Access gibt es nur in Technik, weil sie an Räume und Maschinen gebunden sind. Textil und Wirtschaft haben keine Access. Die fertige Seite für Schüler:innen findest du unter <a href="../awt-badges/" target="_blank" rel="noopener">Badge-Pass AWT</a>.</p>
+  </div>
+  <div class="navrow"><span></span><button class="btn accent" type="button" data-go="2">Weiter: Roadmap und Meilensteine</button></div>
+</section>
+
+
+<!-- ================= KAPITEL 2 (nur Badge-Pass AWT): Roadmap ================= -->
+<section class="station c-verstehen" data-ch="2" aria-labelledby="h2r" hidden>
+  <div class="chead"><span class="n">2</span><div><h2 id="h2r">Roadmap und Meilensteine</h2><p>Fächer wählen, Ziel setzen, überprüfen, reagieren: selbstreguliertes Lernen im Pass</p></div></div>
+  <div class="card">
+    <p class="lead">Im Badge-Pass AWT sammeln die Schüler:innen nicht nur Badges. Sie planen auch, welche Badges sie als Nächstes holen und bis wann. Dafür gibt es die Box <b>Meine Roadmap</b>. Sie steht neben „Meine Ziele“ und folgt dem Dreischritt des selbstregulierten Lernens nach Stebner: Ziel setzen, überprüfen, reagieren.</p>
+    <figure>
+      <div class="srl" role="img" aria-label="Kreislauf in drei Schritten: Ziel setzen mit dem Meilenstein, Überprüfen mit der Weg-Grafik Wie weit bin ich, Reagieren mit der Rückschau und dem nächsten Meilenstein. Danach beginnt der Kreislauf von vorn.">
+        <div class="srl-s"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 8h18v9a9 9 0 0 1-18 0zM15 11H9a6 6 0 0 0 7 8M33 11h6a6 6 0 0 1-7 8M24 26v8M17 40h14M19 34h10v6H19z"/></svg><b>Ziel setzen</b><span>Meilenstein: nächstes Badge, Wunschdatum und ein Satz „So gehe ich es an“</span></div>
+        <div class="srl-a" aria-hidden="true">→</div>
+        <div class="srl-s"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="11"/><path d="m28 28 11 11M15 20h10M20 15v10"/></svg><b>Überprüfen</b><span>„Wie weit bin ich?“: Weg-Grafik mit erreichten, nächsten und offenen Badges</span></div>
+        <div class="srl-a" aria-hidden="true">→</div>
+        <div class="srl-s"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="18" width="34" height="22" rx="2"/><path d="m7 18 32-9 2 6-32 9M15 15l4 5M24 12l4 5M33 10l3 5"/></svg><b>Reagieren</b><span>Rückschau: Was hat geholfen? Was mache ich beim nächsten Mal anders? Dann der nächste Meilenstein</span></div>
+      </div>
+      <figcaption class="cap">Die Roadmap folgt dem Dreischritt Ziel setzen, überprüfen, reagieren. Die Symbole Pokal, Lupe und Filmklappe stammen als Hinweisreize aus Stebner u. a. (2020).</figcaption>
+    </figure>
+    <div class="note info"><p><b>Warum so?</b> Trainings zum selbstregulierten Lernen wirken in Metaanalysen deutlich, wenn Strategien ausdrücklich vermittelt und im Fachunterricht geübt werden (Lesperance u. a. 2023; Donker u. a. 2014). Ein Satz „So gehe ich es an“ ist eine einfache Form eines Plans. Für Wenn-Dann-Pläne ist die Wirkung auf die Zielerreichung allgemein belegt, für die Schule deuten Studien sie an (Gollwitzer &amp; Sheeran 2006). Ohne Anleitung bleibt viel Selbstständigkeit eher wirkungslos (Dignath &amp; Veenman 2021). Die Roadmap ersetzt also nicht dein Gespräch, sie gibt ihm einen Rahmen.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>Fächer wählen</h3>
+    <p>Ganz oben im Pass stehen vier Schalter: <b>Technik</b>, <b>Textil</b>, <b>Hauswirtschaft</b> und <b>Wirtschaft</b>. Die Schüler:innen sehen nur die Badges der Fächer, die sie gewählt haben, und die Zähler zählen nur diese. Die Wahl steht im Pass und in der Pass-PDF. Wer ein Badge aus einem abgewählten Fach einträgt, bekommt das Fach automatisch wieder dazu. Für Hauswirtschaft gibt es noch keine Badges, die Küchen-Badges folgen.</p>
+  </div>
+
+  <div class="card">
+    <h3>Der Assistent: eine Roadmap in vier Schritten</h3>
+    <ol class="steps4">
+      <li><span><b>Was willst du erreichen?</b> Einen Access (einen Raum in Technik selbstständig nutzen), ein bestimmtes Badge oder „weiß ich noch nicht“.</span></li>
+      <li><span><b>Was machst du gern?</b> Bauen, programmieren, gestalten, nähen, kochen, planen und rechnen. Wer noch kein Ziel hat, bekommt daraus Vorschläge.</span></li>
+      <li><span><b>Bis wann?</b> Bis zum Halbjahr oder bis zum Schuljahresende.</span></li>
+      <li><span><b>Vorschlag prüfen:</b> Fehlende Voraussetzungen stehen vorn, Badges im Pass fallen weg. Die Schüler:innen ändern die Reihenfolge, entfernen oder ergänzen Badges. Steht ein Badge vor seiner Voraussetzung (zum Beispiel NM vor NT), erscheint ein Hinweis. Ein Haken „Mit meiner Lehrkraft besprochen“ ist freiwillig und steht danach in der Pass-PDF.</span></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Meilenstein, Rückschau und „Wie weit bin ich?“</h3>
+    <p>Der <b>nächste Meilenstein</b> steht groß in der Box: Badge mit Symbol, Wunschdatum und der Weg dorthin, also die passende Lernplattform oder die Prüfung bei der Lehrkraft. Darunter folgt „Danach“ mit der weiteren Reihenfolge. Ist das Badge im Pass, fragt die Box nach einer kurzen <b>Rückschau</b> und schlägt dann den nächsten Meilenstein vor.</p>
+    <figure>
+      <svg class="pathdemo" viewBox="0 0 280 214" role="img" aria-label="Beispiel: Roadmap zum Design Hub Access mit vier Badges. L1 Lasercutter Stufe 1 ist erreicht, L2 Lasercutter Stufe 2 ist der nächste Meilenstein, Plotter und Transferpresse sind offen.">
+        <path class="way" d="M46 34 L140 34 L234 34 C286 34 286 140 234 140"/>
+        <g class="st got"><circle cx="46" cy="34" r="18"/><text class="k" x="46" y="39">L1</text><circle class="ck" cx="60" cy="47" r="7"/><path class="ckp" d="M56.5 47l2.5 2.5 4.5-4.5"/><text class="lb" x="46" y="76">Lasercutter</text><text class="lb" x="46" y="93">Stufe 1</text></g>
+        <g class="st next"><circle cx="140" cy="34" r="21"/><circle class="halo" cx="140" cy="34" r="26"/><text class="k" x="140" y="39">L2</text><text class="lb" x="140" y="79">Lasercutter</text><text class="lb" x="140" y="96">Stufe 2</text></g>
+        <g class="st open"><circle cx="234" cy="34" r="18"/><text class="k" x="234" y="39">PL</text><text class="lb" x="234" y="76">Plotter</text></g>
+        <g class="st open"><circle cx="234" cy="140" r="18"/><text class="k" x="234" y="145">TP</text><text class="lb" x="210" y="182">Transferpresse</text></g>
+      </svg>
+      <figcaption class="cap">„Wie weit bin ich?“ im Pass, hier mit einem Beispiel: Erreichte Badges sind gefüllt und abgehakt, der nächste Meilenstein ist hervorgehoben, offene Badges sind gestrichelt. Daneben steht der Zähler „1 von 4 Badges“.</figcaption>
+    </figure>
+    <p>Sind alle Badges der Roadmap erreicht, gratuliert der Pass und bietet „Neue Roadmap festlegen“ an. Frühere Roadmaps bleiben als Verlauf im Pass. Roadmap, Meilensteine, Rückschauen und frühere Roadmaps stehen auf einer eigenen Seite der Pass-PDF.</p>
+  </div>
+
+  <div class="card">
+    <h3>Deine Rolle als Lehrkraft</h3>
+    <ul>
+      <li><b>Kurzes Zielgespräch:</b> zu Beginn des Halbjahres oder vor einer Praxisphase drei Minuten am iPad. Passt das Ziel zum Jahrgang und zu den Räumen? Sind die Voraussetzungen realistisch bis zum gewählten Termin? Danach setzt die Schüler:in den Haken „Mit meiner Lehrkraft besprochen“.</li>
+      <li><b>Den Satz „So gehe ich es an“ ernst nehmen:</b> Hilf, ihn konkret zu machen: wann, wo, mit welcher Lernplattform oder bei welcher Prüfung.</li>
+      <li><b>Rückschau nutzen:</b> Die Antworten zeigen dir, was beim Lernen hilft. Frag nach, wenn „Was mache ich anders?“ leer bleibt.</li>
+      <li><b>Nicht bewerten:</b> Die Roadmap ist ein Planungswerkzeug der Schüler:innen und keine Leistung. Ein verschobenes Wunschdatum ist kein Misserfolg, sondern Reagieren.</li>
+      <li><b>Sicherheit geht vor:</b> Ein Access oder ein Badge in der Roadmap ändert nichts an den Tätigkeitsbeschränkungen der RiSU (Kapitel 4).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Selbst ansehen</h3>
+    <p>Öffne den <a href="../awt-badges/" target="_blank" rel="noopener">Badge-Pass AWT</a>, leg einen Pass mit einem erfundenen Namen an und probier den Assistenten aus. Alles bleibt in deinem Browser. Den Ablauf mit QR-Code und PDF übst du im nächsten Kapitel mit einem Probier-Pass.</p>
+    <p class="src">Quellen: Stebner, Schuster, Weber, Roelle &amp; Wirth (2020): Indirekte Förderung des selbstregulierten Lernens – Praxistipps für den Fachunterricht. In: van Vorst &amp; Sumfleth (Hrsg.), Von Sprosse zu Sprosse, Waxmann, S. 28–38, hier S. 30–35 (Lernalgorithmus, Symbole, Reflexionsbogen), doi 10.25656/01:20213, CC BY-NC-SA 4.0. Lesperance u. a. (2023), Metaanalyse zu SRL-Trainings, S. 24–26. Donker u. a. (2014), Educational Research Review 11, 1–26. Gollwitzer &amp; Sheeran (2006), Advances in Experimental Social Psychology 38, 69–119. Dignath &amp; Veenman (2021), Educational Psychology Review 33(2), 489–533.</p>
+  </div>
+  <div class="navrow"><button class="btn soft" type="button" data-go="1">Zurück</button><button class="btn accent" type="button" data-go="3">Weiter: Selbst ausprobieren</button></div>
+</section>
+
+
+
+<!-- ================= KAPITEL 2 ================= -->
+<section class="station c-existenz" data-ch="3" aria-labelledby="h2k" hidden>
+  <div class="chead"><span class="n">3</span><div><h2 id="h2k">Selbst ausprobieren</h2><p>Probier-Pass anlegen, Probe-Badge holen, Pass als PDF speichern und wieder laden</p></div></div>
+  <div class="card">
+    <p class="lead">Hier probierst du alles aus, was deine Schüler:innen später tun. Der Probier-Pass und die Probe-Badges haben nichts mit den echten Badges zu tun. Die Probe-Codes stehen offen auf dieser Seite. Auf der echten Badge-Seite steht nur ein Prüfwert, nie der Code.</p>
+    <ul class="todo" id="todo">
+      <li data-s="pass"><span class="ck" aria-hidden="true">✓</span><span>Probier-Pass anlegen</span></li>
+      <li data-s="badge"><span class="ck" aria-hidden="true">✓</span><span>Ein Probe-Badge holen (QR-Code scannen oder Code eintippen)</span></li>
+      <li data-s="pdf"><span class="ck" aria-hidden="true">✓</span><span>Pass als PDF speichern</span></li>
+      <li data-s="load"><span class="ck" aria-hidden="true">✓</span><span>Die PDF wieder laden</span></li>
+    </ul>
+    <p class="small muted">Hast du alles geschafft, bekommst du das Badge <b>BA</b> „Badge-System ausprobiert“.</p>
+  </div>
+
+  <div class="card" id="cNew">
+    <h3>Schritt 1 · Probier-Pass anlegen</h3>
+    <div class="split">
+      <div class="box">
+        <div class="form"><label>Name auf dem Probier-Pass <input type="text" id="nName" maxlength="40" autocomplete="off" placeholder="z. B. Frau Probe"></label></div>
+        <p class="small muted">Nimm deinen eigenen oder einen erfundenen Namen. Der Pass bleibt in diesem Browser.</p>
+        <div class="row"><button class="btn accent" id="nGo" type="button">Probier-Pass anlegen</button></div>
+      </div>
+      <div class="box">
+        <h4>Schon einen Probier-Pass?</h4>
+        <p>Lade die PDF, die du hier gespeichert hast.</p>
+        <div class="row"><label class="btn soft fileb">Pass-PDF laden<input type="file" accept=".pdf,application/pdf" data-up="1"></label></div>
+      </div>
+    </div>
+    <div id="msgNew" aria-live="polite"></div>
+  </div>
+
+  <div class="card" id="cPass" hidden>
+    <div class="row" style="justify-content:space-between"><h3>Dein Probier-Pass: <span id="pName"></span></h3><span class="small muted" id="pCount"></span></div>
+    <div id="pAcc"></div>
+    <div class="groups"><div class="grp g-probe"><h4>Probe-Badges</h4><div class="badges" id="pBadges"></div></div></div>
+  </div>
+
+  <div class="card" id="cGet" hidden>
+    <h3>Schritt 2 · Probe-Badge holen</h3>
+    <p>So läuft es nach einer Prüfung: Die Lehrkraft zeigt den QR-Code, die Schüler:in scannt ihn. Probier beide Wege aus.</p>
+    <div class="qrs">
+      <div class="qr" role="img" aria-label="QR-Code für das Probe-Badge P1 Probe-Bohrmaschine"><svg aria-hidden="true" focusable="false" width="45mm" height="45mm" version="1.1" viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM11,2H12V3H11zM13,2H14V3H13zM17,2H18V3H17zM21,2H22V3H21zM22,2H23V3H22zM23,2H24V3H23zM24,2H25V3H24zM25,2H26V3H25zM28,2H29V3H28zM29,2H30V3H29zM31,2H32V3H31zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM36,2H37V3H36zM37,2H38V3H37zM38,2H39V3H38zM39,2H40V3H39zM40,2H41V3H40zM41,2H42V3H41zM42,2H43V3H42zM2,3H3V4H2zM8,3H9V4H8zM10,3H11V4H10zM14,3H15V4H14zM18,3H19V4H18zM19,3H20V4H19zM21,3H22V4H21zM22,3H23V4H22zM24,3H25V4H24zM25,3H26V4H25zM26,3H27V4H26zM27,3H28V4H27zM29,3H30V4H29zM31,3H32V4H31zM33,3H34V4H33zM34,3H35V4H34zM36,3H37V4H36zM42,3H43V4H42zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM11,4H12V5H11zM13,4H14V5H13zM15,4H16V5H15zM18,4H19V5H18zM21,4H22V5H21zM22,4H23V5H22zM23,4H24V5H23zM24,4H25V5H24zM32,4H33V5H32zM33,4H34V5H33zM34,4H35V5H34zM36,4H37V5H36zM38,4H39V5H38zM39,4H40V5H39zM40,4H41V5H40zM42,4H43V5H42zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM13,5H14V6H13zM16,5H17V6H16zM19,5H20V6H19zM21,5H22V6H21zM23,5H24V6H23zM24,5H25V6H24zM25,5H26V6H25zM27,5H28V6H27zM29,5H30V6H29zM30,5H31V6H30zM31,5H32V6H31zM32,5H33V6H32zM33,5H34V6H33zM36,5H37V6H36zM38,5H39V6H38zM39,5H40V6H39zM40,5H41V6H40zM42,5H43V6H42zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM11,6H12V7H11zM12,6H13V7H12zM13,6H14V7H13zM14,6H15V7H14zM15,6H16V7H15zM17,6H18V7H17zM21,6H22V7H21zM23,6H24V7H23zM24,6H25V7H24zM25,6H26V7H25zM29,6H30V7H29zM33,6H34V7H33zM34,6H35V7H34zM36,6H37V7H36zM38,6H39V7H38zM39,6H40V7H39zM40,6H41V7H40zM42,6H43V7H42zM2,7H3V8H2zM8,7H9V8H8zM11,7H12V8H11zM12,7H13V8H12zM16,7H17V8H16zM18,7H19V8H18zM19,7H20V8H19zM20,7H21V8H20zM21,7H22V8H21zM22,7H23V8H22zM25,7H26V8H25zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM31,7H32V8H31zM32,7H33V8H32zM33,7H34V8H33zM34,7H35V8H34zM36,7H37V8H36zM42,7H43V8H42zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM30,8H31V9H30zM32,8H33V9H32zM34,8H35V9H34zM36,8H37V9H36zM37,8H38V9H37zM38,8H39V9H38zM39,8H40V9H39zM40,8H41V9H40zM41,8H42V9H41zM42,8H43V9H42zM11,9H12V10H11zM13,9H14V10H13zM14,9H15V10H14zM19,9H20V10H19zM20,9H21V10H20zM21,9H22V10H21zM22,9H23V10H22zM23,9H24V10H23zM24,9H25V10H24zM25,9H26V10H25zM26,9H27V10H26zM27,9H28V10H27zM28,9H29V10H28zM30,9H31V10H30zM31,9H32V10H31zM34,9H35V10H34zM2,10H3V11H2zM4,10H5V11H4zM6,10H7V11H6zM8,10H9V11H8zM11,10H12V11H11zM12,10H13V11H12zM13,10H14V11H13zM15,10H16V11H15zM16,10H17V11H16zM17,10H18V11H17zM18,10H19V11H18zM19,10H20V11H19zM22,10H23V11H22zM23,10H24V11H23zM26,10H27V11H26zM27,10H28V11H27zM29,10H30V11H29zM30,10H31V11H30zM31,10H32V11H31zM33,10H34V11H33zM34,10H35V11H34zM38,10H39V11H38zM41,10H42V11H41zM5,11H6V12H5zM6,11H7V12H6zM7,11H8V12H7zM9,11H10V12H9zM12,11H13V12H12zM13,11H14V12H13zM14,11H15V12H14zM15,11H16V12H15zM18,11H19V12H18zM20,11H21V12H20zM22,11H23V12H22zM23,11H24V12H23zM26,11H27V12H26zM27,11H28V12H27zM30,11H31V12H30zM34,11H35V12H34zM35,11H36V12H35zM36,11H37V12H36zM39,11H40V12H39zM40,11H41V12H40zM41,11H42V12H41zM3,12H4V13H3zM4,12H5V13H4zM5,12H6V13H5zM6,12H7V13H6zM7,12H8V13H7zM8,12H9V13H8zM12,12H13V13H12zM15,12H16V13H15zM16,12H17V13H16zM18,12H19V13H18zM19,12H20V13H19zM22,12H23V13H22zM23,12H24V13H23zM28,12H29V13H28zM30,12H31V13H30zM31,12H32V13H31zM35,12H36V13H35zM37,12H38V13H37zM38,12H39V13H38zM40,12H41V13H40zM41,12H42V13H41zM42,12H43V13H42zM4,13H5V14H4zM6,13H7V14H6zM16,13H17V14H16zM19,13H20V14H19zM23,13H24V14H23zM25,13H26V14H25zM27,13H28V14H27zM29,13H30V14H29zM30,13H31V14H30zM31,13H32V14H31zM32,13H33V14H32zM34,13H35V14H34zM36,13H37V14H36zM37,13H38V14H37zM3,14H4V15H3zM6,14H7V15H6zM8,14H9V15H8zM9,14H10V15H9zM12,14H13V15H12zM17,14H18V15H17zM18,14H19V15H18zM19,14H20V15H19zM20,14H21V15H20zM22,14H23V15H22zM23,14H24V15H23zM25,14H26V15H25zM27,14H28V15H27zM30,14H31V15H30zM33,14H34V15H33zM34,14H35V15H34zM36,14H37V15H36zM39,14H40V15H39zM41,14H42V15H41zM3,15H4V16H3zM9,15H10V16H9zM10,15H11V16H10zM13,15H14V16H13zM15,15H16V16H15zM16,15H17V16H16zM17,15H18V16H17zM21,15H22V16H21zM22,15H23V16H22zM25,15H26V16H25zM27,15H28V16H27zM29,15H30V16H29zM30,15H31V16H30zM33,15H34V16H33zM34,15H35V16H34zM35,15H36V16H35zM36,15H37V16H36zM39,15H40V16H39zM40,15H41V16H40zM42,15H43V16H42zM2,16H3V17H2zM6,16H7V17H6zM8,16H9V17H8zM9,16H10V17H9zM10,16H11V17H10zM11,16H12V17H11zM12,16H13V17H12zM13,16H14V17H13zM14,16H15V17H14zM15,16H16V17H15zM18,16H19V17H18zM21,16H22V17H21zM22,16H23V17H22zM23,16H24V17H23zM27,16H28V17H27zM28,16H29V17H28zM29,16H30V17H29zM30,16H31V17H30zM36,16H37V17H36zM37,16H38V17H37zM38,16H39V17H38zM39,16H40V17H39zM40,16H41V17H40zM41,16H42V17H41zM42,16H43V17H42zM2,17H3V18H2zM3,17H4V18H3zM9,17H10V18H9zM11,17H12V18H11zM13,17H14V18H13zM15,17H16V18H15zM18,17H19V18H18zM19,17H20V18H19zM20,17H21V18H20zM22,17H23V18H22zM23,17H24V18H23zM25,17H26V18H25zM27,17H28V18H27zM30,17H31V18H30zM31,17H32V18H31zM32,17H33V18H32zM34,17H35V18H34zM36,17H37V18H36zM42,17H43V18H42zM3,18H4V19H3zM4,18H5V19H4zM6,18H7V19H6zM7,18H8V19H7zM8,18H9V19H8zM9,18H10V19H9zM13,18H14V19H13zM14,18H15V19H14zM17,18H18V19H17zM21,18H22V19H21zM22,18H23V19H22zM23,18H24V19H23zM27,18H28V19H27zM29,18H30V19H29zM31,18H32V19H31zM33,18H34V19H33zM36,18H37V19H36zM37,18H38V19H37zM39,18H40V19H39zM41,18H42V19H41zM42,18H43V19H42zM2,19H3V20H2zM12,19H13V20H12zM14,19H15V20H14zM18,19H19V20H18zM20,19H21V20H20zM22,19H23V20H22zM23,19H24V20H23zM26,19H27V20H26zM30,19H31V20H30zM31,19H32V20H31zM34,19H35V20H34zM36,19H37V20H36zM41,19H42V20H41zM42,19H43V20H42zM2,20H3V21H2zM5,20H6V21H5zM8,20H9V21H8zM10,20H11V21H10zM11,20H12V21H11zM15,20H16V21H15zM17,20H18V21H17zM19,20H20V21H19zM24,20H25V21H24zM26,20H27V21H26zM27,20H28V21H27zM30,20H31V21H30zM31,20H32V21H31zM32,20H33V21H32zM36,20H37V21H36zM38,20H39V21H38zM40,20H41V21H40zM41,20H42V21H41zM42,20H43V21H42zM2,21H3V22H2zM5,21H6V22H5zM6,21H7V22H6zM7,21H8V22H7zM9,21H10V22H9zM10,21H11V22H10zM13,21H14V22H13zM14,21H15V22H14zM16,21H17V22H16zM17,21H18V22H17zM23,21H24V22H23zM24,21H25V22H24zM25,21H26V22H25zM26,21H27V22H26zM31,21H32V22H31zM33,21H34V22H33zM34,21H35V22H34zM35,21H36V22H35zM36,21H37V22H36zM37,21H38V22H37zM39,21H40V22H39zM42,21H43V22H42zM2,22H3V23H2zM4,22H5V23H4zM5,22H6V23H5zM6,22H7V23H6zM8,22H9V23H8zM11,22H12V23H11zM12,22H13V23H12zM13,22H14V23H13zM16,22H17V23H16zM17,22H18V23H17zM18,22H19V23H18zM22,22H23V23H22zM24,22H25V23H24zM30,22H31V23H30zM32,22H33V23H32zM34,22H35V23H34zM36,22H37V23H36zM38,22H39V23H38zM41,22H42V23H41zM42,22H43V23H42zM3,23H4V24H3zM4,23H5V24H4zM5,23H6V24H5zM6,23H7V24H6zM11,23H12V24H11zM12,23H13V24H12zM14,23H15V24H14zM18,23H19V24H18zM19,23H20V24H19zM22,23H23V24H22zM24,23H25V24H24zM26,23H27V24H26zM27,23H28V24H27zM30,23H31V24H30zM31,23H32V24H31zM34,23H35V24H34zM35,23H36V24H35zM36,23H37V24H36zM41,23H42V24H41zM42,23H43V24H42zM5,24H6V25H5zM6,24H7V25H6zM8,24H9V25H8zM9,24H10V25H9zM10,24H11V25H10zM11,24H12V25H11zM13,24H14V25H13zM14,24H15V25H14zM15,24H16V25H15zM16,24H17V25H16zM17,24H18V25H17zM19,24H20V25H19zM20,24H21V25H20zM26,24H27V25H26zM27,24H28V25H27zM28,24H29V25H28zM30,24H31V25H30zM35,24H36V25H35zM36,24H37V25H36zM37,24H38V25H37zM38,24H39V25H38zM40,24H41V25H40zM41,24H42V25H41zM42,24H43V25H42zM5,25H6V26H5zM9,25H10V26H9zM10,25H11V26H10zM12,25H13V26H12zM13,25H14V26H13zM15,25H16V26H15zM19,25H20V26H19zM21,25H22V26H21zM22,25H23V26H22zM23,25H24V26H23zM25,25H26V26H25zM26,25H27V26H26zM27,25H28V26H27zM28,25H29V26H28zM31,25H32V26H31zM32,25H33V26H32zM33,25H34V26H33zM35,25H36V26H35zM38,25H39V26H38zM41,25H42V26H41zM42,25H43V26H42zM3,26H4V27H3zM5,26H6V27H5zM6,26H7V27H6zM8,26H9V27H8zM14,26H15V27H14zM16,26H17V27H16zM19,26H20V27H19zM20,26H21V27H20zM21,26H22V27H21zM23,26H24V27H23zM26,26H27V27H26zM27,26H28V27H27zM31,26H32V27H31zM33,26H34V27H33zM34,26H35V27H34zM35,26H36V27H35zM36,26H37V27H36zM40,26H41V27H40zM2,27H3V28H2zM5,27H6V28H5zM9,27H10V28H9zM10,27H11V28H10zM11,27H12V28H11zM12,27H13V28H12zM13,27H14V28H13zM15,27H16V28H15zM16,27H17V28H16zM17,27H18V28H17zM18,27H19V28H18zM22,27H23V28H22zM26,27H27V28H26zM30,27H31V28H30zM35,27H36V28H35zM36,27H37V28H36zM41,27H42V28H41zM42,27H43V28H42zM2,28H3V29H2zM3,28H4V29H3zM4,28H5V29H4zM7,28H8V29H7zM8,28H9V29H8zM9,28H10V29H9zM10,28H11V29H10zM13,28H14V29H13zM14,28H15V29H14zM17,28H18V29H17zM19,28H20V29H19zM22,28H23V29H22zM23,28H24V29H23zM26,28H27V29H26zM30,28H31V29H30zM35,28H36V29H35zM40,28H41V29H40zM42,28H43V29H42zM5,29H6V30H5zM7,29H8V30H7zM11,29H12V30H11zM16,29H17V30H16zM17,29H18V30H17zM19,29H20V30H19zM20,29H21V30H20zM21,29H22V30H21zM23,29H24V30H23zM24,29H25V30H24zM26,29H27V30H26zM27,29H28V30H27zM30,29H31V30H30zM31,29H32V30H31zM34,29H35V30H34zM37,29H38V30H37zM3,30H4V31H3zM4,30H5V31H4zM8,30H9V31H8zM10,30H11V31H10zM13,30H14V31H13zM14,30H15V31H14zM16,30H17V31H16zM19,30H20V31H19zM21,30H22V31H21zM23,30H24V31H23zM25,30H26V31H25zM26,30H27V31H26zM27,30H28V31H27zM29,30H30V31H29zM31,30H32V31H31zM33,30H34V31H33zM34,30H35V31H34zM35,30H36V31H35zM36,30H37V31H36zM37,30H38V31H37zM39,30H40V31H39zM42,30H43V31H42zM4,31H5V32H4zM9,31H10V32H9zM11,31H12V32H11zM15,31H16V32H15zM16,31H17V32H16zM18,31H19V32H18zM19,31H20V32H19zM21,31H22V32H21zM23,31H24V32H23zM24,31H25V32H24zM25,31H26V32H25zM26,31H27V32H26zM29,31H30V32H29zM31,31H32V32H31zM33,31H34V32H33zM34,31H35V32H34zM35,31H36V32H35zM42,31H43V32H42zM2,32H3V33H2zM4,32H5V33H4zM7,32H8V33H7zM8,32H9V33H8zM10,32H11V33H10zM11,32H12V33H11zM12,32H13V33H12zM14,32H15V33H14zM15,32H16V33H15zM17,32H18V33H17zM18,32H19V33H18zM20,32H21V33H20zM23,32H24V33H23zM25,32H26V33H25zM26,32H27V33H26zM28,32H29V33H28zM31,32H32V33H31zM34,32H35V33H34zM38,32H39V33H38zM40,32H41V33H40zM41,32H42V33H41zM42,32H43V33H42zM3,33H4V34H3zM4,33H5V34H4zM6,33H7V34H6zM7,33H8V34H7zM13,33H14V34H13zM14,33H15V34H14zM18,33H19V34H18zM19,33H20V34H19zM21,33H22V34H21zM23,33H24V34H23zM24,33H25V34H24zM26,33H27V34H26zM27,33H28V34H27zM28,33H29V34H28zM29,33H30V34H29zM31,33H32V34H31zM35,33H36V34H35zM36,33H37V34H36zM37,33H38V34H37zM38,33H39V34H38zM2,34H3V35H2zM4,34H5V35H4zM7,34H8V35H7zM8,34H9V35H8zM9,34H10V35H9zM11,34H12V35H11zM13,34H14V35H13zM14,34H15V35H14zM15,34H16V35H15zM18,34H19V35H18zM19,34H20V35H19zM20,34H21V35H20zM22,34H23V35H22zM23,34H24V35H23zM24,34H25V35H24zM25,34H26V35H25zM26,34H27V35H26zM27,34H28V35H27zM31,34H32V35H31zM34,34H35V35H34zM35,34H36V35H35zM36,34H37V35H36zM37,34H38V35H37zM38,34H39V35H38zM42,34H43V35H42zM10,35H11V36H10zM13,35H14V36H13zM15,35H16V36H15zM18,35H19V36H18zM19,35H20V36H19zM20,35H21V36H20zM26,35H27V36H26zM27,35H28V36H27zM30,35H31V36H30zM33,35H34V36H33zM34,35H35V36H34zM38,35H39V36H38zM40,35H41V36H40zM41,35H42V36H41zM42,35H43V36H42zM2,36H3V37H2zM3,36H4V37H3zM4,36H5V37H4zM5,36H6V37H5zM6,36H7V37H6zM7,36H8V37H7zM8,36H9V37H8zM13,36H14V37H13zM16,36H17V37H16zM17,36H18V37H17zM20,36H21V37H20zM23,36H24V37H23zM26,36H27V37H26zM28,36H29V37H28zM31,36H32V37H31zM33,36H34V37H33zM34,36H35V37H34zM36,36H37V37H36zM38,36H39V37H38zM39,36H40V37H39zM40,36H41V37H40zM41,36H42V37H41zM42,36H43V37H42zM2,37H3V38H2zM8,37H9V38H8zM13,37H14V38H13zM14,37H15V38H14zM15,37H16V38H15zM17,37H18V38H17zM18,37H19V38H18zM19,37H20V38H19zM20,37H21V38H20zM22,37H23V38H22zM25,37H26V38H25zM26,37H27V38H26zM27,37H28V38H27zM28,37H29V38H28zM30,37H31V38H30zM34,37H35V38H34zM38,37H39V38H38zM41,37H42V38H41zM42,37H43V38H42zM2,38H3V39H2zM4,38H5V39H4zM5,38H6V39H5zM6,38H7V39H6zM8,38H9V39H8zM10,38H11V39H10zM11,38H12V39H11zM13,38H14V39H13zM14,38H15V39H14zM15,38H16V39H15zM18,38H19V39H18zM20,38H21V39H20zM21,38H22V39H21zM22,38H23V39H22zM25,38H26V39H25zM28,38H29V39H28zM29,38H30V39H29zM34,38H35V39H34zM35,38H36V39H35zM36,38H37V39H36zM37,38H38V39H37zM38,38H39V39H38zM41,38H42V39H41zM2,39H3V40H2zM4,39H5V40H4zM5,39H6V40H5zM6,39H7V40H6zM8,39H9V40H8zM12,39H13V40H12zM14,39H15V40H14zM15,39H16V40H15zM16,39H17V40H16zM17,39H18V40H17zM18,39H19V40H18zM20,39H21V40H20zM22,39H23V40H22zM23,39H24V40H23zM26,39H27V40H26zM28,39H29V40H28zM30,39H31V40H30zM34,39H35V40H34zM35,39H36V40H35zM38,39H39V40H38zM2,40H3V41H2zM4,40H5V41H4zM5,40H6V41H5zM6,40H7V41H6zM8,40H9V41H8zM10,40H11V41H10zM11,40H12V41H11zM13,40H14V41H13zM15,40H16V41H15zM18,40H19V41H18zM22,40H23V41H22zM28,40H29V41H28zM32,40H33V41H32zM33,40H34V41H33zM34,40H35V41H34zM37,40H38V41H37zM38,40H39V41H38zM39,40H40V41H39zM40,40H41V41H40zM41,40H42V41H41zM42,40H43V41H42zM2,41H3V42H2zM8,41H9V42H8zM11,41H12V42H11zM12,41H13V42H12zM13,41H14V42H13zM15,41H16V42H15zM20,41H21V42H20zM23,41H24V42H23zM24,41H25V42H24zM25,41H26V42H25zM27,41H28V42H27zM29,41H30V42H29zM30,41H31V42H30zM31,41H32V42H31zM32,41H33V42H32zM33,41H34V42H33zM34,41H35V42H34zM36,41H37V42H36zM37,41H38V42H37zM41,41H42V42H41zM2,42H3V43H2zM3,42H4V43H3zM4,42H5V43H4zM5,42H6V43H5zM6,42H7V43H6zM7,42H8V43H7zM8,42H9V43H8zM10,42H11V43H10zM12,42H13V43H12zM14,42H15V43H14zM16,42H17V43H16zM18,42H19V43H18zM22,42H23V43H22zM23,42H24V43H23zM26,42H27V43H26zM27,42H28V43H27zM30,42H31V43H30zM31,42H32V43H31zM33,42H34V43H33zM34,42H35V43H34zM37,42H38V43H37zM38,42H39V43H38zM40,42H41V43H40zM41,42H42V43H41zM42,42H43V43H42z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg><b>P1 · Probe-Bohrmaschine</b><code>P1-DEMO-BOHR</code><span>QR-Code für das Probe-Badge</span></div>
+      <div class="qr" role="img" aria-label="QR-Code für das Probe-Badge P2 Probe-Lötstation"><svg aria-hidden="true" focusable="false" width="45mm" height="45mm" version="1.1" viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM11,2H12V3H11zM19,2H20V3H19zM22,2H23V3H22zM24,2H25V3H24zM27,2H28V3H27zM28,2H29V3H28zM31,2H32V3H31zM32,2H33V3H32zM34,2H35V3H34zM36,2H37V3H36zM37,2H38V3H37zM38,2H39V3H38zM39,2H40V3H39zM40,2H41V3H40zM41,2H42V3H41zM42,2H43V3H42zM2,3H3V4H2zM8,3H9V4H8zM10,3H11V4H10zM12,3H13V4H12zM13,3H14V4H13zM15,3H16V4H15zM16,3H17V4H16zM17,3H18V4H17zM18,3H19V4H18zM20,3H21V4H20zM22,3H23V4H22zM23,3H24V4H23zM24,3H25V4H24zM34,3H35V4H34zM36,3H37V4H36zM42,3H43V4H42zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM11,4H12V5H11zM12,4H13V5H12zM13,4H14V5H13zM15,4H16V5H15zM16,4H17V5H16zM17,4H18V5H17zM21,4H22V5H21zM28,4H29V5H28zM29,4H30V5H29zM30,4H31V5H30zM33,4H34V5H33zM36,4H37V5H36zM38,4H39V5H38zM39,4H40V5H39zM40,4H41V5H40zM42,4H43V5H42zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM11,5H12V6H11zM12,5H13V6H12zM14,5H15V6H14zM15,5H16V6H15zM16,5H17V6H16zM17,5H18V6H17zM18,5H19V6H18zM20,5H21V6H20zM22,5H23V6H22zM26,5H27V6H26zM28,5H29V6H28zM34,5H35V6H34zM36,5H37V6H36zM38,5H39V6H38zM39,5H40V6H39zM40,5H41V6H40zM42,5H43V6H42zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM12,6H13V7H12zM13,6H14V7H13zM14,6H15V7H14zM15,6H16V7H15zM16,6H17V7H16zM18,6H19V7H18zM21,6H22V7H21zM22,6H23V7H22zM25,6H26V7H25zM28,6H29V7H28zM30,6H31V7H30zM33,6H34V7H33zM36,6H37V7H36zM38,6H39V7H38zM39,6H40V7H39zM40,6H41V7H40zM42,6H43V7H42zM2,7H3V8H2zM8,7H9V8H8zM12,7H13V8H12zM13,7H14V8H13zM14,7H15V8H14zM15,7H16V8H15zM16,7H17V8H16zM17,7H18V8H17zM18,7H19V8H18zM22,7H23V8H22zM23,7H24V8H23zM26,7H27V8H26zM28,7H29V8H28zM34,7H35V8H34zM36,7H37V8H36zM42,7H43V8H42zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM30,8H31V9H30zM32,8H33V9H32zM34,8H35V9H34zM36,8H37V9H36zM37,8H38V9H37zM38,8H39V9H38zM39,8H40V9H39zM40,8H41V9H40zM41,8H42V9H41zM42,8H43V9H42zM10,9H11V10H10zM15,9H16V10H15zM17,9H18V10H17zM22,9H23V10H22zM24,9H25V10H24zM28,9H29V10H28zM29,9H30V10H29zM30,9H31V10H30zM32,9H33V10H32zM33,9H34V10H33zM34,9H35V10H34zM2,10H3V11H2zM8,10H9V11H8zM10,10H11V11H10zM13,10H14V11H13zM15,10H16V11H15zM19,10H20V11H19zM24,10H25V11H24zM26,10H27V11H26zM27,10H28V11H27zM28,10H29V11H28zM31,10H32V11H31zM33,10H34V11H33zM35,10H36V11H35zM36,10H37V11H36zM39,10H40V11H39zM40,10H41V11H40zM41,10H42V11H41zM2,11H3V12H2zM3,11H4V12H3zM4,11H5V12H4zM6,11H7V12H6zM10,11H11V12H10zM11,11H12V12H11zM16,11H17V12H16zM17,11H18V12H17zM19,11H20V12H19zM21,11H22V12H21zM24,11H25V12H24zM25,11H26V12H25zM28,11H29V12H28zM29,11H30V12H29zM31,11H32V12H31zM32,11H33V12H32zM33,11H34V12H33zM37,11H38V12H37zM38,11H39V12H38zM42,11H43V12H42zM2,12H3V13H2zM3,12H4V13H3zM6,12H7V13H6zM8,12H9V13H8zM10,12H11V13H10zM11,12H12V13H11zM15,12H16V13H15zM17,12H18V13H17zM19,12H20V13H19zM24,12H25V13H24zM29,12H30V13H29zM31,12H32V13H31zM34,12H35V13H34zM36,12H37V13H36zM37,12H38V13H37zM38,12H39V13H38zM2,13H3V14H2zM4,13H5V14H4zM5,13H6V14H5zM6,13H7V14H6zM7,13H8V14H7zM9,13H10V14H9zM11,13H12V14H11zM13,13H14V14H13zM14,13H15V14H14zM15,13H16V14H15zM16,13H17V14H16zM17,13H18V14H17zM20,13H21V14H20zM21,13H22V14H21zM26,13H27V14H26zM30,13H31V14H30zM33,13H34V14H33zM34,13H35V14H34zM35,13H36V14H35zM36,13H37V14H36zM38,13H39V14H38zM39,13H40V14H39zM41,13H42V14H41zM3,14H4V15H3zM5,14H6V15H5zM6,14H7V15H6zM8,14H9V15H8zM11,14H12V15H11zM12,14H13V15H12zM13,14H14V15H13zM14,14H15V15H14zM15,14H16V15H15zM20,14H21V15H20zM21,14H22V15H21zM22,14H23V15H22zM29,14H30V15H29zM30,14H31V15H30zM31,14H32V15H31zM34,14H35V15H34zM35,14H36V15H35zM36,14H37V15H36zM37,14H38V15H37zM2,15H3V16H2zM3,15H4V16H3zM5,15H6V16H5zM7,15H8V16H7zM10,15H11V16H10zM11,15H12V16H11zM14,15H15V16H14zM16,15H17V16H16zM17,15H18V16H17zM19,15H20V16H19zM20,15H21V16H20zM22,15H23V16H22zM23,15H24V16H23zM26,15H27V16H26zM30,15H31V16H30zM31,15H32V16H31zM32,15H33V16H32zM34,15H35V16H34zM36,15H37V16H36zM37,15H38V16H37zM38,15H39V16H38zM40,15H41V16H40zM41,15H42V16H41zM42,15H43V16H42zM2,16H3V17H2zM4,16H5V17H4zM5,16H6V17H5zM8,16H9V17H8zM9,16H10V17H9zM13,16H14V17H13zM14,16H15V17H14zM15,16H16V17H15zM16,16H17V17H16zM17,16H18V17H17zM18,16H19V17H18zM21,16H22V17H21zM24,16H25V17H24zM27,16H28V17H27zM34,16H35V17H34zM35,16H36V17H35zM37,16H38V17H37zM38,16H39V17H38zM39,16H40V17H39zM4,17H5V18H4zM5,17H6V18H5zM6,17H7V18H6zM7,17H8V18H7zM10,17H11V18H10zM12,17H13V18H12zM13,17H14V18H13zM14,17H15V18H14zM16,17H17V18H16zM17,17H18V18H17zM18,17H19V18H18zM21,17H22V18H21zM24,17H25V18H24zM26,17H27V18H26zM28,17H29V18H28zM29,17H30V18H29zM33,17H34V18H33zM35,17H36V18H35zM37,17H38V18H37zM38,17H39V18H38zM39,17H40V18H39zM40,17H41V18H40zM41,17H42V18H41zM3,18H4V19H3zM5,18H6V19H5zM7,18H8V19H7zM8,18H9V19H8zM9,18H10V19H9zM10,18H11V19H10zM11,18H12V19H11zM12,18H13V19H12zM13,18H14V19H13zM14,18H15V19H14zM16,18H17V19H16zM18,18H19V19H18zM21,18H22V19H21zM24,18H25V19H24zM27,18H28V19H27zM28,18H29V19H28zM30,18H31V19H30zM31,18H32V19H31zM33,18H34V19H33zM34,18H35V19H34zM35,18H36V19H35zM37,18H38V19H37zM39,18H40V19H39zM40,18H41V19H40zM3,19H4V20H3zM5,19H6V20H5zM7,19H8V20H7zM9,19H10V20H9zM12,19H13V20H12zM13,19H14V20H13zM15,19H16V20H15zM17,19H18V20H17zM18,19H19V20H18zM19,19H20V20H19zM21,19H22V20H21zM22,19H23V20H22zM25,19H26V20H25zM27,19H28V20H27zM29,19H30V20H29zM30,19H31V20H30zM32,19H33V20H32zM33,19H34V20H33zM34,19H35V20H34zM35,19H36V20H35zM36,19H37V20H36zM37,19H38V20H37zM38,19H39V20H38zM39,19H40V20H39zM42,19H43V20H42zM2,20H3V21H2zM3,20H4V21H3zM7,20H8V21H7zM8,20H9V21H8zM9,20H10V21H9zM10,20H11V21H10zM13,20H14V21H13zM16,20H17V21H16zM21,20H22V21H21zM23,20H24V21H23zM24,20H25V21H24zM25,20H26V21H25zM26,20H27V21H26zM29,20H30V21H29zM30,20H31V21H30zM31,20H32V21H31zM33,20H34V21H33zM35,20H36V21H35zM36,20H37V21H36zM37,20H38V21H37zM38,20H39V21H38zM39,20H40V21H39zM40,20H41V21H40zM42,20H43V21H42zM3,21H4V22H3zM6,21H7V22H6zM10,21H11V22H10zM12,21H13V22H12zM15,21H16V22H15zM16,21H17V22H16zM19,21H20V22H19zM20,21H21V22H20zM21,21H22V22H21zM24,21H25V22H24zM27,21H28V22H27zM29,21H30V22H29zM32,21H33V22H32zM34,21H35V22H34zM36,21H37V22H36zM38,21H39V22H38zM41,21H42V22H41zM42,21H43V22H42zM2,22H3V23H2zM8,22H9V23H8zM10,22H11V23H10zM13,22H14V23H13zM15,22H16V23H15zM23,22H24V23H23zM28,22H29V23H28zM29,22H30V23H29zM32,22H33V23H32zM35,22H36V23H35zM38,22H39V23H38zM40,22H41V23H40zM2,23H3V24H2zM4,23H5V24H4zM7,23H8V24H7zM9,23H10V24H9zM10,23H11V24H10zM12,23H13V24H12zM13,23H14V24H13zM15,23H16V24H15zM16,23H17V24H16zM17,23H18V24H17zM20,23H21V24H20zM21,23H22V24H21zM23,23H24V24H23zM25,23H26V24H25zM28,23H29V24H28zM29,23H30V24H29zM32,23H33V24H32zM33,23H34V24H33zM37,23H38V24H37zM38,23H39V24H38zM39,23H40V24H39zM40,23H41V24H40zM4,24H5V25H4zM8,24H9V25H8zM9,24H10V25H9zM10,24H11V25H10zM12,24H13V25H12zM13,24H14V25H13zM14,24H15V25H14zM15,24H16V25H15zM18,24H19V25H18zM19,24H20V25H19zM20,24H21V25H20zM22,24H23V25H22zM23,24H24V25H23zM24,24H25V25H24zM26,24H27V25H26zM27,24H28V25H27zM29,24H30V25H29zM34,24H35V25H34zM37,24H38V25H37zM38,24H39V25H38zM2,25H3V26H2zM3,25H4V26H3zM7,25H8V26H7zM9,25H10V26H9zM11,25H12V26H11zM12,25H13V26H12zM14,25H15V26H14zM17,25H18V26H17zM20,25H21V26H20zM22,25H23V26H22zM28,25H29V26H28zM29,25H30V26H29zM37,25H38V26H37zM39,25H40V26H39zM42,25H43V26H42zM6,26H7V27H6zM7,26H8V27H7zM8,26H9V27H8zM11,26H12V27H11zM13,26H14V27H13zM14,26H15V27H14zM15,26H16V27H15zM16,26H17V27H16zM17,26H18V27H17zM20,26H21V27H20zM25,26H26V27H25zM26,26H27V27H26zM29,26H30V27H29zM34,26H35V27H34zM36,26H37V27H36zM37,26H38V27H37zM39,26H40V27H39zM40,26H41V27H40zM41,26H42V27H41zM3,27H4V28H3zM7,27H8V28H7zM10,27H11V28H10zM12,27H13V28H12zM14,27H15V28H14zM16,27H17V28H16zM18,27H19V28H18zM19,27H20V28H19zM20,27H21V28H20zM21,27H22V28H21zM22,27H23V28H22zM23,27H24V28H23zM25,27H26V28H25zM27,27H28V28H27zM29,27H30V28H29zM30,27H31V28H30zM31,27H32V28H31zM32,27H33V28H32zM33,27H34V28H33zM36,27H37V28H36zM37,27H38V28H37zM38,27H39V28H38zM39,27H40V28H39zM42,27H43V28H42zM5,28H6V29H5zM7,28H8V29H7zM8,28H9V29H8zM9,28H10V29H9zM11,28H12V29H11zM12,28H13V29H12zM13,28H14V29H13zM14,28H15V29H14zM16,28H17V29H16zM18,28H19V29H18zM19,28H20V29H19zM24,28H25V29H24zM26,28H27V29H26zM28,28H29V29H28zM29,28H30V29H29zM34,28H35V29H34zM36,28H37V29H36zM41,28H42V29H41zM3,29H4V30H3zM4,29H5V30H4zM9,29H10V30H9zM10,29H11V30H10zM12,29H13V30H12zM13,29H14V30H13zM14,29H15V30H14zM15,29H16V30H15zM18,29H19V30H18zM22,29H23V30H22zM25,29H26V30H25zM28,29H29V30H28zM29,29H30V30H29zM32,29H33V30H32zM33,29H34V30H33zM35,29H36V30H35zM36,29H37V30H36zM38,29H39V30H38zM39,29H40V30H39zM40,29H41V30H40zM2,30H3V31H2zM3,30H4V31H3zM5,30H6V31H5zM7,30H8V31H7zM8,30H9V31H8zM11,30H12V31H11zM12,30H13V31H12zM13,30H14V31H13zM17,30H18V31H17zM19,30H20V31H19zM21,30H22V31H21zM22,30H23V31H22zM24,30H25V31H24zM25,30H26V31H25zM26,30H27V31H26zM27,30H28V31H27zM28,30H29V31H28zM30,30H31V31H30zM31,30H32V31H31zM33,30H34V31H33zM37,30H38V31H37zM39,30H40V31H39zM40,30H41V31H40zM41,30H42V31H41zM2,31H3V32H2zM3,31H4V32H3zM4,31H5V32H4zM5,31H6V32H5zM13,31H14V32H13zM16,31H17V32H16zM17,31H18V32H17zM18,31H19V32H18zM20,31H21V32H20zM24,31H25V32H24zM27,31H28V32H27zM32,31H33V32H32zM34,31H35V32H34zM37,31H38V32H37zM38,31H39V32H38zM39,31H40V32H39zM41,31H42V32H41zM42,31H43V32H42zM2,32H3V33H2zM3,32H4V33H3zM4,32H5V33H4zM5,32H6V33H5zM8,32H9V33H8zM9,32H10V33H9zM10,32H11V33H10zM12,32H13V33H12zM14,32H15V33H14zM17,32H18V33H17zM18,32H19V33H18zM19,32H20V33H19zM20,32H21V33H20zM21,32H22V33H21zM26,32H27V33H26zM27,32H28V33H27zM28,32H29V33H28zM29,32H30V33H29zM33,32H34V33H33zM34,32H35V33H34zM35,32H36V33H35zM37,32H38V33H37zM38,32H39V33H38zM39,32H40V33H39zM40,32H41V33H40zM42,32H43V33H42zM2,33H3V34H2zM4,33H5V34H4zM5,33H6V34H5zM6,33H7V34H6zM9,33H10V34H9zM11,33H12V34H11zM14,33H15V34H14zM15,33H16V34H15zM20,33H21V34H20zM24,33H25V34H24zM25,33H26V34H25zM28,33H29V34H28zM32,33H33V34H32zM34,33H35V34H34zM36,33H37V34H36zM39,33H40V34H39zM41,33H42V34H41zM2,34H3V35H2zM5,34H6V35H5zM6,34H7V35H6zM7,34H8V35H7zM8,34H9V35H8zM9,34H10V35H9zM10,34H11V35H10zM12,34H13V35H12zM14,34H15V35H14zM15,34H16V35H15zM16,34H17V35H16zM17,34H18V35H17zM19,34H20V35H19zM20,34H21V35H20zM25,34H26V35H25zM26,34H27V35H26zM27,34H28V35H27zM28,34H29V35H28zM29,34H30V35H29zM30,34H31V35H30zM31,34H32V35H31zM33,34H34V35H33zM34,34H35V35H34zM35,34H36V35H35zM36,34H37V35H36zM37,34H38V35H37zM38,34H39V35H38zM40,34H41V35H40zM41,34H42V35H41zM10,35H11V36H10zM12,35H13V36H12zM14,35H15V36H14zM15,35H16V36H15zM16,35H17V36H16zM17,35H18V36H17zM21,35H22V36H21zM22,35H23V36H22zM23,35H24V36H23zM24,35H25V36H24zM25,35H26V36H25zM28,35H29V36H28zM29,35H30V36H29zM31,35H32V36H31zM32,35H33V36H32zM34,35H35V36H34zM38,35H39V36H38zM39,35H40V36H39zM2,36H3V37H2zM3,36H4V37H3zM4,36H5V37H4zM5,36H6V37H5zM6,36H7V37H6zM7,36H8V37H7zM8,36H9V37H8zM12,36H13V37H12zM13,36H14V37H13zM18,36H19V37H18zM20,36H21V37H20zM22,36H23V37H22zM24,36H25V37H24zM26,36H27V37H26zM29,36H30V37H29zM30,36H31V37H30zM31,36H32V37H31zM33,36H34V37H33zM34,36H35V37H34zM36,36H37V37H36zM38,36H39V37H38zM39,36H40V37H39zM2,37H3V38H2zM8,37H9V38H8zM15,37H16V38H15zM18,37H19V38H18zM21,37H22V38H21zM22,37H23V38H22zM23,37H24V38H23zM28,37H29V38H28zM29,37H30V38H29zM30,37H31V38H30zM31,37H32V38H31zM32,37H33V38H32zM33,37H34V38H33zM34,37H35V38H34zM38,37H39V38H38zM39,37H40V38H39zM42,37H43V38H42zM2,38H3V39H2zM4,38H5V39H4zM5,38H6V39H5zM6,38H7V39H6zM8,38H9V39H8zM12,38H13V39H12zM14,38H15V39H14zM15,38H16V39H15zM17,38H18V39H17zM18,38H19V39H18zM19,38H20V39H19zM20,38H21V39H20zM22,38H23V39H22zM23,38H24V39H23zM27,38H28V39H27zM28,38H29V39H28zM31,38H32V39H31zM33,38H34V39H33zM34,38H35V39H34zM35,38H36V39H35zM36,38H37V39H36zM37,38H38V39H37zM38,38H39V39H38zM39,38H40V39H39zM2,39H3V40H2zM4,39H5V40H4zM5,39H6V40H5zM6,39H7V40H6zM8,39H9V40H8zM11,39H12V40H11zM13,39H14V40H13zM18,39H19V40H18zM19,39H20V40H19zM21,39H22V40H21zM22,39H23V40H22zM25,39H26V40H25zM27,39H28V40H27zM28,39H29V40H28zM29,39H30V40H29zM30,39H31V40H30zM31,39H32V40H31zM32,39H33V40H32zM33,39H34V40H33zM34,39H35V40H34zM37,39H38V40H37zM39,39H40V40H39zM41,39H42V40H41zM2,40H3V41H2zM4,40H5V41H4zM5,40H6V41H5zM6,40H7V41H6zM8,40H9V41H8zM12,40H13V41H12zM13,40H14V41H13zM15,40H16V41H15zM16,40H17V41H16zM17,40H18V41H17zM23,40H24V41H23zM24,40H25V41H24zM29,40H30V41H29zM30,40H31V41H30zM32,40H33V41H32zM33,40H34V41H33zM35,40H36V41H35zM36,40H37V41H36zM37,40H38V41H37zM38,40H39V41H38zM39,40H40V41H39zM2,41H3V42H2zM8,41H9V42H8zM14,41H15V42H14zM16,41H17V42H16zM17,41H18V42H17zM18,41H19V42H18zM19,41H20V42H19zM21,41H22V42H21zM22,41H23V42H22zM26,41H27V42H26zM28,41H29V42H28zM35,41H36V42H35zM38,41H39V42H38zM39,41H40V42H39zM40,41H41V42H40zM42,41H43V42H42zM2,42H3V43H2zM3,42H4V43H3zM4,42H5V43H4zM5,42H6V43H5zM6,42H7V43H6zM7,42H8V43H7zM8,42H9V43H8zM10,42H11V43H10zM11,42H12V43H11zM14,42H15V43H14zM17,42H18V43H17zM24,42H25V43H24zM26,42H27V43H26zM27,42H28V43H27zM28,42H29V43H28zM29,42H30V43H29zM31,42H32V43H31zM33,42H34V43H33zM35,42H36V43H35zM36,42H37V43H36zM37,42H38V43H37zM38,42H39V43H38z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg><b>P2 · Probe-Lötstation</b><code>P2-DEMO-LOET</code><span>QR-Code für das Probe-Badge</span></div>
+    </div>
+    <div class="split">
+      <div class="box">
+        <h4>Mit einem zweiten Gerät scannen</h4>
+        <p>Scanne einen QR-Code mit der Kamera-App deines Handys oder iPads. Der Link öffnet diese Seite dort und trägt das Badge ein. Lege auf dem zweiten Gerät dafür zuerst einen Probier-Pass an.</p>
+        <p>Oder scanne mit der Kamera dieser Seite einen QR-Code, den ein anderes Gerät zeigt:</p>
+        <div class="row"><button class="btn accent" id="camGo" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>QR-Code scannen</span></button></div>
+        <div class="cam" id="cam" hidden><video id="vid" playsinline muted aria-label="Kamerabild zum Scannen"></video><div class="frame" aria-hidden="true"></div></div>
+      </div>
+      <div class="box">
+        <h4>Code eintippen</h4>
+        <p>Streikt die Kamera, tippen die Schüler:innen den Code unter dem QR-Code ein. Groß- und Kleinschreibung und Striche sind egal.</p>
+        <div class="codein"><input type="text" id="codeIn" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="z. B. P2-DEMO-LOET" aria-label="Code eintippen"><button class="btn soft" id="codeGo" type="button">Eintragen</button></div>
+        <p class="small muted">Hol dir beide Probe-Badges, dann siehst du, wie der Probe-MakerSpace Access (PM) von selbst erscheint.</p>
+      </div>
+    </div>
+    <div id="msgGet" aria-live="polite"></div>
+  </div>
+
+  <div class="card" id="cSave" hidden>
+    <h3>Schritt 3 und 4 · Pass speichern und wieder laden</h3>
+    <div class="split">
+      <div class="box">
+        <h4>Pass als PDF speichern</h4>
+        <p>In der PDF steckt der ganze Pass als Code in den Dateieigenschaften. Die Schüler:innen legen sie in ihrem AWT-Ordner ab.</p>
+        <div class="row"><button class="btn accent" id="pdfGo" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Probier-Pass als PDF speichern</span></button></div>
+      </div>
+      <div class="box">
+        <h4>PDF wieder laden</h4>
+        <p>So holen Schüler:innen ihren Pass zurück, zum Beispiel auf einem neuen Gerät. Wähle die gerade gespeicherte PDF.</p>
+        <div class="row"><label class="btn soft fileb">Pass-PDF laden<input type="file" accept=".pdf,application/pdf" data-up="1"></label></div>
+      </div>
+    </div>
+    <div class="note"><p><b>Gut zu wissen:</b> Eine PDF, die aus Notability neu exportiert wurde, oder ein Bildschirmfoto enthält den Code meist nicht. Die Schüler:innen heben deshalb die Original-PDF auf.</p></div>
+    <div id="msgSave" aria-live="polite"></div>
+    <details class="box" style="background:var(--surface-2)"><summary style="cursor:pointer;font-weight:700">Probier-Pass auf diesem Gerät löschen</summary>
+      <p style="margin-top:8px">Löscht den Probier-Pass in diesem Browser, damit du noch einmal von vorn beginnen kannst.</p>
+      <div class="row"><button class="btn danger" id="delGo" type="button">Probier-Pass löschen</button></div>
+    </details>
+  </div>
+  <div class="navrow"><button class="btn soft" type="button" data-go="2">Zurück</button><button class="btn accent" type="button" data-go="4">Weiter: Organisation</button></div>
+</section>
+
+<!-- ================= KAPITEL 3 ================= -->
+<section class="station c-luxus" data-ch="4" aria-labelledby="h3k" hidden>
+  <div class="chead"><span class="n">4</span><div><h2 id="h3k">Organisation an der Schule</h2><p>Codes, verlorene Pässe, die Liste, Datenschutz und die RiSU</p></div></div>
+  <div class="card">
+    <h3>Was die Schülerseite im Hintergrund macht</h3>
+    <div class="note info"><p>Die Seite <a href="../awt-badges/" target="_blank" rel="noopener">Badge-Pass AWT</a> ist für die Schüler:innen gedacht. Dort steht nur, was sie selbst brauchen. Die Hinweise für dich als Lehrkraft stehen deshalb hier: wie die Seite Badges vergibt, woher die Codes kommen und wann ein Badge aus einer Lernplattform zählt.</p></div>
+    <ul>
+      <li>Die Seite ist ein Werkzeug ohne Konten und ohne Server. Der Pass liegt im Browser der Schüler:innen und als PDF auf ihrem iPad. Verbindlicher Nachweis bleibt die <b>Liste im Fachraum</b>, in die du jede bestandene Prüfung einträgst.</li>
+      <li><b>QR-Codes:</b> Das Codeblatt mit den Codes für das laufende Schuljahr findest du unten unter <a href="#download">Zum Herunterladen</a>, geschützt mit dem Passwort für Lehrkräfte. Den QR-Code können die Schüler:innen in der Seite scannen oder mit der Kamera-App: Dann öffnet sich die Seite und trägt das Badge ein. Unter dem QR-Code steht der Code zum Eintippen, falls die Kamera streikt.</li>
+      <li><b>Badges aus Lernplattformen:</b> AR gibt es für das Arduino-Lernheft oder Arduino Schritt für Schritt, wenn alle Kapitel vollständig sind. CA gibt es, wenn alle elf Calliope-Challenges geschafft sind. MT gibt es, wenn alle Aufgaben der Motorentechnik erledigt sind (ohne Zusatzaufgaben). RT gibt es, wenn alle Aufgaben der Robotcademy erledigt sind (ohne Schätzfragen). K1, K2 und K3 gibt es für die Level 1 bis 3 des AI Badge, sobald die Plattform das Level als erreicht vermerkt hat (Stationen und Prüfung des Levels). Die Fassung des AI Badge für Lehrkräfte zählt nicht.</li>
+      <li><b>Textil und Wirtschaft:</b> NT gibt es, wenn alle Aufgaben der Lernplattform Nähmaschine erledigt sind (ohne Schätzfragen). BD, EK und AB gibt es, wenn die Bedürfnis-, Einkommens- bzw. Arbeits-Werkstatt fertig ist (Fortschritt 100 %; eine offene Antwort zählt ab 15 Zeichen). UN, BE und MK gibt es, wenn alle Aufgaben der Unternehmens-, Betriebs- bzw. Marketing-Werkstatt richtig sind und die offenen Antworten die Mindestlänge haben. Fehlt etwas, zeigt die Seite, wie viel schon erledigt ist.</li>
+      <li><b>Name:</b> Passt der Name in der Ergebnis-PDF nicht zum Namen im Pass, zeigt die Seite einen Hinweis, trägt das Badge aber ein. Schau dann kurz drauf.</li>
+      <li><b>Aufbau:</b> NM setzt NT voraus. D2 setzt D1 voraus, D3 setzt D2 voraus, L2 setzt L1 voraus, L3 setzt L2 voraus. Die Access erscheinen von selbst und stehen oben im Pass, je Raum einer: <b>MS</b> MakerSpace Access mit LT, BH und BM, <b>PF</b> Print Fab Access (selbstständig ohne Nachfragen an den 3D-Druckern) mit D2, <b>DH</b> Design Hub Access (frei an Lasercutter, Plotter und Transferpresse) mit L2, PL und TP, <b>TL</b> Tech Lab Access (selbstständig mit dem Dobot) mit DO2. Beim Dobot gibt es fünf Level-Badges DO1 bis DO5, jedes setzt das vorige voraus. Der Pass zeigt sie in einer Level-Kachel „Dobot“ mit dem erreichten Level. Der Pass ist für den Dobot freiwillig: Ohne Pass (zum Beispiel in Jg. 5/6) dokumentierst du die Level wie bisher in der Tabelle „Dokumentation skill-level“ des Dobot-Selbstlernkonzepts.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Technik-Pass und Badge-Pass AWT</h3>
+    <ul>
+      <li>Der <a href="../technik-badges/" target="_blank" rel="noopener">Technik-Pass</a> bleibt. Schulen, die nur Technik-Badges vergeben, nutzen ihn weiter. Er zeigt einen Hinweis auf den Badge-Pass AWT.</li>
+      <li><b>Übernehmen:</b> Die Schüler:innen laden die Pass-PDF des Technik-Passes im Badge-Pass AWT. Badges mit Datum und Weg und „Meine Ziele“ kommen mit. Gehört der Technik-Pass zu einem anderen Namen, fragt die Seite nach. Liegt der Technik-Pass auf demselben Gerät, reicht ein Knopf.</li>
+      <li><b>Die QR-Codes gelten in beiden Pässen.</b> Scannt jemand im Technik-Pass einen Code für NM, verweist die Seite auf den Badge-Pass AWT. Gibt es auf dem Gerät nur einen Badge-Pass AWT, leitet ein Technik-Code dorthin weiter.</li>
+      <li>Danach arbeiten die Schüler:innen nur noch mit dem Badge-Pass AWT. So gibt es keine zwei Stände.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Absprachen in der Fachgruppe</h3>
+    <ul>
+      <li><b>Welche Fächer und Badges</b> nutzt ihr? Die Schüler:innen wählen ihre Fächer selbst. Sagt ihnen, welche Badges an eurer Schule vergeben werden.</li>
+      <li><b>Wer prüft NM</b> Nähmaschine Praxis, und wo liegen Codeblatt und Liste für den Textilraum? Die fünf Prüfkriterien stehen in der Kürzel-Übersicht.</li>
+      <li><b>Eine Liste je Fachraum</b> mit Prüfungen genügt: Werkstatt und Fachräume Technik, Textilraum. Badges aus Lernplattformen, also auch alle Wirtschafts-Badges, brauchen keinen Eintrag.</li>
+      <li><b>Wann sprecht ihr über Roadmaps?</b> Zum Beispiel zu Beginn jedes Halbjahres kurz am iPad, und bei der Rückschau, wenn ein Meilenstein erreicht ist (Kapitel 2).</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Codes wechseln jedes Schuljahr</h3>
+    <ul>
+      <li>Für jedes Badge mit Prüfung gibt es einen Code, zum Beispiel <code>BH-K7Q4-M9XP</code>: Kürzel und acht zufällige Zeichen. Der QR-Code enthält ihn, darunter steht er zum Eintippen.</li>
+      <li>Die Codes wechseln am <b>1. August</b>. Codes aus einem anderen Schuljahr lehnt die Seite mit einem Hinweis ab.</li>
+      <li>Früher erworbene Badges bleiben gültig, weil der Pass das Badge mit Datum speichert und nicht den Code.</li>
+      <li>Auf der Seite steht je Code nur ein <b>Prüfwert</b> (SHA-256). Aus dem Quelltext lässt sich der Code nicht ablesen.</li>
+      <li>Das Codeblatt liegt im Ordner bei der Liste. Nicht aushängen, nicht weitergeben. Taucht ein Code in der Klasse auf, hilft die Liste: Nur was dort steht, gilt.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Pass verloren oder neues Gerät</h3>
+    <ol>
+      <li>Die Schüler:in lädt die zuletzt gespeicherte Pass-PDF. Dann ist alles wieder da.</li>
+      <li>Fehlt die PDF, legt sie einen neuen Pass an. Du schaust in die Liste und lässt die Codes der eingetragenen Badges noch einmal scannen.</li>
+      <li>Badges aus Lernplattformen kommen über die Ergebnis-PDFs zurück.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Die Liste im Fachraum</h3>
+    <ul>
+      <li>Eine fortlaufende Liste je Schuljahr mit fünf Spalten: Datum, Name, Klasse, Kürzel, Unterschrift der Lehrkraft. Die Legende der Kürzel steht im Kopf jeder Seite.</li>
+      <li>Die Liste ist der <b>verbindliche Nachweis</b>. Der Pass auf dem iPad ist eine Kopie für die Schüler:innen.</li>
+      <li>Die Liste enthält Nachnamen. Sie bleibt im Fachraum und liegt verschlossen, nicht offen aus.</li>
+      <li>Am Ende des Schuljahres kann sie eingescannt in den Ordner der Fachgruppe auf dem Schulserver. Alte Listen werden aufbewahrt, solange die Schüler:innen an der Schule sind.</li>
+    </ul>
+    <p>Für den Badge-Pass AWT gibt es eine eigene Fassung der Liste mit allen Fächern (Legende mit NM).</p>
+    <p>Die Vorlage zum Drucken und als Word-Datei steht unten unter <a href="#download">Zum Herunterladen</a>.</p>
+  </div>
+  <div class="card">
+    <h3>Datenschutz</h3>
+    <ul>
+      <li>Pass und Ergebnis-PDFs bleiben auf dem iPad. Die Badge-Seite verarbeitet sie im Browser und sendet nichts an einen Server. Es gibt keine Konten.</li>
+      <li>Namen von Schüler:innen stehen nur im Pass und in der Liste im Fachraum, nicht in externen Diensten.</li>
+      <li>Die Seite speichert den Pass im Speicher des Browsers. Wer die Browserdaten löscht, löscht auch den Pass. Darum die PDF.</li>
+      <li>Baust du ein eigenes System, gibt die Schulleitung den Einsatz mit Schüler:innen frei (siehe Kapitel 5).</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Badges und die RiSU</h3>
+    <p>Die Stufen des Badge-Systems sind eigene Stufen der Fachgruppe. Sie ersetzen die Tätigkeitsbeschränkungen der RiSU nicht. Für die Maschinen der Technik-Badges gilt:</p>
+    <div class="tw"><table><thead><tr><th>Maschine oder Gerät</th><th>Jg. 5/6</th><th>Jg. 7/8</th><th>ab Jg. 9</th></tr></thead><tbody>
+      <tr><td>Tisch- und Ständerbohrmaschine (elektrisch)</td><td class="c">A</td><td class="c">TS</td><td class="c">S</td></tr>
+      <tr><td>Lötkolben und Lötstation (elektrisch)</td><td class="c">TS</td><td class="c">S</td><td class="c">S</td></tr>
+      <tr><td>3D-Druck – Bedienungsanleitung beachten</td><td class="c">A</td><td class="c">TS</td><td class="c">TS</td></tr>
+      <tr><td>Laserbearbeitungsmaschinen (Lasercutter, Lasergravierer)</td><td class="c">A</td><td class="c">A</td><td class="c">TS</td></tr>
+    </tbody></table></div>
+    <p><b>A</b> unter Aufsicht: Die Lehrkraft steht unmittelbar daneben und beaufsichtigt den Vorgang. <b>TS</b> teilselbstständig: Die Schüler:in arbeitet selbstständig, befindet sich jedoch im Blickfeld der Lehrkraft. <b>S</b> selbstständig (Wortlaut in Tabelle 5). An allen Maschinen und Geräten ist eine Einweisung erforderlich.</p>
+    <div class="note"><p><b>Folge für den Lasercutter:</b> Bis Jahrgang 8 steht die Lehrkraft beim Lasern daneben, auch wenn L1 im Pass steht. L2 und L3 passen erst ab Jahrgang 9. Transferpresse und Plotter stehen nicht in Tabelle 4. Dort gilt die Gefährdungsbeurteilung der Schule.</p></div>
+    <div class="note"><p><b>Nähmaschine:</b> Sie steht nicht in Tabelle 4. Die RiSU nennt in II – 6.4 „Textilverarbeitung“ Regeln für Nähmaschine, Scheren und Bügeleisen, zum Beispiel: Finger weg vom Bereich zwischen Nadel und Nähfuß, beim Wechseln von Nadel, Faden und Spule die Maschine abschalten. Für NM gilt deshalb die Unterweisung nach der Betriebsanweisung und die Gefährdungsbeurteilung der Schule. Das Badge ersetzt die Aufsicht nicht.</p></div>
+    <p class="src">Quelle: RiSU – Richtlinie zur Sicherheit im Unterricht, Fassung 2023, Kapitel I – 4.3, Tabelle 4 „Tätigkeitsbeschränkungen für Schülerinnen und Schüler an Maschinen und Geräten“ und Tabelle 5 „Abkürzungen“, S. 48; Kapitel II – 6.4 „Textilverarbeitung“, S. 133 f.. Prüfe, ob dein Land eine eigene Fassung oder einen Einführungserlass hat.</p>
+  </div>
+  <div class="card" id="download">
+    <h3>Zum Herunterladen</h3>
+    <p>Alle Dateien entstehen beim Bauen der Seite aus denselben Daten wie die Badge-Seiten. Kommt ein Badge dazu, sind sie automatisch aktuell.</p>
+    <div class="dl">
+      <div class="dli"><div><b>Liste für den Fachraum (AWT)</b><p>Eine A4-Seite mit Kopf (Schuljahr, Seite), Legende der Kürzel mit Prüfung (Technik und NM), Hinweis auf die Badges ohne Eintrag und Tabelle mit Datum, Name, Klasse, Kürzel und Unterschrift. Die Word-Datei kannst du für deine Schule anpassen.</p></div>
+        <div class="row"><a class="btn soft" href="../technik-badges-fortbildung/Liste_Badges_Fachraum_AWT.pdf" download>PDF zum Drucken</a><a class="btn soft" href="../technik-badges-fortbildung/Liste_Badges_Fachraum_AWT.docx" download>Word-Datei</a></div></div>
+      <div class="dli"><div><b>Übersicht der Kürzel (AWT)</b><p>Alle Badges aller Fächer mit Kürzel, Name, Inhalt und Nachweis, die Prüfkriterien für NM und die vier Access mit Voraussetzungen.</p></div>
+        <div class="row"><a class="btn soft" href="../technik-badges-fortbildung/AWT-Badges_Kuerzel.pdf" download>PDF</a></div></div>
+      <div class="dli"><div><b>Nur Technik</b><p>Liste und Kürzel-Übersicht für den Technik-Pass, falls an deiner Schule nur Technik-Badges vergeben werden. Mehr dazu in der Fortbildung <a href="../technik-badges-fortbildung/">Das Badge-System</a>.</p></div>
+        <div class="row"><a class="btn soft" href="../technik-badges-fortbildung/Liste_Badges_Fachraum.pdf" download>Liste (PDF)</a><a class="btn soft" href="../technik-badges-fortbildung/Technik-Badges_Kuerzel.pdf" download>Kürzel (PDF)</a></div></div>
+      <div class="dli"><div><b>QR-Codeblatt des laufenden Schuljahres</b><p>Ein QR-Code mit Code zum Eintippen je Badge mit Prüfung, also alle Technik-Prüfungen und NM Nähmaschine Praxis. Die Codes gelten in beiden Pässen. Geschützt mit dem Passwort für Lehrkräfte. Nicht aushängen und nicht an Schüler:innen weitergeben.</p>
+        <p>Die Codes gelten für alle Schulen, die dieses Badge-System nutzen. Verbindlich ist an jeder Schule nur die eigene Liste im Fachraum.</p></div>
+        <div class="row"><a class="btn soft" href="../technik-badges-fortbildung/codeblatt/" target="_blank" rel="noopener">Codeblatt öffnen (Passwort)</a></div></div>
+    </div>
+  </div>
+  <div class="navrow"><button class="btn soft" type="button" data-go="3">Zurück</button><button class="btn accent" type="button" data-go="5">Weiter: Selbst nachbauen</button></div>
+</section>
+
+<!-- ================= KAPITEL 4 ================= -->
+<section class="station c-sichern" data-ch="5" aria-labelledby="h4k" hidden>
+  <div class="chead"><span class="n">5</span><div><h2 id="h4k">Für die eigene Schule nachbauen</h2><p>Mit Claude eine eigene Badge-Seite bauen und veröffentlichen</p></div></div>
+  <div class="card">
+    <h3>So gehst du vor</h3>
+    <ol class="steps4">
+      <li><span><b>Badges planen:</b> Lege mit deiner Fachgruppe fest, welche Badges es gibt, ihre Kürzel, was in der Prüfung zu zeigen ist und welche Access (Erlaubnisse) sich daraus ergeben. Gleiche die Stufen mit der RiSU ab (Kapitel 4).</span></li>
+      <li><span><b>Freigabe holen:</b> Die Schulleitung gibt den Einsatz mit Schüler:innen frei. Kläre auch, wo die Liste liegt und wer die Codes verwaltet.</span></li>
+      <li><span><b>Prompt kopieren und ausfüllen:</b> Ersetze die Platzhalter in eckigen Klammern durch deine Angaben. Schreib in den Chat keine echten Namen von Schüler:innen.</span></li>
+      <li><span><b>Bauen lassen und testen:</b> Claude stellt zuerst Fragen und baut dann. Teste mit erfundenen Namen auf einem Schul-iPad: Pass anlegen, Code eintippen, QR-Code scannen, PDF speichern und laden.</span></li>
+      <li><span><b>Veröffentlichen</b> über einen der beiden Wege unten. Codeblatt und Liste druckst du aus und legst sie in den Ordner im Fachraum.</span></li>
+      <li><span><b>Jedes Schuljahr:</b> Lass dir im selben Chat neue Codes und ein neues Codeblatt erstellen.</span></li>
+    </ol>
+    <div class="note info"><p><b>Roadmap im Nachbau:</b> Der Prompt baut einen Pass mit Badges, Access, QR-Codes und PDF, aber ohne Fächer und Roadmap. Läuft dein Pass, bitte Claude im selben Chat um eine Roadmap nach dem Muster aus Kapitel 2: Ziel, „Was machst du gern?“, Termin, Vorschlag mit Voraussetzungen, Meilenstein mit „So gehe ich es an“ und Rückschau.</p></div>
+    <div class="note"><p><b>Datenschutz beim Nachbau:</b> Im Chat stehen nur Badges, Kürzel und Codes, nie Namen oder Daten von Schüler:innen. Zum Testen nimmst du erfundene Namen. Den Einsatz mit Schüler:innen gibt die Schulleitung frei.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>Der Prompt zum Kopieren</h3>
+    <p>Für Claude mit der Funktion, Seiten als Artefakt zu erstellen. Die Platzhalter in eckigen Klammern ersetzt du durch deine Angaben.</p>
+    <textarea class="prompt" id="prompt" readonly aria-label="Prompt zum Kopieren">Baue mir ein Badge-System für den Unterricht an meiner Schule als eine einzelne HTML-Seite. Sie läuft ohne Server und ohne Anmeldung. Stelle mir zuerst deine offenen Fragen gebündelt und baue erst danach. Zeig mir die Seite als Artefakt, damit ich sie testen kann.
+
+MEINE ANGABEN
+- Schule und Fach: [z. B. IGS Musterstadt, Technik]
+- Geräte der Schüler:innen: [z. B. iPad mit Safari]
+- Wo ich die Seite veröffentliche: [Freigabelink in Claude ODER eigene Seite auf GitHub Pages]
+- Badges, je Zeile Kürzel, Name, Nachweis und Voraussetzung (falls es eine gibt):
+  [BH, Bohrmaschine Holz, Prüfung]
+  [LT, Lötstation, Prüfung]
+  [L1, Lasercutter Stufe 1, Prüfung]
+  [L2, Lasercutter Stufe 2, Prüfung, setzt L1 voraus]
+- Sammel-Badges, je Zeile Kürzel, Name und die Badges, aus denen es sich ergibt:
+  [MS, MakerSpace = LT + BH]
+- Schuljahr, für das die ersten Codes gelten: [z. B. 2026/27]
+
+SO SOLL ES FUNKTIONIEREN
+1. Pass anlegen: Schüler:innen tragen Name und Klasse ein. Der Pass liegt im Speicher des Browsers.
+2. Pass speichern und laden: Der Pass lässt sich als PDF (A4) speichern. Die PDF zeigt alle Badges als Raster, erworbene farbig, dazu eine Tabelle mit Kürzel, Name, Datum und Uhrzeit. In den Eigenschaften der PDF steckt der ganze Pass als Code, über „Pass-PDF laden“ kommt er zurück. Zusätzlich gibt es einen Sicherungscode zum Kopieren und Einfügen, falls das Speichern einer Datei nicht klappt.
+3. Badge nach einer Prüfung: Ich zeige einen QR-Code. Die Schüler:innen scannen ihn mit der Kamera in der Seite oder tippen den Code darunter ein. Danach zeigt die Seite groß Kürzel, Name, Datum und Uhrzeit, damit ich zusehen kann. Der Pass speichert Kürzel, Datum und Uhrzeit.
+4. Voraussetzungen: Ein Badge mit Voraussetzung lässt sich erst eintragen, wenn die Voraussetzung im Pass steht. Die Seite sagt dann, was fehlt.
+5. Sammel-Badges erscheinen von selbst, sobald ihre Voraussetzungen im Pass stehen. Sie brauchen keinen Code.
+6. Für mich als Lehrkraft erstellst du zwei PDF-Dateien hier im Chat, nicht auf der Seite:
+   - Codeblatt: je Badge mit Prüfung ein QR-Code mit Kürzel, Name, Code in Textform und Schuljahr, dazu der Hinweis „Nur für Lehrkräfte“.
+   - Liste für den Fachraum: Spalten Datum, Name, Klasse, Kürzel, Unterschrift. Im Kopf jeder Seite steht die Legende der Kürzel.
+
+REGELN
+- Alle Daten bleiben im Browser und in der Pass-Datei. Nichts geht an einen Server. Keine Tracker, keine eingebetteten fremden Seiten.
+- Codes: je Badge ein zufälliger Code aus Kürzel und acht Zeichen ohne leicht verwechselbare Zeichen (kein 0, O, 1, I, L), zum Beispiel BH-K7Q4-M9XP. Auf der Seite steht nur ein Prüfwert (SHA-256 mit festem Zusatztext), nie der Code. Groß- und Kleinschreibung und Striche spielen beim Eintippen keine Rolle.
+- Die Codes wechseln jedes Schuljahr am 1. August. Codes aus einem anderen Schuljahr lehnt die Seite mit einem verständlichen Hinweis ab. Früher erworbene Badges bleiben gültig, weil der Pass das Badge mit Datum speichert.
+- Die Seite ist auf dem Tablet gut bedienbar, hat einen hellen und einen dunklen Modus und spricht die Schüler:innen in einfacher Sprache mit „du“ an.
+- Auf der Seite steht: Ein Badge ersetzt nicht die Regeln der RiSU und die Aufsicht der Lehrkraft. Verbindlich ist die Liste im Fachraum.
+- In diesem Chat stehen keine echten Namen von Schüler:innen. Zum Testen nimmst du erfundene Namen.
+
+WENN ICH DIE SEITE ALS FREIGABELINK IN CLAUDE VERÖFFENTLICHE
+- Die Kamera ist in einem Artefakt womöglich gesperrt. Plane „Code eintippen“ als Weg, der immer funktioniert, und zeige den Kamera-Knopf nur, wenn die Kamera verfügbar ist. Der QR-Code enthält dann nur den Code als Text.
+- Eine Datei darf die Seite nicht selbst herunterladen, nur über die Download-Funktion von Claude. Prüfe, ob sie für Betrachter:innen mit dem Freigabelink angeboten wird. Wenn nicht, ist der Sicherungscode zum Kopieren der Weg, den Pass zu sichern, und die Seite erklärt das.
+- Pass-Datei laden geht über eine normale Dateiauswahl.
+
+WENN ICH DIE SEITE AUF GITHUB PAGES VERÖFFENTLICHE
+- Alles steckt in einer einzigen index.html. Bibliotheken für PDF und QR-Erkennung sind eingebettet, die Seite lädt nichts von fremden Servern.
+- Der QR-Code enthält einen Link zur Seite mit dem Code (…/#c=CODE). Dann öffnet die Kamera-App des iPads die Seite und trägt das Badge ein.
+- Codes und Codeblatt kommen nie ins Repository, nur die fertige Seite mit den Prüfwerten.
+
+ZUM SCHLUSS
+Erkläre mir in wenigen Schritten, wie ich die Seite auf meinem Weg veröffentliche, was ich dabei beachten muss und wie ich im nächsten Schuljahr neue Codes und ein neues Codeblatt bekomme.</textarea>
+    <div class="row"><button class="btn accent" id="cpGo" type="button">Prompt kopieren</button><span class="small muted" id="cpMsg" aria-live="polite"></span></div>
+  </div>
+
+  <div class="card">
+    <h3>Zwei Wege zum Veröffentlichen</h3>
+    <div class="tw"><table><thead><tr><th></th><th>Freigabelink in Claude</th><th>Eigene Seite auf GitHub Pages</th></tr></thead><tbody>
+      <tr><th>Voraussetzung</th><td>Tarif Pro, Max, Team oder Enterprise. Mit Free lassen sich neue Artefakte nicht per Link teilen.</td><td>Kostenloses GitHub-Konto. Mit GitHub Free nur aus einem öffentlichen Repository.</td></tr>
+      <tr><th>So geht es</th><td>Im Artefakt auf „Teilen“, Zugriff „Jeder mit dem Link“, Link kopieren und als QR-Code oder Kurzlink an die Schüler:innen geben.</td><td>Repository anlegen, die eine HTML-Datei als <code>index.html</code> hochladen, unter Settings → Pages veröffentlichen.</td></tr>
+      <tr><th>Wer öffnet die Seite</th><td>Die meisten Artefakte mit „Jeder mit dem Link“ öffnen sich ohne Claude-Konto. Bei Team und Enterprise ist das Teilen nach außen zunächst aus, eine Inhaberin oder ein Inhaber schaltet es frei.</td><td>Jede und jeder mit dem Link, ohne Konto.</td></tr>
+      <tr><th>Kamera zum Scannen</th><td id="tCam">wird noch geprüft</td><td>Geht über https in Safari und Chrome.</td></tr>
+      <tr><th>Pass als PDF speichern</th><td id="tDl">Nur über die Download-Freigabe von Claude, die Seite selbst darf keine Datei starten. Laut Hilfeartikel können Downloads ab der Rolle „Commenter“ genutzt werden. Ob sie mit einem Freigabelink gehen, wird noch geprüft.</td><td>Geht.</td></tr>
+      <tr><th>QR-Code mit Kamera-App</th><td>Der Link des Artefakts gibt nur einfache Sprungmarken weiter. Der QR-Code enthält deshalb nur den Code zum Eintippen.</td><td>Der QR-Code kann einen Link mit dem Code enthalten. Die Kamera-App öffnet dann die Seite und trägt das Badge ein.</td></tr>
+      <tr><th>Datenschutz</th><td>Die Seite liegt bei Anthropic. Pass-Daten bleiben trotzdem im Browser der Schüler:innen.</td><td>GitHub speichert die IP-Adresse jeder Besucherin und jedes Besuchers aus Sicherheitsgründen. Mit der Schulleitung und der oder dem Datenschutzbeauftragten klären.</td></tr>
+      <tr><th>Codes</th><td>Nur Prüfwerte auf der Seite. Codeblatt nur als eigene Datei.</td><td>Das Repository ist öffentlich, also nie Codes oder Codeblatt hochladen, nur die fertige Seite mit Prüfwerten.</td></tr>
+    </tbody></table></div>
+    <p class="src">Quellen: Claude-Hilfe, „Share artifacts“, support.claude.com/en/articles/9547008 (gelesen am 17.11.2026, Stand laut Seite „Updated this week“); Claude-Code-Dokumentation, „Share session output as artifacts“, code.claude.com/docs/en/artifacts, Abschnitte „Share an artifact“ und „Page constraints“ (gelesen am 17.11.2026); GitHub Docs, „What is GitHub Pages?“, docs.github.com (gelesen am 17.11.2026). Die Möglichkeiten hängen vom Tarif ab und ändern sich. Prüfe sie vor dem Einsatz.</p>
+  </div>
+  <div class="navrow"><button class="btn soft" type="button" data-go="4">Zurück</button><span></span></div>
+</section>
+
+    <p class="lic">Badge-Pass AWT von Daniel Beyrodt · Lizenz <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · QR-Scanner: jsQR (Apache 2.0, <a href="../lizenzen/">Lizenzen</a>)</p>
+  </main>
+</div>
+
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="ovbox" id="ovBox"></div></div>
+
+<script>
+(function(){
+'use strict';
+const ART='awt',SLUG=ART==='awt'?'awt-badges-fortbildung':'technik-badges-fortbildung',KEY=SLUG+'-v1',CHK=SLUG+'-kapitel',SALT='deinTechniklehrer-badges-probe|';
+const PCH=3,FTITLE='Badge-Pass AWT';
+const DEMO={"aad47351c1da9d2971fb25c7ac5ee0ecf7d336ff5f50b89f68161ccf100756a9": "P1", "bcf75bb64842fdbf49c32b8575b8145c0395156cf710f7208cfb2dd9cd870c24": "P2"};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dStr=iso=>{const d=new Date(iso);return isNaN(d)?'':pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear();};
+const tStr=iso=>{const d=new Date(iso);return isNaN(d)?'':pad(d.getHours())+':'+pad(d.getMinutes());};
+
+/* ---------- Badges der Technik-Badges (Kapitel 1) ---------- */
+/* Gemeinsame Datenquelle aller Badges (seit 05.12.2026): Technik-Badges, Badge-Pass AWT, Fortbildung „Das Badge-System“,
+   Liste im Fachraum und Kürzel-Übersicht (make_badges_fortbildung.py liest diese Datei mit node). Nie an anderer Stelle Badges pflegen.
+   f: Fach (technik, textil, hw, wirtschaft) · g: Gruppe · n: p = Prüfung mit QR-Code, l = Lernplattform, a = Access (berechnet, x = was er erlaubt)
+   req: Voraussetzung · lv: Level-Reihe (badge-level.js) · u: Lernplattform zum Badge (Pfad ab der Wurzel der Lernplattformen)
+   vu: Lernplattform zur Vorbereitung einer Prüfung · i: Kurzinfo. Kein Access außerhalb von Technik (Daniel, 05.12.2026). */
+var BFAECHER = [
+  {id: 'technik', t: 'Technik'}, {id: 'textil', t: 'Textil'}, {id: 'hw', t: 'Hauswirtschaft', spaeter: 'Küchen-Badges folgen später.'}, {id: 'wirtschaft', t: 'Wirtschaft'}];
+var BGROUPS = [
+  {id: 'werk', t: 'Werkstatt', f: 'technik'}, {id: 'print', t: 'Print Fab', f: 'technik'}, {id: 'design', t: 'Design Hub', f: 'technik'}, {id: 'tech', t: 'Tech Lab', f: 'technik'},
+  {id: 'motor', t: 'Motorentechnik', f: 'technik'}, {id: 'ki', t: 'Künstliche Intelligenz', f: 'technik'},
+  {id: 'naehen', t: 'Nähen', f: 'textil'}, {id: 'wirt', t: 'Wirtschafts-Werkstätten', f: 'wirtschaft'}];
+var BADGES_ALL = [
+  {k: 'BU', t: 'Bohrmaschine UMT', g: 'werk', f: 'technik', n: 'p'}, {k: 'BH', t: 'Bohrmaschine Holz', g: 'werk', f: 'technik', n: 'p'}, {k: 'BM', t: 'Bohrmaschine Metall', g: 'werk', f: 'technik', n: 'p'}, {k: 'LT', t: 'Lötstation', g: 'werk', f: 'technik', n: 'p'},
+  {k: 'D1', t: '3D-Druck bedienen', g: 'print', f: 'technik', n: 'p', i: 'Druck vorbereiten, starten, entnehmen', vu: '3d-druck/'}, {k: 'D2', t: '3D-Druck warten', g: 'print', f: 'technik', n: 'p', i: 'baut auf D1 auf', req: ['D1']}, {k: 'D3', t: '3D-Druck reparieren', g: 'print', f: 'technik', n: 'p', i: 'baut auf D2 auf', req: ['D2']},
+  {k: 'L1', t: 'Lasercutter Stufe 1', g: 'design', f: 'technik', n: 'p', i: 'Gravieren. Vor dem Start nachfragen, die Lehrkraft prüft.'}, {k: 'L2', t: 'Lasercutter Stufe 2', g: 'design', f: 'technik', n: 'p', i: 'Gravieren ohne Prüfung durch die Lehrkraft', req: ['L1']}, {k: 'L3', t: 'Lasercutter Stufe 3', g: 'design', f: 'technik', n: 'p', i: 'auch Schneiden, SVG-Dateien in Inkscape bearbeiten', req: ['L2']},
+  {k: 'PL', t: 'Plotter', g: 'design', f: 'technik', n: 'p'}, {k: 'TP', t: 'Transferpresse', g: 'design', f: 'technik', n: 'p'},
+  {k: 'TC', t: 'Tinkercad', g: 'tech', f: 'technik', n: 'p'}, {k: 'SE', t: 'Solid Edge', g: 'tech', f: 'technik', n: 'p'}, {k: 'SM', t: 'SpaceMouse', g: 'tech', f: 'technik', n: 'p'},
+  {k: 'RO', t: 'Robotik', g: 'tech', f: 'technik', n: 'p'}, {k: 'RT', t: 'Robotcademy', g: 'tech', f: 'technik', n: 'l', i: 'Lernplattform Robotcademy (Roboter-Theorie)', u: 'robotik-theorie/'},
+  {k: 'DO1', t: 'Dobot Beginner', g: 'tech', f: 'technik', n: 'p', lv: 'dobot', i: 'Level 1 · Checkpoint-Challenge #02'}, {k: 'DO2', t: 'Dobot Basic', g: 'tech', f: 'technik', n: 'p', lv: 'dobot', i: 'Level 2 · Checkpoint-Challenge #04 oder #05', req: ['DO1']}, {k: 'DO3', t: 'Dobot Skilled', g: 'tech', f: 'technik', n: 'p', lv: 'dobot', i: 'Level 3 · Checkpoint-Challenge #10 oder #12, Schleife und Variablen Pflicht', req: ['DO2']}, {k: 'DO4', t: 'Dobot Specialist', g: 'tech', f: 'technik', n: 'p', lv: 'dobot', i: 'Level 4 · Checkpoint-Challenge #14', req: ['DO3']}, {k: 'DO5', t: 'Dobot Expert', g: 'tech', f: 'technik', n: 'p', lv: 'dobot', i: 'Level 5 · Checkpoint-Challenge #15 oder #17', req: ['DO4']},
+  {k: 'AR', t: 'Arduino', g: 'tech', f: 'technik', n: 'l', u: 'schueler/arduino/'}, {k: 'CA', t: 'Calliope', g: 'tech', f: 'technik', n: 'l', u: 'calliope-challenges/'},
+  {k: 'MT', t: 'Motorentechnik Theorie', g: 'motor', f: 'technik', n: 'l', u: 'motorentechnik/'}, {k: 'MP', t: 'Motorentechnik Praxis', g: 'motor', f: 'technik', n: 'p', vu: 'motorentechnik/'},
+  {k: 'K1', t: 'AI Badge Level 1', g: 'ki', f: 'technik', n: 'l', i: 'Lernplattform AI Badge', u: 'ai-badge/'}, {k: 'K2', t: 'AI Badge Level 2', g: 'ki', f: 'technik', n: 'l', i: 'Lernplattform AI Badge', u: 'ai-badge/'}, {k: 'K3', t: 'AI Badge Level 3', g: 'ki', f: 'technik', n: 'l', i: 'Lernplattform AI Badge', u: 'ai-badge/'},
+  /* Textil (Daniel, 25.11. und 05.12.2026): NT alle Aufgaben der Nähmaschine ohne Schätzfragen, NM Nähprobe mit QR-Code nach claude/naehmaschinen-badge-abgleich.md */
+  {k: 'NT', t: 'Nähmaschine Theorie', g: 'naehen', f: 'textil', n: 'l', i: 'Lernplattform Nähmaschine, alle Aufgaben ohne Schätzfragen', u: 'naehmaschine/'},
+  {k: 'NM', t: 'Nähmaschine Praxis', g: 'naehen', f: 'textil', n: 'p', req: ['NT'], vu: 'naehmaschine/', i: 'Nähprobe: einfädeln, Unterfaden, über Eck nähen, verriegeln, sicher auf- und abbauen',
+   pk: ['Oberfaden ohne Hilfe einfädeln', 'Unterfaden aufspulen, Spule einsetzen, Unterfaden heraufholen', 'Zwei Reststücke rechts auf rechts über Eck 1 cm vom Rand zusammennähen, an der Ecke mit der Nadel im Stoff drehen', 'Anfang und Ende der Naht verriegeln', 'Maschine sicher auf- und abbauen (Kabel, Stecker, Nadel und Nähfuß unten)']},
+  /* Wirtschaft (Daniel, 05.12.2026): je Werkstatt ein Badge, Nachweis Ergebnis-PDF, Abschluss = Werkstatt fertig */
+  {k: 'BD', t: 'Bedürfnis-Werkstatt', g: 'wirt', f: 'wirtschaft', n: 'l', i: 'alle Schritte bearbeitet (Fortschritt 100 %)', u: 'beduerfnis-werkstatt/'},
+  {k: 'EK', t: 'Einkommens-Werkstatt', g: 'wirt', f: 'wirtschaft', n: 'l', i: 'alle Schritte bearbeitet (Fortschritt 100 %)', u: 'einkommens-werkstatt/'},
+  {k: 'AB', t: 'Arbeits-Werkstatt', g: 'wirt', f: 'wirtschaft', n: 'l', i: 'alle Schritte bearbeitet (Fortschritt 100 %)', u: 'arbeits-werkstatt/'},
+  {k: 'UN', t: 'Unternehmens-Werkstatt', g: 'wirt', f: 'wirtschaft', n: 'l', i: 'alle Aufgaben richtig, offene Antworten mit Mindestlänge', u: 'unternehmens-werkstatt/'},
+  {k: 'BE', t: 'Betriebs-Werkstatt', g: 'wirt', f: 'wirtschaft', n: 'l', i: 'alle Aufgaben richtig, offene Antworten mit Mindestlänge', u: 'betriebs-werkstatt/'},
+  {k: 'MK', t: 'Marketing-Werkstatt', g: 'wirt', f: 'wirtschaft', n: 'l', i: 'alle Aufgaben richtig, offene Antworten mit Mindestlänge', u: 'marketing-werkstatt/'},
+  {k: 'MS', t: 'MakerSpace Access', g: 'access', f: 'technik', n: 'a', all: ['LT', 'BH', 'BM'], i: 'LT, BH und BM', x: 'Du darfst im MakerSpace an Lötstation und Bohrmaschinen arbeiten, wenn eine Lehrkraft in der Werkstatt ist.'},
+  {k: 'PF', t: 'Print Fab Access', g: 'access', f: 'technik', n: 'a', all: ['D2'], i: 'D2', x: 'Du darfst im Print Fab ohne Nachfragen selbstständig an den 3D-Druckern arbeiten. Eine Lehrkraft ist immer in der Nähe.'},
+  {k: 'DH', t: 'Design Hub Access', g: 'access', f: 'technik', n: 'a', all: ['L2', 'PL', 'TP'], i: 'L2, PL und TP', x: 'Du darfst im Design Hub frei an Lasercutter, Plotter und Transferpresse arbeiten. Eine Lehrkraft ist immer in der Nähe.'},
+  {k: 'TL', t: 'Tech Lab Access', g: 'access', f: 'technik', n: 'a', all: ['DO2'], i: 'DO2', x: 'Du darfst im Tech Lab selbstständig mit dem Dobot arbeiten. Eine Lehrkraft ist immer in der Nähe.'}];
+/* Was machst du gern? (Roadmap-Assistent im Badge-Pass AWT): Vorschläge ohne festes Ziel, Einstiegs-Badges zuerst */
+var BGERN = [
+  {id: 'bauen', t: 'bauen', k: ['BU', 'BH', 'BM', 'LT', 'MP']},
+  {id: 'programmieren', t: 'programmieren', k: ['CA', 'AR', 'DO1', 'RT', 'K1']},
+  {id: 'gestalten', t: 'gestalten', k: ['L1', 'PL', 'TP', 'TC', 'D1']},
+  {id: 'naehen', t: 'nähen', k: ['NT', 'NM']},
+  {id: 'kochen', t: 'kochen', k: []},
+  {id: 'planen', t: 'planen und rechnen', k: ['EK', 'BD', 'AB', 'UN', 'BE', 'MK', 'MT']}];
+
+/* Technik-Badges aus der gemeinsamen Datenquelle (badge-data.js, seit 05.12.2026); Access in der Gruppe „Access“ */
+const GROUPS=BGROUPS.filter(g=>ART==='awt'||g.f==='technik').map(g=>({id:g.id,t:g.t})).concat([{id:'sammel',t:'Access'}]);
+const BADGES=BADGES_ALL.filter(b=>ART==='awt'||b.f==='technik').map(b=>b.n==='a'?Object.assign({},b,{g:'sammel',i:'Access: '+b.i}):b.req&&!/baut auf/.test(b.i||'')?Object.assign({},b,{i:(b.i?b.i+', ':'')+'baut auf '+b.req.join(', ')+' auf'}):b);
+const BK={};BADGES.forEach(b=>BK[b.k]=b);
+const NW={p:'Prüfung',l:'Lernplattform',a:'Access'};
+const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
+const OPEN='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 7.6-1.7"/><path d="m9.5 15.5 2 2 3.5-3.5"/></svg>';
+// Access-Kasten wie im Pass der Schüler:innen: list = Access, dt(k) = Datum oder null, hv(k) = Badge vorhanden, nm(k) = Titel
+function accHtml(list,dt,hv,nm,head){return '<div class="access">'+head+'<div class="accs">'+list.map(b=>{const d=dt(b.k);
+  return '<div class="acc '+(d?'got':'open')+'"><div class="acc-top"><span class="lock">'+(d?OPEN:LOCK)+'</span><div><b>'+esc(b.t)+'</b><span>'+(d?(d===true?'freigeschaltet':'freigeschaltet am '+dStr(d)):'noch gesperrt')+'</span></div></div>'
+   +'<p>'+esc(b.x)+'</p><div class="req">'+b.all.map(k=>'<span class="'+(hv(k)?'ok':'')+'">'+k+(hv(k)?' ✓':'')+' '+esc(nm(k))+'</span>').join('')+'</div>'
+   +(b.plus?(()=>{const on=d&&b.plus.all.every(hv);return '<div class="plus'+(on?' on':'')+'"><div class="plus-top"><b>Zusatz '+esc(b.plus.all.map(k=>BK[k].t).join(' & '))+'</b><span>'+(on?'freigeschaltet':'noch gesperrt')+'</span></div><p>'+esc(b.plus.x)+'</p><div class="req">'+b.plus.all.map(k=>'<span class="'+(hv(k)?'ok':'')+'">'+k+(hv(k)?' ✓':'')+' '+esc(nm(k))+'</span>').join('')+'</div></div>';})():'')+'</div>';}).join('')+'</div></div>';}
+const EXAMPLE=['BH','BM','D1','L1','TC','AR','K1','DO1','DO2'].concat(ART==='awt'?['NT','BD','EK']:[]);
+/* Symbole der Badges (Technik-Badges und Badge-Pass AWT; seit 05.12.2026 auch NT, NM und die Wirtschafts-Badges BD, EK, AB, UN, BE, MK), selbst gezeichnet (CC BY-NC-SA 4.0), viewBox 0 0 48 48, Linien in currentColor.
+   Stand 28.11.2026 (DO1–DO5 Dobot-Level statt DO; seit 27.11.2026 Access MS, PF, DH, TL = Schlüssel + Raumpiktogramm der Türschilder; RL entfernt). Eingebaut über den Platzhalter BICON in Technik-Badges und Fortbildung, PDF-Downloads über make_badges_fortbildung.py. */
+var BICON = (function () {
+  function lv(n) { return '<circle cx="39" cy="39" r="8" fill="currentColor" stroke="none"/><text x="39" y="43.2" text-anchor="middle" font-size="12" font-weight="700" font-family="Arial,sans-serif" fill="var(--bi-bg,#fff)" stroke="none">' + n + '</text>'; }
+  var drill = '<path d="M9 42h26M13 42V9"/><rect x="13" y="7" width="22" height="10" rx="2"/><path d="M35 11h6M27 17v5"/><rect x="24.5" y="22" width="5" height="5" rx="1"/><path d="M27 27v6"/>';
+  var printer = '<rect x="7" y="5" width="34" height="37" rx="2"/><path d="M7 13h34"/><path d="M20 13v5l4 5 4-5v-5"/><path d="M11 37h26"/><path d="M18 37v-6h12v6M18 34h12"/>';
+  var laser = '<rect x="14" y="5" width="20" height="10" rx="2"/><path d="M21 15h6l-3 5z"/><path d="M24 20v13" stroke-dasharray="3 2"/><path d="M7 37h34"/><path d="M24 33l-4-4M24 33l4-4M24 33h-6M24 33h6"/>';
+  var spark = '<path d="M22 8c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/><path d="M36 6c.4 3 1.6 4.2 4.6 4.6-3 .4-4.2 1.6-4.6 4.6-.4-3-1.6-4.2-4.6-4.6 3-.4 4.2-1.6 4.6-4.6z"/>';
+  var dobot = '<path d="M4 43h22"/><path d="M7 43v-5h16v5"/><rect x="10" y="30" width="10" height="8" rx="2"/><path d="M15 30l5-16" stroke-width="4"/><circle cx="20" cy="13" r="3.5"/><path d="M23 13h10" stroke-width="4"/><circle cx="36" cy="13" r="3"/><path d="M36 16v7"/><path d="M32.5 26.5h7l-1.5-3h-4z"/>';
+  var naeh = '<path d="M6 41h36"/><path d="M8 41v-5h34v5"/><path d="M40 36V14a4 4 0 0 0-4-4H12a4 4 0 0 0-4 4v9h10v-6h16v19"/><path d="M13 23v7M10.5 30h5"/><circle cx="43.5" cy="17" r="2.5"/>';
+  var key = function (extra) { return '<circle cx="15" cy="24" r="8"/><circle cx="15" cy="24" r="2.5"/><path d="M23 24h18M35 24v6M40 24v4"/>' + (extra || ''); };
+  return {
+    BU: drill + '<path d="M17 39h20"/><rect x="23.5" y="34" width="7" height="5" rx="1"/>',
+    BH: drill + '<rect x="6" y="33" width="38" height="6" rx="1"/><path d="M9 36h8M21 36h3M28 36h10"/>',
+    BM: drill + '<rect x="15" y="35" width="24" height="4"/><path d="M23 34c-3 0-5-3-3-5s4 0 2 2M31 34c3 0 5-3 3-5s-4 0-2 2M14 29l-2.5-2M40 29l2.5-2M16 24l-2-1M38 24l2-1"/>',
+    LT: '<rect x="3" y="26" width="23" height="16" rx="2"/><rect x="6.5" y="29.5" width="10" height="5.5" rx="1"/><circle cx="21" cy="33" r="3"/><path d="M8 39h6"/><path d="M29 42h15"/><path d="M33 42l3-6M41 42l-3-6"/><path d="M33 37l8-12M37 39.5l8-12M35 34.5l3.6 2.4M37.2 31.2l3.6 2.4M39.4 27.9l3.6 2.4"/><path d="M43 26.5l3-5" stroke-width="5"/><path d="M46 21.5c-1-6-8-8-14-4s-6 9-6 9"/>',
+    D1: printer + lv(1), D2: printer + lv(2), D3: printer + lv(3),
+    L1: laser + lv(1), L2: laser + lv(2), L3: laser + lv(3),
+    TP: '<rect x="8" y="35" width="32" height="5" rx="1"/><rect x="10" y="20" width="28" height="6" rx="1"/><path d="M36 20l6-12M24 20v-6h12"/><path d="M15 30c1.5 1-1.5 2 0 3M24 30c1.5 1-1.5 2 0 3M33 30c1.5 1-1.5 2 0 3"/>',
+    PL: '<path d="M5 12h38"/><rect x="17" y="8" width="14" height="10" rx="2"/><path d="M24 18v5l-1.5 2"/><rect x="8" y="27" width="32" height="14" rx="1"/><path d="M14 36c3-6 6-6 8 0s5 6 8 0" stroke-dasharray="2.5 2"/>',
+    TC: '<path d="M24 7l15 8v17l-15 9-15-9V15z"/><path d="M9 15l15 9 15-9M24 24v17"/>',
+    SE: '<path d="M22 9l15 8v14l-15 9-15-9V17z"/><path d="M7 17l15 9 15-9M22 26v14"/><ellipse cx="22" cy="17" rx="5" ry="2.6"/><path d="M40 20v18M38 22l2-2 2 2M38 36l2 2 2-2"/>',
+    SM: '<path d="M7 34c0 4 34 4 34 0v-3c0-4-34-4-34 0z"/><ellipse cx="24" cy="18" rx="10" ry="3.5"/><path d="M14 18v9c0 3 20 3 20 0v-9"/><path d="M8 14c2-5 7-8 10-8M40 14c-2-5-7-8-10-8M16 6l2 0 0 2M32 6l-2 0 0 2"/>',
+    RO: '<path d="M4 43h20v-4H22v-3c0-2-1.5-3-3.5-3H9.5C7.5 33 6 34 6 36v3H4z"/><path d="M12 31L16 12" stroke-width="4.5"/><circle cx="12" cy="31" r="4"/><circle cx="16" cy="11" r="4"/><path d="M19 12.5l11 6" stroke-width="4.5"/><path d="M30 18.5l3 5" stroke-width="3.5"/><path d="M33 23.5l-2.5 4.5M33 23.5l4.5 3"/><path d="M31 31h3.5a2.3 2.3 0 1 1 4.6 0H43v3.5a2.3 2.3 0 1 1 0 4.6V43H31z"/>',
+    AR: '<rect x="8" y="12" width="34" height="24" rx="2"/><rect x="4" y="16" width="6" height="7" rx="1"/><rect x="21" y="20" width="12" height="9" rx="1"/><path d="M14 15h1M18 15h1M22 15h1M26 15h1M30 15h1M34 15h1M18 33h1M22 33h1M26 33h1M30 33h1"/>',
+    CA: '<path d="M12 9Q24 13 36 9Q34 18 43 24Q34 30 36 39Q24 35 12 39Q14 30 5 24Q14 18 12 9z"/><circle cx="12" cy="9" r="3.3"/><circle cx="36" cy="9" r="3.3"/><circle cx="43" cy="24" r="3.3"/><circle cx="36" cy="39" r="3.3"/><circle cx="12" cy="39" r="3.3"/><circle cx="5" cy="24" r="3.3"/><path d="M19 18.5h.01M21.75 18.5h.01M24.5 18.5h.01M27.25 18.5h.01M30 18.5h.01M19 21.25h.01M21.75 21.25h.01M24.5 21.25h.01M27.25 21.25h.01M30 21.25h.01M19 24h.01M21.75 24h.01M24.5 24h.01M27.25 24h.01M30 24h.01M19 26.75h.01M21.75 26.75h.01M24.5 26.75h.01M27.25 26.75h.01M30 26.75h.01M19 29.5h.01M21.75 29.5h.01M24.5 29.5h.01M27.25 29.5h.01M30 29.5h.01" stroke-width="2.1"/><circle cx="13.5" cy="24" r="1.9"/><circle cx="35.5" cy="24" r="1.9"/><rect x="21" y="11" width="6" height="3" rx=".8"/>',
+    RT: '<path d="M6 43h18v-5H6z"/><path d="M15 38V26" stroke-width="4.5"/><circle cx="15" cy="25" r="4"/><path d="M15 25l14-10" stroke-width="4"/><circle cx="30" cy="14" r="3.5"/><path d="M30 14l9 9" stroke-width="3.5"/><path d="M37 25l-3 4M41 25l3 4"/><path d="M33 37a8 8 0 0 0 10-6" stroke-dasharray="2 3"/>',
+    MT: '<rect x="15" y="7" width="18" height="13" rx="2"/><path d="M15 11h18M15 14h18M24 20v11"/><circle cx="24" cy="36" r="6"/><circle cx="24" cy="36" r="1.5"/>',
+    MP: '<rect x="8" y="9" width="14" height="10" rx="2"/><path d="M8 12h14M15 19v8"/><circle cx="15" cy="31" r="4.5"/><path d="M41 11a6 6 0 0 1-8 7L22 29a3 3 0 1 1-4-4l11-11a6 6 0 0 1 7-8l-4 4 1 3 3 1z"/>',
+    K1: spark + lv(1), K2: spark + lv(2), K3: spark + lv(3),
+    DO1: dobot + lv(1), DO2: dobot + lv(2), DO3: dobot + lv(3), DO4: dobot + lv(4), DO5: dobot + lv(5),
+    NT: naeh + '<path d="M26 27c-1.8-1.3-3.6-1.8-5.5-1.8v7.3c1.9 0 3.7.5 5.5 1.8 1.8-1.3 3.6-1.8 5.5-1.8v-7.3c-1.9 0-3.7.5-5.5 1.8zM26 27v7.3"/>',
+    NM: naeh + '<path d="M9 33.5h22" stroke-dasharray="3 2.2"/><path d="M20 26l4 3 4-3"/>',
+    BD: '<path d="M24 6L43 40H5z"/><path d="M14.5 23h19M10 31.5h28"/><circle cx="24" cy="16" r="2"/>',
+    EK: '<rect x="5" y="15" width="34" height="24" rx="3"/><path d="M5 21h34"/><path d="M31 26h12v8H31a4 4 0 0 1 0-8z"/><circle cx="32.5" cy="30" r="1.3"/><path d="M11 15l17-7 4 7"/>',
+    AB: '<rect x="5" y="15" width="38" height="25" rx="3"/><path d="M18 15v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M5 26h38M20 26v4h8v-4"/>',
+    UN: '<path d="M7 41V23l9 5v-5l9 5v-5l8 4.5V8h7v33z"/><path d="M4 41h40M12 35h4M21 35h4M30 35h4"/>',
+    BE: '<rect x="3" y="18" width="11" height="11" rx="1.5"/><rect x="18.5" y="18" width="11" height="11" rx="1.5"/><rect x="34" y="18" width="11" height="11" rx="1.5"/><path d="M14 23.5h4.5M29.5 23.5H34M16.5 21.5l2 2-2 2M32 21.5l2 2-2 2"/><path d="M8.5 33v5h31v-5"/>',
+    MK: '<path d="M7 19h8l18-9v28l-18-9H7z"/><path d="M15 29l3 10h5l-2.5-9.5"/><path d="M38 18c2 2.5 2 9.5 0 12M41.5 14.5c4.5 4.5 4.5 14.5 0 19"/>',
+    MS: '<circle cx="12" cy="37" r="6.5"/><circle cx="12" cy="37" r="2"/><path d="M18.5 37H44M37.5 37v5M42.5 37v4"/><path d="M15 27L29 13"/><path d="M24.5 10.5l4-4 7 7-4 4z" fill="currentColor"/><path d="M33 27L21.5 15.5"/><path d="M21.5 15.5a5.5 5.5 0 0 1-6.6-7.4l3.3 3.3 2.6-.6.6-2.6-3.3-3.3a5.5 5.5 0 0 1 7.4 6.6"/>',
+    PF: '<circle cx="12" cy="37" r="6.5"/><circle cx="12" cy="37" r="2"/><path d="M18.5 37H44M37.5 37v5M42.5 37v4"/><rect x="13" y="3" width="22" height="24" rx="3"/><path d="M13 8.5h22M22 8.5v3h4v-3M23 11.5l1 2 1-2M18.5 23.5h11M19.5 20.5h9M20.5 17.5h7"/>',
+    DH: '<circle cx="12" cy="37" r="6.5"/><circle cx="12" cy="37" r="2"/><path d="M18.5 37H44M37.5 37v5M42.5 37v4"/><path d="M15.5 7.5h15M15.5 24.5h9M13.5 9.5v13M32.5 9.5v6"/><rect x="11.5" y="5.5" width="4" height="4" rx=".5"/><rect x="30.5" y="5.5" width="4" height="4" rx=".5"/><rect x="11.5" y="22.5" width="4" height="4" rx=".5"/><path d="M26 19l3-3 9 9-3 3h-3v-3z"/><path d="M28 21l7 7"/>',
+    TL: '<circle cx="12" cy="37" r="6.5"/><circle cx="12" cy="37" r="2"/><path d="M18.5 37H44M37.5 37v5M42.5 37v4"/><path d="M7 27h14M10.5 27v-3.5h7V27"/><path d="M14 23.5L12 13l11-5"/><circle cx="12" cy="13" r="2.2"/><path d="M23 8l4 2.5M23 8l1.5 4.5"/><path d="M27 16h3.5a2 2 0 1 1 3.5 0H38v4a2 2 0 1 0 0 3.5V27H27v-3.5a2 2 0 1 1 0-3.5z"/>'
+  };
+})();
+
+/* Level-Kacheln der Technik-Badges (seit 28.11.2026). Eine Kachel je Reihe gestufter Badges: oben das erreichte Level
+   (Name und Farbe), darunter die erreichten Level-Badges; die Kachel wächst mit jedem Level.
+   Neue Reihe (z. B. Smart Home H1–H5, Arduino): Eintrag in LEVELS, Badges mit lv:'<id>' in BADGES, Symbole in BICON.
+   Dobot: Level, Farben, Checkpoints und „kann“-Sätze aus dem Dobot-Selbstlernkonzept 2.0
+   (OneDrive\RLSB\OER_Material\Technik\Dobot-Selbstlernkonzept-2.0\Quellen\challenges.json, Stand 11.2026). */
+var LEVELS = [
+  {id: 'dobot', t: 'Dobot', g: 'tech', quelle: 'Dobot-Selbstlernkonzept 2.0', st: [
+    {k: 'DO1', n: 'Beginner',   c: '#50ADE5', ink: '#0E2F44', cp: '#02', kann: 'Mit Teach and Playback Punkte speichern und Gegenstände mit dem Sauggreifer umsetzen.'},
+    {k: 'DO2', n: 'Basic',      c: '#40B93C', ink: '#0F3311', cp: '#04 oder #05', kann: 'Gegenstände drehen, die passende Bewegungsart wählen und genau nach Startposition montieren.'},
+    {k: 'DO3', n: 'Skilled',    c: '#C3CF17', ink: '#2E3200', cp: '#10 oder #12, mit Schleife und Variablen', kann: 'Mit Schleife, Variablen und Operatoren programmieren statt jeden Punkt einzeln zu speichern.'},
+    {k: 'DO4', n: 'Specialist', c: '#F04A24', ink: '#FFFFFF', cp: '#14', kann: 'Förderband und Sensoren anschließen, auslesen und im Programm darauf reagieren.'},
+    {k: 'DO5', n: 'Expert',     c: '#ED1C24', ink: '#FFFFFF', cp: '#15 oder #17', kann: 'Ganze Abläufe mit Sensoren, Förderband oder Rundumleuchte selbst planen und programmieren.'}]}
+];
+/* erreichtes Level: höchste Stufe im Pass (0 = noch keins) */
+function lvReached(L, has) { var n = 0; L.st.forEach(function (s, i) { if (has(s.k)) n = i + 1; }); return n; }
+/* Kachel als HTML. has(k): Badge vorhanden, sub(k): Text unter dem Badge, medal(k): Symbol, esc: Maskieren */
+function lvTileHtml(L, has, sub, medal, esc) {
+  var n = lvReached(L, has), cur = n ? L.st[n - 1] : null, nx = L.st[n] || null;
+  var got = L.st.filter(function (s) { return has(s.k); });
+  return '<div class="lvt' + (n ? ' on' : '') + '" style="--lc:' + (cur ? cur.c : 'transparent') + ';--li:' + (cur ? cur.ink : 'inherit') + '" role="group" aria-label="' + esc(L.t + ': ' + (cur ? 'Level ' + n + ' ' + cur.n : 'noch kein Level')) + '">'
+    + '<div class="lvt-head"><span class="lvt-t">' + esc(L.t) + '</span><span class="lvt-pill">' + (cur ? 'Level ' + n + ' · ' + esc(cur.n) : 'noch kein Level') + '</span></div>'
+    + (cur ? '<p class="lvt-kann">' + esc(cur.kann) + '</p>' : '')
+    + (got.length ? '<div class="lvt-row">' + got.map(function (s) { return '<div class="bd got g-' + L.g + '">' + medal(s.k) + '<span class="t">' + esc(s.n) + '</span><span class="s">' + esc(sub(s.k)) + '</span></div>'; }).join('') + '</div>' : '')
+    + '<p class="lvt-next">' + (nx ? (n ? 'Nächstes Level: ' : 'Erstes Level: ') + '<b>' + esc(nx.k + ' ' + nx.n) + '</b> · Checkpoint-Challenge ' + esc(nx.cp) : 'Höchstes Level erreicht.') + '</p>'
+    + '<div class="lvt-steps" aria-hidden="true">' + L.st.map(function (s, i) { return '<span class="' + (i < n ? 'on' : '') + '" style="--sc:' + s.c + '"></span>'; }).join('') + '</div>'
+    + '</div>';
+}
+
+function medalIn(k){return (typeof BICON!=='undefined'&&BICON[k])?'<svg class="bi" viewBox="0 0 48 48">'+BICON[k]+'</svg><span class="mk">'+esc(k)+'</span>':esc(k);}
+function medal(k){return '<span class="medal" aria-hidden="true">'+medalIn(k)+'</span>';}
+function bdHtml(b,got,sub){return '<div class="bd'+(got?' got':'')+(b.n==='a'?' sammel':'')+' g-'+b.g+'">'+medal(b.k)+'<span class="t">'+esc(b.t)+'</span><span class="s">'+esc(sub)+'</span></div>';}
+$('#allBadges').innerHTML=accHtml(BADGES.filter(b=>b.n==='a'),k=>null,k=>EXAMPLE.indexOf(k)>=0,k=>BK[k].t,'<h4>Access <span>Was die Schüler:innen mit ihren Badges dürfen · Beispiel: BH und BM erworben</span></h4>')+GROUPS.filter(g=>g.id!=='sammel').map(g=>'<div class="grp g-'+g.id+'"><h4>'+esc(g.t)+'</h4><div class="badges">'+BADGES.filter(b=>b.g===g.id&&!b.lv).map(b=>bdHtml(b,EXAMPLE.indexOf(b.k)>=0,EXAMPLE.indexOf(b.k)>=0?'Beispiel: erworben':NW[b.n])).join('')+'</div>'+LEVELS.filter(L=>L.g===g.id).map(L=>lvTileHtml(L,k=>EXAMPLE.indexOf(k)>=0,k=>'Beispiel: erworben',medal,esc)).join('')+'</div>').join('');
+$('#kTab').innerHTML=BADGES.map(b=>'<tr><td><b>'+b.k+'</b></td><td>'+esc(b.t)+'</td><td>'+esc(b.i||'')+'</td><td>'+NW[b.n]+'</td></tr>').join('');
+function eq(b){return bdHtml(b,false,'').replace('class="bd ','class="bd solid ')+'<span class="op" aria-hidden="true">=</span>'+b.all.map((k,i)=>(i?'<span class="op" aria-hidden="true">+</span>':'')+bdHtml(BK[k],false,'').replace('class="bd ','class="bd solid ')).join('');}
+['MS','PF','DH','TL'].forEach(k=>{$('#eq'+k).innerHTML=eq(BK[k]);});
+
+/* ---------- Kapitel ---------- */
+const CHN=ART==='awt'?['So nutzen wir es','Roadmap','Selbst ausprobieren','Organisation','Nachbauen']:['So nutzen wir es','Selbst ausprobieren','Organisation','Nachbauen'],CC=ART==='awt'?['c-kultur','c-verstehen','c-existenz','c-luxus','c-sichern']:['c-kultur','c-existenz','c-luxus','c-sichern'];
+let cur=1;try{cur=Math.min(CHN.length,Math.max(1,parseInt(localStorage.getItem(CHK),10)||1));}catch(e){}
+function nav(){$('#nav').innerHTML=CHN.map((t,i)=>'<button class="st-btn '+CC[i]+'" type="button" data-go="'+(i+1)+'"'+(cur===i+1?' aria-current="step"':'')+'><span class="n">'+(i+1)+'</span>'+esc(t)+'</button>').join('');}
+function go(n,scroll){cur=n;$$('.station').forEach(s=>s.hidden=+s.dataset.ch!==n);nav();try{localStorage.setItem(CHK,String(n));}catch(e){}if(scroll)window.scrollTo({top:0,behavior:'auto'});if(n!==PCH)stopCam();}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(+b.dataset.go,true);}});
+
+/* ---------- Probier-Pass (Kapitel 2) ---------- */
+const PROBE=[{k:'P1',t:'Probe-Bohrmaschine',g:'probe',n:'p'},{k:'P2',t:'Probe-Lötstation',g:'probe',n:'p'},{k:'PM',t:'Probe-MakerSpace Access',g:'probe',n:'a',all:['P1','P2'],i:'P1 und P2',x:'So sieht eine Erlaubnis im Pass aus. Im echten Pass steht hier, was die Schüler:in damit darf, zum Beispiel die Arbeit im MakerSpace.'},{k:'BA',t:'Badge-System ausprobiert',g:'probe',n:'f',i:'alle vier Schritte'}];
+const PK={};PROBE.forEach(b=>PK[b.k]=b);
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){S=null;}
+if(!S||typeof S!=='object')S={pass:null,st:{}};S.st=S.st||{};if(S.pass)S.pass.b=S.pass.b||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true;}catch(e){return false;}}
+const has=k=>!!(S.pass&&S.pass.b[k]);
+function got(k){const b=PK[k];if(b.n==='a')return b.all.every(has)?b.all.map(x=>S.pass.b[x].d).sort().pop():null;return S.pass&&S.pass.b[k]?S.pass.b[k].d:null;}
+function steps(){return {pass:!!S.pass,badge:has('P1')||has('P2'),pdf:!!S.st.pdf,load:!!S.st.load};}
+function say(w,t,h){const b=$(w);b.innerHTML='<div class="msg '+t+'">'+h+'</div>';}
+function clr(w){$(w).innerHTML='';}
+function render(){
+  const st=steps(),n=Object.values(st).filter(Boolean).length;
+  $$('#todo li').forEach(li=>li.classList.toggle('done',!!st[li.dataset.s]));
+  $('#progTxt').textContent=n+' von 4';$('#progBar').style.width=(n*25)+'%';
+  const on=!!S.pass;$('#cPass').hidden=!on;$('#cGet').hidden=!on;$('#cSave').hidden=!on;
+  if(!on)return;
+  $('#pName').textContent=S.pass.name;
+  const PA=PROBE.filter(b=>b.n==='a'),PB=PROBE.filter(b=>b.n!=='a');
+  $('#pCount').textContent=PB.filter(b=>got(b.k)).length+' von '+PB.length+' Probe-Badges · '+PA.filter(b=>got(b.k)).length+' von '+PA.length+' Access';
+  $('#pAcc').innerHTML=accHtml(PA,got,has,k=>PK[k].t,'<h4>Access <span>Das darfst du mit deinen Badges</span></h4>');
+  $('#pBadges').innerHTML=PB.map(b=>{const d=got(b.k);return bdHtml(b,!!d,d?dStr(d)+(b.n==='p'?' · '+tStr(d):''):(b.n==='a'?'mit '+b.i:b.n==='f'?'nach '+b.i:'Prüfung'));}).join('');
+}
+function checkBA(){const st=steps();if(st.pass&&st.badge&&st.pdf&&st.load&&!has('BA')){S.pass.b.BA={d:new Date().toISOString(),via:'auto'};save();render();showOk('BA','<p>Du hast alle vier Schritte geschafft: Pass anlegen, Badge holen, als PDF speichern und wieder laden.</p>');return true;}return false;}
+let ovBack=null;
+function showOk(k,extra){const b=PK[k],d=got(k);ovBack=document.activeElement;
+  $('#ovBox').className='ovbox g-'+b.g;
+  $('#ovBox').innerHTML='<div class="bd got">'+medal(b.k)+'</div><h2 id="ovT">'+esc(b.k+' · '+b.t)+'</h2><p class="when">'+dStr(d)+', '+tStr(d)+' Uhr</p><p>steht jetzt im Probier-Pass von <b>'+esc(S.pass.name)+'</b>.</p>'+(extra||'')+'<button class="btn accent c-existenz" id="ovOk" type="button">Fertig</button>';
+  $('#ov').hidden=false;$('#ovOk').focus();$('#ovOk').onclick=closeOv;}
+function closeOv(){$('#ov').hidden=true;if(ovBack&&ovBack.focus)ovBack.focus();checkBA();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeOv();});
+
+$('#nGo').onclick=()=>{const nm=$('#nName').value.trim().replace(/\s+/g,' ');
+  if(nm.length<2){say('#msgNew','bad','<p>Trag einen Namen für den Probier-Pass ein.</p>');$('#nName').focus();return;}
+  S={pass:{v:1,name:nm,created:new Date().toISOString(),b:{}},st:{}};
+  if(!save()){say('#msgNew','bad','<p>Speichern im Browser ist hier nicht möglich (zum Beispiel im privaten Fenster).</p>');S={pass:null,st:{}};return;}
+  clr('#msgNew');render();say('#msgGet','ok','<p><b>Dein Probier-Pass ist angelegt.</b> Hol dir jetzt ein Probe-Badge.</p>');pending();
+  $('#cGet').scrollIntoView({block:'start'});};
+$('#delGo').onclick=()=>{const b=$('#delGo');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Wirklich löschen? Nochmal tippen';setTimeout(()=>{b.dataset.sure='';b.textContent='Probier-Pass löschen';},5000);return;}
+  try{localStorage.removeItem(KEY);}catch(e){}S={pass:null,st:{}};stopCam();render();say('#msgNew','ok','<p>Der Probier-Pass ist gelöscht. Du kannst neu beginnen.</p>');};
+
+/* Codes */
+function normCode(s){s=String(s||'');const m=s.match(/[#?&]c=([A-Za-z0-9-]+)/);if(m)s=m[1];return s.toUpperCase().replace(/[^A-Z0-9]/g,'');}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+let busy=false;
+async function useCode(raw,via){if(busy)return;busy=true;try{
+  const c=normCode(raw);
+  if(c.length<6){say('#msgGet','bad','<p>Das ist kein vollständiger Code. Ein Probe-Code sieht so aus: <b>P2-DEMO-LOET</b>.</p>');return;}
+  let h;try{h=await sha(SALT+c);}catch(e){say('#msgGet','bad','<p>Der Browser kann den Code hier nicht prüfen. Öffne die Seite über https.</p>');return;}
+  const k=DEMO[h];
+  if(!k){say('#msgGet','bad','<p>Dieser Code ist kein Probe-Code. Echte Codes der '+(ART==='awt'?'Badges':'Technik-Badges')+' funktionieren hier nicht, und Probe-Codes nicht auf der echten Seite.</p>');return;}
+  if(has(k)){say('#msgGet','warn','<p><b>'+k+' '+esc(PK[k].t)+'</b> steht schon im Probier-Pass. Probier den anderen Code.</p>');return;}
+  const pmBefore=!!got('PM');
+  S.pass.b[k]={d:new Date().toISOString(),via:via};if(!save()){delete S.pass.b[k];say('#msgGet','bad','<p>Speichern im Browser ist hier nicht möglich.</p>');return;}
+  render();$('#codeIn').value='';clr('#msgGet');
+  showOk(k,(!pmBefore&&got('PM'))?'<div class="msg ok" style="text-align:left"><p><b>Neu freigeschaltet: Probe-MakerSpace Access</b></p><p>'+esc(PK.PM.x)+'</p></div>':'');
+}finally{busy=false;}}
+$('#codeGo').onclick=()=>useCode($('#codeIn').value,'code');
+$('#codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')useCode($('#codeIn').value,'code');});
+const PEND=SLUG+'-code';
+function hashCode(){const m=location.hash.match(/c=([A-Za-z0-9-]+)/);if(m){try{sessionStorage.setItem(PEND,m[1]);}catch(e){}history.replaceState(null,'',location.pathname+location.search);return true;}return false;}
+function pending(){let c=null;try{c=sessionStorage.getItem(PEND);}catch(e){}if(!c)return;go(PCH,false);
+  if(!S.pass){say('#msgNew','warn','<p><b>Du hast einen Probe-QR-Code gescannt.</b> Leg zuerst einen Probier-Pass an. Danach wird das Probe-Badge eingetragen.</p>');return;}
+  try{sessionStorage.removeItem(PEND);}catch(e){}useCode(c,'link');}
+window.addEventListener('hashchange',()=>{if(hashCode())pending();});
+
+/* Kamera */
+let stream=null,tmr=0,cv=null;
+function stopCam(){clearTimeout(tmr);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}const c=$('#cam');if(c)c.hidden=true;const s=$('#camGo span');if(s)s.textContent='QR-Code scannen';}
+$('#camGo').onclick=async()=>{
+  if(stream){stopCam();return;}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('#msgGet','warn','<p>Dieser Browser kann hier keine Kamera öffnen. Tipp den Code ein.</p>');return;}
+  if(!window.jsQR){say('#msgGet','warn','<p>Der Scanner ist noch nicht geladen. Versuch es gleich noch einmal.</p>');return;}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});}
+  catch(e){stream=null;say('#msgGet','warn','<p>Die Kamera ist nicht freigegeben oder nicht vorhanden. Tipp den Code ein.</p>');return;}
+  clr('#msgGet');const v=$('#vid');v.srcObject=stream;$('#cam').hidden=false;$('#camGo span').textContent='Kamera stoppen';try{await v.play();}catch(e){}
+  cv=cv||document.createElement('canvas');const ctx=cv.getContext('2d',{willReadFrequently:true});
+  const tick=()=>{if(!stream)return;if(v.readyState>=2&&v.videoWidth){const s=Math.min(1,640/Math.max(v.videoWidth,v.videoHeight));cv.width=Math.round(v.videoWidth*s);cv.height=Math.round(v.videoHeight*s);ctx.drawImage(v,0,0,cv.width,cv.height);
+    const img=ctx.getImageData(0,0,cv.width,cv.height),q=window.jsQR(img.data,cv.width,cv.height,{inversionAttempts:'dontInvert'});if(q&&q.data){stopCam();useCode(q.data,'qr');return;}}
+    tmr=setTimeout(tick,180);};tick();};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam();});
+
+/* Datei laden */
+$$('input[type=file][data-up]').forEach(inp=>inp.addEventListener('change',()=>{
+  const f=inp.files&&inp.files[0];inp.value='';if(!f)return;const top=inp.dataset.up==='top';const w=top?'#msgTop':S.pass?'#msgSave':'#msgNew';
+  say(w,'','<p>Datei wird gelesen …</p>');
+  f.arrayBuffer().then(buf=>{
+    const o=window.LP&&LP._codeFrom?LP._codeFrom(new TextDecoder('latin1').decode(new Uint8Array(buf))):null;
+    if(!o){say(w,'bad','<p>In dieser Datei steckt kein Probier-Pass. Das klappt nur mit der Original-PDF, die du hier gespeichert hast.</p>');return;}
+    if(o.s!==SLUG){say(w,'warn','<p>Diese Datei gehört zu einer anderen Seite'+(o.s==='technik-badges'?' (echter Badge-Pass der Technik-Badges)':o.s==='awt-badges'?' (echter Badge-Pass AWT)':'')+'. Hier lädst du nur den Probier-Pass.</p>');return;}
+    let np=null;try{np=JSON.parse((o.ls||{})[KEY]||'null');}catch(e){}
+    if(!np||!np.pass){say(w,'bad','<p>In dieser PDF steckt kein lesbarer Probier-Pass.</p>');return;}
+    np.st=np.st||{};np.st.load=true;np.pass.b=np.pass.b||{};S=np;
+    if(!save()){say(w,'bad','<p>Speichern im Browser ist hier nicht möglich.</p>');return;}
+    render();if(top)go(PCH,false);say('#msgSave','ok','<p><b>Probier-Pass geladen:</b> '+esc(S.pass.name)+', gespeichert am '+dStr(o.d)+' um '+tStr(o.d)+' Uhr. So holen Schüler:innen ihren Pass zurück.</p>');if(top)clr('#msgTop');
+    $('#cSave').scrollIntoView({block:'nearest'});checkBA();
+  }).catch(()=>say(w,'bad','<p>Die Datei konnte nicht gelesen werden.</p>'));
+}));
+
+/* PDF */
+const CP='€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ';
+function clean(t){return String(t||'').replace(/→/g,'->').split('').filter(ch=>{const c=ch.charCodeAt(0);return c===10||(c>=32&&c<=126)||(c>=160&&c<=255)||CP.indexOf(ch)>=0;}).join('');}
+$('#pdfGo').onclick=()=>{
+  if(!(window.jspdf&&window.jspdf.jsPDF)){say('#msgSave','bad','<p>Das PDF-Werkzeug konnte nicht geladen werden.</p>');return;}
+  S.st.pdf=true;save();render();
+  const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),W=210,M=16,now=new Date().toISOString();
+  const txt=(s,x,y,o)=>{o=o||{};d.setFont('helvetica',o.b?'bold':'normal');d.setFontSize(o.size||10);const c=o.c||[24,34,30];d.setTextColor(c[0],c[1],c[2]);d.text(clean(s),x,y,o.al?{align:o.al}:undefined);};
+  const logo=$('.tlogo');try{d.addImage(logo.src,'PNG',W-M-30,10,30,30*logo.naturalHeight/(logo.naturalWidth||1),'logo','FAST');}catch(e){}
+  txt('Probier-Pass · '+(ART==='awt'?'Badge-Pass AWT':'Badge-System'),M,20,{b:1,size:19});txt(S.pass.name,M,29,{b:1,size:14});
+  txt('Fortbildung für Lehrkräfte · Stand: '+dStr(now)+', '+tStr(now)+' Uhr · kein echter Badge-Pass',M,35.5,{size:10,c:[86,100,93]});
+  d.setDrawColor(211,221,214);d.line(M,41,W-M,41);
+  {const b=PK.PM,dt=got('PM'),x0=M,w=W-2*M,ln=d.splitTextToSize(clean(b.x),w-8),h=15+ln.length*3.9;
+    txt('Access – das darfst du mit deinen Badges',M,48,{b:1,size:11.5});
+    if(dt){d.setFillColor(225,241,232);d.setDrawColor(31,122,76);d.setLineWidth(.7);d.roundedRect(x0,51,w,h,3,3,'FD');d.setLineWidth(.2);}
+    else{d.setDrawColor(170,180,175);d.setLineDashPattern([1.2,1],0);d.roundedRect(x0,51,w,h,3,3,'S');d.setLineDashPattern([],0);}
+    txt(b.t,x0+4,57,{b:1,size:11,c:dt?[24,34,30]:[120,130,125]});
+    txt(dt?'freigeschaltet am '+dStr(dt):'noch gesperrt · braucht '+b.all.join(', '),x0+4,61.5,{b:!!dt,size:8.6,c:dt?[31,122,76]:[120,130,125]});
+    d.setFont('helvetica','normal');d.setFontSize(8.6);d.setTextColor(dt?24:120,dt?34:130,dt?30:125);ln.forEach((l,li)=>d.text(l,x0+4,66+li*3.9));}
+  const PY=51+15+2*3.9+16;
+  PROBE.filter(b=>b.n!=='a').forEach((b,i)=>{const cx=M+12+i*30,cy=PY,r=9,dt=got(b.k);
+    if(dt){d.setFillColor(74,90,140);b.n==='p'?d.circle(cx,cy,r,'F'):d.roundedRect(cx-r,cy-r,2*r,2*r,3,3,'F');}
+    else{d.setDrawColor(190,198,193);d.setLineDashPattern([1,1],0);b.n==='p'?d.circle(cx,cy,r,'S'):d.roundedRect(cx-r,cy-r,2*r,2*r,3,3,'S');d.setLineDashPattern([],0);}
+    txt(b.k,cx,cy+2,{b:1,size:13,c:dt?[255,255,255]:[160,170,165],al:'center'});
+    d.setFont('helvetica','normal');d.setFontSize(7);d.setTextColor(60,70,65);d.splitTextToSize(clean(b.t),26).slice(0,2).forEach((l,li)=>d.text(l,cx,cy+r+4+li*3,{align:'center'}));
+    txt(dt?dStr(dt):'offen',cx,cy+r+11,{size:7,b:!!dt,c:dt?[31,122,76]:[150,158,154],al:'center'});});
+  let y=PY+32;txt('So steckt der Pass in dieser PDF',M,y,{b:1,size:12});y+=6;
+  d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(24,34,30);
+  ['Die Badge-Seite schreibt den ganzen Pass als Code in die Eigenschaften dieser PDF (Feld „Stichwörter“). Über „Pass-PDF laden“ liest sie ihn wieder aus.',
+   'Eine aus Notability neu exportierte PDF oder ein Bildschirmfoto enthält den Code meist nicht. Die Schüler:innen heben deshalb die Original-PDF auf.',
+   'Verbindlich ist im echten System die Liste im Fachraum. Ein Badge ersetzt nicht die Regeln der RiSU und die Aufsicht der Lehrkraft.']
+   .forEach(p=>{d.splitTextToSize(clean(p),W-2*M).forEach(l=>{d.text(l,M,y);y+=4.6;});y+=2;});
+  txt(FTITLE+' · deintechniklehrer.github.io/Lernplattformen/'+SLUG+'/ · CC BY-NC-SA 4.0 · Daniel Beyrodt',W/2,289,{size:7.5,c:[86,100,93],al:'center'});
+  d.setProperties({title:clean('Probier-Pass – '+S.pass.name),author:FTITLE});
+  const blob=d.output('blob'),fn='Probier-Pass_'+clean(S.pass.name).replace(/[^A-Za-z0-9ÄÖÜäöüß-]+/g,'_')+'_'+now.slice(0,10)+'.pdf';
+  Promise.resolve(window.claude&&window.claude.use?window.claude.use('downloads'):null).then(dl=>{if(dl)return dl.save({filename:fn,data:blob});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);})
+    .then(()=>say('#msgSave','ok','<p><b>Gespeichert:</b> '+esc(fn)+'. Lade sie jetzt rechts wieder.</p>'))
+    .catch(()=>say('#msgSave','bad','<p>Die PDF konnte nicht gespeichert werden.</p>'));
+};
+
+/* Prompt kopieren */
+$('#cpGo').onclick=async()=>{const t=$('#prompt');try{await navigator.clipboard.writeText(t.value);$('#cpMsg').textContent='Kopiert. Füge ihn in einen neuen Chat mit Claude ein.';}
+  catch(e){t.focus();t.select();$('#cpMsg').textContent='Der Text ist markiert. Kopiere ihn mit Kopieren im Menü.';}};
+
+window.__TBF={PROBE,normCode};
+nav();const hc=hashCode();go(hc?PCH:cur,false);render();pending();
+})();
+</script>
+<script>window.LPH_DOM={"nav": "#nav", "counted": false};
+/* lp-shell-Adapter für Plattformen, die window.LPH bereitstellen (seit 19.11.2026):
+   LPH.chapters() → [{id, label, num, done, total, group?}], LPH.current() → id, LPH.go(id).
+   Optional: LPH.nav (Selektor der bisherigen Kapitelleiste, wird ausgeblendet), LPH.bar (Element/Selektor, hinter dem die neue Leiste steht),
+   LPH.tools (Selektor, in den der Hell/Dunkel-Knopf kommt), LPH.hide (Selektoren, die ausgeblendet werden, z. B. eigener Theme-Knopf),
+   LPH.cls (zusätzliche Körperklasse). */
+(function () {
+  var tries = 0;
+  function q(s) { return typeof s === 'string' ? document.querySelector(s) : s; }
+  /* Kapitel aus der bisherigen Kapitelleiste lesen (ältere Plattformen ohne eigenes LPH):
+     LPH_DOM = {nav, btn (Standard .st-btn), done (Klasse für erledigt, Standard 'done'), unit, tools, hide, cls} */
+  function fromDom(D) {
+    function btns() { return Array.prototype.slice.call(document.querySelectorAll(D.nav + ' ' + (D.btn || '.st-btn'))); }
+    function label(b) { var c = b.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('.n,svg,.ok'), function (x) { x.remove(); }); return c.textContent.replace(/\s+/g, ' ').trim(); }
+    return { nav: D.nav, tools: D.tools, hide: D.hide, cls: D.cls, color: D.color, unit: D.unit || 'Stationen',
+      chapters: function () { return btns().map(function (b, i) { var n = b.querySelector('.n'); var t = D.counted === false ? 0 : 1; return { id: String(i), label: label(b), num: n ? n.textContent.trim() : String(i + 1), done: t && b.classList.contains(D.done || 'done') ? 1 : 0, total: t }; }); },
+      current: function () { var i = btns().findIndex(function (b) { return b.hasAttribute('aria-current'); }); return String(Math.max(0, i)); },
+      go: function (id) { var b = btns()[+id]; if (b) b.click(); } };
+  }
+  function start() {
+    if (!window.LPH && window.LPH_DOM && document.querySelector(window.LPH_DOM.nav)) window.LPH = fromDom(window.LPH_DOM);
+    var H = window.LPH;
+    if (!H || !window.LPShell) { if (++tries < 200) setTimeout(start, 50); return; }
+    var nav = H.nav === null ? null : q(H.nav || '#nav');
+    var css = (H.hide || []).concat(H.nav === null ? [] : [H.nav || '#nav']).filter(Boolean).map(function (s) { return 'body.lps-on ' + s; }).join(',');
+    if (css) { var st = document.createElement('style'); st.textContent = css + '{display:none!important}'; document.head.appendChild(st); }
+    LPShell.init({
+      bodyClass: 'lps-lph' + (H.cls ? ' ' + H.cls : ''), unit: H.unit, color: H.color,
+      chapters: function () { return H.chapters(); },
+      current: function () { return String(H.current()); },
+      go: function (id) { H.go(id); },
+      mountBar: function (b) { var a = q(H.bar) || nav; if (a) a.after(b); else document.body.prepend(b); },
+      mountTools: function (t) { var w = q(H.tools || '.top .brand'); if (!w) return document.querySelector('.lps-in').prepend(t); if (/spacer/.test(w.className)) w.after(t); else w.appendChild(t); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
+})();
+</script><style>.lp-legal{font:13px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:20px 16px calc(96px + env(safe-area-inset-bottom,0px));opacity:.8;clear:both}.lp-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}</style><div class="lp-legal">Privates Angebot von Daniel Beyrodt · Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt · <a href="../ueber-mich/">Über mich</a> · <a href="../impressum/">Impressum</a> · <a href="../datenschutz/">Datenschutz</a></div></body></html>
