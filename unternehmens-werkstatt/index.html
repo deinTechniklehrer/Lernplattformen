@@ -765,6 +765,7 @@ const pids=parts.map((p,pi)=>chOf[pi]+'.'+(chOf.slice(0,pi).filter(c=>c===chOf[p
 let num=0;const label={},home={};
 parts.forEach((p,pi)=>{$$('.task',p).forEach(a=>{const w=$('.w',a);const n=$('.num',a);if(w){num++;n.textContent=num;const id=w.dataset.t;label[id]='Kapitel '+chOf[pi]+' · Aufgabe '+num+': '+$('h3',a).textContent;home[id]=pi;}});});
 const TASK_IDS=$$('.w[data-t]').map(w=>w.dataset.t);
+window.__UW={T,TASK_IDS}; // für tools/badge_rules.py (Wirtschafts-Badges UN, BE, MK im Badge-Pass AWT), nicht entfernen
 function isDone(id){const t=T[id];if(t.type==='open')return (S.a[id]||'').trim().length>=t.min;return !!S.ok[id];}
 function partDone(pi){const ids=TASK_IDS.filter(id=>home[id]===pi);if(!ids.length)return !!S.seen[pids[pi]];return ids.every(isDone);}
 

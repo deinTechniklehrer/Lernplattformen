@@ -791,13 +791,15 @@ td.c{text-align:center;font-weight:700}
   </div>
   <div class="card" id="download">
     <h3>Zum Herunterladen</h3>
-    <p>Alle drei Dateien entstehen beim Bauen der Seite aus denselben Daten wie die Badge-Seite. Kommt ein Badge dazu, sind sie automatisch aktuell.</p>
+    <p>Alle Dateien entstehen beim Bauen der Seite aus denselben Daten wie die Badge-Seiten. Kommt ein Badge dazu, sind sie automatisch aktuell.</p>
     <div class="dl">
       <div class="dli"><div><b>Liste für den Fachraum</b><p>Eine A4-Seite mit Kopf (Schuljahr, Seite), Legende der Kürzel mit Prüfung, Hinweis auf die Badges ohne Eintrag und Tabelle mit Datum, Name, Klasse, Kürzel und Unterschrift. Die Word-Datei kannst du für deine Schule anpassen.</p></div>
         <div class="row"><a class="btn soft" href="Liste_Badges_Fachraum.pdf" download>PDF zum Drucken</a><a class="btn soft" href="Liste_Badges_Fachraum.docx" download>Word-Datei</a></div></div>
       <div class="dli"><div><b>Übersicht der Kürzel</b><p>Alle Badges mit Kürzel, Name, Inhalt und Nachweis, dazu die vier Access mit Voraussetzungen und dem Satz, was sie erlauben.</p></div>
         <div class="row"><a class="btn soft" href="Technik-Badges_Kuerzel.pdf" download>PDF</a></div></div>
-      <div class="dli"><div><b>QR-Codeblatt des laufenden Schuljahres</b><p>Ein QR-Code mit Code zum Eintippen je Badge mit Prüfung. Geschützt mit dem Passwort für Lehrkräfte. Nicht aushängen und nicht an Schüler:innen weitergeben.</p>
+      <div class="dli"><div><b>AWT-Fassung: Liste und Kürzel für den Badge-Pass AWT</b><p>Für Schulen, die den <a href="../awt-badges/">Badge-Pass AWT</a> nutzen: dieselbe Liste und Übersicht mit allen Fächern, also zusätzlich Textil (NT Nähmaschine Theorie, NM Nähmaschine Praxis mit Nähprobe) und den sechs Wirtschafts-Werkstätten (BD, EK, AB, UN, BE, MK). Im Badge-Pass AWT wählen die Schüler:innen ihre Fächer, legen eine Roadmap mit Meilensteinen an und übernehmen ihren Technik-Pass mit dessen PDF.</p></div>
+        <div class="row"><a class="btn soft" href="Liste_Badges_Fachraum_AWT.pdf" download>Liste (PDF)</a><a class="btn soft" href="Liste_Badges_Fachraum_AWT.docx" download>Liste (Word)</a><a class="btn soft" href="AWT-Badges_Kuerzel.pdf" download>Kürzel (PDF)</a></div></div>
+      <div class="dli"><div><b>QR-Codeblatt des laufenden Schuljahres</b><p>Ein QR-Code mit Code zum Eintippen je Badge mit Prüfung, auch NM Nähmaschine Praxis aus dem Badge-Pass AWT. Die Codes gelten in beiden Pässen. Geschützt mit dem Passwort für Lehrkräfte. Nicht aushängen und nicht an Schüler:innen weitergeben.</p>
         <p>Die Codes gelten für alle Schulen, die dieses Badge-System nutzen. Verbindlich ist an jeder Schule nur die eigene Liste im Fachraum. Wer eigene Codes möchte, baut das System nach (Kapitel 4) und erzeugt sie selbst.</p></div>
         <div class="row"><a class="btn soft" href="codeblatt/" target="_blank" rel="noopener">Codeblatt öffnen (Passwort)</a></div></div>
     </div>
@@ -907,20 +909,55 @@ const dStr=iso=>{const d=new Date(iso);return isNaN(d)?'':pad(d.getDate())+'.'+p
 const tStr=iso=>{const d=new Date(iso);return isNaN(d)?'':pad(d.getHours())+':'+pad(d.getMinutes());};
 
 /* ---------- Badges der Technik-Badges (Kapitel 1) ---------- */
-const GROUPS=[{id:'werk',t:'Werkstatt'},{id:'print',t:'Print Fab'},{id:'design',t:'Design Hub'},{id:'tech',t:'Tech Lab'},{id:'motor',t:'Motorentechnik'},{id:'ki',t:'Künstliche Intelligenz'},{id:'sammel',t:'Access'}];
-const BADGES=[
-  {k:'BU',t:'Bohrmaschine UMT',g:'werk',n:'p'},{k:'BH',t:'Bohrmaschine Holz',g:'werk',n:'p'},{k:'BM',t:'Bohrmaschine Metall',g:'werk',n:'p'},{k:'LT',t:'Lötstation',g:'werk',n:'p'},
-  {k:'D1',t:'3D-Druck bedienen',g:'print',n:'p',i:'Druck vorbereiten, starten, entnehmen'},{k:'D2',t:'3D-Druck warten',g:'print',n:'p',i:'baut auf D1 auf'},{k:'D3',t:'3D-Druck reparieren',g:'print',n:'p',i:'baut auf D2 auf'},
-  {k:'L1',t:'Lasercutter Stufe 1',g:'design',n:'p',i:'Gravieren. Vor dem Start nachfragen, die Lehrkraft prüft.'},{k:'L2',t:'Lasercutter Stufe 2',g:'design',n:'p',i:'Gravieren ohne Prüfung durch die Lehrkraft, baut auf L1 auf'},{k:'L3',t:'Lasercutter Stufe 3',g:'design',n:'p',i:'auch Schneiden, SVG-Dateien in Inkscape bearbeiten, baut auf L2 auf'},
-  {k:'PL',t:'Plotter',g:'design',n:'p'},{k:'TP',t:'Transferpresse',g:'design',n:'p'},
-  {k:'TC',t:'Tinkercad',g:'tech',n:'p'},{k:'SE',t:'Solid Edge',g:'tech',n:'p'},{k:'SM',t:'SpaceMouse',g:'tech',n:'p'},
-  {k:'RO',t:'Robotik',g:'tech',n:'p'},{k:'RT',t:'Robotcademy',g:'tech',n:'l',i:'Lernplattform Robotcademy (Roboter-Theorie)'},{k:'DO1',t:'Dobot Beginner',g:'tech',n:'p',lv:'dobot',i:'Level 1 · Checkpoint-Challenge #02'},{k:'DO2',t:'Dobot Basic',g:'tech',n:'p',lv:'dobot',i:'Level 2 · Checkpoint-Challenge #04 oder #05, baut auf DO1 auf'},{k:'DO3',t:'Dobot Skilled',g:'tech',n:'p',lv:'dobot',i:'Level 3 · Checkpoint-Challenge #10 oder #12, Schleife und Variablen Pflicht, baut auf DO2 auf'},{k:'DO4',t:'Dobot Specialist',g:'tech',n:'p',lv:'dobot',i:'Level 4 · Checkpoint-Challenge #14, baut auf DO3 auf'},{k:'DO5',t:'Dobot Expert',g:'tech',n:'p',lv:'dobot',i:'Level 5 · Checkpoint-Challenge #15 oder #17, baut auf DO4 auf'},{k:'AR',t:'Arduino',g:'tech',n:'l'},{k:'CA',t:'Calliope',g:'tech',n:'l'},
-  {k:'MT',t:'Motorentechnik Theorie',g:'motor',n:'l'},{k:'MP',t:'Motorentechnik Praxis',g:'motor',n:'p'},
-  {k:'K1',t:'AI Badge Level 1',g:'ki',n:'l',i:'Level 1 im AI Badge erreicht'},{k:'K2',t:'AI Badge Level 2',g:'ki',n:'l',i:'Level 2 im AI Badge erreicht'},{k:'K3',t:'AI Badge Level 3',g:'ki',n:'l',i:'Level 3 im AI Badge erreicht'},
-  {k:'MS',t:'MakerSpace Access',g:'sammel',n:'a',all:['LT','BH','BM'],i:'Access: LT, BH und BM',x:'Du darfst im MakerSpace an Lötstation und Bohrmaschinen arbeiten, wenn eine Lehrkraft in der Werkstatt ist.'},
-  {k:'PF',t:'Print Fab Access',g:'sammel',n:'a',all:['D2'],i:'Access: D2',x:'Du darfst im Print Fab ohne Nachfragen selbstständig an den 3D-Druckern arbeiten. Eine Lehrkraft ist immer in der Nähe.'},
-  {k:'DH',t:'Design Hub Access',g:'sammel',n:'a',all:['L2','PL','TP'],i:'Access: L2, PL und TP',x:'Du darfst im Design Hub frei an Lasercutter, Plotter und Transferpresse arbeiten. Eine Lehrkraft ist immer in der Nähe.'},
-  {k:'TL',t:'Tech Lab Access',g:'sammel',n:'a',all:['DO2'],i:'Access: DO2',x:'Du darfst im Tech Lab selbstständig mit dem Dobot arbeiten. Eine Lehrkraft ist immer in der Nähe.'}];
+/* Gemeinsame Datenquelle aller Badges (seit 05.12.2026): Technik-Badges, Badge-Pass AWT, Fortbildung „Das Badge-System“,
+   Liste im Fachraum und Kürzel-Übersicht (make_badges_fortbildung.py liest diese Datei mit node). Nie an anderer Stelle Badges pflegen.
+   f: Fach (technik, textil, hw, wirtschaft) · g: Gruppe · n: p = Prüfung mit QR-Code, l = Lernplattform, a = Access (berechnet, x = was er erlaubt)
+   req: Voraussetzung · lv: Level-Reihe (badge-level.js) · u: Lernplattform zum Badge (Pfad ab der Wurzel der Lernplattformen)
+   vu: Lernplattform zur Vorbereitung einer Prüfung · i: Kurzinfo. Kein Access außerhalb von Technik (Daniel, 05.12.2026). */
+var BFAECHER = [
+  {id: 'technik', t: 'Technik'}, {id: 'textil', t: 'Textil'}, {id: 'hw', t: 'Hauswirtschaft', spaeter: 'Küchen-Badges folgen später.'}, {id: 'wirtschaft', t: 'Wirtschaft'}];
+var BGROUPS = [
+  {id: 'werk', t: 'Werkstatt', f: 'technik'}, {id: 'print', t: 'Print Fab', f: 'technik'}, {id: 'design', t: 'Design Hub', f: 'technik'}, {id: 'tech', t: 'Tech Lab', f: 'technik'},
+  {id: 'motor', t: 'Motorentechnik', f: 'technik'}, {id: 'ki', t: 'Künstliche Intelligenz', f: 'technik'},
+  {id: 'naehen', t: 'Nähen', f: 'textil'}, {id: 'wirt', t: 'Wirtschafts-Werkstätten', f: 'wirtschaft'}];
+var BADGES_ALL = [
+  {k: 'BU', t: 'Bohrmaschine UMT', g: 'werk', f: 'technik', n: 'p'}, {k: 'BH', t: 'Bohrmaschine Holz', g: 'werk', f: 'technik', n: 'p'}, {k: 'BM', t: 'Bohrmaschine Metall', g: 'werk', f: 'technik', n: 'p'}, {k: 'LT', t: 'Lötstation', g: 'werk', f: 'technik', n: 'p'},
+  {k: 'D1', t: '3D-Druck bedienen', g: 'print', f: 'technik', n: 'p', i: 'Druck vorbereiten, starten, entnehmen', vu: '3d-druck/'}, {k: 'D2', t: '3D-Druck warten', g: 'print', f: 'technik', n: 'p', i: 'baut auf D1 auf', req: ['D1']}, {k: 'D3', t: '3D-Druck reparieren', g: 'print', f: 'technik', n: 'p', i: 'baut auf D2 auf', req: ['D2']},
+  {k: 'L1', t: 'Lasercutter Stufe 1', g: 'design', f: 'technik', n: 'p', i: 'Gravieren. Vor dem Start nachfragen, die Lehrkraft prüft.'}, {k: 'L2', t: 'Lasercutter Stufe 2', g: 'design', f: 'technik', n: 'p', i: 'Gravieren ohne Prüfung durch die Lehrkraft', req: ['L1']}, {k: 'L3', t: 'Lasercutter Stufe 3', g: 'design', f: 'technik', n: 'p', i: 'auch Schneiden, SVG-Dateien in Inkscape bearbeiten', req: ['L2']},
+  {k: 'PL', t: 'Plotter', g: 'design', f: 'technik', n: 'p'}, {k: 'TP', t: 'Transferpresse', g: 'design', f: 'technik', n: 'p'},
+  {k: 'TC', t: 'Tinkercad', g: 'tech', f: 'technik', n: 'p'}, {k: 'SE', t: 'Solid Edge', g: 'tech', f: 'technik', n: 'p'}, {k: 'SM', t: 'SpaceMouse', g: 'tech', f: 'technik', n: 'p'},
+  {k: 'RO', t: 'Robotik', g: 'tech', f: 'technik', n: 'p'}, {k: 'RT', t: 'Robotcademy', g: 'tech', f: 'technik', n: 'l', i: 'Lernplattform Robotcademy (Roboter-Theorie)', u: 'robotik-theorie/'},
+  {k: 'DO1', t: 'Dobot Beginner', g: 'tech', f: 'technik', n: 'p', lv: 'dobot', i: 'Level 1 · Checkpoint-Challenge #02'}, {k: 'DO2', t: 'Dobot Basic', g: 'tech', f: 'technik', n: 'p', lv: 'dobot', i: 'Level 2 · Checkpoint-Challenge #04 oder #05', req: ['DO1']}, {k: 'DO3', t: 'Dobot Skilled', g: 'tech', f: 'technik', n: 'p', lv: 'dobot', i: 'Level 3 · Checkpoint-Challenge #10 oder #12, Schleife und Variablen Pflicht', req: ['DO2']}, {k: 'DO4', t: 'Dobot Specialist', g: 'tech', f: 'technik', n: 'p', lv: 'dobot', i: 'Level 4 · Checkpoint-Challenge #14', req: ['DO3']}, {k: 'DO5', t: 'Dobot Expert', g: 'tech', f: 'technik', n: 'p', lv: 'dobot', i: 'Level 5 · Checkpoint-Challenge #15 oder #17', req: ['DO4']},
+  {k: 'AR', t: 'Arduino', g: 'tech', f: 'technik', n: 'l', u: 'schueler/arduino/'}, {k: 'CA', t: 'Calliope', g: 'tech', f: 'technik', n: 'l', u: 'calliope-challenges/'},
+  {k: 'MT', t: 'Motorentechnik Theorie', g: 'motor', f: 'technik', n: 'l', u: 'motorentechnik/'}, {k: 'MP', t: 'Motorentechnik Praxis', g: 'motor', f: 'technik', n: 'p', vu: 'motorentechnik/'},
+  {k: 'K1', t: 'AI Badge Level 1', g: 'ki', f: 'technik', n: 'l', i: 'Lernplattform AI Badge', u: 'ai-badge/'}, {k: 'K2', t: 'AI Badge Level 2', g: 'ki', f: 'technik', n: 'l', i: 'Lernplattform AI Badge', u: 'ai-badge/'}, {k: 'K3', t: 'AI Badge Level 3', g: 'ki', f: 'technik', n: 'l', i: 'Lernplattform AI Badge', u: 'ai-badge/'},
+  /* Textil (Daniel, 25.11. und 05.12.2026): NT alle Aufgaben der Nähmaschine ohne Schätzfragen, NM Nähprobe mit QR-Code nach claude/naehmaschinen-badge-abgleich.md */
+  {k: 'NT', t: 'Nähmaschine Theorie', g: 'naehen', f: 'textil', n: 'l', i: 'Lernplattform Nähmaschine, alle Aufgaben ohne Schätzfragen', u: 'naehmaschine/'},
+  {k: 'NM', t: 'Nähmaschine Praxis', g: 'naehen', f: 'textil', n: 'p', req: ['NT'], vu: 'naehmaschine/', i: 'Nähprobe: einfädeln, Unterfaden, über Eck nähen, verriegeln, sicher auf- und abbauen',
+   pk: ['Oberfaden ohne Hilfe einfädeln', 'Unterfaden aufspulen, Spule einsetzen, Unterfaden heraufholen', 'Zwei Reststücke rechts auf rechts über Eck 1 cm vom Rand zusammennähen, an der Ecke mit der Nadel im Stoff drehen', 'Anfang und Ende der Naht verriegeln', 'Maschine sicher auf- und abbauen (Kabel, Stecker, Nadel und Nähfuß unten)']},
+  /* Wirtschaft (Daniel, 05.12.2026): je Werkstatt ein Badge, Nachweis Ergebnis-PDF, Abschluss = Werkstatt fertig */
+  {k: 'BD', t: 'Bedürfnis-Werkstatt', g: 'wirt', f: 'wirtschaft', n: 'l', i: 'alle Schritte bearbeitet (Fortschritt 100 %)', u: 'beduerfnis-werkstatt/'},
+  {k: 'EK', t: 'Einkommens-Werkstatt', g: 'wirt', f: 'wirtschaft', n: 'l', i: 'alle Schritte bearbeitet (Fortschritt 100 %)', u: 'einkommens-werkstatt/'},
+  {k: 'AB', t: 'Arbeits-Werkstatt', g: 'wirt', f: 'wirtschaft', n: 'l', i: 'alle Schritte bearbeitet (Fortschritt 100 %)', u: 'arbeits-werkstatt/'},
+  {k: 'UN', t: 'Unternehmens-Werkstatt', g: 'wirt', f: 'wirtschaft', n: 'l', i: 'alle Aufgaben richtig, offene Antworten mit Mindestlänge', u: 'unternehmens-werkstatt/'},
+  {k: 'BE', t: 'Betriebs-Werkstatt', g: 'wirt', f: 'wirtschaft', n: 'l', i: 'alle Aufgaben richtig, offene Antworten mit Mindestlänge', u: 'betriebs-werkstatt/'},
+  {k: 'MK', t: 'Marketing-Werkstatt', g: 'wirt', f: 'wirtschaft', n: 'l', i: 'alle Aufgaben richtig, offene Antworten mit Mindestlänge', u: 'marketing-werkstatt/'},
+  {k: 'MS', t: 'MakerSpace Access', g: 'access', f: 'technik', n: 'a', all: ['LT', 'BH', 'BM'], i: 'LT, BH und BM', x: 'Du darfst im MakerSpace an Lötstation und Bohrmaschinen arbeiten, wenn eine Lehrkraft in der Werkstatt ist.'},
+  {k: 'PF', t: 'Print Fab Access', g: 'access', f: 'technik', n: 'a', all: ['D2'], i: 'D2', x: 'Du darfst im Print Fab ohne Nachfragen selbstständig an den 3D-Druckern arbeiten. Eine Lehrkraft ist immer in der Nähe.'},
+  {k: 'DH', t: 'Design Hub Access', g: 'access', f: 'technik', n: 'a', all: ['L2', 'PL', 'TP'], i: 'L2, PL und TP', x: 'Du darfst im Design Hub frei an Lasercutter, Plotter und Transferpresse arbeiten. Eine Lehrkraft ist immer in der Nähe.'},
+  {k: 'TL', t: 'Tech Lab Access', g: 'access', f: 'technik', n: 'a', all: ['DO2'], i: 'DO2', x: 'Du darfst im Tech Lab selbstständig mit dem Dobot arbeiten. Eine Lehrkraft ist immer in der Nähe.'}];
+/* Was machst du gern? (Roadmap-Assistent im Badge-Pass AWT): Vorschläge ohne festes Ziel, Einstiegs-Badges zuerst */
+var BGERN = [
+  {id: 'bauen', t: 'bauen', k: ['BU', 'BH', 'BM', 'LT', 'MP']},
+  {id: 'programmieren', t: 'programmieren', k: ['CA', 'AR', 'DO1', 'RT', 'K1']},
+  {id: 'gestalten', t: 'gestalten', k: ['L1', 'PL', 'TP', 'TC', 'D1']},
+  {id: 'naehen', t: 'nähen', k: ['NT', 'NM']},
+  {id: 'kochen', t: 'kochen', k: []},
+  {id: 'planen', t: 'planen und rechnen', k: ['EK', 'BD', 'AB', 'UN', 'BE', 'MK', 'MT']}];
+
+/* Technik-Badges aus der gemeinsamen Datenquelle (badge-data.js, seit 05.12.2026); Access in der Gruppe „Access“ */
+const GROUPS=BGROUPS.filter(g=>g.f==='technik').map(g=>({id:g.id,t:g.t})).concat([{id:'sammel',t:'Access'}]);
+const BADGES=BADGES_ALL.filter(b=>b.f==='technik').map(b=>b.n==='a'?Object.assign({},b,{g:'sammel',i:'Access: '+b.i}):b.req&&!/baut auf/.test(b.i||'')?Object.assign({},b,{i:(b.i?b.i+', ':'')+'baut auf '+b.req.join(', ')+' auf'}):b);
 const BK={};BADGES.forEach(b=>BK[b.k]=b);
 const NW={p:'Prüfung',l:'Lernplattform',a:'Access'};
 const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
@@ -931,7 +968,7 @@ function accHtml(list,dt,hv,nm,head){return '<div class="access">'+head+'<div cl
    +'<p>'+esc(b.x)+'</p><div class="req">'+b.all.map(k=>'<span class="'+(hv(k)?'ok':'')+'">'+k+(hv(k)?' ✓':'')+' '+esc(nm(k))+'</span>').join('')+'</div>'
    +(b.plus?(()=>{const on=d&&b.plus.all.every(hv);return '<div class="plus'+(on?' on':'')+'"><div class="plus-top"><b>Zusatz '+esc(b.plus.all.map(k=>BK[k].t).join(' & '))+'</b><span>'+(on?'freigeschaltet':'noch gesperrt')+'</span></div><p>'+esc(b.plus.x)+'</p><div class="req">'+b.plus.all.map(k=>'<span class="'+(hv(k)?'ok':'')+'">'+k+(hv(k)?' ✓':'')+' '+esc(nm(k))+'</span>').join('')+'</div></div>';})():'')+'</div>';}).join('')+'</div></div>';}
 const EXAMPLE=['BH','BM','D1','L1','TC','AR','K1','DO1','DO2'];
-/* Symbole der Technik-Badges, selbst gezeichnet (CC BY-NC-SA 4.0), viewBox 0 0 48 48, Linien in currentColor.
+/* Symbole der Badges (Technik-Badges und Badge-Pass AWT; seit 05.12.2026 auch NT, NM und die Wirtschafts-Badges BD, EK, AB, UN, BE, MK), selbst gezeichnet (CC BY-NC-SA 4.0), viewBox 0 0 48 48, Linien in currentColor.
    Stand 28.11.2026 (DO1–DO5 Dobot-Level statt DO; seit 27.11.2026 Access MS, PF, DH, TL = Schlüssel + Raumpiktogramm der Türschilder; RL entfernt). Eingebaut über den Platzhalter BICON in Technik-Badges und Fortbildung, PDF-Downloads über make_badges_fortbildung.py. */
 var BICON = (function () {
   function lv(n) { return '<circle cx="39" cy="39" r="8" fill="currentColor" stroke="none"/><text x="39" y="43.2" text-anchor="middle" font-size="12" font-weight="700" font-family="Arial,sans-serif" fill="var(--bi-bg,#fff)" stroke="none">' + n + '</text>'; }
@@ -940,6 +977,7 @@ var BICON = (function () {
   var laser = '<rect x="14" y="5" width="20" height="10" rx="2"/><path d="M21 15h6l-3 5z"/><path d="M24 20v13" stroke-dasharray="3 2"/><path d="M7 37h34"/><path d="M24 33l-4-4M24 33l4-4M24 33h-6M24 33h6"/>';
   var spark = '<path d="M22 8c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/><path d="M36 6c.4 3 1.6 4.2 4.6 4.6-3 .4-4.2 1.6-4.6 4.6-.4-3-1.6-4.2-4.6-4.6 3-.4 4.2-1.6 4.6-4.6z"/>';
   var dobot = '<path d="M4 43h22"/><path d="M7 43v-5h16v5"/><rect x="10" y="30" width="10" height="8" rx="2"/><path d="M15 30l5-16" stroke-width="4"/><circle cx="20" cy="13" r="3.5"/><path d="M23 13h10" stroke-width="4"/><circle cx="36" cy="13" r="3"/><path d="M36 16v7"/><path d="M32.5 26.5h7l-1.5-3h-4z"/>';
+  var naeh = '<path d="M6 41h36"/><path d="M8 41v-5h34v5"/><path d="M40 36V14a4 4 0 0 0-4-4H12a4 4 0 0 0-4 4v9h10v-6h16v19"/><path d="M13 23v7M10.5 30h5"/><circle cx="43.5" cy="17" r="2.5"/>';
   var key = function (extra) { return '<circle cx="15" cy="24" r="8"/><circle cx="15" cy="24" r="2.5"/><path d="M23 24h18M35 24v6M40 24v4"/>' + (extra || ''); };
   return {
     BU: drill + '<path d="M17 39h20"/><rect x="23.5" y="34" width="7" height="5" rx="1"/>',
@@ -961,6 +999,14 @@ var BICON = (function () {
     MP: '<rect x="8" y="9" width="14" height="10" rx="2"/><path d="M8 12h14M15 19v8"/><circle cx="15" cy="31" r="4.5"/><path d="M41 11a6 6 0 0 1-8 7L22 29a3 3 0 1 1-4-4l11-11a6 6 0 0 1 7-8l-4 4 1 3 3 1z"/>',
     K1: spark + lv(1), K2: spark + lv(2), K3: spark + lv(3),
     DO1: dobot + lv(1), DO2: dobot + lv(2), DO3: dobot + lv(3), DO4: dobot + lv(4), DO5: dobot + lv(5),
+    NT: naeh + '<path d="M26 27c-1.8-1.3-3.6-1.8-5.5-1.8v7.3c1.9 0 3.7.5 5.5 1.8 1.8-1.3 3.6-1.8 5.5-1.8v-7.3c-1.9 0-3.7.5-5.5 1.8zM26 27v7.3"/>',
+    NM: naeh + '<path d="M9 33.5h22" stroke-dasharray="3 2.2"/><path d="M20 26l4 3 4-3"/>',
+    BD: '<path d="M24 6L43 40H5z"/><path d="M14.5 23h19M10 31.5h28"/><circle cx="24" cy="16" r="2"/>',
+    EK: '<rect x="5" y="15" width="34" height="24" rx="3"/><path d="M5 21h34"/><path d="M31 26h12v8H31a4 4 0 0 1 0-8z"/><circle cx="32.5" cy="30" r="1.3"/><path d="M11 15l17-7 4 7"/>',
+    AB: '<rect x="5" y="15" width="38" height="25" rx="3"/><path d="M18 15v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M5 26h38M20 26v4h8v-4"/>',
+    UN: '<path d="M7 41V23l9 5v-5l9 5v-5l8 4.5V8h7v33z"/><path d="M4 41h40M12 35h4M21 35h4M30 35h4"/>',
+    BE: '<rect x="3" y="18" width="11" height="11" rx="1.5"/><rect x="18.5" y="18" width="11" height="11" rx="1.5"/><rect x="34" y="18" width="11" height="11" rx="1.5"/><path d="M14 23.5h4.5M29.5 23.5H34M16.5 21.5l2 2-2 2M32 21.5l2 2-2 2"/><path d="M8.5 33v5h31v-5"/>',
+    MK: '<path d="M7 19h8l18-9v28l-18-9H7z"/><path d="M15 29l3 10h5l-2.5-9.5"/><path d="M38 18c2 2.5 2 9.5 0 12M41.5 14.5c4.5 4.5 4.5 14.5 0 19"/>',
     MS: '<circle cx="12" cy="37" r="6.5"/><circle cx="12" cy="37" r="2"/><path d="M18.5 37H44M37.5 37v5M42.5 37v4"/><path d="M15 27L29 13"/><path d="M24.5 10.5l4-4 7 7-4 4z" fill="currentColor"/><path d="M33 27L21.5 15.5"/><path d="M21.5 15.5a5.5 5.5 0 0 1-6.6-7.4l3.3 3.3 2.6-.6.6-2.6-3.3-3.3a5.5 5.5 0 0 1 7.4 6.6"/>',
     PF: '<circle cx="12" cy="37" r="6.5"/><circle cx="12" cy="37" r="2"/><path d="M18.5 37H44M37.5 37v5M42.5 37v4"/><rect x="13" y="3" width="22" height="24" rx="3"/><path d="M13 8.5h22M22 8.5v3h4v-3M23 11.5l1 2 1-2M18.5 23.5h11M19.5 20.5h9M20.5 17.5h7"/>',
     DH: '<circle cx="12" cy="37" r="6.5"/><circle cx="12" cy="37" r="2"/><path d="M18.5 37H44M37.5 37v5M42.5 37v4"/><path d="M15.5 7.5h15M15.5 24.5h9M13.5 9.5v13M32.5 9.5v6"/><rect x="11.5" y="5.5" width="4" height="4" rx=".5"/><rect x="30.5" y="5.5" width="4" height="4" rx=".5"/><rect x="11.5" y="22.5" width="4" height="4" rx=".5"/><path d="M26 19l3-3 9 9-3 3h-3v-3z"/><path d="M28 21l7 7"/>',
