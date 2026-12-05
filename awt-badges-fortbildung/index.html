@@ -661,8 +661,7 @@ td.c{text-align:center;font-weight:700}
   <div class="navrow"><span></span><button class="btn accent" type="button" data-go="2">Weiter: Roadmap und Meilensteine</button></div>
 </section>
 
-
-<!-- ================= KAPITEL 2 (nur Badge-Pass AWT): Roadmap ================= -->
+<!-- ================= KAPITEL 2: Roadmap (beide Fassungen, seit 05.12.2026) ================= -->
 <section class="station c-verstehen" data-ch="2" aria-labelledby="h2r" hidden>
   <div class="chead"><span class="n">2</span><div><h2 id="h2r">Roadmap und Meilensteine</h2><p>Fächer wählen, Ziel setzen, überprüfen, reagieren: selbstreguliertes Lernen im Pass</p></div></div>
   <div class="card">
@@ -729,7 +728,6 @@ td.c{text-align:center;font-weight:700}
   </div>
   <div class="navrow"><button class="btn soft" type="button" data-go="1">Zurück</button><button class="btn accent" type="button" data-go="3">Weiter: Selbst ausprobieren</button></div>
 </section>
-
 
 
 <!-- ================= KAPITEL 2 ================= -->
@@ -1167,7 +1165,7 @@ function eq(b){return bdHtml(b,false,'').replace('class="bd ','class="bd solid '
 ['MS','PF','DH','TL'].forEach(k=>{$('#eq'+k).innerHTML=eq(BK[k]);});
 
 /* ---------- Kapitel ---------- */
-const CHN=ART==='awt'?['So nutzen wir es','Roadmap','Selbst ausprobieren','Organisation','Nachbauen']:['So nutzen wir es','Selbst ausprobieren','Organisation','Nachbauen'],CC=ART==='awt'?['c-kultur','c-verstehen','c-existenz','c-luxus','c-sichern']:['c-kultur','c-existenz','c-luxus','c-sichern'];
+const CHN=['So nutzen wir es','Roadmap','Selbst ausprobieren','Organisation','Nachbauen'],CC=['c-kultur','c-verstehen','c-existenz','c-luxus','c-sichern'];
 let cur=1;try{cur=Math.min(CHN.length,Math.max(1,parseInt(localStorage.getItem(CHK),10)||1));}catch(e){}
 function nav(){$('#nav').innerHTML=CHN.map((t,i)=>'<button class="st-btn '+CC[i]+'" type="button" data-go="'+(i+1)+'"'+(cur===i+1?' aria-current="step"':'')+'><span class="n">'+(i+1)+'</span>'+esc(t)+'</button>').join('');}
 function go(n,scroll){cur=n;$$('.station').forEach(s=>s.hidden=+s.dataset.ch!==n);nav();try{localStorage.setItem(CHK,String(n));}catch(e){}if(scroll)window.scrollTo({top:0,behavior:'auto'});if(n!==PCH)stopCam();}

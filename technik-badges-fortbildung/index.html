@@ -2,7 +2,7 @@
 <html lang="de"><head><script>/* Lernplattformen auf GitHub Pages: Speichern ohne claude.ai */
 (function(){if(window.claude)return;var T={pdf:'application/pdf',txt:'text/plain;charset=utf-8',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',json:'application/json',csv:'text/csv;charset=utf-8',html:'text/html;charset=utf-8',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',ino:'text/plain;charset=utf-8'};
 var dl={save:function(o){return new Promise(function(res,rej){try{var n=(o&&o.filename)||'datei',x=(n.split('.').pop()||'').toLowerCase(),d=o.data,b=d instanceof Blob?d:new Blob([d],{type:T[x]||'application/octet-stream'});var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u);},4000);res();}catch(e){rej({code:'failed',message:String(e)});}});}};
-window.claude={use:function(n){return Promise.resolve(n==='downloads'?dl:null);}};})();</script><meta property="og:type" content="website"><meta property="og:title" content="Das Badge-System (Fortbildung)"><meta property="og:description" content="Fortbildung für Lehrkräfte Technik und AWT, erklärt am Badge-System selbst: Ablauf mit Pass, QR-Code und Liste im Fachraum, Probier-Pass mit Probe-Badges zum Ausprobieren, Organisation mit Codes, Datenschutz und RiSU, dazu ein Prompt, mit dem du mit Claude ein eigenes Badge-System für deine Schule baust, und zwei Wege zum Veröffentlichen."><meta property="og:url" content="https://deintechniklehrer.github.io/Lernplattformen/technik-badges-fortbildung/"><meta property="og:image" content="https://deintechniklehrer.github.io/Lernplattformen/vorschau/Vorschau_Technik-Badges-Fortbildung.jpg?v=031651f5"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Fortbildung für Lehrkräfte Technik und AWT, erklärt am Badge-System selbst: Ablauf mit Pass, QR-Code und Liste im Fachraum, Probier-Pass mit Probe-Badges zum Ausprobieren, Organisation mit Codes, Datenschutz und RiSU, dazu ein Prompt, mit dem du mit Claude ein eigenes Badge-System für deine Schule baust, und zwei Wege zum Veröffentlichen."><script>try{var t=localStorage.getItem('lp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+window.claude={use:function(n){return Promise.resolve(n==='downloads'?dl:null);}};})();</script><meta property="og:type" content="website"><meta property="og:title" content="Das Badge-System (Fortbildung)"><meta property="og:description" content="Fortbildung für Lehrkräfte Technik und AWT, erklärt am Badge-System selbst: Ablauf mit Pass, QR-Code und Liste im Fachraum, Roadmap und Meilensteine nach dem selbstregulierten Lernen, Probier-Pass mit Probe-Badges zum Ausprobieren, Organisation mit Codes, Datenschutz und RiSU, dazu ein Prompt, mit dem du mit Claude ein eigenes Badge-System für deine Schule baust, und zwei Wege zum Veröffentlichen."><meta property="og:url" content="https://deintechniklehrer.github.io/Lernplattformen/technik-badges-fortbildung/"><meta property="og:image" content="https://deintechniklehrer.github.io/Lernplattformen/vorschau/Vorschau_Technik-Badges-Fortbildung.jpg?v=031651f5"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Fortbildung für Lehrkräfte Technik und AWT, erklärt am Badge-System selbst: Ablauf mit Pass, QR-Code und Liste im Fachraum, Roadmap und Meilensteine nach dem selbstregulierten Lernen, Probier-Pass mit Probe-Badges zum Ausprobieren, Organisation mit Codes, Datenschutz und RiSU, dazu ein Prompt, mit dem du mit Claude ein eigenes Badge-System für deine Schule baust, und zwei Wege zum Veröffentlichen."><script>try{var t=localStorage.getItem('lp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Das Badge-System – Fortbildung</title>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
@@ -578,7 +578,7 @@ td.c{text-align:center;font-weight:700}
   </header>
 
   <nav class="stations" id="nav" aria-label="Kapitel"></nav>
-  <div class="topup"><span><b>Schon einen Probier-Pass?</b> Lade die Pass-PDF, die du in Kapitel 2 gespeichert hast.</span><label class="btn soft fileb">Pass-PDF laden<input type="file" accept=".pdf,application/pdf" data-up="top"></label></div>
+  <div class="topup"><span><b>Schon einen Probier-Pass?</b> Lade die Pass-PDF, die du in Kapitel 3 gespeichert hast.</span><label class="btn soft fileb">Pass-PDF laden<input type="file" accept=".pdf,application/pdf" data-up="top"></label></div>
   <div id="msgTop" aria-live="polite" style="margin:-8px 0 18px"></div>
 
   <main id="main">
@@ -587,7 +587,7 @@ td.c{text-align:center;font-weight:700}
 <section class="station c-kultur" data-ch="1" aria-labelledby="h1k">
   <div class="chead"><span class="n">1</span><div><h2 id="h1k">So nutzen wir das Badge-System</h2><p>Pass, QR-Code nach der Prüfung, Liste im Fachraum, Kürzel und Access</p></div></div>
   <div class="card">
-    <p class="lead">Schüler:innen sammeln im Technikunterricht <b>Badges</b>. Ein Badge zeigt, dass eine Einheit abgeschlossen oder eine praktische Prüfung bestanden ist. Bestimmte Badges sind Voraussetzung für die Arbeit an Maschinen und im MakerSpace. Das System läuft über mehrere Schuljahre und braucht keine gepflegte Schülerliste: Neue Schüler:innen und Klassenwechsel machen keinen Aufwand.</p>
+    <p class="lead">Schüler:innen sammeln im Technikunterricht <b>Badges</b>. Ein Badge zeigt, dass eine Einheit abgeschlossen oder eine praktische Prüfung bestanden ist. Bestimmte Badges sind Voraussetzung für die Arbeit an Maschinen und im MakerSpace. Das System läuft über mehrere Schuljahre und braucht keine gepflegte Schülerliste: Neue Schüler:innen und Klassenwechsel machen keinen Aufwand. Mit einer Roadmap planen die Schüler:innen, welche Badges sie als Nächstes holen (Kapitel 2).</p>
     <figure>
       <div class="parts" role="img" aria-label="Die vier Bausteine: Badge-Pass auf dem iPad, Badge-Seite im Browser, QR-Codes der Lehrkräfte und Liste im Fachraum.">
         <div class="part"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="5" width="28" height="38" rx="4"/><circle cx="24" cy="18" r="5"/><path d="M16 31c1.5-4 4.5-6 8-6s6.5 2 8 6M17 37h14"/></svg><b>Badge-Pass</b><span>PDF auf dem iPad der Schüler:innen: Name, Klasse, alle Badges mit Datum</span></div>
@@ -637,15 +637,77 @@ td.c{text-align:center;font-weight:700}
     <p>Die Access folgen den Räumen des Fachraumsystems: Werkstatt mit MakerSpace, Print Fab, Design Hub und Tech Lab. In Print Fab, Design Hub und Tech Lab arbeiten alle Schüler:innen. Der Access regelt nur, wer dort ohne Nachfragen selbstständig an den Geräten arbeitet. Den MakerSpace nutzen Schüler:innen mit MakerSpace Access, wenn eine Lehrkraft in der Werkstatt nebenan ist.</p>
     <p>Die fertige Seite für Schüler:innen findest du unter <a href="../technik-badges/" target="_blank" rel="noopener">Technik-Badges</a>.</p>
   </div>
-  <div class="navrow"><span></span><button class="btn accent" type="button" data-go="2">Weiter: Selbst ausprobieren</button></div>
+  <div class="navrow"><span></span><button class="btn accent" type="button" data-go="2">Weiter: Roadmap und Meilensteine</button></div>
+</section>
+
+<!-- ================= KAPITEL 2: Roadmap (beide Fassungen, seit 05.12.2026) ================= -->
+<section class="station c-verstehen" data-ch="2" aria-labelledby="h2r" hidden>
+  <div class="chead"><span class="n">2</span><div><h2 id="h2r">Roadmap und Meilensteine</h2><p>Ziel setzen, überprüfen, reagieren: selbstreguliertes Lernen im Pass</p></div></div>
+  <div class="card">
+    <p class="lead">Im Technik-Pass sammeln die Schüler:innen nicht nur Badges. Sie planen auch, welche Badges sie als Nächstes holen und bis wann. Dafür gibt es die Box <b>Meine Roadmap</b>. Sie steht neben „Meine Ziele“ und folgt dem Dreischritt des selbstregulierten Lernens nach Stebner: Ziel setzen, überprüfen, reagieren.</p>
+    <figure>
+      <div class="srl" role="img" aria-label="Kreislauf in drei Schritten: Ziel setzen mit dem Meilenstein, Überprüfen mit der Weg-Grafik Wie weit bin ich, Reagieren mit der Rückschau und dem nächsten Meilenstein. Danach beginnt der Kreislauf von vorn.">
+        <div class="srl-s"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 8h18v9a9 9 0 0 1-18 0zM15 11H9a6 6 0 0 0 7 8M33 11h6a6 6 0 0 1-7 8M24 26v8M17 40h14M19 34h10v6H19z"/></svg><b>Ziel setzen</b><span>Meilenstein: nächstes Badge, Wunschdatum und ein Satz „So gehe ich es an“</span></div>
+        <div class="srl-a" aria-hidden="true">→</div>
+        <div class="srl-s"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="11"/><path d="m28 28 11 11M15 20h10M20 15v10"/></svg><b>Überprüfen</b><span>„Wie weit bin ich?“: Weg-Grafik mit erreichten, nächsten und offenen Badges</span></div>
+        <div class="srl-a" aria-hidden="true">→</div>
+        <div class="srl-s"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="18" width="34" height="22" rx="2"/><path d="m7 18 32-9 2 6-32 9M15 15l4 5M24 12l4 5M33 10l3 5"/></svg><b>Reagieren</b><span>Rückschau: Was hat geholfen? Was mache ich beim nächsten Mal anders? Dann der nächste Meilenstein</span></div>
+      </div>
+      <figcaption class="cap">Die Roadmap folgt dem Dreischritt Ziel setzen, überprüfen, reagieren. Die Symbole Pokal, Lupe und Filmklappe stammen als Hinweisreize aus Stebner u. a. (2020).</figcaption>
+    </figure>
+    <div class="note info"><p><b>Warum so?</b> Trainings zum selbstregulierten Lernen wirken in Metaanalysen deutlich, wenn Strategien ausdrücklich vermittelt und im Fachunterricht geübt werden (Lesperance u. a. 2023; Donker u. a. 2014). Ein Satz „So gehe ich es an“ ist eine einfache Form eines Plans. Für Wenn-Dann-Pläne ist die Wirkung auf die Zielerreichung allgemein belegt, für die Schule deuten Studien sie an (Gollwitzer &amp; Sheeran 2006). Ohne Anleitung bleibt viel Selbstständigkeit eher wirkungslos (Dignath &amp; Veenman 2021). Die Roadmap ersetzt also nicht dein Gespräch, sie gibt ihm einen Rahmen.</p></div>
+  </div>
+
+
+  <div class="card">
+    <h3>Der Assistent: eine Roadmap in vier Schritten</h3>
+    <ol class="steps4">
+      <li><span><b>Was willst du erreichen?</b> Einen Access (einen Raum in Technik selbstständig nutzen), ein bestimmtes Badge oder „weiß ich noch nicht“.</span></li>
+      <li><span><b>Was machst du gern?</b> Bauen, programmieren, gestalten, planen und rechnen. Wer noch kein Ziel hat, bekommt daraus Vorschläge.</span></li>
+      <li><span><b>Bis wann?</b> Bis zum Halbjahr oder bis zum Schuljahresende.</span></li>
+      <li><span><b>Vorschlag prüfen:</b> Fehlende Voraussetzungen stehen vorn, Badges im Pass fallen weg. Die Schüler:innen ändern die Reihenfolge, entfernen oder ergänzen Badges. Steht ein Badge vor seiner Voraussetzung (zum Beispiel L2 vor L1), erscheint ein Hinweis. Ein Haken „Mit meiner Lehrkraft besprochen“ ist freiwillig und steht danach in der Pass-PDF.</span></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Meilenstein, Rückschau und „Wie weit bin ich?“</h3>
+    <p>Der <b>nächste Meilenstein</b> steht groß in der Box: Badge mit Symbol, Wunschdatum und der Weg dorthin, also die passende Lernplattform oder die Prüfung bei der Lehrkraft. Darunter folgt „Danach“ mit der weiteren Reihenfolge. Ist das Badge im Pass, fragt die Box nach einer kurzen <b>Rückschau</b> und schlägt dann den nächsten Meilenstein vor.</p>
+    <figure>
+      <svg class="pathdemo" viewBox="0 0 280 214" role="img" aria-label="Beispiel: Roadmap zum Design Hub Access mit vier Badges. L1 Lasercutter Stufe 1 ist erreicht, L2 Lasercutter Stufe 2 ist der nächste Meilenstein, Plotter und Transferpresse sind offen.">
+        <path class="way" d="M46 34 L140 34 L234 34 C286 34 286 140 234 140"/>
+        <g class="st got"><circle cx="46" cy="34" r="18"/><text class="k" x="46" y="39">L1</text><circle class="ck" cx="60" cy="47" r="7"/><path class="ckp" d="M56.5 47l2.5 2.5 4.5-4.5"/><text class="lb" x="46" y="76">Lasercutter</text><text class="lb" x="46" y="93">Stufe 1</text></g>
+        <g class="st next"><circle cx="140" cy="34" r="21"/><circle class="halo" cx="140" cy="34" r="26"/><text class="k" x="140" y="39">L2</text><text class="lb" x="140" y="79">Lasercutter</text><text class="lb" x="140" y="96">Stufe 2</text></g>
+        <g class="st open"><circle cx="234" cy="34" r="18"/><text class="k" x="234" y="39">PL</text><text class="lb" x="234" y="76">Plotter</text></g>
+        <g class="st open"><circle cx="234" cy="140" r="18"/><text class="k" x="234" y="145">TP</text><text class="lb" x="210" y="182">Transferpresse</text></g>
+      </svg>
+      <figcaption class="cap">„Wie weit bin ich?“ im Pass, hier mit einem Beispiel: Erreichte Badges sind gefüllt und abgehakt, der nächste Meilenstein ist hervorgehoben, offene Badges sind gestrichelt. Daneben steht der Zähler „1 von 4 Badges“.</figcaption>
+    </figure>
+    <p>Sind alle Badges der Roadmap erreicht, gratuliert der Pass und bietet „Neue Roadmap festlegen“ an. Frühere Roadmaps bleiben als Verlauf im Pass. Roadmap, Meilensteine, Rückschauen und frühere Roadmaps stehen auf einer eigenen Seite der Pass-PDF.</p>
+  </div>
+
+  <div class="card">
+    <h3>Deine Rolle als Lehrkraft</h3>
+    <ul>
+      <li><b>Kurzes Zielgespräch:</b> zu Beginn des Halbjahres oder vor einer Praxisphase drei Minuten am iPad. Passt das Ziel zum Jahrgang und zu den Räumen? Sind die Voraussetzungen realistisch bis zum gewählten Termin? Danach setzt die Schüler:in den Haken „Mit meiner Lehrkraft besprochen“.</li>
+      <li><b>Den Satz „So gehe ich es an“ ernst nehmen:</b> Hilf, ihn konkret zu machen: wann, wo, mit welcher Lernplattform oder bei welcher Prüfung.</li>
+      <li><b>Rückschau nutzen:</b> Die Antworten zeigen dir, was beim Lernen hilft. Frag nach, wenn „Was mache ich anders?“ leer bleibt.</li>
+      <li><b>Nicht bewerten:</b> Die Roadmap ist ein Planungswerkzeug der Schüler:innen und keine Leistung. Ein verschobenes Wunschdatum ist kein Misserfolg, sondern Reagieren.</li>
+      <li><b>Sicherheit geht vor:</b> Ein Access oder ein Badge in der Roadmap ändert nichts an den Tätigkeitsbeschränkungen der RiSU (Kapitel 4).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Selbst ansehen</h3>
+    <p>Öffne die <a href="../technik-badges/" target="_blank" rel="noopener">Technik-Badges</a>, leg einen Pass mit einem erfundenen Namen an und probier den Assistenten aus. Alles bleibt in deinem Browser. Den Ablauf mit QR-Code und PDF übst du im nächsten Kapitel mit einem Probier-Pass.</p>
+    <p class="src">Quellen: Stebner, Schuster, Weber, Roelle &amp; Wirth (2020): Indirekte Förderung des selbstregulierten Lernens – Praxistipps für den Fachunterricht. In: van Vorst &amp; Sumfleth (Hrsg.), Von Sprosse zu Sprosse, Waxmann, S. 28–38, hier S. 30–35 (Lernalgorithmus, Symbole, Reflexionsbogen), doi 10.25656/01:20213, CC BY-NC-SA 4.0. Lesperance u. a. (2023), Metaanalyse zu SRL-Trainings, S. 24–26. Donker u. a. (2014), Educational Research Review 11, 1–26. Gollwitzer &amp; Sheeran (2006), Advances in Experimental Social Psychology 38, 69–119. Dignath &amp; Veenman (2021), Educational Psychology Review 33(2), 489–533.</p>
+  </div>
+  <div class="navrow"><button class="btn soft" type="button" data-go="1">Zurück</button><button class="btn accent" type="button" data-go="3">Weiter: Selbst ausprobieren</button></div>
 </section>
 
 
-
-
 <!-- ================= KAPITEL 2 ================= -->
-<section class="station c-existenz" data-ch="2" aria-labelledby="h2k" hidden>
-  <div class="chead"><span class="n">2</span><div><h2 id="h2k">Selbst ausprobieren</h2><p>Probier-Pass anlegen, Probe-Badge holen, Pass als PDF speichern und wieder laden</p></div></div>
+<section class="station c-existenz" data-ch="3" aria-labelledby="h2k" hidden>
+  <div class="chead"><span class="n">3</span><div><h2 id="h2k">Selbst ausprobieren</h2><p>Probier-Pass anlegen, Probe-Badge holen, Pass als PDF speichern und wieder laden</p></div></div>
   <div class="card">
     <p class="lead">Hier probierst du alles aus, was deine Schüler:innen später tun. Der Probier-Pass und die Probe-Badges haben nichts mit den echten Badges zu tun. Die Probe-Codes stehen offen auf dieser Seite. Auf der echten Badge-Seite steht nur ein Prüfwert, nie der Code.</p>
     <ul class="todo" id="todo">
@@ -726,12 +788,12 @@ td.c{text-align:center;font-weight:700}
       <div class="row"><button class="btn danger" id="delGo" type="button">Probier-Pass löschen</button></div>
     </details>
   </div>
-  <div class="navrow"><button class="btn soft" type="button" data-go="1">Zurück</button><button class="btn accent" type="button" data-go="3">Weiter: Organisation</button></div>
+  <div class="navrow"><button class="btn soft" type="button" data-go="2">Zurück</button><button class="btn accent" type="button" data-go="4">Weiter: Organisation</button></div>
 </section>
 
 <!-- ================= KAPITEL 3 ================= -->
-<section class="station c-luxus" data-ch="3" aria-labelledby="h3k" hidden>
-  <div class="chead"><span class="n">3</span><div><h2 id="h3k">Organisation an der Schule</h2><p>Codes, verlorene Pässe, die Liste, Datenschutz und die RiSU</p></div></div>
+<section class="station c-luxus" data-ch="4" aria-labelledby="h3k" hidden>
+  <div class="chead"><span class="n">4</span><div><h2 id="h3k">Organisation an der Schule</h2><p>Codes, verlorene Pässe, die Liste, Datenschutz und die RiSU</p></div></div>
   <div class="card">
     <h3>Was die Schülerseite im Hintergrund macht</h3>
     <div class="note info"><p>Die Seite <a href="../technik-badges/" target="_blank" rel="noopener">Technik-Badges</a> ist für die Schüler:innen gedacht. Dort steht nur, was sie selbst brauchen. Die Hinweise für dich als Lehrkraft stehen deshalb hier: wie die Seite Badges vergibt, woher die Codes kommen und wann ein Badge aus einer Lernplattform zählt.</p></div>
@@ -777,7 +839,7 @@ td.c{text-align:center;font-weight:700}
       <li>Pass und Ergebnis-PDFs bleiben auf dem iPad. Die Badge-Seite verarbeitet sie im Browser und sendet nichts an einen Server. Es gibt keine Konten.</li>
       <li>Namen von Schüler:innen stehen nur im Pass und in der Liste im Fachraum, nicht in externen Diensten.</li>
       <li>Die Seite speichert den Pass im Speicher des Browsers. Wer die Browserdaten löscht, löscht auch den Pass. Darum die PDF.</li>
-      <li>Baust du ein eigenes System, gibt die Schulleitung den Einsatz mit Schüler:innen frei (siehe Kapitel 4).</li>
+      <li>Baust du ein eigenes System, gibt die Schulleitung den Einsatz mit Schüler:innen frei (siehe Kapitel 5).</li>
     </ul>
   </div>
   <div class="card">
@@ -808,22 +870,23 @@ td.c{text-align:center;font-weight:700}
         <div class="row"><a class="btn soft" href="codeblatt/" target="_blank" rel="noopener">Codeblatt öffnen (Passwort)</a></div></div>
     </div>
   </div>
-  <div class="navrow"><button class="btn soft" type="button" data-go="2">Zurück</button><button class="btn accent" type="button" data-go="4">Weiter: Selbst nachbauen</button></div>
+  <div class="navrow"><button class="btn soft" type="button" data-go="3">Zurück</button><button class="btn accent" type="button" data-go="5">Weiter: Selbst nachbauen</button></div>
 </section>
 
 <!-- ================= KAPITEL 4 ================= -->
-<section class="station c-sichern" data-ch="4" aria-labelledby="h4k" hidden>
-  <div class="chead"><span class="n">4</span><div><h2 id="h4k">Für die eigene Schule nachbauen</h2><p>Mit Claude eine eigene Badge-Seite bauen und veröffentlichen</p></div></div>
+<section class="station c-sichern" data-ch="5" aria-labelledby="h4k" hidden>
+  <div class="chead"><span class="n">5</span><div><h2 id="h4k">Für die eigene Schule nachbauen</h2><p>Mit Claude eine eigene Badge-Seite bauen und veröffentlichen</p></div></div>
   <div class="card">
     <h3>So gehst du vor</h3>
     <ol class="steps4">
-      <li><span><b>Badges planen:</b> Lege mit deiner Fachgruppe fest, welche Badges es gibt, ihre Kürzel, was in der Prüfung zu zeigen ist und welche Access (Erlaubnisse) sich daraus ergeben. Gleiche die Stufen mit der RiSU ab (Kapitel 3).</span></li>
+      <li><span><b>Badges planen:</b> Lege mit deiner Fachgruppe fest, welche Badges es gibt, ihre Kürzel, was in der Prüfung zu zeigen ist und welche Access (Erlaubnisse) sich daraus ergeben. Gleiche die Stufen mit der RiSU ab (Kapitel 4).</span></li>
       <li><span><b>Freigabe holen:</b> Die Schulleitung gibt den Einsatz mit Schüler:innen frei. Kläre auch, wo die Liste liegt und wer die Codes verwaltet.</span></li>
       <li><span><b>Prompt kopieren und ausfüllen:</b> Ersetze die Platzhalter in eckigen Klammern durch deine Angaben. Schreib in den Chat keine echten Namen von Schüler:innen.</span></li>
       <li><span><b>Bauen lassen und testen:</b> Claude stellt zuerst Fragen und baut dann. Teste mit erfundenen Namen auf einem Schul-iPad: Pass anlegen, Code eintippen, QR-Code scannen, PDF speichern und laden.</span></li>
       <li><span><b>Veröffentlichen</b> über einen der beiden Wege unten. Codeblatt und Liste druckst du aus und legst sie in den Ordner im Fachraum.</span></li>
       <li><span><b>Jedes Schuljahr:</b> Lass dir im selben Chat neue Codes und ein neues Codeblatt erstellen.</span></li>
     </ol>
+    <div class="note info"><p><b>Roadmap im Nachbau:</b> Der Prompt baut einen Pass mit Badges, Access, QR-Codes und PDF, aber ohne Fächer und Roadmap. Läuft dein Pass, bitte Claude im selben Chat um eine Roadmap nach dem Muster aus Kapitel 2: Ziel, „Was machst du gern?“, Termin, Vorschlag mit Voraussetzungen, Meilenstein mit „So gehe ich es an“ und Rückschau.</p></div>
     <div class="note"><p><b>Datenschutz beim Nachbau:</b> Im Chat stehen nur Badges, Kürzel und Codes, nie Namen oder Daten von Schüler:innen. Zum Testen nimmst du erfundene Namen. Den Einsatz mit Schüler:innen gibt die Schulleitung frei.</p></div>
   </div>
 
@@ -892,7 +955,7 @@ Erkläre mir in wenigen Schritten, wie ich die Seite auf meinem Weg veröffentli
     </tbody></table></div>
     <p class="src">Quellen: Claude-Hilfe, „Share artifacts“, support.claude.com/en/articles/9547008 (gelesen am 17.11.2026, Stand laut Seite „Updated this week“); Claude-Code-Dokumentation, „Share session output as artifacts“, code.claude.com/docs/en/artifacts, Abschnitte „Share an artifact“ und „Page constraints“ (gelesen am 17.11.2026); GitHub Docs, „What is GitHub Pages?“, docs.github.com (gelesen am 17.11.2026). Die Möglichkeiten hängen vom Tarif ab und ändern sich. Prüfe sie vor dem Einsatz.</p>
   </div>
-  <div class="navrow"><button class="btn soft" type="button" data-go="3">Zurück</button><span></span></div>
+  <div class="navrow"><button class="btn soft" type="button" data-go="4">Zurück</button><span></span></div>
 </section>
 
     <p class="lic">Das Badge-System von Daniel Beyrodt · Lizenz <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · QR-Scanner: jsQR (Apache 2.0, <a href="../lizenzen/">Lizenzen</a>)</p>
@@ -905,7 +968,7 @@ Erkläre mir in wenigen Schritten, wie ich die Seite auf meinem Weg veröffentli
 (function(){
 'use strict';
 const ART='technik',SLUG=ART==='awt'?'awt-badges-fortbildung':'technik-badges-fortbildung',KEY=SLUG+'-v1',CHK=SLUG+'-kapitel',SALT='deinTechniklehrer-badges-probe|';
-const PCH=2,FTITLE='Das Badge-System';
+const PCH=3,FTITLE='Das Badge-System';
 const DEMO={"aad47351c1da9d2971fb25c7ac5ee0ecf7d336ff5f50b89f68161ccf100756a9": "P1", "bcf75bb64842fdbf49c32b8575b8145c0395156cf710f7208cfb2dd9cd870c24": "P2"};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1056,7 +1119,7 @@ function eq(b){return bdHtml(b,false,'').replace('class="bd ','class="bd solid '
 ['MS','PF','DH','TL'].forEach(k=>{$('#eq'+k).innerHTML=eq(BK[k]);});
 
 /* ---------- Kapitel ---------- */
-const CHN=ART==='awt'?['So nutzen wir es','Roadmap','Selbst ausprobieren','Organisation','Nachbauen']:['So nutzen wir es','Selbst ausprobieren','Organisation','Nachbauen'],CC=ART==='awt'?['c-kultur','c-verstehen','c-existenz','c-luxus','c-sichern']:['c-kultur','c-existenz','c-luxus','c-sichern'];
+const CHN=['So nutzen wir es','Roadmap','Selbst ausprobieren','Organisation','Nachbauen'],CC=['c-kultur','c-verstehen','c-existenz','c-luxus','c-sichern'];
 let cur=1;try{cur=Math.min(CHN.length,Math.max(1,parseInt(localStorage.getItem(CHK),10)||1));}catch(e){}
 function nav(){$('#nav').innerHTML=CHN.map((t,i)=>'<button class="st-btn '+CC[i]+'" type="button" data-go="'+(i+1)+'"'+(cur===i+1?' aria-current="step"':'')+'><span class="n">'+(i+1)+'</span>'+esc(t)+'</button>').join('');}
 function go(n,scroll){cur=n;$$('.station').forEach(s=>s.hidden=+s.dataset.ch!==n);nav();try{localStorage.setItem(CHK,String(n));}catch(e){}if(scroll)window.scrollTo({top:0,behavior:'auto'});if(n!==PCH)stopCam();}
