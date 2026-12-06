@@ -706,6 +706,50 @@ body.has-pass #sPass{order:-2}body.has-pass #sAdd{order:-1}
 .ordl .dot .medal .bi{width:18px;height:18px}.ordl .dot .medal .mk{display:none}
 .ordl .dot .medal{border:2px solid var(--gc);color:var(--gc)}
 
+/* ---------- Reiter „Meine Badges“ / „Meine Roadmap“ (06.12.2026) ---------- */
+.ptabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:14px;background:var(--surface-2);margin:12px 0}
+.ptabs [role=tab]{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 10px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:700 16px var(--body);cursor:pointer;position:relative}
+.ptabs [role=tab] .si{width:22px;height:22px}
+.ptabs [role=tab] b{font:700 13px var(--body);padding:2px 8px;border-radius:99px;background:var(--surface);color:var(--muted)}
+.ptabs [role=tab][aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ptabs [role=tab][aria-selected=true] .si{color:var(--g-tech)}
+.ptabs [role=tab][aria-selected=true] b{background:var(--surface-2);color:var(--ink)}
+.ptabs [role=tab].todo::after{content:"";position:absolute;top:7px;right:9px;width:10px;height:10px;border-radius:50%;background:var(--bad,#b3261e);box-shadow:0 0 0 2px var(--surface-2)}
+.ptabs [role=tab]:focus-visible{outline:3px solid var(--kultur);outline-offset:2px}
+@media (max-width:420px){.ptabs [role=tab]{flex-direction:column;gap:2px;font-size:15px}}
+body.tab-rm #sAdd{display:none!important}
+#paneR .rmwrap{margin-top:0}
+/* ---------- SRL am Meilenstein (06.12.2026) ---------- */
+.sure rect{fill:none;stroke:currentColor;stroke-width:1.4}
+.sure rect.on{fill:currentColor}
+.sure-f,.wd-f{border:0;padding:0;margin:0;display:grid;gap:6px;min-width:0}
+.sure-f legend,.wd-f legend{padding:0;margin-bottom:4px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seg label{display:block!important;font-weight:600!important}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;padding:6px 2px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;text-align:center;cursor:pointer}
+.seg span .si{width:22px;height:22px;color:var(--g-tech)}
+.seg input:checked+span{border-color:var(--g-tech);box-shadow:inset 0 0 0 1px var(--g-tech);background:var(--surface-2)}
+.seg input:focus-visible+span{outline:3px solid var(--kultur);outline-offset:2px}
+.wdl{display:grid!important;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px!important}
+.wdl>span{font-weight:800;color:var(--g-tech)}
+.fills{display:flex;flex-wrap:nowrap;gap:5px;margin:0 0 4px 60px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+@media (max-width:480px){.fills{margin-left:0}}
+.fill{flex:none;white-space:nowrap}
+.fill{min-height:34px;padding:4px 10px;border-radius:99px;border:1px dashed var(--line);background:var(--surface);color:var(--ink);font:600 14px var(--body);cursor:pointer}
+.fill:focus-visible{outline:3px solid var(--kultur);outline-offset:2px}
+.rmhint{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.rmhint .si{width:18px;height:18px}
+.rmchip .sure{width:18px;height:18px;color:var(--g-tech)}
+.rmchip.bad{border-color:var(--bad,#b3261e);color:var(--bad,#b3261e)}.rmchip.bad .si{color:var(--bad,#b3261e)}
+.rmchip.lnk{cursor:pointer;font:600 14px var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.chk{display:grid;gap:8px;padding:10px;border-radius:12px;background:var(--surface);border:1.5px dashed var(--line)}
+.chk.react{border-style:solid;border-color:var(--warn,#9a6700)}
+.chkb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.amp{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.amp.ok{background:#2e7d32}.amp.hakt{background:#e0a100}.amp.hilfe{background:#c62828}
+.msplan b{font-style:normal}
+
 </style>
 <script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["awt-badges-v1"], "pdfSection": false, "anchors": [], "ziel": false, "slug": "awt-badges", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script>
 <script src="../assets/jsqr.min.js" defer></script>
@@ -1495,7 +1539,7 @@ function wegHtml(b){
   if(!b)return '';
   const miss=(b.req||[]).filter(r=>!has(r));
   let h='<div class="rmchips">';
-  if(b.n==='l')h+='<span class="rmchip">'+ILAP+'Lernplattform '+lpLink(b.u)+'</span><span class="rmchip">Ergebnis-PDF hier laden</span>';
+  if(b.n==='l')h+='<span class="rmchip">'+ILAP+'Lernplattform '+lpLink(b.u)+'</span><button type="button" class="rmchip lnk" data-go="add">Ergebnis-PDF eintragen</button>';
   else h+='<span class="rmchip">'+ITEACH+'Prüfung bei der Lehrkraft</span>'+(b.vu?'<span class="rmchip">'+ILAP+'Üben: '+lpLink(b.vu)+'</span>':'');
   h+='</div>';
   if(b.pk||b.i)h+='<details class="rmdet"><summary>'+(b.n==='l'?'Das zählt':'Das wird geprüft')+'</summary>'+(b.pk?'<ul class="pk">'+b.pk.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>'+esc(b.i)+'</p>')+'</details>';
@@ -1524,27 +1568,87 @@ function faBar(){
   return '<div class="fabar" role="group" aria-labelledby="fa-h"><span id="fa-h">Meine Fächer:</span>'+BFAECHER.map(f=>'<button type="button" class="fa fa-'+f.id+'" data-fa="'+f.id+'" aria-pressed="'+(P.fa.indexOf(f.id)>=0)+'">'+esc(f.t)+'</button>').join('')+'</div>';
 }
 /* ---------- Roadmap ---------- */
+/* ---------- SRL-Bausteine am Meilenstein (seit 06.12.2026): Wenn-Dann-Plan, Einschätzen (sicher, Stunden), Zwischencheck, Ziele aus der Lernplattform.
+   Kompatibel: ältere Meilensteine haben nur plan (wird weiter gezeigt und beim Ändern ins Dann-Feld übernommen), ältere Rückschauen nur hilf/anders. ---------- */
+const IWD=SV('<path d="M5 4v5a4 4 0 0 0 4 4h10"/><path d="m15 9 4 4-4 4"/>');
+const ICHK=SV('<path d="M3 12h4l2.2-5 4.6 10 2.2-5h5"/>');
+const IHOUR=SV('<path d="M7 3h10M7 21h10"/><path d="M8 3v2.5a4 4 0 0 0 8 0V3M8 21v-2.5a4 4 0 0 1 8 0V21"/>');
+const ITARGET=SV('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>');
+const SURE=['','unsicher','etwas sicher','ziemlich sicher','sehr sicher'],SEGL=['','unsicher','etwas','ziemlich','sehr'];
+const sureIcon=n=>'<svg class="si sure" viewBox="0 0 24 24" aria-hidden="true">'+[1,2,3,4].map(i=>'<rect x="'+(2+(i-1)*5.5)+'" y="'+(19-i*3.5)+'" width="3.6" height="'+(i*3.5+1)+'" rx="1"'+(i<=n?' class="on"':'')+'/>').join('')+'</svg>';
+const STD=[1,2,3,4,5,6,8,10,12,15,20];
+const stdTxt=n=>'ca. '+n+' Std.';
+const WENN=['ich nicht weiterkomme','ich keine Lust habe','die Maschine besetzt ist','mir die Zeit fehlt'];
+const DANN=['lese ich die Info noch einmal','frage ich eine Mitschülerin oder einen Mitschüler','frage ich die Lehrkraft','fange ich mit einem kleinen Teil an'];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const dayDiff=(a,b)=>Math.round((Date.parse(a+'T12:00:00')-Date.parse(b+'T12:00:00'))/864e5);
+let MSCHK=false;
+/* Wann fragt die Karte „Wie läuft's?“: Wunschdatum in höchstens 7 Tagen oder vorbei, oder 7 Tage seit dem Festlegen bzw. dem letzten Check */
+function chkLast(ms){const c=ms&&ms.chk;return c&&c.length?c[c.length-1]:null;}
+function chkDue(ms){
+  if(!ms||!ms.k||has(ms.k))return false;const t=today(),l=chkLast(ms);
+  if(l&&l.d===t)return false;
+  const since=dayDiff(t,(l?l.d:String(ms.set||'').slice(0,10))||t);
+  return (ms.dl&&dayDiff(ms.dl,t)<=7)||since>=7;
+}
+function lpZiele(b){
+  if(!b||b.n!=='l'||!P.z)return null;const s=String(b.u||'').replace(/^schueler\//,'').replace(/\/$/,'');
+  const ks=Object.keys(P.z).filter(k=>k===s||(s==='arduino'&&/arduino/.test(k)));if(!ks.length)return null;
+  let j=0,n=0;ks.forEach(k=>{j+=P.z[k].j||0;n+=P.z[k].n||0;});return {j,n};
+}
+function wdHtml(ms){
+  if(ms.wenn||ms.dann)return '<p class="msplan">'+IWD+'<span>'+(ms.wenn?'<b>Wenn</b> '+esc(ms.wenn)+', ':'')+(ms.dann?'<b>dann</b> '+esc(ms.dann):'')+'</span></p>';
+  return ms.plan?'<p class="msplan">'+IPEN+'<span>'+esc(ms.plan)+'</span></p>':'';
+}
+function chkHtml(rm){
+  const ms=rm.ms,l=chkLast(ms),t=today(),b=BK[ms.k];
+  const ask=MSCHK||chkDue(ms);
+  let h='';
+  if(ask)h+='<div class="chk"><span class="ms-l">'+ICHK+'Wie läuft\'s?</span><div class="chkb">'
+    +'<button type="button" class="btn soft sm cb-ok" data-chk="ok"><span class="amp ok"></span>läuft</button>'
+    +'<button type="button" class="btn soft sm cb-hakt" data-chk="hakt"><span class="amp hakt"></span>hakt</button>'
+    +'<button type="button" class="btn soft sm cb-hilfe" data-chk="hilfe"><span class="amp hilfe"></span>brauche Hilfe</button></div></div>';
+  else if(l&&(l.s==='hakt'||l.s==='hilfe'))h+='<div class="chk react"><span class="ms-l">'+ICHK+(l.s==='hakt'?'Es hakt. Was hilft jetzt?':'Hol dir Hilfe')+'</span>'
+    +(l.s==='hilfe'?'<p class="small">Sprich deine Lehrkraft in der nächsten Stunde an und zeig ihr diese Karte.</p>':'')
+    +'<div class="chkb"><button type="button" class="btn soft sm" data-rm="msedit">'+IWD+'Plan ändern</button><button type="button" class="btn soft sm" data-rm="msedit" data-focus="msD">'+ICAL+'Neuer Termin</button>'
+    +(b&&b.n==='l'?'<span class="rmchip">'+ILAP+lpLink(b.u)+'</span>':'')+'<button type="button" class="btn soft sm" data-chk="ok"><span class="amp ok"></span>läuft wieder</button></div></div>';
+  return h;
+}
 function msForm(rm,sug){
   const opts=(rm.ord||[]).filter(k=>!has(k));
   if(!opts.length)return '';
-  const cur=MSEDIT&&opts.indexOf(MSEDIT.k)>=0?MSEDIT:{k:sug||opts[0],dl:'',plan:''};
+  const cur=MSEDIT&&opts.indexOf(MSEDIT.k)>=0?MSEDIT:{k:sug||opts[0],dl:'',wenn:'',dann:''};
+  const dann=cur.dann||(!cur.wenn&&cur.plan)||'';
+  const last=(P.rs||[]).slice().reverse().find(r=>r.std&&r.stdIst);
   return '<div class="msf"><h4 class="rmh">'+IMS+'Nächster Meilenstein</h4>'
     +'<label><span class="lbl">'+IMEDAL+'Badge</span><select id="msK">'+opts.map(k=>'<option value="'+k+'"'+(k===cur.k?' selected':'')+'>'+esc(bName(k))+'</option>').join('')+'</select></label>'
     +'<div class="msf2"><label><span class="lbl">'+ICAL+'Bis wann? <i>freiwillig</i></span><input type="date" id="msD" value="'+esc(cur.dl||'')+'"></label>'
-    +'<label><span class="lbl">'+IPEN+'So gehe ich es an <i>freiwillig</i></span><input type="text" id="msP" maxlength="160" value="'+esc(cur.plan||'')+'" placeholder="z. B. mittwochs eine Station"></label></div>'
+    +'<label><span class="lbl">'+IHOUR+'Wie viele Stunden? <i>freiwillig</i></span><select id="msH"><option value="">schätzen …</option>'+STD.map(n=>'<option value="'+n+'"'+(+cur.std===n?' selected':'')+'>'+stdTxt(n)+'</option>').join('')+'</select></label></div>'
+    +(last?'<p class="rmhint">'+IHOUR+'Letztes Mal: geschätzt '+last.std+' Std., gebraucht '+last.stdIst+' Std.</p>':'')
+    +'<fieldset class="sure-f"><legend class="lbl">'+sureIcon(+cur.sicher||0)+'Wie sicher bist du? <i>freiwillig</i></legend><div class="seg">'+[1,2,3,4].map(n=>'<label><input type="radio" name="msS" value="'+n+'"'+(+cur.sicher===n?' checked':'')+' aria-label="'+SURE[n]+'"><span>'+sureIcon(n)+SEGL[n]+'</span></label>').join('')+'</div></fieldset>'
+    +'<fieldset class="wd-f"><legend class="lbl">'+IWD+'Wenn-Dann-Plan <i>freiwillig</i></legend>'
+    +'<label class="wdl"><span>Wenn</span><input type="text" id="msW" maxlength="90" value="'+esc(cur.wenn||'')+'" placeholder="ich nicht weiterkomme"></label>'
+    +'<div class="fills">'+WENN.map(x=>'<button type="button" class="fill" data-fill="msW" data-v="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>'
+    +'<label class="wdl"><span>dann</span><input type="text" id="msN" maxlength="110" value="'+esc(dann)+'" placeholder="frage ich zuerst meine Nachbarin"></label>'
+    +'<div class="fills">'+DANN.map(x=>'<button type="button" class="fill" data-fill="msN" data-v="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div></fieldset>'
     +'<div class="row"><button type="button" class="btn accent c-verstehen" data-rm="msset">'+IMS+'Festlegen</button>'+(MSEDIT?'<button type="button" class="btn soft" data-rm="mscancel">Abbrechen</button>':'')+'</div></div>';
 }
 function msHtml(rm){
   const k=rm.ms&&rm.ms.k&&!has(rm.ms.k)?rm.ms.k:null,b=k?BK[k]:null;
   if(!b||MSEDIT)return msForm(rm,nextOpen(rm));
+  const ms=rm.ms,over=ms.dl&&dayDiff(ms.dl,today())<0,zl=lpZiele(b),l=chkLast(ms);
   return '<div class="ms g-'+b.g+'"><span class="ms-l">'+IMS+'Nächster Meilenstein</span><div class="ms-top"><div class="bd">'+medal(b,'big')+'</div><div><b class="ms-t">'+esc(b.t)+'</b>'
-    +'<div class="rmchips">'+(rm.ms.dl?'<span class="rmchip">'+ICAL+esc(dm(rm.ms.dl))+'</span>':'')+'</div></div></div>'
-    +wegHtml(b)+(rm.ms.plan?'<p class="msplan">'+IPEN+'<span>'+esc(rm.ms.plan)+'</span></p>':'')
-    +'<div class="row"><button type="button" class="btn soft sm" data-rm="msedit">'+IPEN+'Ändern</button></div></div>';
+    +'<div class="rmchips">'+(ms.dl?'<span class="rmchip'+(over?' bad':'')+'">'+ICAL+esc(dm(ms.dl))+(over?' · vorbei':'')+'</span>':'')
+    +(ms.std?'<span class="rmchip">'+IHOUR+stdTxt(ms.std)+'</span>':'')+(ms.sicher?'<span class="rmchip">'+sureIcon(+ms.sicher)+SURE[ms.sicher]+'</span>':'')
+    +(l&&!chkDue(ms)?'<span class="rmchip"><span class="amp '+l.s+'"></span>'+(l.s==='ok'?'läuft':l.s==='hakt'?'hakt':'Hilfe')+' · '+esc(dm(l.d))+'</span>':'')+'</div></div></div>'
+    +wegHtml(b)+(zl?'<div class="rmchips"><span class="rmchip">'+ITARGET+'Ziele dort: '+zl.j+' von '+zl.n+' geschafft</span></div>':'')+wdHtml(ms)+chkHtml(rm)
+    +'<div class="row"><button type="button" class="btn soft sm" data-rm="msedit">'+IPEN+'Ändern</button>'+(MSCHK||chkDue(ms)?'':'<button type="button" class="btn soft sm" data-rm="chkopen">'+ICHK+'Wie läuft\'s?</button>')+'</div></div>';
 }
 function reviewHtml(rm){
-  const k=rm.ms.k,b=BK[k];
-  return '<div class="rv g-'+b.g+'"><span class="ms-l">'+ILUPE+'Geschafft! Kurz zurückschauen</span><div class="ms-top"><div class="bd got">'+medal(b,'big')+'</div><div><b class="ms-t">'+esc(b.t)+'</b><div class="rmchips"><span class="rmchip ok">'+ICHECK+esc(dStr(got(k)))+'</span></div></div></div>'
+  const ms=rm.ms,k=ms.k,b=BK[k];
+  return '<div class="rv g-'+b.g+'"><span class="ms-l">'+ILUPE+'Geschafft! Kurz zurückschauen</span><div class="ms-top"><div class="bd got">'+medal(b,'big')+'</div><div><b class="ms-t">'+esc(b.t)+'</b><div class="rmchips"><span class="rmchip ok">'+ICHECK+esc(dStr(got(k)))+'</span>'
+    +(ms.sicher?'<span class="rmchip">vorher '+sureIcon(+ms.sicher)+SURE[ms.sicher]+'</span>':'')+(ms.std?'<span class="rmchip">'+IHOUR+'geschätzt '+ms.std+' Std.</span>':'')+'</div></div></div>'
+    +'<label><span class="lbl">'+IHOUR+'Wie viele Stunden waren es?</span><select id="rvS"><option value="">wählen …</option>'+STD.map(n=>'<option value="'+n+'">'+stdTxt(n)+'</option>').join('')+'</select></label>'
     +'<label><span class="lbl">Das hat geholfen</span><input type="text" id="rvH" maxlength="160"></label>'
     +'<label><span class="lbl">Nächstes Mal mache ich anders</span><input type="text" id="rvA" maxlength="160"></label>'
     +'<div class="row"><button type="button" class="btn accent c-verstehen" data-rm="rvsave">Speichern</button><button type="button" class="btn soft" data-rm="rvskip">Überspringen</button></div></div>';
@@ -1632,17 +1736,47 @@ function wzRead(){
 }
 /* ---------- Darstellung ---------- */
 let zMoved=false;
+/* ---------- Reiter „Meine Badges“ und „Meine Roadmap“ (seit 06.12.2026); Wahl nur im Browser, nicht im Pass ---------- */
+const TABKEY=SLUG+'-reiter';
+function curTab(){let t='badges';try{t=localStorage.getItem(TABKEY)||'badges';}catch(e){}return t==='roadmap'?'roadmap':'badges';}
+function setTab(t,keep){
+  try{if(!keep)localStorage.setItem(TABKEY,t);}catch(e){}
+  const B=$('#paneB'),Rp=$('#paneR');if(!B||!Rp)return;
+  B.hidden=t!=='badges';Rp.hidden=t!=='roadmap';
+  [['#tabB','badges'],['#tabR','roadmap']].forEach(([id,v])=>{const b=$(id);if(b){b.setAttribute('aria-selected',String(t===v));b.tabIndex=t===v?0:-1;}});
+  document.body.classList.toggle('tab-rm',t==='roadmap');
+}
 window.__AWTR=function(){
-  if(!P)return;ensureP();
+  if(!P){document.body.classList.remove('tab-rm');return;}ensureP();
   const top=$('#awtTop');
-  if(!$('#rmCol')){top.innerHTML='<div id="faWrap"></div><div class="rmwrap"><div id="rmCol"></div><div id="zCol"></div></div>';const zl=$('#ziele');if(zl)$('#zCol').appendChild(zl);}
+  if(!$('#rmCol')){
+    top.innerHTML='<div class="ptabs" role="tablist" aria-label="Bereiche des Passes">'
+      +'<button type="button" role="tab" id="tabB" data-tab="badges" aria-controls="paneB">'+IMEDAL+'<span>Meine Badges</span><b id="tabBn"></b></button>'
+      +'<button type="button" role="tab" id="tabR" data-tab="roadmap" aria-controls="paneR">'+IROUTE+'<span>Meine Roadmap</span><b id="tabRn"></b></button></div>'
+      +'<div id="paneB" role="tabpanel" aria-labelledby="tabB"><div id="faWrap"></div></div>'
+      +'<div id="paneR" role="tabpanel" aria-labelledby="tabR"><div class="rmwrap"><div id="rmCol"></div><div id="zCol"></div></div></div>';
+    ['#access','#groups'].forEach(id=>{const e=$(id);if(e)$('#paneB').appendChild(e);});
+    const zl=$('#ziele');if(zl)$('#zCol').appendChild(zl);
+    top.querySelector('.ptabs').addEventListener('keydown',ev=>{if(ev.key!=='ArrowRight'&&ev.key!=='ArrowLeft')return;const n=curTab()==='badges'?'roadmap':'badges';setTab(n);const b=$(n==='badges'?'#tabB':'#tabR');if(b)b.focus();ev.preventDefault();});
+    setTab(curTab(),true);
+  }
   $('#faWrap').innerHTML=FAECHER_ON?faBar():'';$('#rmCol').innerHTML=roadmapHtml();
   const zc=$('#zCol'),zl=$('#ziele');zc.hidden=!zl||zl.hidden;$('.rmwrap').classList.toggle('one',zc.hidden);
+  const vb=BADGES.filter(b=>b.n!=='a'&&visB(b)),rm=P.rm;
+  $('#tabBn').textContent=vb.filter(b=>has(b.k)).length+'/'+vb.length;
+  const rn=$('#tabRn'),lc=rm&&rm.ms?chkLast(rm.ms):null,todo=rm&&rm.ms&&rm.ms.k&&((has(rm.ms.k)&&!rm.ms.rv)||(!has(rm.ms.k)&&(chkDue(rm.ms)||(lc&&lc.s!=='ok'))));
+  rn.textContent=rm&&(rm.ord||[]).length?rm.ord.filter(has).length+'/'+rm.ord.length:'neu';
+  $('#tabR').classList.toggle('todo',!!todo);$('#tabR').setAttribute('aria-label','Meine Roadmap'+(todo?', es gibt etwas zu tun':''));
+  if(WZ||RESETASK||MSEDIT)setTab('roadmap',true);
 };
 document.addEventListener('change',ev=>{const t=ev.target;if(!WZ||!t||!t.name)return;if(t.name==='wzA'){wzRead();if(WZ.art!=='access'&&WZ.art!=='badge')WZ.k='';else if(WZ.art==='access'&&!BK[WZ.k]||WZ.art==='access'&&BK[WZ.k].n!=='a')WZ.k='';render();const f=document.querySelector('input[name=wzA]:checked');if(f)f.focus();}});
 /* ---------- Bedienung (ein Klick-Handler für den ganzen Bereich) ---------- */
 document.addEventListener('click',ev=>{
   const t=ev.target.closest&&ev.target.closest('#awtTop button');if(!t||!P)return;
+  if(t.dataset.tab){setTab(t.dataset.tab);return;}
+  if(t.dataset.fill){const f=$('#'+t.dataset.fill);if(f){f.value=t.dataset.v;f.focus();}return;}
+  if(t.dataset.chk){const rmx=P.rm;if(!rmx||!rmx.ms)return;rmx.ms.chk=rmx.ms.chk||[];const td=today();rmx.ms.chk=rmx.ms.chk.filter(c=>c.d!==td);rmx.ms.chk.push({d:td,s:t.dataset.chk});MSCHK=false;save();render();focusRm();return;}
+  if(t.dataset.go==='add'){setTab('badges');const s2=$('#sAdd');if(s2)s2.scrollIntoView({behavior:'smooth',block:'start'});return;}
   if(t.dataset.fa){const f=t.dataset.fa,i=P.fa.indexOf(f);if(i>=0){if(P.fa.length===1){say('#msgAdd','warn','<p>Mindestens ein Fach muss gewählt sein.</p>');return;}P.fa.splice(i,1);}else P.fa.push(f);P.fa.sort((a,b)=>FA_DEF.indexOf(a)-FA_DEF.indexOf(b));save();render();return;}
   if(t.dataset.gern){const g=t.dataset.gern;WZ.gern=WZ.gern||[];const i=WZ.gern.indexOf(g);if(i>=0)WZ.gern.splice(i,1);else WZ.gern.push(g);render();return;}
   if(t.dataset.up!=null||t.dataset.dn!=null||t.dataset.rmk!=null){wzRead();const o=WZ.ord;if(t.dataset.up!=null){const i=+t.dataset.up;[o[i-1],o[i]]=[o[i],o[i-1]];}else if(t.dataset.dn!=null){const i=+t.dataset.dn;[o[i+1],o[i]]=[o[i],o[i+1]];}else o.splice(+t.dataset.rmk,1);render();focusRm();return;}
@@ -1665,11 +1799,14 @@ document.addEventListener('click',ev=>{
   if(a==='reset'){RESETASK=true;render();const y=document.querySelector('[data-rm=resetyes]');if(y)y.focus();return;}
   if(a==='resetno'){RESETASK=false;render();focusRm();return;}
   if(a==='resetyes'){RESETASK=false;MSEDIT=null;P.rm=null;P.rmv=[];P.rs=[];save();render();focusRm();say('#msgAdd','ok','<p><b>Roadmap zurückgesetzt.</b> Deine Badges und Ziele bleiben im Pass. Speichere den Pass als PDF, damit auch die alte Pass-PDF ersetzt ist.</p>',true);return;}
-  if(a==='msedit'&&rm){MSEDIT=Object.assign({},rm.ms);render();const s=$('#msK');if(s)s.focus();return;}
+  if(a==='msedit'&&rm){MSEDIT=Object.assign({},rm.ms);MSCHK=false;render();const s=$(t.dataset.focus?'#'+t.dataset.focus:'#msK');if(s)s.focus();return;}
+  if(a==='chkopen'){MSCHK=true;render();const c=document.querySelector('[data-chk=ok]');if(c)c.focus();return;}
   if(a==='mscancel'){MSEDIT=null;render();return;}
-  if(a==='msset'&&rm){const k=$('#msK').value;if(!k)return;rm.ms={k:k,dl:$('#msD').value||'',plan:($('#msP').value||'').trim().slice(0,160),set:new Date().toISOString()};MSEDIT=null;save();render();focusRm();return;}
+  if(a==='msset'&&rm){const k=$('#msK').value;if(!k)return;const old=rm.ms&&rm.ms.k===k?rm.ms:null,sr=document.querySelector('input[name=msS]:checked');
+    rm.ms={k:k,dl:$('#msD').value||'',std:+($('#msH').value||0)||'',sicher:sr?+sr.value:'',wenn:($('#msW').value||'').trim().slice(0,90),dann:($('#msN').value||'').trim().slice(0,110),set:old&&old.set||new Date().toISOString(),chk:old&&old.chk||[]};
+    MSEDIT=null;MSCHK=false;save();render();focusRm();return;}
   if(a==='rvsave'||a==='rvskip'){if(!rm||!rm.ms)return;
-    if(a==='rvsave'){const h=($('#rvH').value||'').trim().slice(0,160),an=($('#rvA').value||'').trim().slice(0,160);P.rs=P.rs||[];P.rs.push({k:rm.ms.k,d:got(rm.ms.k),hilf:h,anders:an,am:new Date().toISOString()});}
+    if(a==='rvsave'){const h=($('#rvH').value||'').trim().slice(0,160),an=($('#rvA').value||'').trim().slice(0,160),si=+($('#rvS').value||0)||'';P.rs=P.rs||[];P.rs.push({k:rm.ms.k,d:got(rm.ms.k),hilf:h,anders:an,am:new Date().toISOString(),std:rm.ms.std||'',stdIst:si,sicher:rm.ms.sicher||'',chk:(rm.ms.chk||[]).length});}
     rm.ms.rv=true;const nx=nextOpen(rm);const done=rm.ms;rm.ms=nx?null:done;save();render();focusRm();return;}
 });
 function wzMsg(t){const m=$('#wzMsg');if(m)m.innerHTML='<div class="msg warn"><p>'+esc(t)+'</p></div>';}
@@ -1723,10 +1860,11 @@ window.__AWTpdf=function(d,o){
       d.setDrawColor(222,229,224);d.line(M,y+2,W-M,y+2);y+=5.8;});
     y+=3;
     if(rm.ms&&rm.ms.k&&!has(rm.ms.k)){txt('Nächster Meilenstein: '+bName(rm.ms.k),M,y,{b:1,size:11});y+=5.5;
-      para((rm.ms.dl?'Wunschdatum: '+dm(rm.ms.dl)+'. ':'')+(rm.ms.plan?'So gehe ich es an: '+rm.ms.plan:''));y+=2;}
+      const ms=rm.ms,cl=(ms.chk||[]).map(c=>dm(c.d)+' '+(c.s==='ok'?'läuft':c.s==='hakt'?'hakt':'Hilfe gebraucht')).join(', ');
+      para((ms.dl?'Wunschdatum: '+dm(ms.dl)+'. ':'')+(ms.std?'Geschätzt: '+ms.std+' Std. ':'')+(ms.sicher?'Wie sicher: '+SURE[ms.sicher]+'. ':'')+(ms.wenn||ms.dann?'Wenn-Dann-Plan: '+(ms.wenn?'Wenn '+ms.wenn+', ':'')+(ms.dann?'dann '+ms.dann:'')+'. ':'')+(ms.plan&&!ms.wenn&&!ms.dann?'So gehe ich es an: '+ms.plan+'. ':'')+(cl?'Zwischenchecks: '+cl+'.':''));y+=2;}
   }
   if(rs.length){y+=2;if(y>255){foot();d.addPage();y=22;}txt('Rückschau nach jedem Meilenstein',M,y,{b:1,size:11});y+=6;
-    rs.slice(-12).forEach(r=>{para(bName(r.k)+' (erreicht am '+dStr(r.d)+'): Geholfen hat: '+(r.hilf||'–')+' · Beim nächsten Mal anders: '+(r.anders||'–'));y+=1.5;});}
+    rs.slice(-12).forEach(r=>{para(bName(r.k)+' (erreicht am '+dStr(r.d)+'): Geholfen hat: '+(r.hilf||'–')+' · Beim nächsten Mal anders: '+(r.anders||'–')+(r.std||r.stdIst?' · Stunden geschätzt/gebraucht: '+(r.std||'–')+'/'+(r.stdIst||'–'):'')+(r.sicher?' · vorher '+SURE[r.sicher]:''));y+=1.5;});}
   if(old.length){y+=2;if(y>255){foot();d.addPage();y=22;}txt('Frühere Roadmaps',M,y,{b:1,size:11});y+=6;
     old.slice(-8).forEach(r=>{para(dStr(r.created)+' bis '+dStr(r.done)+': '+zielTxt2(r)+' · '+(r.ord||[]).map(k=>k+(has(k)?' (erreicht)':'')).join(', '));y+=1.5;});}
   foot();
