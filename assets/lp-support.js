@@ -271,7 +271,7 @@
       var d = new (Function.prototype.bind.apply(J0, [null].concat([].slice.call(arguments))))();
       var out = d.output.bind(d), sv = d.save && d.save.bind(d), done = false;
       var fin = function () {
-        if (done) return; done = true;
+        if (done || d.__lpSkip) return; done = true;  // __lpSkip: PDF ohne Arbeitsstand (Badge-Nachweis für Bewerbungen)
         try {
           var w = d.internal.pageSize.getWidth(), h = d.internal.pageSize.getHeight(), k = d.internal.scaleFactor, mm = function (v) { return v * k * 25.4 / 72; };
           if (Math.min(mm(w), mm(h)) >= 190 && Math.max(mm(w), mm(h)) >= 270) {
