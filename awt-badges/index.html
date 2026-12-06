@@ -750,6 +750,16 @@ body.tab-rm #sAdd{display:none!important}
 .amp.ok{background:#2e7d32}.amp.hakt{background:#e0a100}.amp.hilfe{background:#c62828}
 .msplan b{font-style:normal}
 
+/* Fächer-Schalter mit Fach-Piktogramm (06.12.2026) */
+.fa{padding:6px 14px 6px 6px}
+.fa::before{content:none}
+.faic{position:relative;flex:none;width:30px;height:30px;display:inline-block}
+.fapik{width:30px;height:30px;display:block;border-radius:50%}
+.fa[aria-pressed="false"] .fapik{filter:grayscale(1);opacity:.5}
+.fa[aria-pressed="false"]{color:var(--muted,inherit);border-style:dashed}
+.fa[aria-pressed="true"] .fapik{box-shadow:0 0 0 2px #fff}
+.fa[aria-pressed="true"] .faic::after{content:"";position:absolute;right:-4px;bottom:-3px;width:15px;height:15px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8.3 2.6 2.6L12 5.5' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:0 0 0 1.5px rgba(0,0,0,.25)}
+
 </style>
 <script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["awt-badges-v1"], "pdfSection": false, "anchors": [], "ziel": false, "slug": "awt-badges", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script>
 <script src="../assets/jsqr.min.js" defer></script>
@@ -1528,6 +1538,8 @@ const GICON={bauen:SV('<path d="m13.5 6.5 4 4-2 2-4-4z"/><path d="m11.5 8.5-7 7 
   planen:SV('<path d="M4 20V4M4 20h16"/><path d="M8 16v-3M12 16V8M16 16v-5"/>')};
 const gIcon=id=>GICON[id]||GICON[String(id).split(/[ _]/)[0]]||'';
 const FAECHER_ON=ART==='awt';
+/* Fach-Piktogramme aus dem AWT-Logo, setzt make_badges.py ein */
+const FAPIK={"technik": "<svg class=\"fapik\" viewBox=\"-50 -50 100 100\" aria-hidden=\"true\"><circle r=\"48\" fill=\"#035591\"/><g transform=\"scale(1.1) translate(4.05,1.9)\"><g transform=\"rotate(45)\" fill=\"#fff\"><path d=\"M4 -26.25 A11 11 0 1 1 -4 -26.25 L-4 -18 L4 -18 Z\"/><rect x=\"-3.5\" y=\"-8\" width=\"7\" height=\"34\" rx=\"3\"/></g><g transform=\"rotate(-45)\"><g fill=\"#035591\" stroke=\"#035591\" stroke-width=\"3.5\" stroke-linejoin=\"round\"><path d=\"M-3 -17 L-4.5 22 Q-4.5 27 0 27 Q4.5 27 4.5 22 L3 -17 Z\"/><rect x=\"-11\" y=\"-25\" width=\"14\" height=\"8\"/><rect x=\"-16\" y=\"-27\" width=\"6\" height=\"12\" rx=\"1.5\"/><path d=\"M3 -25 Q14 -25 19 -16 L16 -14.5 Q11 -19.5 3 -17 Z\"/></g><g fill=\"#fff\"><path d=\"M-3 -17 L-4.5 22 Q-4.5 27 0 27 Q4.5 27 4.5 22 L3 -17 Z\"/><rect x=\"-11\" y=\"-25\" width=\"14\" height=\"8\"/><rect x=\"-16\" y=\"-27\" width=\"6\" height=\"12\" rx=\"1.5\"/><path d=\"M3 -25 Q14 -25 19 -16 L16 -14.5 Q11 -19.5 3 -17 Z\"/></g></g></g></svg>", "textil": "<svg class=\"fapik\" viewBox=\"-50 -50 100 100\" aria-hidden=\"true\"><circle r=\"48\" fill=\"#FF9800\"/><g transform=\"scale(1.05)\"><rect x=\"2\" y=\"-28\" width=\"8\" height=\"6\" rx=\"1\" fill=\"#fff\"/><line x1=\"18\" y1=\"-4\" x2=\"18\" y2=\"13\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M-22 21 V-14 Q-22 -22 -14 -22 H18 Q26 -22 26 -14 V-4 H-8 V21 Z\" fill=\"#fff\"/><circle cx=\"-15\" cy=\"-8\" r=\"4\" fill=\"#FF9800\"/><rect x=\"-28\" y=\"23\" width=\"56\" height=\"5\" rx=\"2\" fill=\"#fff\"/></g></svg>", "hw": "<svg class=\"fapik\" viewBox=\"-50 -50 100 100\" aria-hidden=\"true\"><circle r=\"48\" fill=\"#79C96B\"/><g transform=\"scale(1.05)\"><circle r=\"19\" fill=\"#fff\"/><circle r=\"12.5\" fill=\"none\" stroke=\"#79C96B\" stroke-width=\"1.8\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M-32 -25 V-17 Q-32 -13 -29 -13 Q-26 -13 -26 -17 V-25\"/><line x1=\"-29\" y1=\"-25\" x2=\"-29\" y2=\"-17\"/><line x1=\"-29\" y1=\"-13\" x2=\"-29\" y2=\"25\" stroke-width=\"3.5\"/><line x1=\"29\" y1=\"1\" x2=\"29\" y2=\"25\" stroke-width=\"3.5\"/></g><path d=\"M26.5 2 V-25 Q34.5 -18 32.5 2 Z\" fill=\"#fff\"/></g></svg>", "wirtschaft": "<svg class=\"fapik\" viewBox=\"-50 -50 100 100\" aria-hidden=\"true\"><circle r=\"48\" fill=\"#007A7C\"/><g transform=\"scale(1.05)\"><g fill=\"#fff\"><rect x=\"-24\" y=\"14\" width=\"10\" height=\"12\"/><rect x=\"-9\" y=\"4\" width=\"10\" height=\"22\"/><rect x=\"6\" y=\"-6\" width=\"10\" height=\"32\"/></g><line x1=\"-25\" y1=\"2\" x2=\"14.3\" y2=\"-18\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M25 -23.5 L17.5 -11.8 L11.1 -24.3 Z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></g></svg>"};
 function ensureP(){if(FAECHER_ON&&P&&!Array.isArray(P.fa)){P.fa=FA_DEF.slice();save();}}
 /* „Was machst du gern?“: im Technik-Pass nur Bereiche mit Technik-Badges */
 const GERN=FAECHER_ON?BGERN:BGERN.filter(g=>g.k.some(k=>BK[k]));
@@ -1565,7 +1577,7 @@ let WZ=null, MSEDIT=null; // laufender Assistent, Meilenstein in Bearbeitung (be
 
 /* ---------- Fächer ---------- */
 function faBar(){
-  return '<div class="fabar" role="group" aria-labelledby="fa-h"><span id="fa-h">Meine Fächer:</span>'+BFAECHER.map(f=>'<button type="button" class="fa fa-'+f.id+'" data-fa="'+f.id+'" aria-pressed="'+(P.fa.indexOf(f.id)>=0)+'">'+esc(f.t)+'</button>').join('')+'</div>';
+  return '<div class="fabar" role="group" aria-labelledby="fa-h"><span id="fa-h">Meine Fächer:</span>'+BFAECHER.map(f=>'<button type="button" class="fa fa-'+f.id+'" data-fa="'+f.id+'" aria-pressed="'+(P.fa.indexOf(f.id)>=0)+'"><span class="faic">'+(FAPIK[f.id]||'')+'</span>'+esc(f.t)+'</button>').join('')+'</div>';
 }
 /* ---------- Roadmap ---------- */
 /* ---------- SRL-Bausteine am Meilenstein (seit 06.12.2026): Wenn-Dann-Plan, Einschätzen (sicher, Stunden), Zwischencheck, Ziele aus der Lernplattform.
@@ -1653,13 +1665,16 @@ function reviewHtml(rm){
     +'<label><span class="lbl">Nächstes Mal mache ich anders</span><input type="text" id="rvA" maxlength="160"></label>'
     +'<div class="row"><button type="button" class="btn accent c-verstehen" data-rm="rvsave">Speichern</button><button type="button" class="btn soft" data-rm="rvskip">Überspringen</button></div></div>';
 }
+const HYPH={'Bohrmaschine':['Bohr-','maschine'],'Nähmaschine':['Näh-','maschine'],'Lötstation':['Lötstation'],'Lasercutter':['Laser-','cutter'],'Transferpresse':['Transfer-','presse'],'Motorentechnik':['Motoren-','technik'],'Robotcademy':['Robot-','cademy'],'SpaceMouse':['SpaceMouse'],'Specialist':['Specialist'],'Werkstatt':['Werkstatt'],'Unternehmens':['Unter-','nehmens-'],'Einkommens':['Ein-','kommens-'],'Marketing':['Marketing-']};
 function pathSvg(rm){
   const ord=rm.ord||[],n=ord.length;if(!n)return '';
   /* viewBox so breit wie die Grafik bei 390 px, damit die Schrift dort nicht unter 13 px schrumpft */
-  const W=280,per=3,mx=46,dx=(W-2*mx)/(per-1),rowH=106,rows=Math.ceil(n/per),H=rows*rowH+8,nx=nextOpen(rm);
+  const W=280,per=3,mx=46,dx=(W-2*mx)/(per-1),rowH=118,rows=Math.ceil(n/per),H=rows*rowH+8,nx=nextOpen(rm);
   const pos=ord.map((k,i)=>{const r=Math.floor(i/per),c=i%per,cc=r%2?per-1-c:c;return [mx+cc*dx,34+r*rowH];});
   let d='';pos.forEach((p,i)=>{if(!i){d='M'+p[0]+' '+p[1];return;}const q=pos[i-1];if(q[1]===p[1])d+=' L'+p[0]+' '+p[1];else{const x=q[0]>W/2?W+6:-6;d+=' C'+x+' '+q[1]+' '+x+' '+p[1]+' '+p[0]+' '+p[1];}});
-  const lines=t=>{const w=String(t).split(' '),L=[];let cur='';w.forEach(x=>{if((cur+' '+x).trim().length>11&&cur){L.push(cur);cur=x;}else cur=(cur+' '+x).trim();});if(cur)L.push(cur);return L.slice(0,2);};
+  /* Beschriftung höchstens 3 Zeilen à 10 Zeichen, lange Wörter mit Trennstrich (sonst überlappen Nachbarn bei 390 px) */
+  const lines=t=>{const w=[];String(t).replace(/-/g,'- ').split(' ').filter(Boolean).forEach(x=>{const h=HYPH[x.replace(/-$/,'')];if(h)h.forEach(y=>w.push(y));else if(x.length>10&&!/-$/.test(x)){const m=Math.ceil(x.length/2);w.push(x.slice(0,m)+'-',x.slice(m));}else w.push(x);});
+    const L=[];let cur='';w.forEach(x=>{const j=cur?(/-$/.test(cur)?cur+x:cur+' '+x):x;if(j.length>10&&cur){L.push(cur);cur=x;}else cur=j;});if(cur)L.push(cur);return L.slice(0,3);};
   const last=pos[n-1];
   const st=ord.map((k,i)=>{const b=BK[k]||{g:'',t:k},p=pos[i],g=has(k),isN=k===nx,cls=g?'got':isN?'next':'open';
     return '<g class="st '+cls+' g-'+b.g+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(isN?21:18)+'"/>'+(isN?'<circle class="halo" cx="'+p[0]+'" cy="'+p[1]+'" r="26"/>':'')
@@ -1686,8 +1701,9 @@ function roadmapHtml(){
     +(P.rmv&&P.rmv.length?'<p class="small muted">Frühere Roadmaps: '+P.rmv.length+' (in der Pass-PDF)</p>':'')+((P.rmv&&P.rmv.length)||(P.rs&&P.rs.length)?rmFoot(false):'')+'</div>';
   const n=rm.ord.length,dn=rm.ord.filter(has).length;
   let main;
-  if(dn===n)main='<div class="done"><span class="ms-l">'+ICUP+'Roadmap geschafft!</span><p>Alle '+n+' Badges erreicht'+(rm.ziel&&rm.ziel.art==='access'&&BK[rm.ziel.k]?', dazu '+esc(BK[rm.ziel.k].t):'')+'.</p><div class="row"><button type="button" class="btn accent c-verstehen" data-rm="renew">'+IROUTE+'Neue Roadmap</button></div></div>';
-  else if(rm.ms&&rm.ms.k&&has(rm.ms.k)&&!rm.ms.rv)main=reviewHtml(rm);
+  /* Rückschau auch nach dem letzten Badge, erst danach der Glückwunsch (06.12.2026) */
+  if(rm.ms&&rm.ms.k&&has(rm.ms.k)&&!rm.ms.rv)main=reviewHtml(rm);
+  else if(dn===n)main='<div class="done"><span class="ms-l">'+ICUP+'Roadmap geschafft!</span><p>Alle '+n+' Badges erreicht'+(rm.ziel&&rm.ziel.art==='access'&&BK[rm.ziel.k]?', dazu '+esc(BK[rm.ziel.k].t):'')+'.</p><div class="row"><button type="button" class="btn accent c-verstehen" data-rm="renew">'+IROUTE+'Neue Roadmap</button></div></div>';
   else main=msHtml(rm);
   return '<div class="rmbox"><div class="rmhead"><h3 class="rmh">'+IROUTE+'Meine Roadmap</h3><span class="rmprog" aria-label="'+dn+' von '+n+' Badges erreicht"><b>'+dn+'</b>/'+n+'</span></div>'
     +'<div class="rmchips"><span class="rmchip">'+zielChip(rm.ziel||{})+'</span>'+(rm.bis?'<span class="rmchip">'+ICLOCK+esc(BIS[rm.bis].replace(/^bis zum /,'bis '))+'</span>':'')+(rm.lb?'<span class="rmchip ok">'+ICHECK+'mit Lehrkraft besprochen</span>':'')+'</div>'
