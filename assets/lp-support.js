@@ -264,6 +264,16 @@
     }
     if (C.keys && C.keys.length) { y += u(6); d.setFontSize(9); d.setTextColor(86, 103, 107); d.splitTextToSize(clean('In dieser PDF steckt dein Arbeitsstand. Über „PDF laden“ in der Lernplattform kannst du damit weiterarbeiten.'), W - 2 * M).forEach(function (l) { d.text(l, M, y); y += u(4.5); }); }
   }
+  /* KI-Hinweis unten auf der letzten Seite jeder A4-PDF (seit 07.12.2026, wie in der Fußzeile der Seiten).
+     Nicht im Badge-Nachweis für Bewerbungen (__lpSkip). Liegt 2,5 mm über dem Rand, unter den üblichen Fußzeilen (y ≤ 291 mm). */
+  function kiLine(d, upm) {
+    try {
+      d.setPage(d.internal.getNumberOfPages());
+      var W = d.internal.pageSize.getWidth(), H = d.internal.pageSize.getHeight();
+      d.setFont('helvetica', 'normal'); d.setFontSize(7); d.setTextColor(110, 120, 124);
+      d.text(clean('Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt · CC BY-NC-SA 4.0'), W / 2, H - 2.5 * upm, { align: 'center' });
+    } catch (e) { }
+  }
   function wrapPdf() {
     var ns = window.jspdf; if (!ns || !ns.jsPDF || ns.jsPDF.__lp) return;
     var J0 = ns.jsPDF;
@@ -277,6 +287,7 @@
           if (Math.min(mm(w), mm(h)) >= 190 && Math.max(mm(w), mm(h)) >= 270) {
             if (C.pdfSection !== false) addSection(d);
             if (C.keys && C.keys.length) { d.setProperties({ keywords: stateCode() }); setTimeout(askSend, 700); zAfterSave(); }
+            kiLine(d, w / mm(w));
           }
         } catch (e) { }
       };
