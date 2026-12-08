@@ -472,6 +472,7 @@ body.has-pass #sSo{order:5}body.has-pass #lk,body.has-pass .lic{order:6}
 .acc.got .acc-top div>span{color:var(--ok);font-weight:700}
 .acc p{margin:0;font-size:15px}
 .acc.open p{color:var(--muted)}
+.lvchip{display:inline-block;font-weight:800;padding:1px 9px;border-radius:99px;white-space:nowrap}
 .req{display:flex;flex-wrap:wrap;gap:6px}
 .req span{font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;border:1.5px dashed var(--line);color:var(--muted)}
 .req span.ok{border:1.5px solid var(--ok);color:var(--ok)}
@@ -1126,11 +1127,26 @@ function closeOv(){$('#ov').hidden=true;if(ovBack&&ovBack.focus)ovBack.focus();}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeOv();});
 
 /* ---------- Eintragen ---------- */
+/* Fehlende Voraussetzungen als ganze Kette in der Reihenfolge zum Eintragen (wie chain() der Roadmap, seit 08.12.2026) */
+function missChain(k){const out=[];const go=x=>{const b=BK[x];if(!b||has(x)||out.indexOf(x)>=0)return;(b.req||[]).forEach(go);out.push(x);};(BK[k].req||[]).forEach(go);return out;}
+function andList(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' und '+a[a.length-1];}
+function orderTxt(a){return a.length===1?'zuerst '+a[0]:a.length===2?'zuerst '+a[0]+' und dann '+a[1]:'zuerst '+a[0]+', '+a.slice(1,-1).map(x=>'dann '+x).join(', ')+' und dann '+a[a.length-1];}
+function reqMsg(k,miss){
+  const b=BK[k],L=b.lv&&typeof LEVELS!=='undefined'?LEVELS.find(x=>x.id===b.lv):null;
+  const tail=' Lass dir '+orderTxt(miss.map(m=>'<b>'+m+'</b>'))+' eintragen.';
+  if(L){const st=k=>{const i=L.st.findIndex(s=>s.k===k);return i<0?null:{i:i,s:L.st[i]};};
+    const chip=k=>{const o=st(k);return o?'<span class="lvchip" style="background:'+o.s.c+';color:'+o.s.ink+'">Level '+(o.i+1)+' '+esc(o.s.n)+'</span>':'<b>'+k+'</b> '+esc(BK[k].t);};
+    const lvm=miss.filter(m=>st(m));
+    return '<p>Für '+chip(k)+' musst du erst '+andList(miss.map(chip))+' erreichen.'+tail+'</p>'
+      +(lvm.length?'<p class="small">Deine Lehrkraft kann dir die Level nacheinander zum Scannen zeigen.</p>':'');}
+  return '<p><b>'+k+' '+esc(b.t)+'</b> baut auf '+andList(miss.map(m=>'<b>'+m+'</b>'))+' auf.'+tail+'</p>'
+    +'<p class="small">'+miss.map(m=>'<b>'+m+'</b> '+esc(BK[m].t)).join(' · ')+'</p>';
+}
 function addBadge(k,via,src){
   const b=BK[k];
   if(P.b[k]){return {ok:false,type:'warn',html:'<p><b>'+k+' '+esc(b.t)+'</b> steht schon in deinem Pass, seit '+dStr(P.b[k].d)+'.</p>'};}
-  const miss=(b.req||[]).filter(r=>!has(r));
-  if(miss.length)return {ok:false,type:'bad',html:'<p><b>'+k+' '+esc(b.t)+'</b> baut auf '+miss.map(m=>'<b>'+m+'</b> '+esc(BK[m].t)).join(' und ')+' auf. Das fehlt noch in deinem Pass. Lass dir zuerst '+miss.join(' und ')+' eintragen.</p>'};
+  const miss=missChain(k);
+  if(miss.length)return {ok:false,type:'bad',html:reqMsg(k,miss)};
   const before=BADGES.filter(x=>x.n==='a'&&got(x.k)).map(x=>x.k);
   P.b[k]=Object.assign({d:new Date().toISOString(),via:via,sj:schoolYear()},src||{});
   if(!save()){delete P.b[k];return {ok:false,type:'bad',html:'<p>Speichern auf diesem Gerät ist nicht möglich.</p>'};}
