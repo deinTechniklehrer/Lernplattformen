@@ -2,7 +2,7 @@
 <html lang="de"><head><script>/* Lernplattformen auf GitHub Pages: Speichern ohne claude.ai */
 (function(){if(window.claude)return;var T={pdf:'application/pdf',txt:'text/plain;charset=utf-8',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',json:'application/json',csv:'text/csv;charset=utf-8',html:'text/html;charset=utf-8',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',ino:'text/plain;charset=utf-8'};
 var dl={save:function(o){return new Promise(function(res,rej){try{var n=(o&&o.filename)||'datei',x=(n.split('.').pop()||'').toLowerCase(),d=o.data,b=d instanceof Blob?d:new Blob([d],{type:T[x]||'application/octet-stream'});var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u);},4000);res();}catch(e){rej({code:'failed',message:String(e)});}});}};
-window.claude={use:function(n){return Promise.resolve(n==='downloads'?dl:null);}};})();</script><meta property="og:type" content="website"><meta property="og:title" content="Badge-Pass AWT"><meta property="og:description" content="Dein Badge-Pass für Technik, Textil, Hauswirtschaft und Wirtschaft: Fächer wählen, Badges per QR-Code oder aus der Ergebnis-PDF eintragen, eine Roadmap mit Meilensteinen planen und zurückschauen. Den Technik-Pass übernimmst du mit seiner PDF. Alles bleibt auf dem iPad."><meta property="og:url" content="https://deintechniklehrer.github.io/Lernplattformen/awt-badges/"><meta property="og:image" content="https://deintechniklehrer.github.io/Lernplattformen/vorschau/Vorschau_AWT-Badges.jpg?v=4ea986d3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Dein Badge-Pass für Technik, Textil, Hauswirtschaft und Wirtschaft: Fächer wählen, Badges per QR-Code oder aus der Ergebnis-PDF eintragen, eine Roadmap mit Meilensteinen planen und zurückschauen. Den Technik-Pass übernimmst du mit seiner PDF. Alles bleibt auf dem iPad."><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+window.claude={use:function(n){return Promise.resolve(n==='downloads'?dl:null);}};})();</script><meta property="og:type" content="website"><meta property="og:title" content="Badge-Pass AWT"><meta property="og:description" content="Dein Badge-Pass für Technik, Textil, Hauswirtschaft und Wirtschaft: Fächer wählen, Badges per QR-Code oder aus der Ergebnis-PDF eintragen, eine Roadmap mit Meilensteinen planen und zurückschauen. Den Technik-Pass übernimmst du mit seiner PDF. Alles bleibt auf dem iPad."><meta property="og:url" content="https://deintechniklehrer.github.io/Lernplattformen/awt-badges/"><meta property="og:image" content="https://deintechniklehrer.github.io/Lernplattformen/vorschau/Vorschau_AWT-Badges.jpg?v=4ea986d3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Dein Badge-Pass für Technik, Textil, Hauswirtschaft und Wirtschaft: Fächer wählen, Badges per QR-Code oder aus der Ergebnis-PDF eintragen, eine Roadmap mit Meilensteinen planen und zurückschauen. Den Technik-Pass übernimmst du mit seiner PDF. Alles bleibt auf dem iPad."><meta charset="utf-8"><script>try{var t=localStorage.getItem("lp-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Badge-Pass AWT</title>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
@@ -387,6 +387,11 @@ a.btn{text-decoration:none}
 :root[data-theme="dark"]{
   --g-werk:#F0A64A;--g-print:#79B1EA;--g-design:#F08A7E;--g-tech:#55C6C3;--g-motor:#ADA2F2;--g-ki:#DDA0E0;--g-sammel:#E7C65A;--g-naehen:#FFB547;--g-wirt:#4FC3C4;
   --ok:#6CCB97;--ok-soft:#173326;--warn:#F0C065;--warn-soft:#3A2D13;}
+.top{grid-template-columns:minmax(0,1fr) auto!important;align-items:start}
+.thbtn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 10px;border-radius:99px;border:1.5px solid var(--muted);background:var(--surface);color:var(--ink);font:700 14px var(--body);cursor:pointer;justify-self:end}
+.thbtn:hover{border-color:var(--ink)}.thbtn:focus-visible{outline:3px solid var(--g-tech);outline-offset:2px}
+.thi svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:480px){.thl{display:none}.thbtn{padding:0;width:44px;justify-content:center}.top{gap:10px!important}.brand{gap:10px}.brand .tlogo{height:36px!important}}
 .brand .tlogo{height:46px;width:auto;flex:none;background:#fff;border-radius:10px;padding:4px 6px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px;min-width:0}
 .card>h2{margin:0;font-size:clamp(21px,3.2vw,26px);font-weight:800}
@@ -774,6 +779,7 @@ body.tab-rm #sAdd{display:none!important}
         <p>AWT · Deine Badges aus Technik, Textil, Hauswirtschaft und Wirtschaft, mit Roadmap</p>
       </div>
     </div>
+    <button type="button" class="thbtn" id="thBtn" aria-label="Darstellung: Automatisch"><span class="thi" aria-hidden="true"></span><span class="thl">Automatisch</span></button>
   </header>
   <div class="topup" id="topUp"><span><b>Schon einen Badge-Pass?</b> Neues Gerät oder Pass gelöscht: Lade deine Pass-PDF.</span><label class="btn soft fileb">Pass-PDF laden<input type="file" accept=".pdf,application/pdf" data-up="top"></label></div>
   <div id="msgTop" aria-live="polite" style="margin-top:10px"></div>
@@ -1442,69 +1448,73 @@ $('#pdfGo').onclick=()=>{Promise.all([iconPngs(),logoPng()]).then(makePdf,makePd
 /* ---------- Badge-Nachweis für Bewerbungen (seit 06.12.2026, Wunsch Daniel) ----------
    Eigene A4-PDF für Bewerbungen und Praktika: erklärt Außenstehenden das Badge-System und listet die erreichten Badges.
    Ohne Roadmap, Rückschau, Ziele und ohne Arbeitsstand (d.__lpSkip: lp-support bettet hier keinen LPS0-Code ein). */
+function nwName(k){const b=BK[k];if(!b)return k;const L=b.lv&&typeof LEVELS!=='undefined'?LEVELS.find(x=>x.id===b.lv):null,i=L?L.st.findIndex(s=>s.k===k):-1;return i>=0?L.t+' Level '+(i+1)+' '+L.st[i].n:b.t;}
 function bescheinigt(b){
-  if(b.n==='a')return 'Alle Badges für diesen Fachraum erreicht ('+b.all.join(', ')+'). Damit darf die Person dort selbstständig arbeiten, eine Lehrkraft beaufsichtigt.';
+  if(b.n==='a')return 'Alle Badges für diesen Fachraum erreicht ('+b.all.map(nwName).join(', ')+'). Die Person durfte dort unter Aufsicht selbstständig arbeiten.';
   if(b.n==='l'){const s=String(b.u||'').replace(/^schueler\//,'').replace(/\/$/,''),lp=ZT[s]||(s==='arduino'?'Arduino-Lernheft oder Arduino Schritt für Schritt':s);
     return 'Digitale Lerneinheit „'+lp+'“ vollständig bearbeitet'+(b.i&&!/^Lernplattform/.test(b.i)?': '+b.i:'')+'. Die Lernplattform prüft das automatisch.';}
-  return 'Praktisch vor einer Lehrkraft gezeigt: sicheres und sachgerechtes Arbeiten'+(b.i?' ('+b.i+')':' mit „'+b.t+'“ nach Sicherheitsunterweisung')+'.';
+  const i=String(b.i||'').replace(/,?\s*baut auf [^.]*? auf\.?/,'').trim().replace(/\.$/,'');
+  return 'Praktisch vor einer Lehrkraft gezeigt: sicheres und sachgerechtes Arbeiten'+(i?' ('+i+')':' mit „'+b.t+'“ nach Sicherheitsunterweisung')+'.';
 }
+/* Neu aufgebaut am 08.12.2026 für Ausbilder:innen und Betriebe: Kopf wie eine Bescheinigung, Erklärung in der Sie-Form,
+   Badges nach Fach, Level-Reihen (Dobot) nur mit dem höchsten Level, Fußzeile mit Hinweis auf die Bestätigung durch die Schule. */
 function makeNachweis(){
   if(!(window.jspdf&&window.jspdf.jsPDF)){say('#msgSave','bad','<p>Das PDF-Werkzeug konnte nicht geladen werden.</p>');return;}
   const erreicht=BADGES.filter(b=>b.n!=='a'&&has(b.k)),acc=BADGES.filter(b=>b.n==='a'&&got(b.k));
   if(!erreicht.length){say('#msgSave','warn','<p>In deinem Pass steht noch kein Badge. Sobald du eins hast, kannst du den Nachweis erstellen.</p>');return;}
   const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'});d.__lpSkip=true;
-  const W=210,M=18,now=new Date();let y;
-  const txt=(s,x,yy,o)=>{o=o||{};d.setFont('helvetica',o.b?'bold':'normal');d.setFontSize(o.size||10);const c=o.c||[24,34,30];d.setTextColor(c[0],c[1],c[2]);d.text(clean(s),x,yy,o.al?{align:o.al}:undefined);};
-  const para=(s,sz,c,x,w)=>{d.setFont('helvetica','normal');d.setFontSize(sz||10);const cc=c||[24,34,30];d.setTextColor(cc[0],cc[1],cc[2]);const ls=d.splitTextToSize(clean(s),w||W-2*M);ls.forEach(l=>{d.text(l,x||M,y);y+=(sz||10)*0.43;});};
-  let page=1;
-  const foot=()=>{txt('Badge-Nachweis · '+P.name+' · Seite '+page,M,288,{size:7.5,c:[110,120,115]});txt('Erstellt mit dem '+(ART==='awt'?'Badge-Pass AWT':'Badge-Pass Technik')+' · deintechniklehrer.github.io/Lernplattformen/'+SLUG+'/',W-M,288,{size:7.5,c:[110,120,115],al:'right'});};
-  const need=h=>{if(y+h>278){foot();d.addPage();page++;y=22;}};
+  const W=210,M=18,now=new Date(),GREY=[86,100,93],INK=[24,34,30];let y;
+  const txt=(s,x,yy,o)=>{o=o||{};d.setFont('helvetica',o.b?'bold':'normal');d.setFontSize(o.size||10);const c=o.c||INK;d.setTextColor(c[0],c[1],c[2]);d.text(clean(s),x,yy,o.al?{align:o.al}:undefined);};
+  const need=h=>{if(y+h>276){d.addPage();y=22;}};
+  /* Kopf */
   const logo=$('.tlogo');try{const ls=LOGOPNG||logo.src;d.addImage(ls,'PNG',W-M-28,12,28,28*logo.naturalHeight/(logo.naturalWidth||1),'logo','FAST');}catch(e){}
-  txt('Badge-Nachweis',M,22,{b:1,size:22});
-  txt(ART==='awt'?'Praktische Fähigkeiten aus dem Unterricht in Arbeit – Wirtschaft – Technik (AWT)':'Praktische Fähigkeiten aus dem Technikunterricht',M,29,{size:10.5,c:[86,100,93]});
-  txt(P.name,M,41,{b:1,size:16});
-  txt('Stand: '+dStr(now.toISOString())+' · '+erreicht.length+' Badge'+(erreicht.length===1?'':'s')+(acc.length?' · '+acc.length+' Access':''),M,47.5,{size:10,c:[86,100,93]});
-  d.setDrawColor(211,221,214);d.line(M,52,W-M,52);y=60;
-  // So funktioniert das Badge-System
-  txt('So funktioniert das Badge-System',M,y,{b:1,size:12.5});y+=6;
-  [['Ein Badge','bestätigt eine konkrete Fähigkeit aus dem Unterricht. Es gibt zwei Arten.'],
-   ['Badges mit praktischer Prüfung:','Die Person zeigt einer Lehrkraft eine Tätigkeit, zum Beispiel das sichere Arbeiten an einer Maschine nach der Sicherheitsunterweisung. Erst nach bestandener Prüfung trägt die Lehrkraft das Badge mit einem QR-Code ein und vermerkt es in einer Liste im Fachraum.'],
-   ['Badges aus Lernplattformen:','Sie zeigen, dass eine digitale Lerneinheit vollständig und richtig bearbeitet wurde. Die Lernplattform prüft das automatisch.']]
-   .concat(acc.length||ART!=='awt'||BADGES.some(b=>b.n==='a')?[['Access:','Wer alle Badges für einen Fachraum hat, darf dort selbstständig arbeiten. Eine Lehrkraft beaufsichtigt.']]:[])
-   .forEach(([h,t])=>{need(12);d.setFont('helvetica','bold');d.setFontSize(10);const hw=d.getTextWidth(clean(h))+1.5;txt(h,M,y,{b:1,size:10});
-     const ls=d.splitTextToSize(clean(t),W-2*M-hw);d.setFont('helvetica','normal');d.setTextColor(24,34,30);d.text(ls[0],M+hw,y);y+=4.4;
-     const rt=ls.slice(1).join(' ').trim(),rest=rt?d.splitTextToSize(rt,W-2*M):[];rest.forEach(l=>{d.text(l,M,y);y+=4.4;});y+=1.2;});
-  y+=1;para('Diesen Nachweis hat die Person selbst aus ihrem digitalen Badge-Pass erstellt. Badges mit Prüfung kann die Schule anhand ihrer Liste im Fachraum bestätigen.',9,[86,100,93]);
-  y+=5;
-  // Access
-  if(acc.length){need(16);txt('Access',M,y,{b:1,size:12.5});y+=6;
-    acc.forEach(b=>{const ls=d.splitTextToSize(clean(bescheinigt(b)),W-2*M-46);need(6+ls.length*4);
-      d.setFillColor(225,241,232);d.setDrawColor(31,122,76);d.roundedRect(M,y-4.2,W-2*M,5+ls.length*4+1,1.6,1.6,'FD');
-      txt(b.t,M+3,y,{b:1,size:10.5});txt('seit '+dStr(got(b.k)),M+3,y+4.2,{size:8.5,c:[31,122,76]});
-      d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(24,34,30);ls.forEach((l,i)=>d.text(l,M+46,y+i*4));y+=6+ls.length*4;});
-    y+=3;}
-  // Erreichte Badges nach Fach und Bereich
-  need(16);txt('Erreichte Badges',M,y,{b:1,size:12.5});y+=6.5;
-  const fachT=f=>{const F=(typeof BFAECHER!=='undefined'?BFAECHER:[]).find(x=>x.id===f);return F?F.t:'Technik';};
+  txt('Badge-Nachweis',M,25,{b:1,size:28});
+  txt(P.name,M,37,{b:1,size:20});
+  txt('Stand: '+dStr(now.toISOString())+'  ·  '+erreicht.length+' Badge'+(erreicht.length===1?'':'s')+(acc.length?'  ·  '+acc.length+' Access':''),M,45,{size:10.5,c:GREY});
+  d.setDrawColor(150,160,155);d.setLineWidth(0.5);d.line(M,50,W-M,50);d.setLineWidth(0.2);y=60;
+  /* Erklärung für Betriebe, höchstens 6 Sätze */
+  const satz=[(ART==='awt'?'Die Badges stammen aus dem Unterricht im Fach Arbeit – Wirtschaft – Technik (AWT) der Schule.':'Die Badges stammen aus dem Technikunterricht der Schule.'),
+    'Ein Badge mit Prüfung heißt: Die Person hat nach einer Sicherheitsunterweisung einer Lehrkraft praktisch gezeigt, dass sie das Gerät sicher und sachgerecht bedient.',
+    'Die Schule führt darüber eine Liste und kann es bestätigen.',
+    'Ein Badge aus einer Lernplattform heißt: Die digitale Lerneinheit wurde vollständig bearbeitet, die Plattform prüft das automatisch.']
+    .concat(acc.length?['Ein Access heißt: Die Person durfte in diesem Fachraum unter Aufsicht selbstständig arbeiten.']:[])
+    .concat(['Der Nachweis ersetzt keine Unterweisung in Ihrem Betrieb.']);
+  d.setFont('helvetica','normal');d.setFontSize(10);const el=d.splitTextToSize(clean(satz.join(' ')),W-2*M-10);
+  const bh=12+el.length*4.6;d.setFillColor(240,244,242);d.roundedRect(M,y-6,W-2*M,bh,2,2,'F');
+  txt('Was dieser Nachweis für Ihren Betrieb bedeutet',M+5,y,{b:1,size:12});y+=6.5;
+  d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(INK[0],INK[1],INK[2]);el.forEach(l=>{d.text(l,M+5,y);y+=4.6;});y+=9;
+  /* Level-Reihen: nur das höchste Level, die darunter in einer Zeile */
+  const LV=typeof LEVELS!=='undefined'?LEVELS:[],skip={},lvInfo={};
+  LV.forEach(L=>{const g=L.st.map((s,i)=>({s,i})).filter(o=>has(o.s.k));if(!g.length)return;const top=g[g.length-1];
+    g.slice(0,-1).forEach(o=>skip[o.s.k]=1);lvInfo[top.s.k]={L,top,unter:g.slice(0,-1)};});
+  const liste=erreicht.filter(b=>!skip[b.k]);
+  /* Badges nach Fach */
+  const FA=[['technik','Technik',[3,85,145]],['textil','Textil',[176,98,0]],['hw','Hauswirtschaft',[47,125,38]],['wirtschaft','Wirtschaft',[0,122,124]]];
   const order=GROUPS.map(g=>g.id);
-  erreicht.sort((a,b)=>order.indexOf(a.g)-order.indexOf(b.g));
-  let lastG=null;
-  erreicht.forEach(b=>{
-    const G=GROUPS.find(g=>g.id===b.g),gl=(ART==='awt'?fachT(b.f)+' · ':'')+(G?G.t:'');
-    const ls=d.splitTextToSize(clean(bescheinigt(b)),W-2*M-14);
-    need((lastG!==b.g?7:0)+9+ls.length*3.9);
-    if(lastG!==b.g){txt(gl,M,y,{b:1,size:9.5,c:rgb(HEX[b.g]||'#555555')});d.setDrawColor(222,229,224);d.line(M,y+1.4,W-M,y+1.4);y+=6;lastG=b.g;}
-    const c=rgb(HEX[b.g]||'#555555'),ic=ICONP&&ICONP[b.k];
+  const row=(b,isAcc)=>{
+    const li=lvInfo[b.k],title=li?li.L.t+' · Level '+(li.top.i+1)+' '+li.top.s.n:b.t;
+    const line=li?'Praktisch vor einer Lehrkraft gezeigt: '+li.top.s.kann.charAt(0).toLowerCase()+li.top.s.kann.slice(1):bescheinigt(b);
+    const unter=li&&li.unter.length?'Darunter ebenfalls erreicht: '+li.unter.map(o=>'Level '+(o.i+1)+' '+o.s.n+' ('+dStr(got(o.s.k))+')').join(', ')+'.':'';
+    d.setFont('helvetica','normal');d.setFontSize(9);const ls=d.splitTextToSize(clean(line),W-2*M-14),us=unter?d.splitTextToSize(clean(unter),W-2*M-14):[];
+    need(7+(ls.length+us.length)*3.9);
+    const c=isAcc?[31,122,76]:rgb(HEX[b.g]||'#555555'),ic=ICONP&&ICONP[b.k];
     d.setFillColor(c[0],c[1],c[2]);d.circle(M+4.5,y-1,4.5,'F');
-    if(ic&&ic.w){try{d.addImage(ic.w,'PNG',M+1.3,y-4.2,6.4,6.4,'ni'+b.k,'FAST');}catch(e){}}else txt(b.k,M+4.5,y,{b:1,size:6.5,c:[255,255,255],al:'center'});
-    txt(b.k+' · '+b.t,M+12,y,{b:1,size:10.5});
-    txt((b.n==='p'?'Prüfung bestanden am ':'abgeschlossen am ')+dStr(got(b.k)),W-M,y,{size:9,c:[86,100,93],al:'right'});
-    y+=4.3;d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(60,72,66);ls.forEach(l=>{d.text(l,M+12,y);y+=3.9;});y+=2.6;});
-  // Bestätigung der Schule (freiwillig)
-  need(40);y+=4;txt('Bestätigung der Schule (freiwillig)',M,y,{b:1,size:11});y+=5;
-  para('Die Badges mit Prüfung stehen in der Liste im Fachraum unserer Schule.',9,[86,100,93]);y+=10;
-  d.setDrawColor(150,160,155);[[M,'Schule'],[M+62,'Ort, Datum'],[M+118,'Unterschrift einer Lehrkraft, Stempel']].forEach(([x,l],i)=>{const w=i===2?W-M-x:54;d.line(x,y,x+w,y);txt(l,x,y+4,{size:8,c:[110,120,115]});});
-  foot();
+    if(ic&&ic.w&&!isAcc){try{d.addImage(ic.w,'PNG',M+1.3,y-4.2,6.4,6.4,'ni'+b.k,'FAST');}catch(e){}}else txt(isAcc?'A':b.k,M+4.5,y,{b:1,size:isAcc?8:6.5,c:[255,255,255],al:'center'});
+    d.setFont('helvetica','bold');d.setFontSize(10.5);const dw=W-2*M-14-42,tl=d.splitTextToSize(clean(title),dw)[0];
+    txt(tl,M+12,y,{b:1,size:10.5});
+    txt(isAcc?'seit '+dStr(got(b.k)):(b.n==='p'?'Prüfung am ':'abgeschlossen am ')+dStr(got(b.k)),W-M,y,{size:9,c:GREY,al:'right'});
+    y+=4.3;d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(60,72,66);ls.forEach(l=>{d.text(l,M+12,y);y+=3.9;});
+    d.setTextColor(110,120,115);us.forEach(l=>{d.text(l,M+12,y);y+=3.9;});y+=3;};
+  FA.forEach(([f,ft,fc])=>{
+    const bs=liste.filter(b=>(b.f||'technik')===f).sort((a,b)=>order.indexOf(a.g)-order.indexOf(b.g)),as=acc.filter(b=>(b.f||'technik')===f);
+    if(!bs.length&&!as.length)return;
+    need(18);txt(ft,M,y,{b:1,size:13,c:fc});d.setDrawColor(fc[0],fc[1],fc[2]);d.setLineWidth(0.4);d.line(M,y+1.8,W-M,y+1.8);d.setLineWidth(0.2);y+=8;
+    as.forEach(b=>row(b,true));bs.forEach(b=>row(b,false));y+=2;});
+  /* Fußzeile auf jeder Seite */
+  const n=d.getNumberOfPages();
+  for(let i=1;i<=n;i++){d.setPage(i);d.setDrawColor(211,221,214);d.line(M,282,W-M,282);
+    txt('Selbst erstellt aus dem digitalen Badge-Pass. Bestätigung über die Schule möglich.',M,287,{size:8.5,c:GREY});
+    txt(P.name+'  ·  Seite '+i+' von '+n,W-M,287,{size:8.5,c:GREY,al:'right'});}
   d.setProperties({title:clean('Badge-Nachweis – '+P.name),subject:'Badge-Nachweis',author:clean(P.name),keywords:''});
   const blob=d.output('blob'),fn='Badge-Nachweis_'+clean(P.name).replace(/[^A-Za-z0-9ÄÖÜäöüß-]+/g,'_')+'_'+now.toISOString().slice(0,10)+'.pdf';
   Promise.resolve(window.claude&&window.claude.use?window.claude.use('downloads'):null).then(dl=>{if(dl)return dl.save({filename:fn,data:blob});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);})
@@ -1520,6 +1530,17 @@ function iconPngs(){if(ICONP)return Promise.resolve(ICONP);if(typeof BICON==='un
   const one=(k,col,bg)=>new Promise(res=>{const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="144" height="144" fill="none" stroke="'+col+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="color:'+col+';--bi-bg:'+bg+'">'+BICON[k].replace(/var\(--bi-bg,#fff\)/g,bg).replace(/currentColor/g,col)+'</svg>';
     const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=144;c.getContext('2d').drawImage(im,0,0);res(c.toDataURL('image/png'));}catch(e){res(null);}};im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});
   return Promise.all(BADGES.filter(b=>BICON[b.k]).map(b=>Promise.all([one(b.k,'#ffffff',HEX[b.g]||'#555555'),one(b.k,'#a0aaa5','#ffffff')]).then(([w,g])=>{out[b.k]={w,g};}))).then(()=>{ICONP=out;return out;});}
+/* ---------- Hell/Dunkel (seit 08.12.2026): Automatisch → Hell → Dunkel, gemeinsamer Wert lp-theme wie in den Lernplattformen ---------- */
+const TH=['auto','light','dark'],THN={auto:'Automatisch',light:'Hell',dark:'Dunkel'};
+const THI={auto:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>',
+  light:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
+  dark:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>'};
+let thCur=(()=>{try{const t=localStorage.getItem('lp-theme');return t==='light'||t==='dark'?t:'auto';}catch(e){return 'auto';}})();
+function thPaint(){const b=$('#thBtn');if(!b)return;const nx=TH[(TH.indexOf(thCur)+1)%3];b.querySelector('.thi').innerHTML=THI[thCur];b.querySelector('.thl').textContent=THN[thCur];
+  b.setAttribute('aria-label','Darstellung: '+THN[thCur]+'. Tippen wechselt zu '+THN[nx]+'.');b.title='Darstellung: '+THN[thCur];}
+function thSet(t){thCur=t;if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);
+  try{if(t==='auto')localStorage.removeItem('lp-theme');else localStorage.setItem('lp-theme',t);}catch(e){}thPaint();}
+if($('#thBtn')){$('#thBtn').onclick=()=>thSet(TH[(TH.indexOf(thCur)+1)%3]);thPaint();}
 window.__TB={BADGES,RULES,evalRule,normCode,schoolYear};
 /* ---------- Roadmap für beide Pässe (seit 05.12.2026, im Technik-Pass ebenfalls seit 05.12.2026 spät): Roadmap, Meilensteine, Rückschau;
    nur im Badge-Pass AWT (ART = 'awt') zusätzlich Fächer und „Technik-Pass übernehmen“ ----------
