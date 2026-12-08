@@ -1091,7 +1091,7 @@ var BGROUPS = [
   {id: 'motor', t: 'Motorentechnik', f: 'technik'}, {id: 'ki', t: 'Künstliche Intelligenz', f: 'technik'},
   {id: 'naehen', t: 'Nähen', f: 'textil'}, {id: 'wirt', t: 'Wirtschafts-Werkstätten', f: 'wirtschaft'}];
 var BADGES_ALL = [
-  {k: 'BU', t: 'Bohrmaschine UMT', g: 'werk', f: 'technik', n: 'p'}, {k: 'BH', t: 'Bohrmaschine Holz', g: 'werk', f: 'technik', n: 'p'}, {k: 'BM', t: 'Bohrmaschine Metall', g: 'werk', f: 'technik', n: 'p'}, {k: 'LT', t: 'Lötstation', g: 'werk', f: 'technik', n: 'p'},
+  {k: 'BU', t: 'Bohrmaschine UMT', g: 'werk', f: 'technik', n: 'p'}, {k: 'BH', t: 'Bohrmaschine Holz', g: 'werk', f: 'technik', n: 'p'}, {k: 'BM', t: 'Bohrmaschine Metall', g: 'werk', f: 'technik', n: 'p'}, {k: 'LT', t: 'Lötstation', g: 'werk', f: 'technik', n: 'p'}, {k: 'HF', t: 'Holztechnik Fachwissen', g: 'werk', f: 'technik', n: 'l', i: 'Lernplattform Holztechnik Fachwissen (Elektrowerkzeuge, Jg. 9–10)', u: 'holztechnik/'},
   {k: 'D1', t: '3D-Druck bedienen', g: 'print', f: 'technik', n: 'p', i: 'Druck vorbereiten, starten, entnehmen', vu: '3d-druck/'}, {k: 'D2', t: '3D-Druck warten', g: 'print', f: 'technik', n: 'p', i: 'baut auf D1 auf', req: ['D1']}, {k: 'D3', t: '3D-Druck reparieren', g: 'print', f: 'technik', n: 'p', i: 'baut auf D2 auf', req: ['D2']},
   {k: 'L1', t: 'Lasercutter Stufe 1', g: 'design', f: 'technik', n: 'p', i: 'Gravieren. Vor dem Start nachfragen, die Lehrkraft prüft.'}, {k: 'L2', t: 'Lasercutter Stufe 2', g: 'design', f: 'technik', n: 'p', i: 'Gravieren ohne Prüfung durch die Lehrkraft', req: ['L1']}, {k: 'L3', t: 'Lasercutter Stufe 3', g: 'design', f: 'technik', n: 'p', i: 'auch Schneiden, SVG-Dateien in Inkscape bearbeiten', req: ['L2']},
   {k: 'PL', t: 'Plotter', g: 'design', f: 'technik', n: 'p'}, {k: 'TP', t: 'Transferpresse', g: 'design', f: 'technik', n: 'p'},
@@ -1118,7 +1118,7 @@ var BADGES_ALL = [
   {k: 'TL', t: 'Tech Lab Access', g: 'access', f: 'technik', n: 'a', all: ['DO2'], i: 'DO2', x: 'Du darfst im Tech Lab selbstständig mit dem Dobot arbeiten. Eine Lehrkraft ist immer in der Nähe.'}];
 /* Was machst du gern? (Roadmap-Assistent im Badge-Pass AWT): Vorschläge ohne festes Ziel, Einstiegs-Badges zuerst */
 var BGERN = [
-  {id: 'bauen', t: 'bauen', k: ['BU', 'BH', 'BM', 'LT', 'MP']},
+  {id: 'bauen', t: 'bauen', k: ['BU', 'BH', 'BM', 'LT', 'HF', 'MP']},
   {id: 'programmieren', t: 'programmieren', k: ['CA', 'AR', 'DO1', 'RT', 'K1']},
   {id: 'gestalten', t: 'gestalten', k: ['L1', 'PL', 'TP', 'TC', 'D1']},
   {id: 'naehen', t: 'nähen', k: ['NT', 'NM']},
@@ -1153,6 +1153,7 @@ var BICON = (function () {
     BU: drill + '<path d="M17 39h20"/><rect x="23.5" y="34" width="7" height="5" rx="1"/>',
     BH: drill + '<rect x="6" y="33" width="38" height="6" rx="1"/><path d="M9 36h8M21 36h3M28 36h10"/>',
     BM: drill + '<rect x="15" y="35" width="24" height="4"/><path d="M23 34c-3 0-5-3-3-5s4 0 2 2M31 34c3 0 5-3 3-5s-4 0-2 2M14 29l-2.5-2M40 29l2.5-2M16 24l-2-1M38 24l2-1"/>',
+    HF: '<rect x="5" y="29" width="38" height="12" rx="1.5"/><path d="M9 33c6-2 10 2 16 0s9-2 14 0M9 37.5c5 1.5 9-1.5 14 0s10 1 15-.5"/><path d="M17 6h14l-2 5H19z"/><path d="M21 11h6v14l-3 4-3-4z"/><path d="M21 15l6 2M21 19l6 2M21 23l6 2"/>',
     LT: '<rect x="3" y="26" width="23" height="16" rx="2"/><rect x="6.5" y="29.5" width="10" height="5.5" rx="1"/><circle cx="21" cy="33" r="3"/><path d="M8 39h6"/><path d="M29 42h15"/><path d="M33 42l3-6M41 42l-3-6"/><path d="M33 37l8-12M37 39.5l8-12M35 34.5l3.6 2.4M37.2 31.2l3.6 2.4M39.4 27.9l3.6 2.4"/><path d="M43 26.5l3-5" stroke-width="5"/><path d="M46 21.5c-1-6-8-8-14-4s-6 9-6 9"/>',
     D1: printer + lv(1), D2: printer + lv(2), D3: printer + lv(3),
     L1: laser + lv(1), L2: laser + lv(2), L3: laser + lv(3),
