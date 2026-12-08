@@ -1037,7 +1037,7 @@ body.nav-open .scrim{display:block}
 .board-svg{display:block;width:100%;height:auto}
 .board-svg .bpl{fill:#e8f1f5;font:700 8px var(--mono)}
 .board-svg .brl{font:700 13px var(--mono);fill:#333}
-.board-svg .bpart{font:600 10.5px var(--font);fill:#4a5558}
+.board-svg .bpart{font:600 10.5px var(--font);fill:#4a5558}.board-svg .bval{font-weight:700;fill:#0a7570}
 .board-svg .wire-hi{pointer-events:none}
 .board-svg .sensor,.board-svg .btn-part{cursor:pointer}
 .board-svg .btn-part .cap{transition:r .08s,fill .08s}
@@ -1906,7 +1906,7 @@ const Board = (() => {
   // Tinkercad-Uno als Bild; Pinpositionen im Bild (550×330) ausgemessen
   const UNO = { x: 64, y: 196, s: 0.93 };
   const UX = (px) => UNO.x + px * UNO.s, UY = (py) => UNO.y + py * UNO.s;
-  const HDR_Y = UY(18.5), BOT_Y = UY(306), RAIL_M = 148, RAIL_P = 160;
+  const HDR_Y = UY(18.5), BOT_Y = UY(306), RAIL_M = 145, RAIL_P = 155;
   const TOPPX = { SCL: 242.5, SDA: 258, AREF: 273, GND: 288, 13: 303, 12: 318.5, 11: 333.5, 10: 348.5, 9: 364, 8: 379, 7: 403, 6: 418, 5: 433.5, 4: 448.5, 3: 463.5, 2: 479, 1: 494, 0: 509.5 };
   const PX = {}; Object.entries(TOPPX).forEach(([k, v]) => PX[k] = UX(v));
   const PWX = { IOREF: UX(312.5), RESET: UX(327.5), '3.3V': UX(342.5), '5V': UX(357.5), GND: UX(373), GND2: UX(388.5), Vin: UX(403) };
@@ -1920,112 +1920,162 @@ const Board = (() => {
     return `<g class="ard"><rect x="0" y="${UY(102)}" width="${UNO.x + 4}" height="${14 * UNO.s}" rx="3" fill="#222"/><image href="${IMG.uno_tc.src}" x="${UNO.x}" y="${UNO.y}" width="${550 * UNO.s}" height="${330 * UNO.s}" preserveAspectRatio="none"/>
       ${L(289.5, 74, 20, 7.5, 'L')}${L(289.5, 102, 20, 8, 'TX')}${L(479.5, 102, 20, 8.5, 'ON')}</g>`;
   }
+  /* Steckbrett im Raster (neu gezeichnet am 08.12.2026, Rückmeldung Daniel: Widerstände über die Mittelrinne, Bauteile oben eingesteckt).
+     Lochmitten x = 25, 35, … 615. Obere Hälfte Reihen a–e (y 25–65), Mittelrinne y 71–79, untere Hälfte f–j (y 85–125),
+     Schiene − (y 145) und + (y 155). Eine Spalte a–e ist verbunden, eine Spalte f–j auch, die beiden Hälften nicht.
+     Jede Steckstelle kommt mit plug() in eine Liste (Netz-Name): Der Test prüft, dass in keinem Streifen zwei Netze landen. */
+  const ROW = { a: 25, b: 35, c: 45, d: 55, e: 65, f: 85, g: 95, h: 105, i: 115, j: 125 };
+  const SNAP = (v) => Math.round((v - 5) / 10) * 10 + 5;
   function breadboard() {
     return `<g class="bb"><rect x="10" y="8" width="620" height="166" rx="6" fill="#e8e8e4" stroke="#cfcfc8"/>
-      <rect x="22" y="22" width="596" height="104" fill="url(#holes)"/><rect x="18" y="72" width="604" height="8" fill="#dadad4"/>
-      <line x1="20" x2="620" y1="${RAIL_M - 8}" y2="${RAIL_M - 8}" stroke="#333" stroke-width="1.2"/><rect x="22" y="${RAIL_M - 3}" width="596" height="20" fill="url(#holes)"/>
-      <line x1="20" x2="620" y1="${RAIL_P + 8}" y2="${RAIL_P + 8}" stroke="#d32f2f" stroke-width="1.2"/>
-      <text x="14" y="${RAIL_M + 3}" class="brl">−</text><text x="14" y="${RAIL_P + 4}" class="brl" fill="#d32f2f">+</text></g>`;
+      <rect x="20" y="20" width="600" height="50" fill="url(#holes)"/><rect x="18" y="71" width="604" height="8" fill="#d6d6cf"/><rect x="20" y="80" width="600" height="50" fill="url(#holes)"/>
+      <line x1="20" x2="620" y1="138.5" y2="138.5" stroke="#333" stroke-width="1.2"/><rect x="20" y="140" width="600" height="20" fill="url(#holes)"/>
+      <line x1="20" x2="620" y1="161.5" y2="161.5" stroke="#d32f2f" stroke-width="1.2"/>
+      <text x="13" y="${RAIL_M + 4}" class="brl">−</text><text x="13" y="${RAIL_P + 5}" class="brl" fill="#d32f2f">+</text></g>`;
   }
-  const res = (x, y1, y2) => `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#9a9a9a" stroke-width="2"/><rect x="${x - 4.5}" y="${(y1 + y2) / 2 - 11}" width="9" height="22" rx="4" fill="#e3c28b" stroke="#b28b4f"/><rect x="${x - 4.5}" y="${(y1 + y2) / 2 - 7}" width="9" height="2.5" fill="#f28c28"/><rect x="${x - 4.5}" y="${(y1 + y2) / 2 - 2.5}" width="9" height="2.5" fill="#f28c28"/><rect x="${x - 4.5}" y="${(y1 + y2) / 2 + 2}" width="9" height="2.5" fill="#7a4b1e"/>`;
+  const dot = (x, y) => `<rect x="${x - 2.4}" y="${y - 2.4}" width="4.8" height="4.8" rx="1" fill="#3d3d3d" class="plug"/>`;
+  const res = (x, y1, y2) => `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#9a9a9a" stroke-width="2"/>${dot(x, y1)}${dot(x, y2)}<rect x="${x - 4.5}" y="${(y1 + y2) / 2 - 11}" width="9" height="22" rx="4" fill="#e3c28b" stroke="#b28b4f"/><rect x="${x - 4.5}" y="${(y1 + y2) / 2 - 7}" width="9" height="2.5" fill="#f28c28"/><rect x="${x - 4.5}" y="${(y1 + y2) / 2 - 2.5}" width="9" height="2.5" fill="#f28c28"/><rect x="${x - 4.5}" y="${(y1 + y2) / 2 + 2}" width="9" height="2.5" fill="#7a4b1e"/>`;
   const wire = (d, c, cls) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="wire ${cls || ''}"/><path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="wire-hi"/>`;
+  const legs = (xs, y1, y2) => xs.map(x => `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#8e8e8e" stroke-width="2.2"/>`).join('') + xs.map(x => dot(x, y2)).join('');
 
   function build(cfg) {
     const parts = [];
-    (cfg.leds || []).forEach(l => parts.push({ t: 'led', w: 86, l }));
-    if (cfg.rgb) parts.push({ t: 'rgb', w: 110 });
-    if (cfg.servo !== undefined) parts.push({ t: 'servo', w: 130 });
-    if (cfg.buzzer !== undefined) parts.push({ t: 'buzz', w: 96 });
-    if (cfg.neo) parts.push({ t: 'neo', w: 150 });
-    (cfg.sensors || []).forEach(s => parts.push({ t: 'sensor', w: 110, s }));
-    if (cfg.button !== undefined) parts.push({ t: 'button', w: 104 });
-    if (cfg.distance) parts.push({ t: 'us', w: 150 });
-    if (cfg.motor) parts.push({ t: 'motor', w: 170 });
-    if (cfg.relay !== undefined) parts.push({ t: 'relay', w: 190 });
-    const total = parts.reduce((a, p) => a + p.w, 0); let x = 320 - total / 2 + 10;
-    let lane = 0, alane = 0, wi = 0, need5v = false; let svgParts = '', wires = '';
-    const toPin = (px, py, pin, color) => {
-      const pp = pinPos(pin); const c = color || WIRE[wi++ % WIRE.length];
-      if (pp.bottom) { const lx = 606 + (alane++) * 7; wires += wire(`M${px},${py} V${182 + lane * 5} H${lx} V${BOT_Y + 26 + alane * 4} H${pp.x} V${BOT_Y}`, c); }
-      else wires += wire(`M${px},${py} V${180 + (lane++) * 5} H${pp.x} V${HDR_Y}`, c);
+    (cfg.leds || []).forEach(l => parts.push({ t: 'led', w: 70, l }));
+    if (cfg.rgb) parts.push({ t: 'rgb', w: 90 });
+    if (cfg.servo !== undefined) parts.push({ t: 'servo', w: 100 });
+    if (cfg.buzzer !== undefined) parts.push({ t: 'buzz', w: 70 });
+    if (cfg.neo) parts.push({ t: 'neo', w: Math.max(80, Math.ceil((cfg.neo * 16 + 30) / 10) * 10) });
+    (cfg.sensors || []).forEach(s => parts.push({ t: 'sensor', w: s.kind === 'soil' ? 80 : 90, s }));
+    if (cfg.button !== undefined) parts.push({ t: 'button', w: 90 });
+    if (cfg.distance) parts.push({ t: 'us', w: 110 });
+    if (cfg.motor) parts.push({ t: 'motor', w: 160 });
+    if (cfg.relay !== undefined) parts.push({ t: 'relay', w: 180 });
+    const total = parts.reduce((a, p) => a + p.w, 0); let x = SNAP(320 - total / 2 + 10) - 5;
+    let lane = 0, alane = 0, wi = 0, need5v = false; let svgParts = '', wires = '', dots = '';
+    const plugs = [];
+    const plug = (px, py, net, what) => { plugs.push({ x: px, y: py, net, what }); };
+    // Leitung von einer Steckstelle zum Arduino-Pin; jx: erst seitlich in die freie Spalte daneben, dann nach unten
+    const toPin = (px, py, pin, color, jx) => {
+      const pp = pinPos(pin); const c = color || WIRE[wi++ % WIRE.length]; const sx = jx !== undefined ? jx : px;
+      const start = `M${px},${py}` + (sx !== px ? ` H${sx}` : '');
+      if (pp.bottom) { const lx = 606 + (alane++) * 7; wires += wire(`${start} V${182 + lane * 5} H${lx} V${BOT_Y + 26 + alane * 4} H${pp.x} V${BOT_Y}`, c); }
+      else wires += wire(`${start} V${180 + (lane++) * 5} H${pp.x} V${HDR_Y}`, c);
+      dots += dot(px, py); plug(px, py, 'P' + pin, 'Leitung zu Pin ' + pin);
     };
-    const gnd = (px, py) => { wires += wire(`M${px},${py} V${RAIL_M}`, '#222'); };
-    const vcc = (px, py) => { need5v = true; wires += wire(`M${px},${py} V${RAIL_P}`, '#d32f2f'); };
+    const gnd = (px, py) => { wires += wire(`M${px},${py} V${RAIL_M}`, '#222'); dots += dot(px, py) + dot(px, RAIL_M); plug(px, py, 'GND', 'Leitung zu −'); plug(px, RAIL_M, 'GND', 'Leitung an −'); };
+    const vcc = (px, py) => { need5v = true; wires += wire(`M${px},${py} V${RAIL_P}`, '#d32f2f'); dots += dot(px, py) + dot(px, RAIL_P); plug(px, py, '5V', 'Leitung zu +'); plug(px, RAIL_P, '5V', 'Leitung an +'); };
+    const R = (px, y1, y2, n1, n2) => { svgParts += res(px, y1, y2); plug(px, y1, n1, 'Widerstand'); plug(px, y2, n2, 'Widerstand'); };
     parts.forEach(p => {
-      const cx = x + p.w / 2; x += p.w;
+      const x0 = x, cx = x + p.w / 2; x += p.w;
+      const c0 = SNAP(x0 + 15);   // erste Spalte des Bauteils
       if (p.t === 'led') {
-        const col = LEDHEX[p.l.color] || p.l.color, a = cx + 7, k = cx - 7;
-        svgParts += `<g class="part" data-led="${p.l.pin}" data-col="${col}"><circle class="glow" cx="${cx}" cy="50" r="30" fill="url(#glow-${p.l.pin})" opacity="0"/>
+        const k = c0 + 10, a = c0 + 20, col = LEDHEX[p.l.color] || p.l.color, xc = (k + a) / 2;
+        svgParts += `<g class="part" data-led="${p.l.pin}" data-col="${col}"><circle class="glow" cx="${xc}" cy="26" r="30" fill="url(#glow-${p.l.pin})" opacity="0"/>
           <defs><radialGradient id="glow-${p.l.pin}"><stop offset="0" stop-color="${col}" stop-opacity=".95"/><stop offset=".45" stop-color="${col}" stop-opacity=".45"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient></defs>
-          <line x1="${k}" y1="62" x2="${k}" y2="92" stroke="#8e8e8e" stroke-width="2.2"/><polyline points="${a},62 ${a},72 ${a + 3},76 ${a},80 ${a},92" fill="none" stroke="#8e8e8e" stroke-width="2.2"/>
-          <path class="dome" d="M${cx - 11},62 v-16 a11,11 0 0 1 22,0 v16 z" fill="${shade(col, .55)}" stroke="rgba(0,0,0,.35)"/><path class="dome-hi" d="M${cx - 6},48 a6,6 0 0 1 6,-6" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none"/>
-          <rect class="dome" x="${cx - 13}" y="59" width="26" height="4.5" rx="1.5" fill="${shade(col, .55)}" stroke="rgba(0,0,0,.35)"/>
+          <line x1="${k}" y1="40" x2="${k}" y2="${ROW.d}" stroke="#8e8e8e" stroke-width="2.2"/><polyline points="${a},40 ${a},44 ${a + 3},47 ${a},50 ${a},${ROW.d}" fill="none" stroke="#8e8e8e" stroke-width="2.2"/>${dot(k, ROW.d)}${dot(a, ROW.d)}
+          <path class="dome" d="M${xc - 10},40 v-12 a10,10 0 0 1 20,0 v12 z" fill="${shade(col, .55)}" stroke="rgba(0,0,0,.35)"/><path class="dome-hi" d="M${xc - 5},27 a5,5 0 0 1 5,-5" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none"/>
+          <rect class="dome" x="${xc - 12}" y="37" width="24" height="4.5" rx="1.5" fill="${shade(col, .55)}" stroke="rgba(0,0,0,.35)"/>
           <title>LED an Pin ${p.l.pin}: langes, geknicktes Bein = Anode (+), gerades Bein = Kathode (−)</title></g>
-          <text x="${cx}" y="18" class="bpart" text-anchor="middle">${Ard.esc(p.l.label || 'Pin ' + p.l.pin)}</text>`;
-        svgParts += res(a, 92, 128); gnd(k, 92); toPin(a, 128, p.l.pin);
+          <text x="${xc}" y="-17" class="bpart" text-anchor="middle">${Ard.esc(p.l.label || 'Pin ' + p.l.pin)}</text>`;
+        plug(k, ROW.d, 'K' + p.l.pin, 'LED Kathode'); plug(a, ROW.d, 'A' + p.l.pin, 'LED Anode');
+        R(a, ROW.e, ROW.h, 'A' + p.l.pin, 'P' + p.l.pin); toPin(a, ROW.i, p.l.pin);
+        wires += wire(`M${k},${ROW.e} V${RAIL_M}`, '#222'); dots += dot(k, ROW.e) + dot(k, RAIL_M); plug(k, ROW.e, 'K' + p.l.pin, 'Leitung zu −'); plug(k, RAIL_M, 'GND', 'Leitung an −');
       }
       if (p.t === 'rgb') {
-        const pins = [cfg.rgb.r, cfg.rgb.g, cfg.rgb.b], xs = [cx - 18, cx + 6, cx + 18], kx = cx - 6;
-        svgParts += `<g class="part" data-rgbled><circle class="glow" cx="${cx}" cy="48" r="36" fill="url(#glow-rgb)" opacity="0"/><defs><radialGradient id="glow-rgb"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" class="gstop" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-          ${[...xs, kx].map(xx => `<line x1="${xx}" y1="62" x2="${xx}" y2="92" stroke="#8e8e8e" stroke-width="2"/>`).join('')}
-          <path class="dome" d="M${cx - 14},62 v-18 a14,14 0 0 1 28,0 v18 z" fill="#e9eef0" stroke="rgba(0,0,0,.3)"/><rect x="${cx - 16}" y="59" width="32" height="5" rx="1.5" fill="#dfe5e8" stroke="rgba(0,0,0,.3)"/><title>RGB-LED: Rot, Grün, Blau an PWM-Pins, längstes Bein an GND</title></g>
-          <text x="${cx}" y="18" class="bpart" text-anchor="middle">RGB-LED</text>`;
-        ['#e53935', '#23b04b', '#2f6fe0'].forEach((c, i) => { svgParts += res(xs[i], 92, 128); toPin(xs[i], 128, pins[i], c); }); gnd(kx, 92);
+        const pins = [cfg.rgb.r, cfg.rgb.g, cfg.rgb.b], xr = c0 + 10, kx = xr + 10, xs = [xr, xr + 30, xr + 20], xc = xr + 15;  // Beinreihenfolge wie die RGB-LED in Tinkercad: Rot, Kathode, Blau, Grün
+        svgParts += `<g class="part" data-rgbled><circle class="glow" cx="${xc}" cy="24" r="36" fill="url(#glow-rgb)" opacity="0"/><defs><radialGradient id="glow-rgb"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" class="gstop" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+          ${legs([xr, xs[1], xs[2]], 40, ROW.d)}<polyline points="${kx},40 ${kx},44 ${kx - 3},47 ${kx},50 ${kx},${ROW.d}" fill="none" stroke="#8e8e8e" stroke-width="2.2"/>${dot(kx, ROW.d)}
+          <path class="dome" d="M${xc - 15},40 v-12 a15,15 0 0 1 30,0 v12 z" fill="#e9eef0" stroke="rgba(0,0,0,.3)"/><rect x="${xc - 18}" y="37" width="36" height="5" rx="1.5" fill="#dfe5e8" stroke="rgba(0,0,0,.3)"/><title>RGB-LED mit gemeinsamer Kathode, Beine von links: Rot, Kathode (längstes Bein, an GND), Blau, Grün; die Farben über Widerstände an PWM-Pins</title></g>
+          <text x="${xc}" y="-17" class="bpart" text-anchor="middle">RGB-LED</text>`;
+        plug(kx, ROW.d, 'K-RGB', 'RGB-LED Kathode');
+        ['#e53935', '#23b04b', '#2f6fe0'].forEach((c, i) => { plug(xs[i], ROW.d, 'A-RGB' + i, 'RGB-LED Farbe'); R(xs[i], ROW.e, ROW.h, 'A-RGB' + i, 'P' + pins[i]); toPin(xs[i], ROW.i, pins[i], c); });
+        wires += wire(`M${kx},${ROW.e} V${RAIL_M}`, '#222'); dots += dot(kx, ROW.e) + dot(kx, RAIL_M); plug(kx, ROW.e, 'K-RGB', 'Leitung zu −'); plug(kx, RAIL_M, 'GND', 'Leitung an −');
       }
       if (p.t === 'servo') {
-        svgParts += `<g class="part"><rect x="${cx - 34}" y="40" width="58" height="34" rx="4" fill="#2863b8" stroke="#1b4a8f"/><rect x="${cx - 42}" y="52" width="74" height="10" rx="2" fill="#2863b8" stroke="#1b4a8f"/><circle cx="${cx + 8}" cy="57" r="10" fill="#e7ecef"/>
-          <g class="horn" style="transform-origin:${cx + 8}px 57px"><rect x="${cx + 5}" y="30" width="6" height="30" rx="3" fill="#fff" stroke="#b7c0c6"/></g><circle cx="${cx + 8}" cy="57" r="3" fill="#aab"/>
-          <text x="${cx + 34}" y="92" class="bpart" text-anchor="middle" data-servo-v>0°</text><title>Mikro-Servo</title></g><text x="${cx}" y="18" class="bpart" text-anchor="middle">Servo</text>`;
-        gnd(cx - 22, 74); vcc(cx - 14, 74); toPin(cx - 6, 74, cfg.servo, '#f08c1a');
+        const s1 = c0, sx = s1 + 30;
+        svgParts += `<g class="part"><rect x="${sx - 26}" y="10" width="52" height="30" rx="4" fill="#2863b8" stroke="#1b4a8f"/><rect x="${sx - 34}" y="20" width="68" height="9" rx="2" fill="#2863b8" stroke="#1b4a8f"/><circle cx="${sx + 10}" cy="25" r="9" fill="#e7ecef"/>
+          <g class="horn" style="transform-origin:${sx + 10}px 25px"><rect x="${sx + 7}" y="1" width="6" height="27" rx="3" fill="#fff" stroke="#b7c0c6"/></g><circle cx="${sx + 10}" cy="25" r="3" fill="#aab"/>
+          <path d="M${s1},40 V${ROW.d} M${s1 + 10},40 V${ROW.d} M${s1 + 20},40 V${ROW.d}" stroke="#555" stroke-width="2.6"/><rect x="${s1 - 4}" y="40" width="28" height="7" rx="1.5" fill="#222"/>${dot(s1, ROW.d)}${dot(s1 + 10, ROW.d)}${dot(s1 + 20, ROW.d)}
+          <text x="${sx + 36}" y="-4" class="bpart bval" text-anchor="middle" data-servo-v>0°</text><title>Mikro-Servo mit Steckerleiste: braun = GND, rot = 5 V, orange = Signal</title></g><text x="${sx}" y="-17" class="bpart" text-anchor="middle">Servo</text>`;
+        plug(s1, ROW.d, 'S-GND', 'Servo GND'); plug(s1 + 10, ROW.d, 'S-5V', 'Servo 5 V'); plug(s1 + 20, ROW.d, 'S-SIG', 'Servo Signal');
+        gnd(s1, ROW.e); plugs[plugs.length - 2].net = 'S-GND'; vcc(s1 + 10, ROW.e); plugs[plugs.length - 2].net = 'S-5V'; toPin(s1 + 20, ROW.e, cfg.servo, '#f08c1a'); plugs[plugs.length - 1].net = 'S-SIG';
       }
       if (p.t === 'buzz') {
-        svgParts += `<g class="part" data-buzz><g class="waves"><path d="M${cx + 22},38 a18,18 0 0 1 0,26" /><path d="M${cx + 28},32 a26,26 0 0 1 0,38"/></g><circle cx="${cx}" cy="51" r="20" fill="#1e1e1e"/><circle cx="${cx}" cy="51" r="4" fill="#555"/><text x="${cx}" y="92" class="bpart" text-anchor="middle" data-buzz-v>aus</text><title>Piezo-Lautsprecher (passiver Buzzer)</title></g><text x="${cx}" y="18" class="bpart" text-anchor="middle">Piezo</text>`;
-        gnd(cx - 6, 71); toPin(cx + 6, 71, cfg.buzzer);
+        const k = c0 + 10, a = c0 + 20, xc = k + 5;
+        svgParts += `<g class="part" data-buzz><g class="waves"><path d="M${xc + 20},12 a16,16 0 0 1 0,22" /><path d="M${xc + 26},6 a24,24 0 0 1 0,34"/></g>${legs([k, a], 38, ROW.d)}<circle cx="${xc}" cy="22" r="17" fill="#1e1e1e"/><circle cx="${xc}" cy="22" r="3.5" fill="#555"/><text x="${xc}" y="-4" class="bpart bval" text-anchor="middle" data-buzz-v>aus</text><title>Piezo-Lautsprecher (passiver Buzzer)</title></g><text x="${xc}" y="-17" class="bpart" text-anchor="middle">Piezo</text>`;
+        plug(k, ROW.d, 'BZ-', 'Piezo −'); plug(a, ROW.d, 'BZ+', 'Piezo +');
+        gnd(k, ROW.e); plugs[plugs.length - 2].net = 'BZ-'; toPin(a, ROW.e, cfg.buzzer); plugs[plugs.length - 1].net = 'BZ+';
       }
       if (p.t === 'neo') {
-        const n = cfg.neo; svgParts += `<g class="part" data-neo><rect x="${cx - n * 8 - 6}" y="40" width="${n * 16 + 12}" height="24" rx="3" fill="#1b1b1b"/>${Array.from({ length: n }, (_, i) => `<rect class="px" x="${cx - n * 8 + i * 16 + 1}" y="45" width="14" height="14" rx="2" fill="#3a3a3a"/>`).join('')}<title>Neopixel-Streifen</title></g><text x="${cx}" y="18" class="bpart" text-anchor="middle">LED-Streifen (${n})</text>`;
-        gnd(cx - n * 8 - 2, 64); vcc(cx - n * 8 + 6, 64); toPin(cx - n * 8 + 14, 64, 2);
+        const n = cfg.neo, s1 = c0, w = n * 16 + 12, bx = s1 - 6;
+        svgParts += `<g class="part" data-neo><rect x="${bx}" y="14" width="${w}" height="24" rx="3" fill="#1b1b1b"/>${Array.from({ length: n }, (_, i) => `<rect class="px" x="${bx + 6 + i * 16 + 1}" y="19" width="14" height="14" rx="2" fill="#3a3a3a"/>`).join('')}${legs([s1, s1 + 10, s1 + 20], 38, ROW.d)}<title>Neopixel-Streifen: GND, 5 V, Daten</title></g><text x="${bx + w / 2}" y="-17" class="bpart" text-anchor="middle">LED-Streifen (${n})</text>`;
+        plug(s1, ROW.d, 'N-GND', 'Streifen GND'); plug(s1 + 10, ROW.d, 'N-5V', 'Streifen 5 V'); plug(s1 + 20, ROW.d, 'N-DIN', 'Streifen Daten');
+        gnd(s1, ROW.e); plugs[plugs.length - 2].net = 'N-GND'; vcc(s1 + 10, ROW.e); plugs[plugs.length - 2].net = 'N-5V'; toPin(s1 + 20, ROW.e, 2); plugs[plugs.length - 1].net = 'N-DIN';
       }
       if (p.t === 'sensor') {
         const k = p.s.kind || 'ldr', pin = p.s.pin; let body = '';
-        if (k === 'ldr') body = `<circle cx="${cx}" cy="50" r="13" fill="#f3e6c9" stroke="#b79d6a"/><path d="M${cx - 8},44 h16 M${cx - 8},48 h16 M${cx - 8},52 h16 M${cx - 8},56 h16" stroke="#c0392b" stroke-width="1.6"/><g class="sun"><circle cx="${cx + 20}" cy="30" r="6" fill="#ffc400"/><path d="M${cx + 20},20 v-4 M${cx + 30},30 h4 M${cx + 27},23 l3,-3 M${cx + 13},23 l-3,-3" stroke="#ffc400" stroke-width="2"/></g>`;
-        if (k === 'gas') body = `<circle cx="${cx}" cy="50" r="18" fill="#c9cdd1" stroke="#8e969b"/><circle cx="${cx}" cy="50" r="12" fill="url(#mesh)" stroke="#9aa"/><g class="smoke"><circle cx="${cx + 18}" cy="26" r="6" fill="#9aa3a8"/><circle cx="${cx + 26}" cy="20" r="4" fill="#9aa3a8"/></g>`;
-        if (k === 'tmp') body = `<path d="M${cx - 10},60 v-14 a10,10 0 0 1 20,0 v14 z" fill="#222"/><text x="${cx}" y="30" class="bpart" text-anchor="middle" data-sv-t></text>`;
-        if (k === 'soil') body = `<rect x="${cx - 12}" y="30" width="24" height="16" rx="2" fill="#c62828"/><path d="M${cx - 8},46 v26 l3,4 l3,-4 v-26 M${cx + 2},46 v26 l3,4 l3,-4 v-26" fill="#cfd6da" stroke="#9aa"/><g class="drops"><path d="M${cx + 22},40 q4,6 0,8 q-4,-2 0,-8z" fill="#2f7fd8"/></g>`;
-        if (k === 'poti') body = `<circle cx="${cx}" cy="50" r="14" fill="#1f5fae"/><rect class="knob" x="${cx - 2}" y="37" width="4" height="12" fill="#fff" style="transform-origin:${cx}px 50px"/>`;
-        svgParts += `<g class="part sensor" data-sensor-part="${pin}" data-kind="${k}" tabindex="0" role="button" aria-label="${Ard.esc(p.s.label)} einstellen">${body}<title>${Ard.esc(p.s.label)} – im Simulator mit dem Schieberegler einstellen</title></g><text x="${cx}" y="18" class="bpart" text-anchor="middle">${Ard.esc(p.s.label)}</text>`;
-        if (k === 'ldr') { vcc(cx - 6, 64); svgParts += res(cx + 6, 96, 128); gnd(cx + 6, 128); wires += wire(`M${cx + 6},64 V96`, '#9a9a9a'); toPin(cx + 6, 96, pin); }
-        else if (k === 'soil') { vcc(cx - 4, 46); gnd(cx + 4, 46); toPin(cx + 12, 40, pin); }
-        else { const y0 = k === 'tmp' ? 60 : 66, y1 = 76; svgParts += `<path d="M${cx - 7},${y0} V${y1} M${cx},${y0} V${y1} M${cx + 7},${y0} V${y1}" stroke="#9a9a9a" stroke-width="2"/>`; vcc(cx - 7, y1); toPin(cx, y1, pin); gnd(cx + 7, y1); }
+        const c1 = c0 + 10, c2 = c1 + 10, c3 = c1 + 20, xc = k === 'ldr' ? c1 + 5 : c2;
+        if (k === 'ldr') body = `${legs([c1, c2], 30, ROW.c)}<circle cx="${xc}" cy="22" r="10" fill="#f3e6c9" stroke="#b79d6a"/><path d="M${xc - 6},17 h12 M${xc - 6},21 h12 M${xc - 6},25 h12" stroke="#c0392b" stroke-width="1.5"/><g class="sun"><circle cx="${xc + 22}" cy="10" r="5" fill="#ffc400"/><path d="M${xc + 22},1 v-3 M${xc + 31},10 h3 M${xc + 28},4 l2,-2 M${xc + 16},4 l-2,-2" stroke="#ffc400" stroke-width="2"/></g>`;
+        if (k === 'gas') body = `${legs([c1, c2, c3], 38, ROW.d)}<circle cx="${xc}" cy="22" r="17" fill="#c9cdd1" stroke="#8e969b"/><circle cx="${xc}" cy="22" r="11" fill="url(#mesh)" stroke="#9aa"/><g class="smoke"><circle cx="${xc + 22}" cy="6" r="5" fill="#9aa3a8"/><circle cx="${xc + 29}" cy="1" r="3.5" fill="#9aa3a8"/></g>`;
+        if (k === 'tmp') body = `${legs([c1, c2, c3], 36, ROW.d)}<path d="M${xc - 12},38 v-14 a12,12 0 0 1 24,0 v14 z" fill="#222"/><text x="${xc}" y="-4" class="bpart bval" text-anchor="middle" data-sv-t></text>`;
+        if (k === 'poti') body = `${legs([c1, c2, c3], 36, ROW.d)}<rect x="${xc - 17}" y="10" width="34" height="28" rx="3" fill="#1f5fae"/><circle cx="${xc}" cy="24" r="11" fill="#2b74c9" stroke="#174a88"/><rect class="knob" x="${xc - 2}" y="13" width="4" height="11" fill="#fff" style="transform-origin:${xc}px 24px"/>`;
+        if (k === 'soil') body = `<rect x="${xc - 14}" y="6" width="28" height="16" rx="2" fill="#c62828"/>${legs([c1, c2, c3], 22, ROW.d)}<g class="drops"><path d="M${xc + 22},12 q4,6 0,8 q-4,-2 0,-8z" fill="#2f7fd8"/></g>`;
+        svgParts += `<g class="part sensor" data-sensor-part="${pin}" data-kind="${k}" tabindex="0" role="button" aria-label="${Ard.esc(p.s.label)} einstellen">${body}<title>${Ard.esc(p.s.label)} – im Simulator mit dem Schieberegler einstellen</title></g><text x="${xc}" y="-17" class="bpart" text-anchor="middle">${Ard.esc(p.s.label)}</text>`;
+        if (k === 'ldr') {
+          // Spannungsteiler: LDR von 5 V nach Messpunkt, Widerstand vom Messpunkt über die Mittelrinne nach GND
+          // wie im Tinkercad-Bild: links der Messpunkt (Leitung zum Analog-Pin, Widerstand nach GND), rechts 5 V
+          plug(c1, ROW.c, 'M-' + pin, 'LDR'); plug(c2, ROW.c, 'V-' + pin, 'LDR');
+          vcc(c2, ROW.e); plugs[plugs.length - 2].net = 'V-' + pin;
+          toPin(c1, ROW.d, pin, undefined, c1 - 10); plugs[plugs.length - 1].net = 'M-' + pin;
+          R(c1, ROW.e, ROW.h, 'M-' + pin, 'G-' + pin); gnd(c1, ROW.i); plugs[plugs.length - 2].net = 'G-' + pin;
+        } else {
+          plug(c1, ROW.d, 'V-' + pin, 'Sensor +'); plug(c2, ROW.d, 'M-' + pin, 'Sensor Signal'); plug(c3, ROW.d, 'G-' + pin, 'Sensor −');
+          vcc(c1, ROW.e); plugs[plugs.length - 2].net = 'V-' + pin; toPin(c2, ROW.e, pin); plugs[plugs.length - 1].net = 'M-' + pin; gnd(c3, ROW.e); plugs[plugs.length - 2].net = 'G-' + pin;
+        }
       }
       if (p.t === 'button') {
-        svgParts += `<g class="part btn-part" data-btn-part tabindex="0" role="button" aria-label="Taster drücken"><rect x="${cx - 15}" y="36" width="30" height="30" rx="3" fill="#c8cdd0" stroke="#8d969b"/><circle class="cap" cx="${cx}" cy="51" r="10" fill="#2b2b2b"/><title>Taster – gedrückt halten</title></g><text x="${cx}" y="18" class="bpart" text-anchor="middle">Taster (Pin ${cfg.button})</text>`;
-        vcc(cx - 10, 66); svgParts += res(cx + 10, 96, 128); gnd(cx + 10, 128); wires += wire(`M${cx + 10},66 V96`, '#9a9a9a'); toPin(cx + 10, 96, cfg.button, '#e2b100');
+        const c1 = c0 + 10, c2 = c1 + 20, xc = c1 + 10, pin = cfg.button;
+        svgParts += `<g class="part btn-part" data-btn-part tabindex="0" role="button" aria-label="Taster drücken">${legs([c1, c2], 34, ROW.c)}<rect x="${xc - 14}" y="8" width="28" height="28" rx="3" fill="#c8cdd0" stroke="#8d969b"/><circle class="cap" cx="${xc}" cy="22" r="9" fill="#2b2b2b"/><title>Taster – gedrückt halten</title></g><text x="${xc}" y="-17" class="bpart" text-anchor="middle">Taster (Pin ${pin})</text>`;
+        plug(c1, ROW.c, 'V-T', 'Taster'); plug(c2, ROW.c, 'M-T', 'Taster');
+        vcc(c1, ROW.e); plugs[plugs.length - 2].net = 'V-T';
+        toPin(c2, ROW.d, pin, '#e2b100', c2 + 10); plugs[plugs.length - 1].net = 'M-T';
+        R(c2, ROW.e, ROW.h, 'M-T', 'G-T'); gnd(c2, ROW.i); plugs[plugs.length - 2].net = 'G-T';
       }
       if (p.t === 'us') {
-        svgParts += `<g class="part" data-us><rect x="${cx - 44}" y="34" width="88" height="34" rx="3" fill="#1f5fae" stroke="#174a88"/><circle cx="${cx - 24}" cy="51" r="13" fill="#cfd6da" stroke="#8e969b"/><circle cx="${cx + 24}" cy="51" r="13" fill="#cfd6da" stroke="#8e969b"/><circle cx="${cx - 24}" cy="51" r="7" fill="url(#mesh)"/><circle cx="${cx + 24}" cy="51" r="7" fill="url(#mesh)"/>
-          <g class="ping"><path d="M${cx - 24},30 a14,8 0 0 1 28,0" /><path d="M${cx - 30},22 a20,10 0 0 1 40,0"/></g><text x="${cx}" y="92" class="bpart" text-anchor="middle" data-dist-v></text><title>Ultraschallsensor HC-SR04</title></g><text x="${cx}" y="18" class="bpart" text-anchor="middle">HC-SR04</text>`;
-        vcc(cx - 18, 68); toPin(cx - 6, 68, 7, '#35b24a'); toPin(cx + 6, 68, 6, '#2f7fd8'); gnd(cx + 18, 68);
+        const s1 = c0 + 10, xc = s1 + 15;
+        svgParts += `<g class="part" data-us><rect x="${xc - 42}" y="8" width="84" height="32" rx="3" fill="#1f5fae" stroke="#174a88"/><circle cx="${xc - 22}" cy="24" r="12" fill="#cfd6da" stroke="#8e969b"/><circle cx="${xc + 22}" cy="24" r="12" fill="#cfd6da" stroke="#8e969b"/><circle cx="${xc - 22}" cy="24" r="6.5" fill="url(#mesh)"/><circle cx="${xc + 22}" cy="24" r="6.5" fill="url(#mesh)"/>
+          ${legs([s1, s1 + 10, s1 + 20, s1 + 30], 40, ROW.d)}<g class="ping"><path d="M${xc - 34},6 a12,6 0 0 1 24,0" /><path d="M${xc - 38},1 a16,8 0 0 1 32,0"/></g><text x="${xc}" y="-4" class="bpart bval" text-anchor="middle" data-dist-v></text><title>Ultraschallsensor HC-SR04: VCC, Trig, Echo, GND</title></g><text x="${xc}" y="-17" class="bpart" text-anchor="middle">HC-SR04</text>`;
+        plug(s1, ROW.d, 'U-V', 'VCC'); plug(s1 + 10, ROW.d, 'U-T', 'Trig'); plug(s1 + 20, ROW.d, 'U-E', 'Echo'); plug(s1 + 30, ROW.d, 'U-G', 'GND');
+        vcc(s1, ROW.e); plugs[plugs.length - 2].net = 'U-V'; toPin(s1 + 10, ROW.e, 7, '#35b24a'); plugs[plugs.length - 1].net = 'U-T'; toPin(s1 + 20, ROW.e, 6, '#2f7fd8'); plugs[plugs.length - 1].net = 'U-E'; gnd(s1 + 30, ROW.e); plugs[plugs.length - 2].net = 'U-G';
       }
       if (p.t === 'motor') {
-        const m = cfg.motor; svgParts += `<g class="part"><rect x="${cx - 70}" y="40" width="44" height="40" rx="2" fill="#1b1b1b"/><text x="${cx - 48}" y="64" fill="#ccc" text-anchor="middle" style="font:700 8px var(--mono)">L293D</text>
-          <rect x="${cx}" y="36" width="44" height="30" rx="8" fill="#c6ccd0" stroke="#8d969b"/><rect x="${cx + 44}" y="48" width="10" height="6" fill="#999"/><g class="rotor" style="transform-origin:${cx + 66}px 51px"><circle cx="${cx + 66}" cy="51" r="12" fill="#ffd34d" stroke="#b58f00"/><path d="M${cx + 66},39 v24 M${cx + 54},51 h24" stroke="#b58f00" stroke-width="3"/></g><text x="${cx + 30}" y="92" class="bpart" text-anchor="middle" data-motor-v>steht</text><title>Gleichstrommotor mit Motortreiber L293D</title></g><text x="${cx}" y="18" class="bpart" text-anchor="middle">DC-Motor + L293D</text>`;
-        toPin(cx - 62, 80, m.en, '#f5c400'); toPin(cx - 48, 80, m.a, '#e66b1f'); toPin(cx - 34, 80, m.b, '#2f7fd8'); gnd(cx - 22, 80); vcc(cx - 16, 80);
+        const m = cfg.motor, s1 = c0, mx = s1 + 90;
+        svgParts += `<g class="part"><rect x="${s1 - 6}" y="12" width="52" height="28" rx="2" fill="#1b1b1b"/><text x="${s1 + 20}" y="30" fill="#ccc" text-anchor="middle" style="font:700 8px var(--mono)">L293D</text>${legs([s1, s1 + 10, s1 + 20, s1 + 30, s1 + 40], 40, ROW.d)}
+          <rect x="${mx - 20}" y="10" width="44" height="30" rx="8" fill="#c6ccd0" stroke="#8d969b"/><rect x="${mx + 24}" y="22" width="10" height="6" fill="#999"/><g class="rotor" style="transform-origin:${mx + 46}px 25px"><circle cx="${mx + 46}" cy="25" r="12" fill="#ffd34d" stroke="#b58f00"/><path d="M${mx + 46},13 v24 M${mx + 34},25 h24" stroke="#b58f00" stroke-width="3"/></g>
+          <path d="M${s1 + 46},20 H${mx - 20} M${s1 + 46},32 H${mx - 20}" stroke="#d32f2f" stroke-width="2" fill="none"/><text x="${mx + 10}" y="-4" class="bpart bval" text-anchor="middle" data-motor-v>steht</text><title>Gleichstrommotor mit Motortreiber L293D (vereinfacht: EN, IN1, IN2, GND, 5 V)</title></g><text x="${s1 + 60}" y="-17" class="bpart" text-anchor="middle">DC-Motor + L293D</text>`;
+        ['M-EN', 'M-A', 'M-B', 'M-G', 'M-V'].forEach((n, i) => plug(s1 + i * 10, ROW.d, n, 'Motortreiber'));
+        toPin(s1, ROW.e, m.en, '#f5c400'); plugs[plugs.length - 1].net = 'M-EN'; toPin(s1 + 10, ROW.e, m.a, '#e66b1f'); plugs[plugs.length - 1].net = 'M-A'; toPin(s1 + 20, ROW.e, m.b, '#2f7fd8'); plugs[plugs.length - 1].net = 'M-B';
+        gnd(s1 + 30, ROW.e); plugs[plugs.length - 2].net = 'M-G'; vcc(s1 + 40, ROW.e); plugs[plugs.length - 2].net = 'M-V';
       }
       if (p.t === 'relay') {
-        svgParts += `<g class="part" data-relay><rect x="${cx - 88}" y="34" width="54" height="40" rx="3" fill="#1f5fae"/><rect x="${cx - 80}" y="40" width="30" height="24" fill="#2d7de0" stroke="#174a88"/><text x="${cx - 65}" y="55" fill="#fff" text-anchor="middle" style="font:700 7px var(--mono)">RELAY</text><circle class="rled" cx="${cx - 42}" cy="44" r="3" fill="#5a1d1d"/>
-          <rect x="${cx - 22}" y="36" width="36" height="44" rx="3" fill="#b88a3a"/><rect x="${cx - 22}" y="36" width="36" height="12" fill="#222"/><text x="${cx - 4}" y="68" fill="#222" text-anchor="middle" style="font:800 11px var(--font)">9V</text>
-          <g class="rotor" style="transform-origin:${cx + 62}px 56px"><circle cx="${cx + 62}" cy="56" r="14" fill="#ffd34d" stroke="#b58f00"/><path d="M${cx + 62},42 v28 M${cx + 48},56 h28" stroke="#b58f00" stroke-width="3"/></g><rect x="${cx + 26}" y="44" width="28" height="24" rx="6" fill="#c6ccd0" stroke="#8d969b"/>
-          <path d="M${cx - 34},46 H${cx - 22} M${cx + 14},46 H${cx + 26} M${cx + 14},72 H${cx + 26}" stroke="#d32f2f" stroke-width="3" fill="none"/><text x="${cx + 40}" y="96" class="bpart" text-anchor="middle" data-relay-v>aus</text><title>Relais schaltet einen Motor mit eigener 9‑V-Batterie</title></g><text x="${cx}" y="18" class="bpart" text-anchor="middle">Relais + Motor</text>`;
-        vcc(cx - 80, 74); gnd(cx - 70, 74); toPin(cx - 58, 74, cfg.relay, '#35b24a');
+        const s1 = c0, bx = s1 - 8;
+        svgParts += `<g class="part" data-relay><rect x="${bx}" y="8" width="44" height="32" rx="3" fill="#1f5fae"/><rect x="${bx + 5}" y="13" width="26" height="20" fill="#2d7de0" stroke="#174a88"/><text x="${bx + 18}" y="26" fill="#fff" text-anchor="middle" style="font:700 7px var(--mono)">RELAY</text><circle class="rled" cx="${bx + 38}" cy="14" r="3" fill="#5a1d1d"/>${legs([s1, s1 + 10, s1 + 20], 40, ROW.d)}
+          <rect x="${bx + 60}" y="8" width="34" height="34" rx="3" fill="#b88a3a"/><rect x="${bx + 60}" y="8" width="34" height="10" fill="#222"/><text x="${bx + 77}" y="34" fill="#222" text-anchor="middle" style="font:800 11px var(--font)">9V</text>
+          <g class="rotor" style="transform-origin:${bx + 140}px 24px"><circle cx="${bx + 140}" cy="24" r="13" fill="#ffd34d" stroke="#b58f00"/><path d="M${bx + 140},11 v26 M${bx + 127},24 h26" stroke="#b58f00" stroke-width="3"/></g><rect x="${bx + 104}" y="13" width="26" height="22" rx="6" fill="#c6ccd0" stroke="#8d969b"/>
+          <path d="M${bx + 44},16 H${bx + 60} M${bx + 94},16 H${bx + 104} M${bx + 94},36 H${bx + 104}" stroke="#d32f2f" stroke-width="3" fill="none"/><text x="${bx + 118}" y="-4" class="bpart bval" text-anchor="middle" data-relay-v>aus</text><title>Relais-Modul (VCC, GND, IN) schaltet einen Motor mit eigener 9‑V-Batterie</title></g><text x="${bx + 70}" y="-17" class="bpart" text-anchor="middle">Relais + Motor</text>`;
+        plug(s1, ROW.d, 'R-V', 'Relais VCC'); plug(s1 + 10, ROW.d, 'R-G', 'Relais GND'); plug(s1 + 20, ROW.d, 'R-IN', 'Relais IN');
+        vcc(s1, ROW.e); plugs[plugs.length - 2].net = 'R-V'; gnd(s1 + 10, ROW.e); plugs[plugs.length - 2].net = 'R-G'; toPin(s1 + 20, ROW.e, cfg.relay, '#35b24a'); plugs[plugs.length - 1].net = 'R-IN';
       }
     });
-    // Stromversorgung vom Arduino zu den Schienen
-    wires = wire(`M22,${RAIL_M} V190 H${PX.GND} V${HDR_Y}`, '#222', 'pgnd') + (need5v ? wire(`M16,${RAIL_P} V${BOT_Y + 32} H${PWX['5V']} V${BOT_Y}`, '#d32f2f', 'p5v') : '') + wires;
-    return `<svg class="board-svg" viewBox="0 0 640 526" role="img" aria-label="Schaltung im Simulator">
+    // Stromversorgung vom Arduino zu den Schienen (linke Löcher der Schienen)
+    wires = wire(`M25,${RAIL_M} V190 H${PX.GND} V${HDR_Y}`, '#222', 'pgnd') + (need5v ? wire(`M35,${RAIL_P} V${BOT_Y + 32} H${PWX['5V']} V${BOT_Y}`, '#d32f2f', 'p5v') : '') + wires;
+    dots += dot(25, RAIL_M) + (need5v ? dot(35, RAIL_P) : '');
+    plug(25, RAIL_M, 'GND', 'GND vom Arduino'); if (need5v) plug(35, RAIL_P, '5V', '5 V vom Arduino');
+    Board.lastPlugs = plugs;
+    return `<svg class="board-svg" viewBox="0 -30 640 556" role="img" aria-label="Schaltung im Simulator">
       <defs><pattern id="holes" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="3.5" y="3.5" width="3" height="3" fill="#7b7b7b"/></pattern>
       <pattern id="mesh" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#9aa2a6"/><rect width="1.5" height="1.5" fill="#6d767b"/></pattern></defs>
-      ${breadboard()}${arduino()}${svgParts}${wires}</svg>`;
+      ${breadboard()}${arduino()}${svgParts}${wires}${dots}</svg>`;
   }
 
   function mount(el, cfg, hooks) {
