@@ -559,7 +559,7 @@ footer.lic a{color:inherit}
 .sim.demo .sim-grid{grid-template-columns:1fr}
 .sim.demo .sim-grid .sim-left{border-right:0}
 /* ===== Challenges ===== */
-.lvl-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:6px;background:var(--lc);color:#fff;font:800 13px var(--disp);letter-spacing:.02em;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.lvl-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:6px;background:var(--lc);color:var(--li,#fff);font:800 13px var(--disp);letter-spacing:.02em}
 .lvl-badge.sm{font-size:11px;padding:2px 7px}
 .lvl-badge.none{background:var(--surface-2);color:var(--muted);text-shadow:none;border:1px solid var(--line)}
 .ch-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:6px}
@@ -596,11 +596,15 @@ details.tipbox{margin-top:12px;border:1px dashed var(--line-strong);border-radiu
 .ct-t{grid-column:1/-1;font-weight:700;line-height:1.25}
 .ct-s{grid-column:1/-1;display:flex;gap:10px;font-size:12.5px;color:var(--muted)}.ct-s .ok{color:var(--ok);font-weight:700}
 .ct-cp{grid-column:1/-1;justify-self:start;font-size:11.5px;font-weight:800;color:var(--lc);border:1.5px solid var(--lc);border-radius:5px;padding:0 6px}
-.ct-cp.ok{background:var(--lc);color:#fff}
-.ladder{display:flex;flex-direction:column-reverse;gap:6px;max-width:560px}
+.ct-cp.ok{background:var(--lc);color:var(--li,#fff)}
+.ladder{display:flex;flex-direction:column;gap:6px;max-width:560px}  /* Beginner oben, Expert unten (Daniel, 08.12.2026) */
 .rung{display:flex;align-items:center;gap:12px;border-radius:8px;border:2px solid var(--lc);padding:6px 10px;opacity:.75}
-.rung b{min-width:110px;font:800 17px var(--disp);color:var(--lc)}
-.rung.got{background:var(--lc);opacity:1}.rung.got b{color:#fff}
+.rung b{min-width:110px;font:800 17px var(--disp);color:var(--ink)}
+.rung{border-left-width:8px}
+.rung.got{background:var(--lc);opacity:1}.rung.got b{color:var(--li,#fff)}
+.rung .rcp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.rung .oder{font-size:13px;color:var(--muted)}.rung.got .oder{color:var(--li,#fff)}
+.pflicht,.sotest{border-left:4px solid var(--accent);background:var(--surface-2);border-radius:6px;padding:8px 12px;margin:6px 0}
+.pflicht{border-left-color:#d5121e}
 .rung.cur{box-shadow:0 0 0 3px var(--accent)}
 .rung a{font-weight:700;font-size:13px;color:inherit;text-decoration:none;border-radius:4px;padding:1px 5px;background:var(--surface)}
 .rung a.ok{background:#fff;color:#1c7a3a}
@@ -850,11 +854,18 @@ function el(t,a,...k){const e=document.createElement(t);if(a)for(const n in a){c
 
 /* ---------- Schwierigkeit und Skill-Level ---------- */
 const CHILI=[null,{k:'mild',t:'MILD',c:'#3aa935',d:'#23801f'},{k:'spicy',t:'SPICY',c:'#f5a300',d:'#c77f00'},{k:'hot',t:'HOT',c:'#f0501e',d:'#c23a10'},{k:'extra',t:'EXTRA',c:'#d5121e',d:'#9e0a14'}];
-const LEVELS=[{t:'Beginner',c:'#4fa9e0',cp:5},{t:'Basic',c:'#43b649',cp:6},{t:'Skilled',c:'#b5c214',cp:8},{t:'Specialist',c:'#ef4b24',cp:10},{t:'Expert',c:'#e8202a',cp:11}];
+/* Level, Farben, „kann“-Sätze und Checkpoints aus dem Calliope-Selbstlernkonzept 2.0 (Quellen/challenges.json, Stand 12.2026). Basic: #06 oder #07. */
+const LEVELS=[
+  {t:"Beginner",c:'#50ADE5',ink:'#0E2F44',cp:[5],kann:"Texte, Symbole, Farben und Messwerte anzeigen und den Ablauf mit Pausen steuern."},
+  {t:"Basic",c:'#40B93C',ink:'#0F3311',cp:[6,7],kann:"Mit einem Sensor messen und mit „wenn – dann – ansonsten“ darauf reagieren."},
+  {t:"Skilled",c:'#C3CF17',ink:'#2E3200',cp:[8],kann:"Messwerte in Variablen speichern und mehrere Bedingungen in der richtigen Reihenfolge prüfen."},
+  {t:"Specialist",c:'#F04A24',ink:'#FFFFFF',cp:[10],kann:"Zufallszahlen in Variablen speichern und jedem Wert eine eigene Reaktion geben."},
+  {t:"Expert",c:'#ED1C24',ink:'#FFFFFF',cp:[11],kann:"Ein Gerät programmieren, das zählt, sich Zustände merkt und auf Tasten reagiert."}];
 function chiliSvg(level,on,h){const L=CHILI[level],c=on?L.c:'#cfcfcf',d=on?L.d:'#adadad',g=on?'#3c9a2c':'#a5a5a5',w=h*64/54;
   return `<svg class="chili" viewBox="0 0 64 54" width="${w.toFixed(1)}" height="${h}" role="img" aria-label="${L.t}${on?'':' (nicht)'}"><path d="M26 22c-6-8 1-12-1-19c7 5 10 10 8 16c3-4 3-7 2-11c6 6 7 12 3 17z" fill="${c}" opacity=".85"/><path d="M43 17c9 0 15 8 13 18c-3 12-19 18-35 17c-7 0-12-2-17-6c10 0 18-3 23-8c6-5 8-10 9-15c1-4 4-6 7-6z" fill="${c}" stroke="${d}" stroke-width="1.6" stroke-linejoin="round"/><path d="M41 20c2-3 6-4 9-2c-2 1-2 3-1 5c-3-1-6-1-8-3z" fill="${g}"/><path d="M47 18c1-5 4-9 9-10" fill="none" stroke="${g}" stroke-width="3" stroke-linecap="round"/><path d="M49 24c2 4 1 9-3 13" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>${h>=30?`<text x="38" y="39" transform="rotate(-38 38 39)" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="8" fill="#fff">${L.t}</text>`:''}</svg>`;}
 function chiliRow(level,h){return [1,2,3,4].map(l=>chiliSvg(l,l===level,h)).join('');}
-function levelBadge(lv,small){return `<span class="lvl-badge${small?' sm':''}" style="--lc:${lv.c}">${lv.t}</span>`;}
+function levelBadge(lv,small){return `<span class="lvl-badge${small?' sm':''}" style="--lc:${lv.c};--li:${lv.ink||'#fff'}">${lv.t}</span>`;}
+const cpTxt=l=>l.cp.map(n=>'#'+String(n).padStart(2,'0')).join(' oder ');
 
 /* ---------- Bauteile der Platine ---------- */
 const PARTS={
@@ -1113,9 +1124,24 @@ const CH=[
   tip:'Miss zuerst mit „zeige Zahl Lichtstärke“, welche Werte oben und unten vorkommen, und wähle die Grenze dazwischen. Den Block „und“ findest du im Bereich Logik.',
   teil:{blocks:[{e:'in',t:'wenn Knopf {A} geklickt',b:[{s:'basic',t:'zeige Zahl [anzahl|var]'}]},{e:'in',t:'wenn Knopf {B} geklickt',b:[{n:'anzahl zurücksetzen'}]},{e:'basic',t:'dauerhaft',b:[{c:'logic',t:'wenn [[[unten|var] = (0)|logic] und [[Lichtstärke|in] < (70)|logic]|logic] dann',b:[{s:'var',t:'ändere {anzahl} um (1)'},{s:'var',t:'setze {unten} auf (1)'},{n:'Ton ergänzen'}]},{n:'Wird es wieder hell, unten auf 0 setzen.'}]}],js:'let unten = 0\nlet anzahl = 0\ninput.onButtonPressed(Button.A, function () {\n    basic.showNumber(anzahl)\n})\ninput.onButtonPressed(Button.B, function () {\n    // anzahl zurücksetzen\n})\nbasic.forever(function () {\n    if (unten == 0 && input.lightLevel() < 70) {\n        anzahl += 1\n        unten = 1\n        // Ton ergänzen\n    }\n    // Wird es wieder hell, unten auf 0 setzen\n})'}}
 ];
+/* Level, „So testest du“ und Pflicht je Challenge aus challenges.json (Selbstlernkonzept 2.0) */
+const CHX={
+ 1:{lvl:0,test:"Der Text läuft einmal durch, danach bleibt der Smiley stehen.",pflicht:""},
+ 2:{lvl:0,test:"Stoppe die Phasen mit einer Uhr: Rot und Grün je 5 s, Gelb je 2 s.",pflicht:""},
+ 3:{lvl:0,test:"Zähl mit: 10, 9, … 0. Jede Zahl steht etwa 1 Sekunde, bei 0 wird die RGB-LED rot.",pflicht:""},
+ 4:{lvl:0,test:"Hör genau hin: elf Pieptöne, der letzte höher oder länger als die anderen.",pflicht:""},
+ 5:{lvl:0,test:"Leg deinen Finger auf den Prozessor. Nach einigen Sekunden steigt der Wert.",pflicht:""},
+ 6:{lvl:1,test:"Lass dir die Lautstärke zuerst als Zahl anzeigen. Sprich dann laut und leise: Die Farbe muss wechseln.",pflicht:""},
+ 7:{lvl:1,test:"Deck den Calliope mit der Hand ab und nimm die Hand weg. Nur bei Licht darf der Alarm kommen.",pflicht:""},
+ 8:{lvl:2,test:"Setz die Grenzen zum Testen 5 °C tiefer und leg den Finger auf den Prozessor. Danach wieder auf 29 und 28 °C stellen.",pflicht:"Variable. Speichere die Temperatur in einer Variablen und vergleiche nur diese Variable."},
+ 9:{lvl:2,test:"Würfle 15-mal. Es dürfen nur 1 bis 6 kommen, und jede Zahl sollte mal dabei sein.",pflicht:"Variable. Speichere die Zufallszahl in einer Variablen, bevor du sie anzeigst."},
+ 10:{lvl:3,test:"Schüttle oft hintereinander. Alle drei Bilder müssen vorkommen.",pflicht:"Variable und Verzweigung. Die Zufallszahl steht in einer Variablen, jede Zahl bekommt ihr eigenes Bild."},
+ 11:{lvl:4,test:"Miss zuerst die Lichtstärke oben und unten. Mach 5 Liegestütze und drück A: Es muss 5 erscheinen.",pflicht:"Variablen. Eine Variable zählt, eine zweite merkt sich, ob du gerade unten bist."}};
+CH.forEach(c=>Object.assign(c,CHX[c.n]||{}));
 const CHN={};CH.forEach(c=>CHN[c.n]=c);
 const pad=n=>String(n).padStart(2,'0');
-const cpOf=n=>LEVELS.find(l=>l.cp===n);
+const cpOf=n=>LEVELS.find(l=>l.cp.indexOf(n)>=0);
+const lvDone=l=>l.cp.some(n=>chDone(n));
 
 /* ---------- Zustand ---------- */
 let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){S=null;}
@@ -1129,7 +1155,7 @@ const label={};
 function isDone(id){const t=T[id];if(t.type==='open')return (S.a[id]||'').trim().length>=t.min;return !!S.ok[id];}
 function chDone(n){return !!S.run[n]&&CHN[n].tasks.every(isDone);}
 function chPart(n){const c=CHN[n];return ((S.run[n]?1:0)+c.tasks.filter(isDone).length)/(1+c.tasks.length);}
-function level(){let lv=-1;LEVELS.forEach((l,i)=>{if(chDone(l.cp))lv=Math.max(lv,i);});return lv;}
+function level(){let lv=-1;LEVELS.forEach((l,i)=>{if(lvDone(l))lv=Math.max(lv,i);});return lv;}
 
 /* ---------- Rückmeldung ---------- */
 function showFb(fb,cls,head,body,list){fb.hidden=false;fb.className='wfb '+cls;const kids=[el('p',{class:'lvl'},head)];if(body)kids.push(el('p',{},body));if(list&&list.length)kids.push(el('ul',{},...list.map(x=>el('li',{},x))));fb.replaceChildren(...kids);}
@@ -1355,8 +1381,9 @@ function page(id){const s=el('section',{class:'page','data-pg':id,hidden:true});
 /* Challenges */
 CH.forEach((c,ci)=>{const s=page('c'+c.n),L=CHILI[c.lv],cp=cpOf(c.n);
   s.append(el('div',{class:'hero'},el('p',{class:'eyebrow'},'Challenge #'+pad(c.n)+' · '+L.t),
-    el('div',{class:'ch-head'},el('h1',{},'#'+pad(c.n)+' '+c.t),el('span',{class:'ch-chili',html:chiliRow(c.lv,30)}),cp?el('span',{class:'ch-cp',html:'★ Checkpoint für '+levelBadge(cp)}):null)));
-  s.append(card(el('h2',{},'Dein Auftrag'),el('p',{class:'auftrag'},c.auf),el('div',{class:'uses'},el('span',{class:'hint'},'Das brauchst du:'),...c.uses.map(p=>el('button',{class:'chip',type:'button','data-part':p},PARTS[p].n)))));
+    el('div',{class:'ch-head'},el('h1',{},'#'+pad(c.n)+' '+c.t),el('span',{class:'ch-chili',html:chiliRow(c.lv,30)}),
+      el('span',{class:'ch-cp',html:'Level '+levelBadge(LEVELS[c.lvl])+(cp?' · ★ Checkpoint'+(cp.cp.length>1?' (oder '+cp.cp.filter(n=>n!==c.n).map(n=>'#'+pad(n)).join(', ')+')':''):'')}))));
+  s.append(card(el('h2',{},'Dein Auftrag'),el('p',{class:'auftrag'},c.auf),c.pflicht?el('div',{class:'pflicht'},el('b',{},'Pflicht: '),c.pflicht):null,el('div',{class:'uses'},el('span',{class:'hint'},'Das brauchst du:'),...c.uses.map(p=>el('button',{class:'chip',type:'button','data-part':p},PARTS[p].n)))));
   s.append(card(el('details',{class:'info'},el('summary',{},'So geht’s'),el('div',{class:'infobody',html:'<p>'+c.info+'</p>'})),
     el('div',{class:'uses'},el('span',{class:'hint'},'Im How-to-Guide:'),...c.how.map(h=>el('button',{class:'chip',type:'button','data-how':h},HOWTO.find(x=>x.id===h).t)))));
   const tz=el('div',{class:'tipzone'});
@@ -1369,7 +1396,8 @@ CH.forEach((c,ci)=>{const s=page('c'+c.n),L=CHILI[c.lv],cp=cpOf(c.n);
   s.append(card(el('h2',{},'Hilfe, wenn du nicht weiterkommst'),tz));
   const chk=el('input',{type:'checkbox'});chk.checked=!!S.run[c.n];const lab=el('label',{class:'runchk'+(chk.checked?' on':'')},chk,'Läuft auf meinem Calliope');
   chk.onchange=()=>{S.run[c.n]=chk.checked;lab.classList.toggle('on',chk.checked);save();refresh();};
-  s.append(card(el('h2',{},'Testen'),el('p',{},'Übertrage dein Programm auf den Calliope und teste alles, was im Auftrag steht. Läuft es? Dann setze den Haken und zeig es deiner Lehrkraft.'),lab));
+  s.append(card(el('h2',{},'Testen'),el('p',{},'Übertrage dein Programm auf den Calliope und teste alles, was im Auftrag steht.'),el('div',{class:'sotest'},el('b',{},'So testest du: '),c.test),
+    el('p',{},'Läuft es'+(c.pflicht?' und hast du die Pflicht erfüllt':'')+'? Dann setze den Haken und zeig es deiner Lehrkraft.'),lab));
   s.append(el('h2',{style:'margin-top:6px'},'Fragen zur Challenge'));
   c.tasks.forEach((id,i)=>s.append(taskCard(id,'#'+pad(c.n)+' '+c.t,i+1)));
   s.append(card(el('div',{class:'status','data-status':c.n})));
@@ -1406,10 +1434,10 @@ function paintNav(){const tot=TASK_IDS.length+CH.length,done=TASK_IDS.filter(isD
   nav.replaceChildren(...kids);}
 function paintProf(){const lv=level();$('#prof').innerHTML=`<span class="av">${esc((S.name||'?').trim().charAt(0).toUpperCase()||'?')}</span><span class="n">${esc(S.name||'Noch kein Name')}</span><span class="nav-lvl">Skill-Level: ${lv>=0?levelBadge(LEVELS[lv],true):'<span class="lvl-badge sm none">noch keins</span>'}</span>`;}
 function paintStart(){const lv=level();
-  $('#ladder').innerHTML=LEVELS.map((l,i)=>`<div class="rung${i<=lv&&chDone(l.cp)?' got':''}${i===lv+1?' cur':''}" style="--lc:${l.c}"><b>${l.t}</b><a href="#" data-go="c${l.cp}" class="${chDone(l.cp)?'ok':''}">★ #${pad(l.cp)} ${esc(CHN[l.cp].t)}</a></div>`).join('');
-  const nxt=LEVELS[lv+1];$('#ladderTxt').innerHTML=lv>=4?'Du hast das höchste Level erreicht: <b>Expert</b>!':(lv>=0?'Du bist <b>'+LEVELS[lv].t+'</b>. ':'Du hast noch kein Level. ')+(nxt?'Für <b>'+nxt.t+'</b> brauchst du: Challenge #'+pad(nxt.cp)+' (Haken gesetzt und Fragen gelöst).':'');
+  $('#ladder').innerHTML=LEVELS.map((l,i)=>`<div class="rung${i<=lv&&lvDone(l)?' got':''}${i===lv+1?' cur':''}" style="--lc:${l.c};--li:${l.ink}"><b>${l.t}</b><span class="rcp">${l.cp.map(n=>`<a href="#" data-go="c${n}" class="${chDone(n)?'ok':''}">★ #${pad(n)} ${esc(CHN[n].t)}</a>`).join('<span class="oder">oder</span>')}</span></div>`).join('');
+  const nxt=LEVELS[lv+1];$('#ladderTxt').innerHTML=lv>=4?'Du hast das höchste Level erreicht: <b>Expert</b>!':(lv>=0?'Du bist <b>'+LEVELS[lv].t+'</b>. ':'Du hast noch kein Level. ')+(nxt?'Für <b>'+nxt.t+'</b> brauchst du: Challenge '+cpTxt(nxt)+' (Haken gesetzt und Fragen gelöst).':'');
   $('#tiles').replaceChildren(...CH.map(c=>{const cp=cpOf(c.n),d=chDone(c.n);const b=el('button',{class:'ctile'+(d?' done':''),type:'button','data-go':'c'+c.n});
-    b.innerHTML=`<span class="ct-n">#${pad(c.n)}</span><span class="ct-c">${chiliSvg(c.lv,true,26)}</span><span class="ct-t">${esc(c.t)}</span><span class="ct-s">${S.run[c.n]?'<span class="ok">✓ läuft</span>':'<span>noch nicht getestet</span>'}<span>${c.tasks.filter(isDone).length}/${c.tasks.length} Fragen</span></span>${cp?`<span class="ct-cp${d?' ok':''}" style="--lc:${cp.c}">★ ${cp.t}</span>`:''}`;return b;}));}
+    b.innerHTML=`<span class="ct-n">#${pad(c.n)}</span><span class="ct-c">${chiliSvg(c.lv,true,26)}</span><span class="ct-t">${esc(c.t)}</span><span class="ct-s">${S.run[c.n]?'<span class="ok">✓ läuft</span>':'<span>noch nicht getestet</span>'}<span>${c.tasks.filter(isDone).length}/${c.tasks.length} Fragen</span></span>${cp?`<span class="ct-cp${d?' ok':''}" style="--lc:${cp.c};--li:${cp.ink}">★ ${cp.t}</span>`:''}`;return b;}));}
 function statusTxt(n){const c=CHN[n],q=c.tasks.filter(isDone).length;if(chDone(n))return ['done','✓ Geschafft! Programm läuft und alle Fragen sind gelöst.'];
   const miss=[];if(!S.run[n])miss.push('Haken „Läuft auf meinem Calliope“');if(q<c.tasks.length)miss.push((c.tasks.length-q)+' Frage'+(c.tasks.length-q>1?'n':''));return ['','Noch offen: '+miss.join(' und ')+'.'];}
 function paintStatus(){$$('[data-status]').forEach(d=>{const [cls,t]=statusTxt(+d.dataset.status);d.className='status '+cls;d.textContent=t;});}
