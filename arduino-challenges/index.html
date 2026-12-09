@@ -563,6 +563,7 @@ footer.lic a{color:inherit}
 .ch-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:6px}
 .ch-chili{display:flex;gap:2px}
 .ch-cp{display:flex;align-items:center;gap:8px;font-weight:700}
+.cp-badge{margin:10px 0 4px;padding:10px 12px;border-radius:10px;border:2px solid var(--accent);background:var(--card,transparent);display:grid;gap:3px}.cp-badge span{color:var(--muted)}.cp-badge a{color:inherit;text-decoration:underline}
 .story{color:var(--muted);font-style:italic}
 .ctask{font-size:17.5px}
 .sub-h{font-size:16px;margin:14px 0 6px}
@@ -595,10 +596,10 @@ details.tipbox{margin-top:12px;border:1px dashed var(--line-strong);border-radiu
 .ct-s{grid-column:1/-1;display:flex;gap:10px;font-size:12.5px;color:var(--muted)}.ct-s .ok{color:var(--ok);font-weight:700}
 .ct-cp{grid-column:1/-1;justify-self:start;font-size:11.5px;font-weight:800;color:var(--lc);border:1.5px solid var(--lc);border-radius:5px;padding:0 6px}
 .ct-cp.ok{background:var(--lc);color:#fff}
-.ladder{display:flex;flex-direction:column-reverse;gap:6px;max-width:560px}
+.ladder{display:flex;flex-direction:column;gap:6px;max-width:560px}
 .rung{display:flex;align-items:center;gap:12px;border-radius:8px;border:2px solid var(--lc);padding:6px 10px;opacity:.75}
 .rung b{min-width:110px;font:800 17px var(--disp);color:var(--lc)}
-.rung.got{background:var(--lc);opacity:1}.rung.got b{color:#fff}
+.rung.got{background:var(--lc);opacity:1}.rung.got b{color:var(--li,#fff)}
 .rung.cur{box-shadow:0 0 0 3px var(--accent)}
 .rung a{font-weight:700;font-size:13px;color:inherit;text-decoration:none;border-radius:4px;padding:1px 5px;background:var(--surface)}
 .rung a.ok{background:#fff;color:#1c7a3a}
@@ -2969,12 +2970,15 @@ const CHILI = [null,
   { k: 'spicy', t: 'SPICY', c: '#f5a300', d: '#c77f00' },
   { k: 'hot', t: 'HOT', c: '#f0501e', d: '#c23a10' },
   { k: 'extra', t: 'EXTRA', c: '#d5121e', d: '#9e0a14' }];
+/* Skill-Level (seit 09.12.2026 nach OneDrive\RLSB\Badge-System\arduino-level_entwurf.json, Entwurf 09.12.2026):
+   Ein Level gibt es mit EINER der beiden Checkpoint-Challenges (wie Dobot und Calliope), dazu das Level-Badge AD1–AD5 im Badge-Pass.
+   Bis 08.12.2026: Beginner #02, Basic #05 und #07, Skilled #10 und #12, Specialist #13, Expert #15 und #17 (alle nötig). */
 const LEVELS = [
-  { k: 'beginner', t: 'Beginner', c: '#4fa9e0', cps: [2] },
-  { k: 'basic', t: 'Basic', c: '#43b649', cps: [5, 7] },
-  { k: 'skilled', t: 'Skilled', c: '#b5c214', cps: [10, 12] },
-  { k: 'specialist', t: 'Specialist', c: '#ef4b24', cps: [13] },
-  { k: 'expert', t: 'Expert', c: '#e8202a', cps: [15, 17] }];
+  { k: 'beginner', t: 'Beginner', c: '#50ADE5', ink: '#0E2F44', ad: 'AD1', cps: [3, 4] },
+  { k: 'basic', t: 'Basic', c: '#40B93C', ink: '#0F3311', ad: 'AD2', cps: [5, 9] },
+  { k: 'skilled', t: 'Skilled', c: '#C3CF17', ink: '#2E3200', ad: 'AD3', cps: [10, 11] },
+  { k: 'specialist', t: 'Specialist', c: '#F04A24', ink: '#FFFFFF', ad: 'AD4', cps: [12, 13] },
+  { k: 'expert', t: 'Expert', c: '#ED1C24', ink: '#FFFFFF', ad: 'AD5', cps: [15, 17] }];
 const cpLevel = (n) => LEVELS.find(l => l.cps.includes(n)) || null;
 
 /* Tinkercad-Ultraschallfunktion (so erzeugt Tinkercad den Text aus dem Block) */
@@ -3936,7 +3940,7 @@ function chiliSvg(level, on, h) {
     <text x="42" y="44" transform="rotate(-38 42 44)" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="4.6" fill="#fff">LEVEL</text></svg>`;
 }
 function chiliRow(level, h, all) { return all ? [1, 2, 3, 4].map(l => chiliSvg(l, l === level, h)).join('') : chiliSvg(level, true, h); }
-function levelBadge(lv, small) { return `<span class="lvl-badge${small ? ' sm' : ''}" style="--lc:${lv.c}">${lv.t}</span>`; }
+function levelBadge(lv, small) { return `<span class="lvl-badge${small ? ' sm' : ''}" style="--lc:${lv.c};color:${lv.ink || '#fff'};text-shadow:none">${lv.t}</span>`; }
 const chalById = (id) => CHALS.find(c => c.id === id);
 const howById = (id) => HOWTO.find(h => h.id === id);
 
@@ -4002,14 +4006,14 @@ function chalState(c) {
   return { tc, real, cp, done: tc && real };
 }
 function cpDone(n) { const c = CHALS.find(x => x.n === n); const s = chalState(c); return s.done && s.cp; }
-function currentLevel() { let lv = null; for (const L of LEVELS) { if (L.cps.every(cpDone)) lv = L; else break; } return lv; }
+function currentLevel() { let lv = null; for (const L of LEVELS) { if (L.cps.some(cpDone)) lv = L; else break; } return lv; }
 function nextLevel() { const cur = currentLevel(); return LEVELS[cur ? LEVELS.indexOf(cur) + 1 : 0] || null; }
 
 /* ---------- Kapitel aus den Challenges bauen ---------- */
 const HELP = (ids) => ids.map(id => { const h = howById(id); return `<button class="btn small" data-go="k-h-${id}">📖 ${h.t}</button>`; }).join(' ');
 function chalChapter(c) {
   const lv = cpLevel(c.n);
-  const head = `<div class="ch-head"><div class="ch-chili">${chiliRow(c.chili, 30, true)}</div>${lv ? `<div class="ch-cp">★ Checkpoint für ${levelBadge(lv)}</div>` : ''}</div>`;
+  const head = `<div class="ch-head"><div class="ch-chili">${chiliRow(c.chili, 30, true)}</div>${lv ? `<div class="ch-cp">★ Checkpoint für ${levelBadge(lv)}</div>` : ''}</div>${lv ? `<div class="cp-badge" role="note"><b>Zeig die Challenge deiner Lehrkraft und hol dir dein Level-Badge</b> <span>${lv.ad} ${lv.t} im <a href="../technik-badges/">Badge-Pass</a>. Dafür reicht eine der Checkpoint-Challenges ${lv.cps.map(n => '#' + String(n).padStart(2, '0')).join(' oder ')}.</span></div>` : ''}`;
   const cmds = c.cmds.map(x => `<div class="cmd">${only('block', cmdBlock(x, 0.72))}${only('code', cmdCode(x))}</div>`).join('');
   const tasks1 = [
     { id: 's1', html: 'Baue die Schaltung in <b>Tinkercad</b> auf (Bauteile und Anschlüsse siehe oben).' },
@@ -4019,7 +4023,7 @@ function chalChapter(c) {
     { id: 'r1', html: 'Baue die Schaltung <b>echt</b> auf – USB-Kabel dabei abgezogen. Nimm dein Tinkercad-Bild als Vorlage.' },
     { id: 'r2', html: 'Lade dein Programm auf den Arduino (Code aus „Blöcke + Text“ kopieren → Arduino IDE → Hochladen).' },
     { id: 'r3', html: 'Der echte Aufbau funktioniert genauso wie die Simulation.' }];
-  if (lv) tasks2.push({ id: 'cp', html: `<b>Checkpoint:</b> Führe deine echte Schaltung deiner Lehrkraft vor. Sie trägt den Checkpoint ein. <span class="hint">(Hake erst ab, wenn die Lehrkraft es bestätigt hat.)</span>` });
+  if (lv) tasks2.push({ id: 'cp', html: `<b>Checkpoint:</b> Zeig die Challenge deiner Lehrkraft und hol dir dein Level-Badge <b>${lv.ad} ${lv.t}</b>: Sie zeigt dir den QR-Code, du scannst ihn im <a href="../technik-badges/">Badge-Pass</a>. <span class="hint">(Hake erst ab, wenn die Lehrkraft es bestätigt hat.)</span>` });
   return {
     id: c.id, mod: 'c' + c.chili, title: `#${String(c.n).padStart(2, '0')} ${c.t}`, navTitle: `<span class="nav-num">#${String(c.n).padStart(2, '0')}</span> ${c.t}`,
     navIcon: `${lv ? '<span class="nav-cp" title="Checkpoint">★</span>' : ''}`,
@@ -4043,7 +4047,8 @@ function howChapter(h, i) {
     sec: h.rows.map(r => ({ k: 'info', t: r.h, html: `<div class="${r.img || r.code ? 'two wide-l' : ''}"><div class="prose"><p>${r.html}</p></div>${r.img ? fig(r.img, '') : ''}${r.code ? `<div>${only('block', Ard.snippet(r.code, { scale: 0.72 }))}${only('code', `<pre class="codeview" style="overflow-x:auto;max-width:100%;min-width:0;background:var(--code-bg);border:1px solid var(--line);border-radius:8px">${Ard.highlight(r.code.replace(/ultraschall\(7, 6\)/, '0.01723 * readUltrasonicDistance(7, 6)').replace(/temperaturC\(A1\)/, '(-40 + 0.488155 * (analogRead(A1) - 20))').replace(/rgbLed\(9, 5, 6, "#ffff00"\);/, 'analogWrite(9, 255);\nanalogWrite(5, 255);\nanalogWrite(6, 0);'))}</pre>`)}</div>` : ''}</div>` }))
   };
 }
-const CH_MODS = [...[1, 2, 3, 4].map(l => ({ id: 'c' + l, t: `<span class="nav-chili">${chiliSvg(l, true, 16)}</span> ${['', 'Mild', 'Spicy', 'Hot', 'Extra'][l]}` })), { id: 'h', t: 'How-to-Guide' }];
+/* Modultitel als reiner Text (09.12.2026): der Rahmen lp-shell zeigt sie als Text, HTML erschien sonst als Code in den Teil-Reitern */
+const CH_MODS = [...[1, 2, 3, 4].map(l => ({ id: 'c' + l, t: ['', 'Mild', 'Spicy', 'Hot', 'Extra'][l] + ' (' + ['', 'leicht', 'mittel', 'schwer', 'sehr schwer'][l] + ')' })), { id: 'h', t: 'How-to-Guide' }];
 const CHAPS = [...CHALS.map(chalChapter), ...HOWTO.map(howChapter)];
 CH.splice(0, CH.length, ...CHAPS);
 MODULES.splice(0, MODULES.length, ...CH_MODS);
@@ -4068,8 +4073,8 @@ CONFIG.startHook = (page) => {
       <p class="hint">Dein Progress wird in diesem Browser gespeichert. Unter „Lernnachweis &amp; Export“ sicherst du ihn als Datei.</p></div>
   </section>
   <section class="card"><h2>Dein Skill-Level</h2>
-    <div class="ladder">${LEVELS.map(L => { const got = L.cps.every(cpDone); return `<div class="rung ${got ? 'got' : ''} ${lv === L ? 'cur' : ''}" style="--lc:${L.c}"><b>${L.t}</b><span>${L.cps.map(n => `<a href="#k-${CHALS.find(c => c.n === n).id}" class="${cpDone(n) ? 'ok' : ''}">★ #${String(n).padStart(2, '0')}</a>`).join(' ')}</span></div>`; }).join('')}</div>
-    <p class="hint">${lv ? `Du hast <b>${lv.t}</b> erreicht.` : 'Du hast noch kein Level.'} ${nx ? `Für <b>${nx.t}</b> brauchst du: ${nx.cps.map(n => `Challenge #${String(n).padStart(2, '0')}`).join(' und ')} (echt aufgebaut und der Lehrkraft vorgeführt)${LEVELS.indexOf(nx) > 0 ? ' – und alle Level darunter' : ''}.` : 'Du hast alle Level geschafft – stark!'}</p></section>
+    <div class="ladder">${LEVELS.map(L => { const got = L.cps.some(cpDone); return `<div class="rung ${got ? 'got' : ''} ${lv === L ? 'cur' : ''}" style="--lc:${L.c};--li:${L.ink}"><b>${L.t}</b><span>${L.cps.map(n => `<a href="#k-${CHALS.find(c => c.n === n).id}" class="${cpDone(n) ? 'ok' : ''}">★ #${String(n).padStart(2, '0')}</a>`).join(' oder ')}</span></div>`; }).join('')}</div>
+    <p class="hint">${lv ? `Du hast <b>${lv.t}</b> erreicht.` : 'Du hast noch kein Level.'} ${nx ? `Für <b>${nx.t}</b> brauchst du ${nx.cps.map(n => `Challenge #${String(n).padStart(2, '0')}`).join(' oder ')} (echt aufgebaut und der Lehrkraft vorgeführt)${LEVELS.indexOf(nx) > 0 ? ' – und alle Level darunter' : ''}. Danach bekommst du das Level-Badge <b>${nx.ad}</b> im <a href="../technik-badges/">Badge-Pass</a>.` : 'Du hast alle Level geschafft – stark!'}</p></section>
   <section class="card"><h2>Challenges</h2><p class="hint">Du musst dich nicht an die Reihenfolge halten und nicht alle Challenges machen. Du darfst auch gleich schwierigere nehmen.</p>
     <div class="legend">${[1, 2, 3, 4].map(l => `<span>${chiliSvg(l, true, 22)} ${['', 'leicht', 'mittel', 'schwer', 'sehr schwer'][l]}</span>`).join('')}</div>
     <div class="ctiles">${CHALS.map(tile).join('')}</div></section>
@@ -4077,7 +4082,7 @@ CONFIG.startHook = (page) => {
     <li><b>Challenge wählen</b> – lies die Aufgabe und schau dir die Ziel-Demo an.</li>
     <li><b>In Tinkercad simulieren</b> – Schaltung bauen, programmieren (Blöcke oder Text), testen.</li>
     <li><b>Echt aufbauen</b> – mit echtem Arduino, Steckbrett und Bauteilen. Programm hochladen.</li>
-    <li><b>Progress eintragen</b> – hake die Schritte ab. Checkpoint-Challenges ★ führst du deiner Lehrkraft vor.</li>
+    <li><b>Progress eintragen</b> – hake die Schritte ab. Checkpoint-Challenges ★ zeigst du deiner Lehrkraft und holst dir dein Level-Badge im Badge-Pass.</li>
     <li><b>Nicht weiter?</b> – Tipp aufklappen, How-to-Guide lesen, Nachbarin oder Nachbarn fragen, dann die Lehrkraft.</li></ol></section>`;
   page.querySelector('#cont').onclick = () => go('k-' + (S.last && CH.find(c => c.id === S.last) ? S.last : CHALS[0].id));
   page.querySelector('#nm').oninput = (e) => { S.name = e.target.value; App.save(); renderNav('start'); };
