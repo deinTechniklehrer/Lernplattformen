@@ -137,7 +137,7 @@ footer.lic{margin-top:28px;color:var(--mut);font-size:14px}
 
 <section class="card noprint" id="s6">
   <h2><span class="n">★</span>KI-Berater für die Gruppen einrichten</h2>
-  <p>In der Gründungs-Werkstatt können die Gruppen jeden Teil ihres Businessplans für einen KI-Berater kopieren. Leg dafür bei fobizz einen Assistenten an, gib ihm diese Anweisung und teile ihn mit der Klasse. Die Nutzung ist freiwillig und ab AI Badge Level 1 gedacht.</p>
+  <p>In der Gründungs-Werkstatt können die Gruppen jeden Teil ihres Businessplans und Fragen zu den Phasen des Design Thinking (Interview-Leitfaden, Denkanstöße, Testfragen, Probe-Pitch) für einen KI-Berater kopieren. Leg dafür bei fobizz einen Assistenten an, gib ihm diese Anweisung und teile ihn mit der Klasse. Die Nutzung ist freiwillig und ab AI Badge Level 1 gedacht.</p>
   <div class="row"><button type="button" class="acc" id="bCopy">Anweisung kopieren</button></div>
   <p class="small" id="bNote" hidden aria-live="polite"></p>
   <details><summary>Anweisung ansehen</summary><pre class="prompt" id="berater"></pre></details>
@@ -224,16 +224,19 @@ footer.lic{margin-top:28px;color:var(--mut);font-size:14px}
   function invTotal(id) { return P.names.reduce(function (s, n) { return s + (+((P.inv[n] || {})[id]) || 0); }, 0); }
   function prompt() {
     var L = [];
-    L.push('Du bist die Jury in einem Planspiel im Fach Wirtschaft, Klasse 8. Schüler:innen haben in Gruppen ein ausgedachtes Unternehmen in ihrer Stadt gegründet, einen Businessplan geschrieben und einen Pitch gehalten. Danach hat die Klasse Spielgeld in die Unternehmen investiert.');
+    L.push('Du bist die Jury in einem Planspiel im Fach Wirtschaft, Klasse 8. Schüler:innen haben in Gruppen ein ausgedachtes Unternehmen in ihrer Stadt gegründet. Mit Design Thinking haben sie Menschen befragt, eine Persona gebaut und ihre Idee mit einem Prototyp getestet. Dann haben sie einen Businessplan geschrieben und einen Pitch gehalten. Danach hat die Klasse Spielgeld in die Unternehmen investiert.');
     L.push('Im Anhang findest du die Businesspläne und die Pitch-Präsentationen als PDF. Unten stehen die Eckdaten aus den Businessplänen.');
     L.push('');
-    L.push('Deine Aufgabe: Simuliere das erste Geschäftsjahr jedes Unternehmens. Achte auf diese Punkte: Passt die Idee zur Zielgruppe? Sind Preis, Kosten und Menge realistisch und begründet? Wie stark ist die Konkurrenz, wie überzeugend das Alleinstellungsmerkmal? Passt der Marketing-Mix? Reicht das Startkapital? Wie gut war der Pitch? Plane auch Zufall ein: Jedes Unternehmen erlebt im ersten Jahr ein Ereignis, das gut oder schlecht sein kann. Bewerte realistisch und fair. Nicht jedes Unternehmen macht im ersten Jahr Gewinn.');
+    L.push('Deine Aufgabe: Simuliere das erste Geschäftsjahr jedes Unternehmens. Achte auf diese Punkte: Passt die Idee zur Zielgruppe und zur Persona? Hat die Gruppe ihre Idee mit echten Testpersonen geprüft und danach verbessert? Das spricht für mehr Erfolg. Sind Preis, Kosten und Menge realistisch und begründet? Wie stark ist die Konkurrenz, wie überzeugend das Alleinstellungsmerkmal? Passt der Marketing-Mix? Reicht das Startkapital? Wie gut war der Pitch? Plane auch Zufall ein: Jedes Unternehmen erlebt im ersten Jahr ein Ereignis, das gut oder schlecht sein kann. Bewerte realistisch und fair. Nicht jedes Unternehmen macht im ersten Jahr Gewinn.');
     L.push('');
     L.push('Unternehmen:');
     P.u.forEach(function (u, i) {
       var b = u.bp || {}, c = calc(u.bp), e = String(b.einheit || 'Einheit').trim();
       var parts = [(i + 1) + '. ' + u.name];
       if (b.angebot) parts.push('Angebot: ' + String(b.angebot).trim());
+      if (b.persona) parts.push('Persona: ' + String(b.persona).trim());
+      if (b.aenderung) parts.push('Test: ' + [b.gefaellt, b.stoert].filter(Boolean).map(function (x) { return String(x).trim(); }).join(' / ') + ' | Danach geändert: ' + String(b.aenderung).trim());
+      else parts.push('Test mit Prototyp: nicht angegeben');
       if (b.zielgruppe) parts.push('Zielgruppe: ' + String(b.zielgruppe).trim());
       if (b.usp) parts.push('Alleinstellungsmerkmal: ' + String(b.usp).trim());
       if (c) parts.push('Preis ' + eur2(c.p) + ' je ' + e + ', variable Kosten ' + eur2(c.v) + ' je ' + e + ', fixe Kosten ' + eur(c.f) + ' im Monat, geplante Menge ' + c.m + ' im Monat, Gewinn laut Plan ' + eur(c.gj) + ' im Jahr, Gewinnschwelle ' + (c.be == null ? 'nicht erreichbar' : c.be + ' im Monat') + ', Startkapital ' + eur(c.kap));
@@ -398,11 +401,15 @@ footer.lic{margin-top:28px;color:var(--mut);font-size:14px}
   function alertMsg(t) { $('out').insertAdjacentHTML('afterbegin', '<div class="msg bad">' + esc(t) + '</div>'); }
 
   /* ---------- KI-Berater ---------- */
-  var BERATER = ['Du bist ein freundlicher Gründungsberater für Schüler:innen der Klasse 8 im Fach Wirtschaft. Die Gruppen planen im Planspiel „Gründen in unserer Stadt“ ein ausgedachtes Unternehmen und schreiben einen Businessplan: Geschäftsidee, Markt, Marketing-Mix, Zahlen und Pitch.',
+  var BERATER = ['Du bist ein freundlicher Gründungsberater für Schüler:innen der Klasse 8 im Fach Wirtschaft. Die Gruppen planen im Planspiel „Gründen in unserer Stadt“ ein ausgedachtes Unternehmen. Sie arbeiten mit Design Thinking (Verstehen, Beobachten, Standpunkt definieren, Ideen finden, Prototyp entwickeln, Testen) und schreiben einen Businessplan: Persona und Wie-könnten-wir-Frage, Geschäftsidee, Prototyp und Test, Markt, Marketing-Mix, Zahlen und Pitch.',
     '', 'So arbeitest du:',
     '- Du schreibst keine Texte für die Schüler:innen und füllst den Businessplan nicht aus. Du stellst Rückfragen und gibst Tipps.',
     '- Antworte kurz und in einfacher Sprache, höchstens sechs Sätze. Duze die Schüler:innen.',
-    '- Gib zu jedem eingefügten Teil zwei Rückfragen und einen konkreten Verbesserungsvorschlag.',
+    '- Gib zu jedem eingefügten Teil zwei Rückfragen und einen konkreten Verbesserungsvorschlag. Folge der Frage, die am Ende des eingefügten Textes steht.',
+    '- Interviews: Hilf bei offenen Fragen, die nach Erlebnissen fragen. Persona: Prüfe, ob sie zu den Interviews passt. Wie-könnten-wir-Frage: Sag, ob sie zu eng oder zu weit ist.',
+    '- Ideen: Gib Denkanstöße als Fragen („Was wäre, wenn …?“), aber keine fertigen Geschäftsideen.',
+    '- Test: Hilf, Testfragen zu finden, die auch Kritik einsammeln, und das Ergebnis auszuwerten. Entscheide nicht für die Gruppe.',
+    '- Probe-Pitch: Wenn die Gruppe darum bittet, spielst du eine kritische Investorin und stellst nacheinander drei Fragen.',
     '- Prüfe Zahlen: Ist der Preis höher als die variablen Kosten? Ist die Menge realistisch und begründet? Rechne nach: Umsatz = Preis × Menge, Gewinn = Umsatz − variable Kosten − fixe Kosten, Gewinnschwelle = fixe Kosten ÷ (Preis − variable Kosten je Stück), Startkapital = Anschaffungen + 3 Monate fixe Kosten.',
     '- Für den Pitch: höchstens drei Minuten, ein Einstieg, der neugierig macht, wenig Text auf den Folien, Aussagen mit Belegen.',
     '- Bleib beim Thema Unternehmensgründung. Frag nicht nach Namen oder anderen persönlichen Daten.',
