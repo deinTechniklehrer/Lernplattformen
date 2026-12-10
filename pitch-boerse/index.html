@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script>/* Lernplattformen auf GitHub Pages: Speichern ohne claude.ai */
+(function(){if(window.claude)return;var T={pdf:'application/pdf',txt:'text/plain;charset=utf-8',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',json:'application/json',csv:'text/csv;charset=utf-8',html:'text/html;charset=utf-8',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',ino:'text/plain;charset=utf-8'};
+var dl={save:function(o){return new Promise(function(res,rej){try{var n=(o&&o.filename)||'datei',x=(n.split('.').pop()||'').toLowerCase(),d=o.data,b=d instanceof Blob?d:new Blob([d],{type:T[x]||'application/octet-stream'});var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u);},4000);res();}catch(e){rej({code:'failed',message:String(e)});}});}};
+window.claude={use:function(n){return Promise.resolve(n==='downloads'?dl:null);}};})();</script><meta property="og:type" content="website"><meta property="og:title" content="Pitch-Börse"><meta property="og:description" content="Für Lehrkräfte, zur Gründungs-Werkstatt: Businesspläne der Gruppen laden, Namen der Klasse eintragen, Investitionsrunde mit 10.000 Euro Spielgeld je Person, Auswertung mit KI bei fobizz ohne Namen. Danach zeigt die Pitch-Börse, welche Unternehmen Gewinn oder rote Zahlen machen und was aus jeder Investition geworden ist. Mit Anweisung für einen KI-Berater. Alles nur im Browser."><meta property="og:url" content="https://deintechniklehrer.github.io/Lernplattformen/pitch-boerse/"><meta property="og:image" content="https://deintechniklehrer.github.io/Lernplattformen/vorschau/Vorschau_Pitch-Boerse.jpg?v=a7e9c007"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Für Lehrkräfte, zur Gründungs-Werkstatt: Businesspläne der Gruppen laden, Namen der Klasse eintragen, Investitionsrunde mit 10.000 Euro Spielgeld je Person, Auswertung mit KI bei fobizz ohne Namen. Danach zeigt die Pitch-Börse, welche Unternehmen Gewinn oder rote Zahlen machen und was aus jeder Investition geworden ist. Mit Anweisung für einen KI-Berater. Alles nur im Browser.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch-Börse</title>
+<script>try{var t=localStorage.getItem('lp-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+/* Pitch-Börse, Stand 10.12.2026. Rückmeldeplattform zur Gründungs-Werkstatt: Unternehmen laden, Investitionsrunde, Auswertung mit KI bei fobizz.
+   Alles bleibt im Browser der Lehrkraft. Namen der Schüler:innen kommen nie in den KI-Auftrag. CC BY-NC-SA 4.0, Daniel Beyrodt. */
+[hidden]{display:none!important}
+:root{--bg:#f3f6f5;--card:#ffffff;--ink:#16242c;--mut:#55666d;--line:#cdd7dc;--acc:#007a7c;--acc-ink:#ffffff;--soft:#e3f1f0;--ok:#1f7a4c;--ok-soft:#e1f2e8;--bad:#b3261e;--bad-soft:#f8e1df;--warn:#a85300;--body:'Atkinson Hyperlegible',system-ui,sans-serif;--head:'Bricolage Grotesque',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1719;--card:#182326;--ink:#eef3f5;--mut:#a7b6bc;--line:#33454e;--acc:#4fc3c1;--acc-ink:#062224;--soft:#163638;--ok:#6fd39c;--ok-soft:#173026;--bad:#ff8a80;--bad-soft:#3a1f1c;--warn:#ffb067}}
+:root[data-theme="dark"]{--bg:#0f1719;--card:#182326;--ink:#eef3f5;--mut:#a7b6bc;--line:#33454e;--acc:#4fc3c1;--acc-ink:#062224;--soft:#163638;--ok:#6fd39c;--ok-soft:#173026;--bad:#ff8a80;--bad-soft:#3a1f1c;--warn:#ffb067}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+main{max-width:1040px;margin:0 auto;padding:18px 16px 48px}
+a{color:var(--acc)}
+.back{display:inline-block;margin:0 0 10px;font-weight:700}
+header.top{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
+header.top h1{font:800 clamp(28px,5vw,40px)/1.1 var(--head);margin:0}
+header.top .aud{display:inline-block;font:700 14px/1 var(--body);color:#fff;background:#1d5fa8;border-radius:999px;padding:5px 10px;margin-top:6px}
+header.top img{height:64px;width:auto}
+.intro{max-width:780px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;margin:0 0 18px}
+section.card>h2{font:800 23px/1.2 var(--head);margin:0 0 6px;display:flex;gap:10px;align-items:center}
+section.card>h2 .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-size:18px;flex:0 0 auto}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+button,.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 15px/1 var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button.acc,label.acc{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,label.acc:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+label.acc{min-height:44px;padding:0 18px;border-radius:12px;font:700 15px/1 var(--body);display:inline-flex;align-items:center;cursor:pointer;position:relative}
+label.acc input{position:absolute;opacity:0;width:1px;height:1px}
+input[type=text],input[type=number],textarea,select{font:inherit;font-size:16px;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{width:100%;min-height:150px;resize:vertical}
+.drop{padding:16px;border:2px dashed var(--line);border-radius:14px;text-align:center}
+.drop.over{border-color:var(--acc);background:var(--soft)}
+.msg{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--soft)}
+.msg.bad{background:var(--bad-soft)}
+.msg.ok{background:var(--ok-soft)}
+.tbox{overflow-x:auto;width:0;min-width:100%;position:relative}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mut)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td input[type=number]{width:110px;text-align:right}
+td input[type=number]:disabled{opacity:.35}
+tr.over td{background:var(--bad-soft)}
+tr.sum td{font-weight:800;border-top:2px solid var(--ink)}
+.pos{color:var(--ok);font-weight:700}.neg{color:var(--bad);font-weight:700}
+.x{min-height:36px;padding:0 10px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{display:inline-flex;gap:8px;align-items:center;padding:6px 6px 6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg)}
+.chip b{font-weight:700}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:10px 0}
+.rc{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px;background:var(--bg)}
+.rc.up{border-color:var(--ok);background:var(--ok-soft)}.rc.down{border-color:var(--bad);background:var(--bad-soft)}
+.rc h3{margin:0;font:800 20px/1.2 var(--head)}
+.rc .big{font:800 30px/1 var(--head)}
+.rc p{margin:0}
+.steps{margin:6px 0;padding-left:22px;display:grid;gap:4px}
+pre.prompt{white-space:pre-wrap;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:320px;overflow:auto}
+details>summary{cursor:pointer;font-weight:700;min-height:32px}
+.medal{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:13px;font-weight:800;background:var(--soft)}
+footer.lic{margin-top:28px;color:var(--mut);font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{.noprint,header.top img,.back{display:none!important}section.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<a class="back noprint" href="../wirtschaft/">← Zur Wirtschaft-Übersicht</a>
+<header class="top">
+  <div><h1>Pitch-Börse</h1><span class="aud">für Lehrkräfte</span></div>
+  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNzciIGhlaWdodD0iMjI4LjQxIiB2aWV3Qm94PSIwIDAgMzc3IDIyOC40MSIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij48IS0tIEFXVC1QaWt0b2dyYW1tZSwgRGFuaWVsIEJleXJvZHQsIENDIEJZLU5DLVNBIDQuMCAtLT48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjcuNSwtMTQxLjc5MzYyNzE1OTAyMzIzKSI+PGcgZmlsbD0iIzNDQTdERCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYuMCwyODEuMjA2MzcyODQwOTc2NzcpIHNjYWxlKDAuMTkwNTg5NjM2Njg4NTA1MDcsLTAuMTkwNTg5NjM2Njg4NTA1MDcpIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDApIiBkPSJNMzI1IDExIDMwOSAxMDdRMzA5IDExMiAzMDMgMTEySDE3NlExNzAgMTEyIDE3MCAxMDdMMTU0IDExUTE1MyAwIDE0MSAwSDI0UTExIDAgMTQgMTNMMTYxIDY4OVExNjMgNzAwIDE3NCA3MDBIMzA5UTMyMCA3MDAgMzIyIDY4OUw0NjggMTNMNDY5IDlRNDY5IDAgNDU4IDBIMzM4UTMyNiAwIDMyNSAxMVpNMTk0IDIyMUgyODRRMjg5IDIyMSAyODggMjI2TDI0MSA0OTlRMjQwIDUwMiAyMzguMCA1MDIuMFEyMzYgNTAyIDIzNSA0OTlMMTkwIDIyNlExOTAgMjIxIDE5NCAyMjFaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTAyLjAsMCkiIGQ9Ik0xNTYgMTEgMjEgNjg3IDIwIDY5MVEyMCA3MDAgMzEgNzAwSDE1M1ExNjUgNzAwIDE2NiA2ODlMMjIzIDMyOVEyMjQgMzI1IDIyNi4wIDMyNS4wUTIyOCAzMjUgMjI5IDMyOUwyODMgNjg5UTI4NCA3MDAgMjk2IDcwMEgzOTdRNDA5IDcwMCA0MTAgNjg5TDQ2OSAzMjlRNDcwIDMyNSA0NzIuMCAzMjUuMFE0NzQgMzI1IDQ3NSAzMjlMNTI2IDY4OVE1MjcgNzAwIDUzOSA3MDBINjU3UTY3MCA3MDAgNjY4IDY4N0w1NDEgMTFRNTQwIDAgNTI4IDBINDIwUTQwOCAwIDQwNyAxMUwzNDggMzgxUTM0NyAzODUgMzQ1LjAgMzg1LjBRMzQzIDM4NSAzNDIgMzgxTDI4OSAxMVEyODggMCAyNzYgMEgxNjlRMTU4IDAgMTU2IDExWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyMTEuMCwwKSIgZD0iTTQ0NCA2ODhWNTkxUTQ0NCA1ODYgNDQwLjUgNTgyLjVRNDM3IDU3OSA0MzIgNTc5SDMwN1EzMDIgNTc5IDMwMiA1NzRWMTJRMzAyIDcgMjk4LjUgMy41UTI5NSAwIDI5MCAwSDE3M1ExNjggMCAxNjQuNSAzLjVRMTYxIDcgMTYxIDEyVjU3NFExNjEgNTc5IDE1NiA1NzlIMzZRMzEgNTc5IDI3LjUgNTgyLjVRMjQgNTg2IDI0IDU5MVY2ODhRMjQgNjkzIDI3LjUgNjk2LjVRMzEgNzAwIDM2IDcwMEg0MzJRNDM3IDcwMCA0NDAuNSA2OTYuNVE0NDQgNjkzIDQ0NCA2ODhaIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwNi4wLDMzMS43MDYzNzI4NDA5NzY3Nykgc2NhbGUoMC42NSkiPjxjaXJjbGUgcj0iNDgiIGZpbGw9IiMzQ0E3REQiLz48ZyB0cmFuc2Zvcm09InNjYWxlKDEuMDUpIj48cmVjdCB4PSItNSIgeT0iMTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMyIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0tMTYgLTEyIFYyNCBIMTYgVi0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNLTI0IC00IEwwIC0yNCBMMjQgLTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4MS4wLDMzMS43MDYzNzI4NDA5NzY3Nykgc2NhbGUoMC42NSkiPjxjaXJjbGUgcj0iNDgiIGZpbGw9IiMwMDdBN0MiLz48ZyB0cmFuc2Zvcm09InNjYWxlKDEuMDUpIj48ZyBmaWxsPSIjZmZmIj48cmVjdCB4PSItMjQiIHk9IjE0IiB3aWR0aD0iMTAiIGhlaWdodD0iMTIiLz48cmVjdCB4PSItOSIgeT0iNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjIyIi8+PHJlY3QgeD0iNiIgeT0iLTYiIHdpZHRoPSIxMCIgaGVpZ2h0PSIzMiIvPjwvZz48bGluZSB4MT0iLTI1IiB5MT0iMiIgeDI9IjE0LjMiIHkyPSItMTgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjUgLTIzLjUgTDE3LjUgLTExLjggTDExLjEgLTI0LjMgWiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU2LjAsMzMxLjcwNjM3Mjg0MDk3Njc3KSBzY2FsZSgwLjY1KSI+PGNpcmNsZSByPSI0OCIgZmlsbD0iIzc5Qzk2QiIvPjxnIHRyYW5zZm9ybT0ic2NhbGUoMS4wNSkiPjxjaXJjbGUgcj0iMTkiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIHI9IjEyLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc5Qzk2QiIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNLTMyIC0yNSBWLTE3IFEtMzIgLTEzIC0yOSAtMTMgUS0yNiAtMTMgLTI2IC0xNyBWLTI1Ii8+PGxpbmUgeDE9Ii0yOSIgeTE9Ii0yNSIgeDI9Ii0yOSIgeTI9Ii0xNyIvPjxsaW5lIHgxPSItMjkiIHkxPSItMTMiIHgyPSItMjkiIHkyPSIyNSIgc3Ryb2tlLXdpZHRoPSIzLjUiLz48bGluZSB4MT0iMjkiIHkxPSIxIiB4Mj0iMjkiIHkyPSIyNSIgc3Ryb2tlLXdpZHRoPSIzLjUiLz48L2c+PHBhdGggZD0iTTI2LjUgMiBWLTI1IFEzNC41IC0xOCAzMi41IDIgWiIgZmlsbD0iI2ZmZiIvPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzMxLjAsMzMxLjcwNjM3Mjg0MDk3Njc3KSBzY2FsZSgwLjY1KSI+PGNpcmNsZSByPSI0OCIgZmlsbD0iI0ZGOTgwMCIvPjxnIHRyYW5zZm9ybT0ic2NhbGUoMS4wNSkiPjxyZWN0IHg9IjIiIHk9Ii0yOCIgd2lkdGg9IjgiIGhlaWdodD0iNiIgcng9IjEiIGZpbGw9IiNmZmYiLz48bGluZSB4MT0iMTgiIHkxPSItNCIgeDI9IjE4IiB5Mj0iMTMiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNLTIyIDIxIFYtMTQgUS0yMiAtMjIgLTE0IC0yMiBIMTggUTI2IC0yMiAyNiAtMTQgVi00IEgtOCBWMjEgWiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9Ii0xNSIgY3k9Ii04IiByPSI0IiBmaWxsPSIjRkY5ODAwIi8+PHJlY3QgeD0iLTI4IiB5PSIyMyIgd2lkdGg9IjU2IiBoZWlnaHQ9IjUiIHJ4PSIyIiBmaWxsPSIjZmZmIi8+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MDYuMCwzMzEuNzA2MzcyODQwOTc2NzcpIHNjYWxlKDAuNjUpIj48Y2lyY2xlIHI9IjQ4IiBmaWxsPSIjMDM1NTkxIi8+PGcgdHJhbnNmb3JtPSJzY2FsZSgxLjEpIHRyYW5zbGF0ZSg0LjA1LDEuOSkiPjxnIHRyYW5zZm9ybT0icm90YXRlKDQ1KSIgZmlsbD0iI2ZmZiI+PHBhdGggZD0iTTQgLTI2LjI1IEExMSAxMSAwIDEgMSAtNCAtMjYuMjUgTC00IC0xOCBMNCAtMTggWiIvPjxyZWN0IHg9Ii0zLjUiIHk9Ii04IiB3aWR0aD0iNyIgaGVpZ2h0PSIzNCIgcng9IjMiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoLTQ1KSI+PGcgZmlsbD0iIzAzNTU5MSIgc3Ryb2tlPSIjMDM1NTkxIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTS0zIC0xNyBMLTQuNSAyMiBRLTQuNSAyNyAwIDI3IFE0LjUgMjcgNC41IDIyIEwzIC0xNyBaIi8+PHJlY3QgeD0iLTExIiB5PSItMjUiIHdpZHRoPSIxNCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iLTE2IiB5PSItMjciIHdpZHRoPSI2IiBoZWlnaHQ9IjEyIiByeD0iMS41Ii8+PHBhdGggZD0iTTMgLTI1IFExNCAtMjUgMTkgLTE2IEwxNiAtMTQuNSBRMTEgLTE5LjUgMyAtMTcgWiIvPjwvZz48ZyBmaWxsPSIjZmZmIj48cGF0aCBkPSJNLTMgLTE3IEwtNC41IDIyIFEtNC41IDI3IDAgMjcgUTQuNSAyNyA0LjUgMjIgTDMgLTE3IFoiLz48cmVjdCB4PSItMTEiIHk9Ii0yNSIgd2lkdGg9IjE0IiBoZWlnaHQ9IjgiLz48cmVjdCB4PSItMTYiIHk9Ii0yNyIgd2lkdGg9IjYiIGhlaWdodD0iMTIiIHJ4PSIxLjUiLz48cGF0aCBkPSJNMyAtMjUgUTE0IC0yNSAxOSAtMTYgTDE2IC0xNC41IFExMSAtMTkuNSAzIC0xNyBaIi8+PC9nPjwvZz48L2c+PC9nPjwvZz48bWV0YWRhdGE+PGMycGE6bWFuaWZlc3Q+QUFBV2dtcDFiV0lBQUFBZWFuVnRaR015Y0dFQUVRQVFnQUFBcWdBNG0zRURZekp3WVFBQUFCWmNhblZ0WWdBQUFFZHFkVzFrWXpKdFlRQVJBQkNBQUFDcUFEaWJjUU4xY200Nll6SndZVG8wTnpZd01EQmpOeTFsTjJJeUxUUmtNelV0T1dJMk5TMWxOekpoWm1VMk0yRmpaalFBQUFBRGwycDFiV0lBQUFBcGFuVnRaR015WVhNQUVRQVFnQUFBcWdBNG0zRURZekp3WVM1aGMzTmxjblJwYjI1ekFBQUFBTHhxZFcxaUFBQUFSR3AxYldSalltOXlBQkVBRUlBQUFLb0FPSnR4RTJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTXdBQUFBQVlZekp6YUY3bDAxTlhCQzRMdUFVMmFWMjZGY0FBQUFCd1kySnZjcU5wWkdNNlptOXliV0YwYldsdFlXZGxMM04yWnl0NGJXeHFhVzV6ZEdGdVkyVkpSSGdzZUcxd09tbHBaRG8yTjJReVlqRXlNQzFtTm1Oa0xUUXpORGN0WWpjelpTMW1aVGhqWVdRM1pqQXhZVEZzY21Wc1lYUnBiMjV6YUdsd2FIQmhjbVZ1ZEU5bUFBQUI0bXAxYldJQUFBQkJhblZ0WkdOaWIzSUFFUUFRZ0FBQXFnQTRtM0VUWXpKd1lTNWhZM1JwYjI1ekxuWXlBQUFBQUJoak1uTm93TnN1VENLMGRZNnFLUmRxWjBQL2t3QUFBWmxqWW05eW9tZGhZM1JwYjI1emdxSm1ZV04wYVc5dWEyTXljR0V1YjNCbGJtVmthbkJoY21GdFpYUmxjbk9oYTJsdVozSmxaR2xsYm5SemdhSmpkWEpzZUMxelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbWx1WjNKbFpHbGxiblF1ZGpOa2FHRnphRmdnR2lZVmNvV0dwRVpMY05rdFBVNjI2TlNjUHdqeFBFcnZLWkU5dVQ4Skg5T2tabUZqZEdsdmJuZ2RZMjl0TG1GdWRHaHliM0JwWXk1amJHRjFaR1V1Y0hKdmRtbGtaV1JxY0dGeVlXMWxkR1Z5YzZGNEgyTnZiUzVoYm5Sb2NtOXdhV011YjNKcFoybHVMV052Ym1acFpHVnVZMlZuZFc1cmJtOTNibXRrWlhOamNtbHdkR2x2Ym5obVEyeGhkV1JsSUhCeWIzWnBaR1ZrSUhSb2FYTWdabWxzWlNCaGRDQjBhR1VnY21WeGRXVnpkQ0J2WmlCaElIVnpaWElnWVc1a0lHMWhlU0JvWVhabElHTnlaV0YwWldRZ2IzSWdiVzlrYVdacFpXUWdkR2hsSUdacGJHVWdZMjl1ZEdWdWRITXViWE52Wm5SM1lYSmxRV2RsYm5TaFpHNWhiV1ZtUTJ4aGRXUmxjbUZzYkVGamRHbHZibk5KYm1Oc2RXUmxaUFVBQUFESWFuVnRZZ0FBQUVCcWRXMWtZMkp2Y2dBUkFCQ0FBQUNxQURpYmNSTmpNbkJoTG1oaGMyZ3VaR0YwWVFBQUFBQVlZekp6YUVCRSt3MzNqNnBKR2hjVjJ1dm9MbUlBQUFDQVkySnZjcVZqWVd4blpuTm9ZVEkxTm1Od1lXUk1BQUFBQUFBQUFBQUFBQUFBWkdoaGMyaFlJRVJZYUdmWGpHRjcvSThtYWFCbzUwd25EVldpWGFLYVRUNlczamgwSFcwSlpHNWhiV1Z1YW5WdFltWWdiV0Z1YVdabGMzUnFaWGhqYkhWemFXOXVjNEdpWlhOMFlYSjBHUkNoWm14bGJtZDBhQmtlQkFBQUFqNXFkVzFpQUFBQUoycDFiV1JqTW1Oc0FCRUFFSUFBQUtvQU9KdHhBMk15Y0dFdVkyeGhhVzB1ZGpJQUFBQUNEMk5pYjNLbFkyRnNaMlp6YUdFeU5UWnBjMmxuYm1GMGRYSmxlRTF6Wld4bUkycDFiV0ptUFM5ak1uQmhMM1Z5Ympwak1uQmhPalEzTmpBd01HTTNMV1UzWWpJdE5HUXpOUzA1WWpZMUxXVTNNbUZtWlRZellXTm1OQzlqTW5CaExuTnBaMjVoZEhWeVpXcHBibk4wWVc1alpVbEVlQ3g0YlhBNmFXbGtPak0xTm1Sa1pqYzRMVE5qTXpVdE5HRXpaaTFoTVdFeExUQTFaR1JqWWpoaVlqVmpPWEpqY21WaGRHVmtYMkZ6YzJWeWRHbHZibk9Eb21OMWNteDRMWE5sYkdZamFuVnRZbVk5WXpKd1lTNWhjM05sY25ScGIyNXpMMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNMlJvWVhOb1dDQWFKaFZ5aFlha1JrdHcyUzA5VHJibzFKdy9DUEU4U3U4cGtUMjVQd2tmMDZKamRYSnNlQ3B6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtRmpkR2x2Ym5NdWRqSmthR0Z6YUZnZ3B0T2dKeFdWdkp2N205WlZYRTA0NkJhZ0pDdUswbm54bHBETWIybGZzN21pWTNWeWJIZ3BjMlZzWmlOcWRXMWlaajFqTW5CaExtRnpjMlZ5ZEdsdmJuTXZZekp3WVM1b1lYTm9MbVJoZEdGa2FHRnphRmdnUEFTY3VJeE56VnFIUUVwcnJxOEFsSkVlbENweTVzUDdUdWpUU0tSYUNNaDBZMnhoYVcxZloyVnVaWEpoZEc5eVgybHVabStqWkc1aGJXVnZRVzUwYUhKdmNHbGpJRVpwYkdWelozWmxjbk5wYjI1bE1TNHdMakJyYzNCbFkxWmxjbk5wYjI1bE1pNDBMakFBQUJBNGFuVnRZZ0FBQUNocWRXMWtZekpqY3dBUkFCQ0FBQUNxQURpYmNRTmpNbkJoTG5OcFoyNWhkSFZ5WlFBQUFCQUlZMkp2Y3RLRVdRSVNvZ0VtR0NGWkFnb3dnZ0lHTUlJQmphQURBZ0VDQWhSQTVhQUs3c0k1MEw2NGcvb0dRZ1U5WjFVVEFEQUtCZ2dxaGtqT1BRUURBekJKTVJjd0ZRWURWUVFLRXc1QmJuUm9jbTl3YVdNc0lGQkNRekV1TUN3R0ExVUVBeE1sUVc1MGFISnZjR2xqSUVOdmJuUmxiblFnUTNKbFpHVnVkR2xoYkhNZ1VtOXZkQ0JEUVRBZUZ3MHlOakE0TURjeE9EUXpOVFphRncweU9EQTRNRFl4T1RRek5UWmFNRVF4RnpBVkJnTlZCQW9URGtGdWRHaHliM0JwWXl3Z1VFSkRNU2t3SndZRFZRUURFeUJCYm5Sb2NtOXdhV01nUTJ4aGRXUmxJRU52Ym5SbGJuUWdVMmxuYm1sdVp6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJKaDZDbXZMVUJnRkZOVTB2VUtsT1Z0RTZkamQxN0w1U3V3WDBMZW1GaXNCTTNka2QvM2N5anhGQTNRbzVTNDZmWDAvaWhZMFZaN21mYjlLRjcwM3Q1T2pXREJXTUE0R0ExVWREd0VCL3dRRUF3SUhnREFWQmdOVkhTVUVEakFNQmdvckJnRUVBWVBvWGdJQk1Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVXpsSGlCSUZPWkZzaitPUEV6NW8rbk1IWFhNSXdDZ1lJS29aSXpqMEVBd01EWndBd1pBSXdNWE1kRko0QmV0TExWWTdPUnVFOW5vcWJiQVpPWm4vYUFyWHlUd0ZBWmZLclB6eEYydlBvSk5mMStVQ2RnMVhHQWpCd1gxemQ5V0dxWWtxbUw1U0ZxdzFReVNqcjF6SmZwSk05KzFyZER3U1BMTU9QT2pLdWlYam9VL3BVVWVHOVJ3bWhZM0JoWkZrTm5nQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBUFpZUUFoL0o3OHpkOTBHRldycjVOV2htbWJCRDVIcEVJNHpocTNXWUczSTJ2eFI1WVVMWHdHMXFnQkpaVXU1ZEhVR1FWMWd0Rlp3SjMwcTlJVmRrOUIxWG9nPTwvYzJwYTptYW5pZmVzdD48L21ldGFkYXRhPjwvc3ZnPg==" alt="AWT-Logo mit den Fächer-Piktogrammen">
+</header>
+<div class="intro">
+  <p>Die Rückmeldeplattform zum Planspiel der <a href="../gruendungs-werkstatt/">Gründungs-Werkstatt</a>. Nach den Pitches verteilt jede:r Schüler:in Spielgeld auf die Unternehmen der anderen Gruppen. Eine KI bei fobizz bewertet Businesspläne und Pitches und legt fest, wie sich jedes Unternehmen im ersten Jahr entwickelt. Die Pitch-Börse rechnet daraus aus, was aus jeder Investition geworden ist.</p>
+  <p class="small mut">Alles bleibt in diesem Browser auf diesem Gerät. Die Namen der Schüler:innen stehen nie im Auftrag an die KI. Die Seite merkt sich den Stand, bis du ihn löschst.</p>
+</div>
+
+<section class="card" id="s1">
+  <h2><span class="n">1</span>Unternehmen laden</h2>
+  <p>Lade die <b>Businessplan-PDFs</b> der Gruppen (Button „Businessplan als PDF speichern (ohne Namen)“ im Kapitel Pitch) oder ihre Ergebnis-PDFs aus der Gründungs-Werkstatt. Mehrere Dateien auf einmal gehen auch.</p>
+  <div class="drop" id="drop"><label class="acc">PDFs auswählen<input type="file" id="inp" multiple accept=".pdf,application/pdf"></label><p class="small mut">oder Dateien hierher ziehen</p></div>
+  <div class="row"><input type="text" id="uName" placeholder="Unternehmen von Hand eintragen" aria-label="Name eines Unternehmens" maxlength="60"><button type="button" id="uAdd">Hinzufügen</button></div>
+  <div id="uMsg" aria-live="polite"></div>
+  <div class="tbox"><table id="uTab"></table></div>
+</section>
+
+<section class="card" id="s2">
+  <h2><span class="n">2</span>Klasse eintragen</h2>
+  <p>Ein Name pro Zeile. Vornamen reichen. Danach wählst du für jede:n das eigene Unternehmen aus. Dort darf sie oder er nicht investieren.</p>
+  <textarea id="names" aria-label="Namen der Schüler:innen, ein Name pro Zeile" placeholder="Lea&#10;Mats&#10;Aylin"></textarea>
+  <div class="row"><button type="button" class="acc" id="nTake">Namen übernehmen</button><span class="small mut" id="nCount"></span></div>
+  <div class="tbox"><table id="oTab"></table></div>
+</section>
+
+<section class="card" id="s3">
+  <h2><span class="n">3</span>Investitionsrunde</h2>
+  <p>Jede:r hat <input type="number" id="budget" min="100" step="100" value="10000" aria-label="Spielgeld je Person in Euro" style="width:120px"> Euro Spielgeld und verteilt es frei auf die Unternehmen der anderen Gruppen. Was nicht investiert wird, bleibt auf dem Konto und verändert sich nicht.</p>
+  <p class="small mut">Tipp: Lass die Schüler:innen ihre Verteilung nach den Pitches auf einen Zettel oder in Notability schreiben und trag sie hier ein. Oder zeig die Tabelle über den Beamer und trag sie gemeinsam ein.</p>
+  <div id="iMsg" aria-live="polite"></div>
+  <div class="tbox"><table id="iTab"></table></div>
+</section>
+
+<section class="card" id="s4">
+  <h2><span class="n">4</span>Auswertung mit KI bei fobizz</h2>
+  <ol class="steps">
+    <li>Kopiere den Auftrag. Er enthält die Eckdaten der Unternehmen und die investierten Summen, aber keine Namen von Schüler:innen.</li>
+    <li>Öffne bei fobizz einen KI-Chat und lade die Businessplan-PDFs und die Pitch-PDFs der Gruppen hoch. Prüfe vorher, dass auf den Folien keine Namen stehen.</li>
+    <li>Füge den Auftrag ein und schick ihn ab.</li>
+    <li>Kopiere die ganze Antwort der KI und füge sie unten ein. Die Pitch-Börse liest den Block „ERGEBNIS“.</li>
+  </ol>
+  <div class="row"><button type="button" class="acc" id="pCopy">Auftrag für fobizz kopieren</button><a class="btn" href="https://go.fobizz.com" target="_blank" rel="noopener">fobizz öffnen</a></div>
+  <p class="small" id="pNote" hidden aria-live="polite"></p>
+  <details><summary>Auftrag ansehen</summary><pre class="prompt" id="prompt"></pre></details>
+  <label for="ki" style="display:block;font-weight:700;margin-top:12px">Antwort der KI einfügen</label>
+  <textarea id="ki" placeholder="ERGEBNIS&#10;Rad-Retter; 18; 6900; Ein Fahrradladen schließt, viele Kund:innen kommen zu Rad-Retter.; Solide Zahlen und eine klare Zielgruppe."></textarea>
+  <div class="row"><button type="button" class="acc" id="kTake">Ergebnis übernehmen</button></div>
+  <div id="kMsg" aria-live="polite"></div>
+  <p class="small mut">Du kannst die Rendite jedes Unternehmens in der Tabelle selbst ändern. −100 % heißt: Das Unternehmen ist pleite, das Geld ist weg. +50 % heißt: Aus 1.000 Euro werden 1.500 Euro.</p>
+  <div class="tbox"><table id="rTab"></table></div>
+</section>
+
+<section class="card" id="s5">
+  <h2><span class="n">5</span>Ein Jahr später: das Ergebnis</h2>
+  <div class="row noprint"><button type="button" id="hideNames" aria-pressed="false">Klasse ausblenden</button><button type="button" id="pdf">Ergebnis als PDF</button></div>
+  <div id="out"><p class="mut">Hier erscheint das Ergebnis, sobald Unternehmen, Investitionen und Renditen eingetragen sind.</p></div>
+</section>
+
+<section class="card noprint" id="s6">
+  <h2><span class="n">★</span>KI-Berater für die Gruppen einrichten</h2>
+  <p>In der Gründungs-Werkstatt können die Gruppen jeden Teil ihres Businessplans für einen KI-Berater kopieren. Leg dafür bei fobizz einen Assistenten an, gib ihm diese Anweisung und teile ihn mit der Klasse. Die Nutzung ist freiwillig und ab AI Badge Level 1 gedacht.</p>
+  <div class="row"><button type="button" class="acc" id="bCopy">Anweisung kopieren</button></div>
+  <p class="small" id="bNote" hidden aria-live="polite"></p>
+  <details><summary>Anweisung ansehen</summary><pre class="prompt" id="berater"></pre></details>
+</section>
+
+<div class="row noprint"><button type="button" id="reset">Alles löschen</button></div>
+<footer class="lic">Pitch-Börse · Daniel Beyrodt · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · Das Planspiel ist ausgedacht, das Geld ist Spielgeld.</footer>
+</main>
+<script src="../assets/jspdf.umd.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'pitch-boerse-v1';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function eur(n) { n = Math.round(n); return n.toLocaleString('de-DE') + ' €'; }
+  function eur2(n) { return (Math.round(n * 100) / 100).toLocaleString('de-DE', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €'; }
+  function pct(n) { return (n > 0 ? '+' : '') + n + ' %'; }
+  var P;
+  try { P = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { P = null; }
+  if (!P || typeof P !== 'object') P = {};
+  P.u = Array.isArray(P.u) ? P.u : []; P.names = Array.isArray(P.names) ? P.names : []; P.own = P.own || {}; P.inv = P.inv || {}; P.res = P.res || {}; P.budget = +P.budget || 10000; P.hide = !!P.hide;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { } }
+  function uid() { return 'u' + Math.random().toString(36).slice(2, 8); }
+  function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9äöüß]/g, ''); }
+  function num(v) { var r = String(v == null ? '' : v).replace(/\s|€|euro/gi, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'); var n = Number(r); return r !== '' && isFinite(n) ? n : NaN; }
+
+  /* Kennzahlen aus dem Businessplan (gleiche Rechnung wie in der Gründungs-Werkstatt) */
+  function calc(bp) {
+    if (!bp) return null; var p = num(bp.preis), v = num(bp.vk), f = num(bp.fix), m = num(bp.menge), a = num(bp.ansch);
+    if ([p, v, f, m].some(isNaN)) return null; var gm = p * m - v * m - f, db = p - v;
+    return { p: p, v: v, f: f, m: m, gm: gm, gj: gm * 12, be: db > 0 ? Math.ceil(f / db - 1e-9) : null, kap: (isNaN(a) ? 0 : a) + 3 * f };
+  }
+
+  /* ---------- 1 Unternehmen ---------- */
+  function unb64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var bin = atob(s), b = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return new TextDecoder().decode(b); }
+  function bpFrom(text) {
+    var m = text.match(/GWB1\.[A-Za-z0-9_-]{10,}/g) || [];
+    for (var i = 0; i < m.length; i++) for (var cut = 0; cut <= 3; cut++) { try { var o = JSON.parse(unb64u(m[i].slice(5, m[i].length - cut))); if (o && o.bp) return o.bp; } catch (e) { } }
+    var l = (text.match(/LPS0\.[A-Za-z0-9_-]{20,}/g) || []).sort(function (a, b) { return b.length - a.length; });
+    for (var j = 0; j < l.length; j++) for (var c = 0; c <= 4; c++) {
+      try { var s = JSON.parse(unb64u(l[j].slice(5, l[j].length - c))); if (s && s.ls) { if (s.s !== 'gruendungs-werkstatt') return { wrong: true }; var st = JSON.parse(s.ls['gruendungs-werkstatt-v1'] || 'null'); return st && st.bp ? st.bp : { empty: true }; } } catch (e) { }
+    }
+    return null;
+  }
+  function addU(name, bp, src) {
+    name = String(name || '').trim().slice(0, 60); if (!name) return false;
+    var ex = P.u.filter(function (u) { return norm(u.name) === norm(name); })[0];
+    if (ex) { if (bp) { ex.bp = bp; ex.src = src; } } else P.u.push({ id: uid(), name: name, bp: bp || null, src: src });
+    return true;
+  }
+  function onFiles(fl) {
+    var files = [].slice.call(fl || []); if (!files.length) return;
+    var ok = [], bad = [];
+    Promise.all(files.map(function (f) {
+      return f.arrayBuffer().then(function (buf) {
+        var bp = bpFrom(new TextDecoder('latin1').decode(new Uint8Array(buf)));
+        if (!bp || bp.wrong || bp.empty || !String(bp.name || '').trim()) { bad.push(f.name + (bp && bp.wrong ? ' (andere Lernplattform)' : bp && (bp.empty || bp.name === undefined) ? ' (Businessplan ohne Namen des Unternehmens)' : ' (kein Businessplan gefunden)')); return; }
+        addU(bp.name, bp, 'pdf'); ok.push(String(bp.name).trim());
+      });
+    })).then(function () {
+      save(); paint();
+      $('uMsg').innerHTML = (ok.length ? '<div class="msg ok">Geladen: ' + ok.map(esc).join(', ') + '</div>' : '') + (bad.length ? '<div class="msg bad">Nicht gelesen: ' + bad.map(esc).join(', ') + '. Das klappt nur mit PDFs, die in der Gründungs-Werkstatt gespeichert wurden, nicht mit neu exportierten Dateien.</div>' : '');
+    });
+  }
+  $('inp').onchange = function () { onFiles(this.files); this.value = ''; };
+  var drop = $('drop');
+  drop.addEventListener('dragover', function (e) { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', function () { drop.classList.remove('over'); });
+  drop.addEventListener('drop', function (e) { e.preventDefault(); drop.classList.remove('over'); onFiles(e.dataTransfer.files); });
+  $('uAdd').onclick = function () { if (addU($('uName').value, null, 'hand')) { $('uName').value = ''; save(); paint(); } };
+  $('uName').onkeydown = function (e) { if (e.key === 'Enter') $('uAdd').click(); };
+
+  /* ---------- 2 Klasse ---------- */
+  $('names').value = P.names.join('\n');
+  $('nTake').onclick = function () {
+    var seen = {}, list = [];
+    $('names').value.split(/\r?\n/).forEach(function (l) { var n = l.replace(/\s+/g, ' ').trim().slice(0, 40); if (!n) return; var k = n, i = 2; while (seen[k]) k = n + ' (' + (i++) + ')'; seen[k] = 1; list.push(k); });
+    P.names = list; Object.keys(P.inv).forEach(function (n) { if (list.indexOf(n) < 0) delete P.inv[n]; }); Object.keys(P.own).forEach(function (n) { if (list.indexOf(n) < 0) delete P.own[n]; });
+    $('names').value = list.join('\n'); save(); paint();
+  };
+
+  /* ---------- Auftrag an die KI (ohne Namen der Schüler:innen) ---------- */
+  function invTotal(id) { return P.names.reduce(function (s, n) { return s + (+((P.inv[n] || {})[id]) || 0); }, 0); }
+  function prompt() {
+    var L = [];
+    L.push('Du bist die Jury in einem Planspiel im Fach Wirtschaft, Klasse 8. Schüler:innen haben in Gruppen ein ausgedachtes Unternehmen in ihrer Stadt gegründet, einen Businessplan geschrieben und einen Pitch gehalten. Danach hat die Klasse Spielgeld in die Unternehmen investiert.');
+    L.push('Im Anhang findest du die Businesspläne und die Pitch-Präsentationen als PDF. Unten stehen die Eckdaten aus den Businessplänen.');
+    L.push('');
+    L.push('Deine Aufgabe: Simuliere das erste Geschäftsjahr jedes Unternehmens. Achte auf diese Punkte: Passt die Idee zur Zielgruppe? Sind Preis, Kosten und Menge realistisch und begründet? Wie stark ist die Konkurrenz, wie überzeugend das Alleinstellungsmerkmal? Passt der Marketing-Mix? Reicht das Startkapital? Wie gut war der Pitch? Plane auch Zufall ein: Jedes Unternehmen erlebt im ersten Jahr ein Ereignis, das gut oder schlecht sein kann. Bewerte realistisch und fair. Nicht jedes Unternehmen macht im ersten Jahr Gewinn.');
+    L.push('');
+    L.push('Unternehmen:');
+    P.u.forEach(function (u, i) {
+      var b = u.bp || {}, c = calc(u.bp), e = String(b.einheit || 'Einheit').trim();
+      var parts = [(i + 1) + '. ' + u.name];
+      if (b.angebot) parts.push('Angebot: ' + String(b.angebot).trim());
+      if (b.zielgruppe) parts.push('Zielgruppe: ' + String(b.zielgruppe).trim());
+      if (b.usp) parts.push('Alleinstellungsmerkmal: ' + String(b.usp).trim());
+      if (c) parts.push('Preis ' + eur2(c.p) + ' je ' + e + ', variable Kosten ' + eur2(c.v) + ' je ' + e + ', fixe Kosten ' + eur(c.f) + ' im Monat, geplante Menge ' + c.m + ' im Monat, Gewinn laut Plan ' + eur(c.gj) + ' im Jahr, Gewinnschwelle ' + (c.be == null ? 'nicht erreichbar' : c.be + ' im Monat') + ', Startkapital ' + eur(c.kap));
+      else parts.push('Zahlen: siehe Businessplan im Anhang');
+      parts.push('Von der Klasse investiert: ' + eur(invTotal(u.id)));
+      L.push(parts.join(' | '));
+    });
+    L.push('');
+    L.push('So antwortest du: Schreib zuerst zu jedem Unternehmen eine kurze Einschätzung für die Klasse, höchstens drei Sätze, verständlich für 13-Jährige. Gib danach einen Block aus, der mit der Zeile ERGEBNIS beginnt. Darin steht genau eine Zeile je Unternehmen in diesem Format, getrennt mit Semikolon:');
+    L.push('Name des Unternehmens; Rendite in Prozent (ganze Zahl von -100 bis 150, -100 heißt pleite); Jahresergebnis in Euro (Gewinn positiv, Verlust negativ); Ereignis im ersten Jahr in einem Satz; Einschätzung in einem Satz');
+    L.push('Beispiel: Rad-Retter; 18; 6900; Ein Fahrradladen in der Nähe schließt, viele Kund:innen kommen zu Rad-Retter.; Solide Zahlen und eine klare Zielgruppe.');
+    L.push('Nenne keine Namen von Personen.');
+    return L.join('\n');
+  }
+  function copy(txt, note) { note.hidden = false; (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { note.textContent = 'Kopiert.'; }, function () { note.textContent = 'Kopieren hat nicht geklappt. Öffne „ansehen“ und kopiere den Text selbst.'; }); }
+  $('pCopy').onclick = function () { if (!P.u.length) { $('pNote').hidden = false; $('pNote').textContent = 'Lade zuerst die Unternehmen.'; return; } copy(prompt(), $('pNote')); };
+
+  /* ---------- Antwort der KI lesen ---------- */
+  function parseKI(txt) {
+    var lines = String(txt || '').split(/\r?\n/), i = lines.findIndex(function (l) { return /^\W*ERGEBNIS\W*$/i.test(l.trim()); });
+    var src = i >= 0 ? lines.slice(i + 1) : lines, got = 0, miss = [];
+    src.forEach(function (l) {
+      l = l.replace(/^\s*[-*•\d.)]+\s*/, '').replace(/\*\*/g, '').replace(/^\|/, '').replace(/\|$/, '');
+      var f = l.split(/\s*[;|]\s*/); if (f.length < 2) return;
+      var r = parseInt(String(f[1]).replace(/[^\-−\d]/g, '').replace('−', '-'), 10); if (isNaN(r)) return;
+      var k = norm(f[0]), u = P.u.filter(function (x) { return norm(x.name) === k; })[0] || P.u.filter(function (x) { var n = norm(x.name); return n && k && (n.indexOf(k) >= 0 || k.indexOf(n) >= 0); })[0];
+      if (!u) { if (f[0].trim()) miss.push(f[0].trim()); return; }
+      var erg = num(String(f[2] || '').replace('−', '-'));
+      P.res[u.id] = { r: Math.max(-100, Math.min(300, r)), erg: isNaN(erg) ? null : erg, ev: (f[3] || '').trim().slice(0, 300), txt: (f.slice(4).join('; ') || '').trim().slice(0, 400) };
+      got++;
+    });
+    return { got: got, miss: miss };
+  }
+  $('kTake').onclick = function () {
+    var o = parseKI($('ki').value); save(); paint();
+    var open = P.u.filter(function (u) { return !P.res[u.id]; }).map(function (u) { return u.name; });
+    $('kMsg').innerHTML = o.got ? '<div class="msg ok">' + o.got + ' Unternehmen übernommen.' + (open.length ? ' Noch ohne Ergebnis: ' + open.map(esc).join(', ') + '. Trag die Rendite unten selbst ein.' : '') + '</div>' + (o.miss.length ? '<div class="msg bad">Nicht zugeordnet: ' + o.miss.map(esc).join(', ') + '</div>' : '')
+      : '<div class="msg bad">Ich habe keine Ergebniszeilen gefunden. Prüfe, ob die Antwort einen Block „ERGEBNIS“ mit Zeilen wie „Name; 18; 6900; …“ enthält.</div>';
+  };
+
+  /* ---------- Darstellung ---------- */
+  function paint() {
+    $('budget').value = P.budget;
+    // Unternehmen
+    $('uTab').innerHTML = P.u.length ? '<thead><tr><th>Unternehmen</th><th class="r">Preis</th><th class="r">Gewinn im Jahr (Plan)</th><th class="r">Gewinnschwelle</th><th class="r">Startkapital</th><th>Quelle</th><th><span class="sr">Entfernen</span></th></tr></thead><tbody>' + P.u.map(function (u) {
+      var c = calc(u.bp), e = u.bp && u.bp.einheit ? ' je ' + esc(u.bp.einheit) : '';
+      return '<tr><td><b>' + esc(u.name) + '</b>' + (u.bp && u.bp.angebot ? '<br><span class="small mut">' + esc(String(u.bp.angebot).slice(0, 110)) + (String(u.bp.angebot).length > 110 ? ' …' : '') + '</span>' : '') + '</td>'
+        + (c ? '<td class="r">' + eur2(c.p) + e + '</td><td class="r ' + (c.gj < 0 ? 'neg' : 'pos') + '">' + eur(c.gj) + '</td><td class="r">' + (c.be == null ? '–' : c.be + ' im Monat') + '</td><td class="r">' + eur(c.kap) + '</td>' : '<td class="r" colspan="4"><span class="mut">keine Zahlen</span></td>')
+        + '<td class="small">' + (u.src === 'pdf' ? 'PDF' : 'von Hand') + '</td><td><button type="button" class="x" data-del="' + u.id + '" aria-label="' + esc(u.name) + ' entfernen">×</button></td></tr>';
+    }).join('') + '</tbody>' : '<tbody><tr><td class="mut">Noch keine Unternehmen.</td></tr></tbody>';
+    // Eigenes Unternehmen
+    $('nCount').textContent = P.names.length ? P.names.length + ' Namen' : '';
+    $('oTab').innerHTML = P.names.length ? '<thead><tr><th>Name</th><th>Eigenes Unternehmen</th></tr></thead><tbody>' + P.names.map(function (n, i) {
+      return '<tr><td>' + esc(n) + '</td><td><select data-own="' + i + '" aria-label="Eigenes Unternehmen von ' + esc(n) + '"><option value="">keins</option>' + P.u.map(function (u) { return '<option value="' + u.id + '"' + (P.own[n] === u.id ? ' selected' : '') + '>' + esc(u.name) + '</option>'; }).join('') + '</select></td></tr>';
+    }).join('') + '</tbody>' : '';
+    // Investitionen
+    var over = 0;
+    if (P.names.length && P.u.length) {
+      var h = '<thead><tr><th>Name</th>' + P.u.map(function (u) { return '<th class="r">' + esc(u.name) + '</th>'; }).join('') + '<th class="r">Rest</th></tr></thead><tbody>';
+      P.names.forEach(function (n, i) {
+        var inv = P.inv[n] || {}, sum = 0; P.u.forEach(function (u) { if (P.own[n] !== u.id) sum += +inv[u.id] || 0; });
+        var rest = P.budget - sum; if (rest < 0) over++;
+        h += '<tr' + (rest < 0 ? ' class="over"' : '') + '><td>' + esc(n) + '</td>' + P.u.map(function (u) {
+          var own = P.own[n] === u.id;
+          return '<td class="r"><input type="number" min="0" step="100" inputmode="numeric" data-inv="' + i + '|' + u.id + '" value="' + (own ? '' : (inv[u.id] || '')) + '"' + (own ? ' disabled title="eigenes Unternehmen"' : '') + ' aria-label="' + esc(n) + ' investiert in ' + esc(u.name) + '"></td>';
+        }).join('') + '<td class="r ' + (rest < 0 ? 'neg' : '') + '" data-rest="' + i + '">' + eur(rest) + '</td></tr>';
+      });
+      h += '<tr class="sum"><td>Summe</td>' + P.u.map(function (u) { return '<td class="r">' + eur(invTotal(u.id)) + '</td>'; }).join('') + '<td></td></tr></tbody>';
+      $('iTab').innerHTML = h;
+    } else $('iTab').innerHTML = '<tbody><tr><td class="mut">Erst Unternehmen laden und Namen übernehmen.</td></tr></tbody>';
+    $('iMsg').innerHTML = over ? '<div class="msg bad">' + over + (over === 1 ? ' Person hat' : ' Personen haben') + ' mehr als ' + eur(P.budget) + ' verteilt (rot markiert).</div>' : '';
+    // Auftrag
+    $('prompt').textContent = P.u.length ? prompt() : 'Lade zuerst die Unternehmen.';
+    // Renditen
+    $('rTab').innerHTML = P.u.length ? '<thead><tr><th>Unternehmen</th><th class="r">Rendite in %</th><th class="r">Jahresergebnis</th><th>Ereignis</th><th>Einschätzung</th></tr></thead><tbody>' + P.u.map(function (u) {
+      var r = P.res[u.id] || {};
+      return '<tr><td><b>' + esc(u.name) + '</b></td><td class="r"><input type="number" min="-100" max="300" step="1" data-r="' + u.id + '" value="' + (r.r == null ? '' : r.r) + '" aria-label="Rendite von ' + esc(u.name) + ' in Prozent"></td><td class="r ' + (r.erg == null ? '' : r.erg < 0 ? 'neg' : 'pos') + '">' + (r.erg == null ? '–' : eur(r.erg)) + '</td><td class="small">' + esc(r.ev || '') + '</td><td class="small">' + esc(r.txt || '') + '</td></tr>';
+    }).join('') + '</tbody>' : '';
+    paintOut();
+  }
+  function results() {
+    var ready = P.u.length && P.u.every(function (u) { return P.res[u.id] && P.res[u.id].r != null; });
+    var comp = P.u.map(function (u) { var r = (P.res[u.id] || {}).r, t = invTotal(u.id); return { u: u, r: r, inv: t, val: r == null ? null : t * (1 + r / 100), res: P.res[u.id] || {} }; });
+    var people = P.names.map(function (n) {
+      var inv = P.inv[n] || {}, put = 0, val = 0;
+      P.u.forEach(function (u) { if (P.own[n] === u.id) return; var a = +inv[u.id] || 0, r = (P.res[u.id] || {}).r; put += a; val += a * (1 + (r == null ? 0 : r) / 100); });
+      var rest = Math.max(0, P.budget - put); return { n: n, put: put, end: val + rest, gain: val + rest - P.budget };
+    });
+    return { ready: ready, comp: comp, people: people };
+  }
+  function paintOut() {
+    var R = results(), out = $('out');
+    if (!R.ready || !P.u.length) { out.innerHTML = '<p class="mut">Hier erscheint das Ergebnis, sobald für jedes Unternehmen eine Rendite eingetragen ist.</p>'; return; }
+    var cs = R.comp.slice().sort(function (a, b) { return b.r - a.r; });
+    var h = '<h3 style="margin:6px 0">Die Unternehmen</h3><div class="res">' + cs.map(function (c) {
+      var up = c.r >= 0, pleite = c.r <= -100;
+      return '<div class="rc ' + (up ? 'up' : 'down') + '"><h3>' + esc(c.u.name) + '</h3><div class="big ' + (up ? 'pos' : 'neg') + '">' + pct(c.r) + '</div>'
+        + '<p><b>' + (pleite ? 'Pleite' : c.res.erg == null ? (up ? 'Gewinn' : 'Rote Zahlen') : (c.res.erg < 0 ? 'Rote Zahlen: ' + eur(c.res.erg) : 'Gewinn: ' + eur(c.res.erg))) + '</b></p>'
+        + (c.res.ev ? '<p>' + esc(c.res.ev) + '</p>' : '') + (c.res.txt ? '<p class="small mut">' + esc(c.res.txt) + '</p>' : '')
+        + '<p class="small">Investiert: ' + eur(c.inv) + ' · Wert nach einem Jahr: <b>' + eur(c.val) + '</b></p></div>';
+    }).join('') + '</div>';
+    if (!P.hide && R.people.length) {
+      var ps = R.people.slice().sort(function (a, b) { return b.end - a.end; });
+      h += '<h3 style="margin:14px 0 6px">Die Investor:innen</h3><div class="tbox"><table><thead><tr><th>Platz</th><th>Name</th><th class="r">Investiert</th><th class="r">Vermögen nach einem Jahr</th><th class="r">Gewinn oder Verlust</th></tr></thead><tbody>'
+        + ps.map(function (p, i) { return '<tr><td><span class="medal">' + (i + 1) + '</span></td><td>' + esc(p.n) + '</td><td class="r">' + eur(p.put) + '</td><td class="r"><b>' + eur(p.end) + '</b></td><td class="r ' + (p.gain < 0 ? 'neg' : 'pos') + '">' + (p.gain > 0 ? '+' : '') + eur(p.gain) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    }
+    out.innerHTML = h;
+  }
+  document.addEventListener('click', function (e) {
+    var d = e.target.closest && e.target.closest('[data-del]'); if (!d) return;
+    var id = d.dataset.del; P.u = P.u.filter(function (u) { return u.id !== id; }); delete P.res[id];
+    Object.keys(P.inv).forEach(function (n) { delete P.inv[n][id]; }); Object.keys(P.own).forEach(function (n) { if (P.own[n] === id) delete P.own[n]; }); save(); paint();
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.dataset.own != null) { var n = P.names[+t.dataset.own]; if (t.value) P.own[n] = t.value; else delete P.own[n]; save(); paint(); }
+    if (t.dataset.r) { var v = parseInt(t.value, 10); if (isNaN(v)) { if (P.res[t.dataset.r]) P.res[t.dataset.r].r = null; } else { P.res[t.dataset.r] = P.res[t.dataset.r] || {}; P.res[t.dataset.r].r = Math.max(-100, Math.min(300, v)); } save(); paintOut(); }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target; if (!t.dataset.inv) return;
+    var a = t.dataset.inv.split('|'), n = P.names[+a[0]]; P.inv[n] = P.inv[n] || {};
+    var v = Math.max(0, Math.round(+t.value || 0)); if (v) P.inv[n][a[1]] = v; else delete P.inv[n][a[1]]; save();
+    var sum = 0; P.u.forEach(function (u) { if (P.own[n] !== u.id) sum += +P.inv[n][u.id] || 0; });
+    var rest = P.budget - sum, cell = document.querySelector('[data-rest="' + a[0] + '"]'); if (cell) { cell.textContent = eur(rest); cell.className = 'r' + (rest < 0 ? ' neg' : ''); cell.parentNode.classList.toggle('over', rest < 0); }
+    var sumRow = document.querySelector('#iTab tr.sum'); if (sumRow) P.u.forEach(function (u, i) { sumRow.children[i + 1].textContent = eur(invTotal(u.id)); });
+    var over = P.names.filter(function (m) { var s = 0; P.u.forEach(function (u) { if (P.own[m] !== u.id) s += +((P.inv[m] || {})[u.id]) || 0; }); return s > P.budget; }).length;
+    $('iMsg').innerHTML = over ? '<div class="msg bad">' + over + (over === 1 ? ' Person hat' : ' Personen haben') + ' mehr als ' + eur(P.budget) + ' verteilt (rot markiert).</div>' : '';
+    $('prompt').textContent = prompt(); paintOut();
+  });
+  $('budget').onchange = function () { var v = Math.max(100, Math.round(+this.value || 10000)); P.budget = v; save(); paint(); };
+  $('hideNames').onclick = function () { P.hide = !P.hide; this.setAttribute('aria-pressed', String(P.hide)); this.textContent = P.hide ? 'Klasse einblenden' : 'Klasse ausblenden'; save(); paintOut(); };
+  $('hideNames').setAttribute('aria-pressed', String(P.hide)); $('hideNames').textContent = P.hide ? 'Klasse einblenden' : 'Klasse ausblenden';
+  $('reset').onclick = function () { if (!confirmReset()) return; P = { u: [], names: [], own: {}, inv: {}, res: {}, budget: 10000, hide: false }; save(); $('names').value = ''; $('ki').value = ''; $('uMsg').innerHTML = $('kMsg').innerHTML = ''; paint(); };
+  var armed = 0;
+  function confirmReset() { var b = $('reset'); if (Date.now() - armed < 4000) { b.textContent = 'Alles löschen'; armed = 0; return true; } armed = Date.now(); b.textContent = 'Wirklich alles löschen? Noch einmal tippen'; setTimeout(function () { if (armed && Date.now() - armed >= 4000) { b.textContent = 'Alles löschen'; armed = 0; } }, 4100); return false; }
+
+  /* ---------- PDF ---------- */
+  var CP = '€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ';
+  function clean(t) { return String(t || '').replace(/−/g, '-').split('').filter(function (ch) { var c = ch.charCodeAt(0); return c === 10 || (c >= 32 && c <= 126) || (c >= 160 && c <= 255) || CP.indexOf(ch) >= 0; }).join(''); }
+  $('pdf').onclick = function () {
+    var R = results(); if (!R.ready) { alertMsg('Trag zuerst für jedes Unternehmen eine Rendite ein.'); return; }
+    if (!(window.jspdf && window.jspdf.jsPDF)) { alertMsg('Das PDF-Werkzeug konnte nicht geladen werden.'); return; }
+    var d = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }), M = 18, W = 210 - 2 * M, y = 22;
+    function need(h) { if (y + h > 282) { d.addPage(); y = 22; } }
+    function txt(s, o) { o = o || {}; d.setFont('helvetica', o.b ? 'bold' : 'normal'); d.setFontSize(o.size || 10.5); var c = o.col || [20, 35, 47]; d.setTextColor(c[0], c[1], c[2]); d.splitTextToSize(clean(s), W - (o.ind || 0)).forEach(function (l) { need(5.5); d.text(l, M + (o.ind || 0), y); y += (o.lh || 5.2); }); }
+    txt('Pitch-Börse: ein Jahr später', { b: 1, size: 18, col: [0, 122, 124], lh: 8.5 });
+    txt('Planspiel „Gründen in unserer Stadt“ · Stand: ' + new Date().toLocaleDateString('de-DE') + ' · Spielgeld je Person: ' + eur(P.budget)); y += 4;
+    txt('Die Unternehmen', { b: 1, size: 13, col: [3, 85, 145], lh: 6.5 });
+    R.comp.slice().sort(function (a, b) { return b.r - a.r; }).forEach(function (c) {
+      need(16); y += 1.5; txt(c.u.name + ': ' + pct(c.r) + (c.res.erg == null ? '' : ' · ' + (c.res.erg < 0 ? 'Rote Zahlen ' : 'Gewinn ') + eur(c.res.erg)), { b: 1, col: c.r >= 0 ? [31, 122, 76] : [179, 38, 30] });
+      if (c.res.ev) txt(c.res.ev, { ind: 4 }); if (c.res.txt) txt(c.res.txt, { ind: 4, size: 9.5, col: [86, 103, 107] });
+      txt('Investiert ' + eur(c.inv) + ', Wert nach einem Jahr ' + eur(c.val), { ind: 4, size: 9.5 });
+    });
+    if (!P.hide && R.people.length) {
+      need(14); y += 4; txt('Die Investor:innen', { b: 1, size: 13, col: [3, 85, 145], lh: 6.5 });
+      R.people.slice().sort(function (a, b) { return b.end - a.end; }).forEach(function (p, i) { txt((i + 1) + '. ' + p.n + ': ' + eur(p.end) + ' (' + (p.gain > 0 ? '+' : '') + eur(p.gain) + ')'); });
+    }
+    y += 4; txt('Pitch-Börse · Daniel Beyrodt · CC BY-NC-SA 4.0 · Spielgeld, ausgedachte Unternehmen.', { size: 9, col: [86, 103, 107] });
+    var blob = d.output('blob'), fn = 'Pitch-Boerse_Ergebnis_' + new Date().toISOString().slice(0, 10) + '.pdf';
+    Promise.resolve(window.claude && window.claude.use ? window.claude.use('downloads') : null).then(function (dl) { if (dl) return dl.save({ filename: fn, data: blob }); var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); }).catch(function () { });
+  };
+  function alertMsg(t) { $('out').insertAdjacentHTML('afterbegin', '<div class="msg bad">' + esc(t) + '</div>'); }
+
+  /* ---------- KI-Berater ---------- */
+  var BERATER = ['Du bist ein freundlicher Gründungsberater für Schüler:innen der Klasse 8 im Fach Wirtschaft. Die Gruppen planen im Planspiel „Gründen in unserer Stadt“ ein ausgedachtes Unternehmen und schreiben einen Businessplan: Geschäftsidee, Markt, Marketing-Mix, Zahlen und Pitch.',
+    '', 'So arbeitest du:',
+    '- Du schreibst keine Texte für die Schüler:innen und füllst den Businessplan nicht aus. Du stellst Rückfragen und gibst Tipps.',
+    '- Antworte kurz und in einfacher Sprache, höchstens sechs Sätze. Duze die Schüler:innen.',
+    '- Gib zu jedem eingefügten Teil zwei Rückfragen und einen konkreten Verbesserungsvorschlag.',
+    '- Prüfe Zahlen: Ist der Preis höher als die variablen Kosten? Ist die Menge realistisch und begründet? Rechne nach: Umsatz = Preis × Menge, Gewinn = Umsatz − variable Kosten − fixe Kosten, Gewinnschwelle = fixe Kosten ÷ (Preis − variable Kosten je Stück), Startkapital = Anschaffungen + 3 Monate fixe Kosten.',
+    '- Für den Pitch: höchstens drei Minuten, ein Einstieg, der neugierig macht, wenig Text auf den Folien, Aussagen mit Belegen.',
+    '- Bleib beim Thema Unternehmensgründung. Frag nicht nach Namen oder anderen persönlichen Daten.',
+    '- Ideen, die gegen Gesetze verstoßen oder gefährlich sind, lehnst du freundlich ab und hilfst, eine andere Idee zu finden.'].join('\n');
+  $('berater').textContent = BERATER;
+  $('bCopy').onclick = function () { copy(BERATER, $('bNote')); };
+
+  paint();
+})();
+</script>
+<style>.lp-legal{font:13px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:20px 16px calc(96px + env(safe-area-inset-bottom,0px));opacity:.8;clear:both}.lp-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}</style><div class="lp-legal">Privates Angebot von Daniel Beyrodt · Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt · <a href="../ueber-mich/">Über mich</a> · <a href="../impressum/">Impressum</a> · <a href="../datenschutz/">Datenschutz</a></div></body>
+</html>
