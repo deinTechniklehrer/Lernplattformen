@@ -1032,6 +1032,8 @@ const HASHES={"2026/27":{"4290141d52da28e4383da611a77f30ee9480729ca3551e7149ec31
    ue: Im Unterricht (Unterrichtseinheit, die das Badge erfüllt) · hw: Hinweis zur Sicherheit für Schüler:innen (Pass), hwl: derselbe Hinweis für Lehrkräfte (Codeblatt, Kürzel-Übersicht, Fortbildung) · pk: Prüfung (was gezeigt werden muss, Text oder Liste); Quelle claude/konzept-badge-system-technik.md, Fassung 7 vom 08.12.2026. Kein Access außerhalb von Technik (Daniel, 05.12.2026). */
 var BFAECHER = [
   {id: 'technik', t: 'Technik'}, {id: 'textil', t: 'Textil'}, {id: 'hw', t: 'Hauswirtschaft', spaeter: 'Küchen-Badges folgen später.'}, {id: 'wirtschaft', t: 'Wirtschaft'}];
+/* Raumzuordnung (Daniel, 10.12.2026): NM gehört zum Design Hub, MP zum Tech Lab. Fach (f) bleibt: NM zählt weiter zu Textil,
+   im Badge-Pass AWT erscheint es im Design Hub, wenn Textil gewählt ist. NT und MT bleiben in ihren Gruppen. Codes unverändert. */
 var BGROUPS = [
   {id: 'werk', t: 'Werkstatt', f: 'technik'}, {id: 'print', t: 'Print Fab', f: 'technik'}, {id: 'design', t: 'Design Hub', f: 'technik'}, {id: 'tech', t: 'Tech Lab', f: 'technik'}, {id: 'smart', t: 'Smart Home', f: 'technik'},
   {id: 'motor', t: 'Motorentechnik', f: 'technik'}, {id: 'ki', t: 'Künstliche Intelligenz', f: 'technik'},
@@ -1063,11 +1065,11 @@ var BADGES_ALL = [
   {k: 'H3', t: 'Smart Home Pro', g: 'smart', f: 'technik', n: 'p', lv: 'smarthome', dry: 'h3', i: 'Level 3 · Dry Run H3 und Live Run an der Station (Inhalte folgen)', vu: 'smarthome-challenges/', req: ['H2'], ue: 'Smart-Home-Challenges, Level 3 Pro (Inhalte folgen)', pk: 'Dry Run H3 bestanden (Ergebnis-PDF), Live Run an der Station vor der Lehrkraft'},
   {k: 'H4', t: 'Smart Home Modder', g: 'smart', f: 'technik', n: 'p', lv: 'smarthome', dry: 'h4', i: 'Level 4 · Dry Run H4 und Live Run an der Station (Inhalte folgen)', vu: 'smarthome-challenges/', req: ['H3'], ue: 'Smart-Home-Challenges, Level 4 Modder (Inhalte folgen)', pk: 'Dry Run H4 bestanden (Ergebnis-PDF), Live Run an der Station vor der Lehrkraft'},
   {k: 'H5', t: 'Smart Home Code Wizard', g: 'smart', f: 'technik', n: 'p', lv: 'smarthome', dry: 'h5', i: 'Level 5 · Dry Run H5 und Live Run an der Station (Inhalte folgen)', vu: 'smarthome-challenges/', req: ['H4'], ue: 'Smart-Home-Challenges, Level 5 Code Wizard (Inhalte folgen)', pk: 'Dry Run H5 bestanden (Ergebnis-PDF), Live Run an der Station vor der Lehrkraft'},
-  {k: 'MT', t: 'Motorentechnik Theorie', g: 'motor', f: 'technik', n: 'l', u: 'motorentechnik/'}, {k: 'MP', t: 'Motorentechnik Praxis', g: 'motor', f: 'technik', n: 'p', vu: 'motorentechnik/', ue: 'Unterrichtseinheit Motorentechnik'},
+  {k: 'MT', t: 'Motorentechnik Theorie', g: 'motor', f: 'technik', n: 'l', u: 'motorentechnik/'}, {k: 'MP', t: 'Motorentechnik Praxis', g: 'tech', f: 'technik', n: 'p', vu: 'motorentechnik/', ue: 'Unterrichtseinheit Motorentechnik'},
   {k: 'K1', t: 'AI Badge Level 1', g: 'ki', f: 'technik', n: 'l', i: 'Lernplattform AI Badge', u: 'ai-badge/'}, {k: 'K2', t: 'AI Badge Level 2', g: 'ki', f: 'technik', n: 'l', i: 'Lernplattform AI Badge', u: 'ai-badge/'}, {k: 'K3', t: 'AI Badge Level 3', g: 'ki', f: 'technik', n: 'l', i: 'Lernplattform AI Badge', u: 'ai-badge/'},
   /* Textil (Daniel, 25.11. und 05.12.2026): NT alle Aufgaben der Nähmaschine ohne Schätzfragen, NM Nähprobe mit QR-Code nach claude/naehmaschinen-badge-abgleich.md */
   {k: 'NT', t: 'Nähmaschine Theorie', g: 'naehen', f: 'textil', n: 'l', i: 'Lernplattform Nähmaschine, alle Aufgaben ohne Schätzfragen', u: 'naehmaschine/'},
-  {k: 'NM', t: 'Nähmaschine Praxis', g: 'naehen', f: 'textil', n: 'p', req: ['NT'], vu: 'naehmaschine/', i: 'Nähprobe: einfädeln, Unterfaden, über Eck nähen, verriegeln, sicher auf- und abbauen',
+  {k: 'NM', t: 'Nähmaschine Praxis', g: 'design', f: 'textil', n: 'p', req: ['NT'], vu: 'naehmaschine/', i: 'Nähprobe: einfädeln, Unterfaden, über Eck nähen, verriegeln, sicher auf- und abbauen',
    pk: ['Oberfaden ohne Hilfe einfädeln', 'Unterfaden aufspulen, Spule einsetzen, Unterfaden heraufholen', 'Zwei Reststücke rechts auf rechts über Eck 1 cm vom Rand zusammennähen, an der Ecke mit der Nadel im Stoff drehen', 'Anfang und Ende der Naht verriegeln', 'Maschine sicher auf- und abbauen (Kabel, Stecker, Nadel und Nähfuß unten)']},
   /* Wirtschaft (Daniel, 05.12.2026): je Werkstatt ein Badge, Nachweis Ergebnis-PDF, Abschluss = Werkstatt fertig */
   {k: 'BD', t: 'Bedürfnis-Werkstatt', g: 'wirt', f: 'wirtschaft', n: 'l', i: 'alle Schritte bearbeitet (Fortschritt 100 %)', u: 'beduerfnis-werkstatt/'},
@@ -1115,6 +1117,9 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(P));return true;}cat
 function has(k){return !!(P&&P.b[k]);}
 function faOn(f){return ART!=='awt'||!P||!Array.isArray(P.fa)||P.fa.indexOf(f)>=0;}
 function visB(b){return faOn(b.f);}
+/* Gruppen (seit 10.12.2026): eine Gruppe zeigt die Badges der gewählten Fächer, auch fachfremde (NM Textil im Design Hub) */
+function gB(g){return BADGES.filter(b=>b.g===g.id&&!b.lv&&visB(b));}
+function gOn(g){return faOn(g.f)||gB(g).length>0;}
 function autoDate(b){if(!b.all.every(has))return null;return b.all.map(k=>P.b[k].d).sort().pop();}
 function got(k){const b=BK[k];return b.n==='a'?autoDate(b):(P&&P.b[k]?P.b[k].d:null);}
 /* RO Robotik (seit 08.12.2026): Der Pass trägt Badges mit n = 'r' selbst ein, sobald alle Voraussetzungen darin stehen,
@@ -1171,8 +1176,8 @@ function render(){
     return '<div class="acc '+(d?'got':'open')+'"><div class="acc-top"><span class="lock">'+((typeof BICON!=='undefined'&&BICON[b.k])?'<svg class="ai" viewBox="0 0 48 48" aria-hidden="true">'+BICON[b.k]+'</svg><span class="lk">'+(d?OPEN:LOCK)+'</span>':(d?OPEN:LOCK))+'</span><div><b>'+esc(b.t)+'</b><span>'+(d?'freigeschaltet am '+dStr(d):'noch gesperrt')+'</span></div></div>'
       +'<p>'+esc(b.x)+'</p><div class="req" aria-label="Dafür brauchst du">'+b.all.map(k=>'<span class="'+(has(k)?'ok':'')+'">'+k+(has(k)?' ✓':'')+' '+esc(BK[k].t)+'</span>').join('')+'</div>'
       +(b.plus?(()=>{const on=d&&b.plus.all.every(has);return '<div class="plus'+(on?' on':'')+'"><div class="plus-top"><b>Zusatz '+esc(b.plus.all.map(k=>BK[k].t).join(' & '))+'</b><span>'+(on?'freigeschaltet':'noch gesperrt')+'</span></div><p>'+esc(b.plus.x)+'</p><div class="req" aria-label="Dafür brauchst du zusätzlich">'+b.plus.all.map(k=>'<span class="'+(has(k)?'ok':'')+'">'+k+(has(k)?' ✓':'')+' '+esc(BK[k].t)+'</span>').join('')+'</div></div>';})():'')+'</div>';}).join('')+'</div>';
-  $('#groups').innerHTML=GROUPS.filter(g=>faOn(g.f)).map(g=>{
-    const bs=BADGES.filter(b=>b.g===g.id&&!b.lv),lvs=(typeof LEVELS!=='undefined'?LEVELS:[]).filter(L=>L.g===g.id);
+  $('#groups').innerHTML=GROUPS.filter(gOn).map(g=>{
+    const bs=gB(g),lvs=(typeof LEVELS!=='undefined'?LEVELS:[]).filter(L=>L.g===g.id);
     return '<div class="grp g-'+g.id+'"><h3>'+esc(g.t)+'</h3><div class="badges">'+bs.map(b=>{
       const d=got(b.k),e=P.b[b.k];
       let s=d?dStr(d)+(b.n==='a'||(e&&e.via==='auto')?'':' · '+tStr(d)):(b.n==='a'?'mit '+b.i:b.n==='r'?'automatisch mit '+b.all.join(' + '):b.req?'baut auf '+b.req.join(', ')+' auf':NW[b.n]);
@@ -1473,16 +1478,16 @@ function makePdf(){
     txt(dt?'freigeschaltet am '+dStr(dt):'noch gesperrt · braucht '+b.all.join(', '),x0+4,y+10.5,{b:!!dt,size:8.6,c:dt?[31,122,76]:[120,130,125]});
     d.setFont('helvetica','normal');d.setFontSize(8.6);d.setTextColor(dt?24:120,dt?34:130,dt?30:125);al[j].forEach((l,li)=>d.text(l,x0+4,y+15+li*3.9));});
   let y0=ACCV.length?51+Math.ceil(ACCV.length/2)*(ah+4)+5:50;
-  const GV=GROUPS.filter(g=>faOn(g.f));
+  const GV=GROUPS.filter(gOn);
   // Raster: zwei Spalten mit Gruppen
   const perG=Math.max(1,Math.floor((colW-2*r-2)/21)+1);
-  const gH=g=>g?5+Math.ceil(BADGES.filter(b=>b.g===g.id&&!b.lv).length/perG)*(2*r+13)+(typeof LEVELS!=='undefined'?LEVELS:[]).filter(L=>L.g===g.id).reduce((a,L)=>a+lvPdf(L,0,0,colW,true)+3,0):0;
+  const gH=g=>g?5+Math.ceil(gB(g).length/perG)*(2*r+13)+(typeof LEVELS!=='undefined'?LEVELS:[]).filter(L=>L.g===g.id).reduce((a,L)=>a+lvPdf(L,0,0,colW,true)+3,0):0;
   for(let gi=0;gi<GV.length;gi+=2){
     let hRow=0;
     if(y0+Math.max(gH(GV[gi]),gH(GV[gi+1]))>280){foot();d.addPage();y0=24;}
     [0,1].forEach(j=>{const g=GV[gi+j];if(!g)return;const x0=M+j*(colW+8),c=rgb(HEX[g.id]);
       d.setFillColor(c[0],c[1],c[2]);d.roundedRect(x0,y0-3.2,3.2,3.2,.8,.8,'F');txt(g.t,x0+5,y0,{b:1,size:10});
-      const gb=BADGES.filter(b=>b.g===g.id&&!b.lv),per=Math.max(1,Math.floor((colW-2*r-2)/21)+1);gb.forEach((b,i)=>{const cx=x0+r+1+(i%per)*21,cy=y0+5+r+Math.floor(i/per)*(2*r+13),dt=got(b.k);
+      const gb=gB(g),per=Math.max(1,Math.floor((colW-2*r-2)/21)+1);gb.forEach((b,i)=>{const cx=x0+r+1+(i%per)*21,cy=y0+5+r+Math.floor(i/per)*(2*r+13),dt=got(b.k);
         if(dt){d.setFillColor(c[0],c[1],c[2]);d.circle(cx,cy,r,'F');}
         else{d.setDrawColor(190,198,193);d.setLineDashPattern([1,1],0);d.circle(cx,cy,r,'S');d.setLineDashPattern([],0);}
         const ip=ICONP&&ICONP[b.k]&&ICONP[b.k][dt?'w':'g'];

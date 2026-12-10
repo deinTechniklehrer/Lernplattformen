@@ -1062,6 +1062,8 @@ const tStr=iso=>{const d=new Date(iso);return isNaN(d)?'':pad(d.getHours())+':'+
    ue: Im Unterricht (Unterrichtseinheit, die das Badge erfüllt) · hw: Hinweis zur Sicherheit für Schüler:innen (Pass), hwl: derselbe Hinweis für Lehrkräfte (Codeblatt, Kürzel-Übersicht, Fortbildung) · pk: Prüfung (was gezeigt werden muss, Text oder Liste); Quelle claude/konzept-badge-system-technik.md, Fassung 7 vom 08.12.2026. Kein Access außerhalb von Technik (Daniel, 05.12.2026). */
 var BFAECHER = [
   {id: 'technik', t: 'Technik'}, {id: 'textil', t: 'Textil'}, {id: 'hw', t: 'Hauswirtschaft', spaeter: 'Küchen-Badges folgen später.'}, {id: 'wirtschaft', t: 'Wirtschaft'}];
+/* Raumzuordnung (Daniel, 10.12.2026): NM gehört zum Design Hub, MP zum Tech Lab. Fach (f) bleibt: NM zählt weiter zu Textil,
+   im Badge-Pass AWT erscheint es im Design Hub, wenn Textil gewählt ist. NT und MT bleiben in ihren Gruppen. Codes unverändert. */
 var BGROUPS = [
   {id: 'werk', t: 'Werkstatt', f: 'technik'}, {id: 'print', t: 'Print Fab', f: 'technik'}, {id: 'design', t: 'Design Hub', f: 'technik'}, {id: 'tech', t: 'Tech Lab', f: 'technik'}, {id: 'smart', t: 'Smart Home', f: 'technik'},
   {id: 'motor', t: 'Motorentechnik', f: 'technik'}, {id: 'ki', t: 'Künstliche Intelligenz', f: 'technik'},
@@ -1093,11 +1095,11 @@ var BADGES_ALL = [
   {k: 'H3', t: 'Smart Home Pro', g: 'smart', f: 'technik', n: 'p', lv: 'smarthome', dry: 'h3', i: 'Level 3 · Dry Run H3 und Live Run an der Station (Inhalte folgen)', vu: 'smarthome-challenges/', req: ['H2'], ue: 'Smart-Home-Challenges, Level 3 Pro (Inhalte folgen)', pk: 'Dry Run H3 bestanden (Ergebnis-PDF), Live Run an der Station vor der Lehrkraft'},
   {k: 'H4', t: 'Smart Home Modder', g: 'smart', f: 'technik', n: 'p', lv: 'smarthome', dry: 'h4', i: 'Level 4 · Dry Run H4 und Live Run an der Station (Inhalte folgen)', vu: 'smarthome-challenges/', req: ['H3'], ue: 'Smart-Home-Challenges, Level 4 Modder (Inhalte folgen)', pk: 'Dry Run H4 bestanden (Ergebnis-PDF), Live Run an der Station vor der Lehrkraft'},
   {k: 'H5', t: 'Smart Home Code Wizard', g: 'smart', f: 'technik', n: 'p', lv: 'smarthome', dry: 'h5', i: 'Level 5 · Dry Run H5 und Live Run an der Station (Inhalte folgen)', vu: 'smarthome-challenges/', req: ['H4'], ue: 'Smart-Home-Challenges, Level 5 Code Wizard (Inhalte folgen)', pk: 'Dry Run H5 bestanden (Ergebnis-PDF), Live Run an der Station vor der Lehrkraft'},
-  {k: 'MT', t: 'Motorentechnik Theorie', g: 'motor', f: 'technik', n: 'l', u: 'motorentechnik/'}, {k: 'MP', t: 'Motorentechnik Praxis', g: 'motor', f: 'technik', n: 'p', vu: 'motorentechnik/', ue: 'Unterrichtseinheit Motorentechnik'},
+  {k: 'MT', t: 'Motorentechnik Theorie', g: 'motor', f: 'technik', n: 'l', u: 'motorentechnik/'}, {k: 'MP', t: 'Motorentechnik Praxis', g: 'tech', f: 'technik', n: 'p', vu: 'motorentechnik/', ue: 'Unterrichtseinheit Motorentechnik'},
   {k: 'K1', t: 'AI Badge Level 1', g: 'ki', f: 'technik', n: 'l', i: 'Lernplattform AI Badge', u: 'ai-badge/'}, {k: 'K2', t: 'AI Badge Level 2', g: 'ki', f: 'technik', n: 'l', i: 'Lernplattform AI Badge', u: 'ai-badge/'}, {k: 'K3', t: 'AI Badge Level 3', g: 'ki', f: 'technik', n: 'l', i: 'Lernplattform AI Badge', u: 'ai-badge/'},
   /* Textil (Daniel, 25.11. und 05.12.2026): NT alle Aufgaben der Nähmaschine ohne Schätzfragen, NM Nähprobe mit QR-Code nach claude/naehmaschinen-badge-abgleich.md */
   {k: 'NT', t: 'Nähmaschine Theorie', g: 'naehen', f: 'textil', n: 'l', i: 'Lernplattform Nähmaschine, alle Aufgaben ohne Schätzfragen', u: 'naehmaschine/'},
-  {k: 'NM', t: 'Nähmaschine Praxis', g: 'naehen', f: 'textil', n: 'p', req: ['NT'], vu: 'naehmaschine/', i: 'Nähprobe: einfädeln, Unterfaden, über Eck nähen, verriegeln, sicher auf- und abbauen',
+  {k: 'NM', t: 'Nähmaschine Praxis', g: 'design', f: 'textil', n: 'p', req: ['NT'], vu: 'naehmaschine/', i: 'Nähprobe: einfädeln, Unterfaden, über Eck nähen, verriegeln, sicher auf- und abbauen',
    pk: ['Oberfaden ohne Hilfe einfädeln', 'Unterfaden aufspulen, Spule einsetzen, Unterfaden heraufholen', 'Zwei Reststücke rechts auf rechts über Eck 1 cm vom Rand zusammennähen, an der Ecke mit der Nadel im Stoff drehen', 'Anfang und Ende der Naht verriegeln', 'Maschine sicher auf- und abbauen (Kabel, Stecker, Nadel und Nähfuß unten)']},
   /* Wirtschaft (Daniel, 05.12.2026): je Werkstatt ein Badge, Nachweis Ergebnis-PDF, Abschluss = Werkstatt fertig */
   {k: 'BD', t: 'Bedürfnis-Werkstatt', g: 'wirt', f: 'wirtschaft', n: 'l', i: 'alle Schritte bearbeitet (Fortschritt 100 %)', u: 'beduerfnis-werkstatt/'},
