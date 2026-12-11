@@ -907,11 +907,11 @@ function wOpen(id,t,w,art){
   ta.oninput=()=>{upd();save();paint();};
   mb.onclick=()=>{S.muster[id]=1;mbox.hidden=false;save();};
   w.className='open';w.append(ta,el('div',{class:'open-foot'},qc,cnt),el('div',{class:'row'},mb),mbox);
-  if(t.ki){const note=el('p',{class:'hint',hidden:true});const cp=el('button',{class:'btn soft',type:'button'},'Für fobizz kopieren');
+  if(t.ki){const note=el('p',{class:'hint',hidden:true});const cp=el('button',{class:'btn soft',type:'button'},'Für fobizz oder AIS.chat kopieren');
     cp.onclick=async()=>{const a=ta.value.trim();note.hidden=false;if(a.length<t.min){note.textContent='Schreib zuerst deine eigene Antwort.';return;}
       const txt=CFG_W.title+'\nAufgabe: '+$('.q',art).textContent+'\nMeine Antwort:\n'+a+'\n\nGib mir Feedback zu meiner Antwort: Was ist gut, was fehlt noch? Schreib meine Antwort nicht neu.';
-      try{await navigator.clipboard.writeText(txt);note.textContent='Kopiert! Öffne fobizz und füge den Text im Chat ein.';}catch(e){note.textContent='Kopieren hat nicht geklappt. Markiere deine Antwort und kopiere sie selbst.';}};
-    w.append(el('details',{class:'lp-kiopt'},el('summary',{},'Optional mit KI · ab AI Badge Level 1'),el('div',{},el('p',{class:'hint'},'Mit deinen KI-Kompetenzen aus Level 1 kannst du hier dein Lernen verbessern: Hol dir Feedback zu deiner eigenen Antwort, nicht die Antwort selbst.'),el('div',{class:'row'},cp,el('a',{class:'btn soft',href:'https://go.fobizz.com',target:'_blank',rel:'noopener'},'fobizz öffnen')),note)));}
+      try{await navigator.clipboard.writeText(txt);note.textContent='Kopiert! Öffne fobizz oder AIS.chat und füge den Text im Chat ein.';}catch(e){note.textContent='Kopieren hat nicht geklappt. Markiere deine Antwort und kopiere sie selbst.';}};
+    w.append(el('details',{class:'lp-kiopt'},el('summary',{},'Optional mit KI · ab AI Badge Level 1'),el('div',{},el('p',{class:'hint'},'Mit deinen KI-Kompetenzen aus Level 1 kannst du hier dein Lernen verbessern: Hol dir Feedback zu deiner eigenen Antwort, nicht die Antwort selbst.'),el('div',{class:'row'},cp),note)));}
   upd();
 }
 function wGap(id,t,w,art){
@@ -1000,8 +1000,8 @@ function wPlan(id,t,w,art){
     const lines=['Businessplan Teil '+t.part+': '+t.title,...t.f.map(fd=>fd[1].split(/[:?(]/)[0].trim()+': '+String(S.bp[fd[0]]||'').trim())];
     if(t.calc)(bpCalcRows(S.bp)||[]).forEach(r=>lines.push(r[0]+': '+r[1]));
     lines.push('',t.ki||'Bitte gib uns als Berater:in Feedback zu diesem Teil: Stell uns zwei Rückfragen und nenne einen Verbesserungsvorschlag.','Schreib den Text nicht für uns.');
-    try{await navigator.clipboard.writeText(lines.join('\n'));note.textContent='Kopiert! Öffnet euren KI-Berater bei fobizz und fügt den Text im Chat ein.';}catch(e){note.textContent='Kopieren hat nicht geklappt.';}};
-  w.append(el('details',{class:'lp-kiopt'},el('summary',{},'Optional mit KI · ab AI Badge Level 1'),el('div',{},el('p',{class:'hint'},'Hat eure Lehrkraft einen KI-Berater bei fobizz freigeschaltet, holt ihr euch dort Rückfragen zu diesem Teil. Der Knopf kopiert eure Einträge und eine passende Frage an den Berater. Ihr schreibt den Plan selbst. Gebt keine Namen ein.'),el('div',{class:'row'},cp,el('a',{class:'btn soft',href:'https://go.fobizz.com',target:'_blank',rel:'noopener'},'fobizz öffnen')),note)));
+    try{await navigator.clipboard.writeText(lines.join('\n'));note.textContent='Kopiert! Öffnet euren KI-Berater bei fobizz oder AIS.chat und fügt den Text im Chat ein.';}catch(e){note.textContent='Kopieren hat nicht geklappt.';}};
+  w.append(el('details',{class:'lp-kiopt'},el('summary',{},'Optional mit KI · ab AI Badge Level 1'),el('div',{},el('p',{class:'hint'},'Hat eure Lehrkraft einen KI-Berater bei fobizz oder AIS.chat freigeschaltet, holt ihr euch dort Rückfragen zu diesem Teil. Der Knopf kopiert eure Einträge und eine passende Frage an den Berater. Ihr schreibt den Plan selbst. Gebt keine Namen ein.'),el('div',{class:'row'},cp),note)));
   upd();
 }
 /* Businessplan als Liste für die PDFs: [[Überschrift, [[Feld, Wert], …]], …] */
