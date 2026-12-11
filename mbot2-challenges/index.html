@@ -2,7 +2,7 @@
 <html lang="de"><head><script>/* Lernplattformen auf GitHub Pages: Speichern ohne claude.ai */
 (function(){if(window.claude)return;var T={pdf:'application/pdf',txt:'text/plain;charset=utf-8',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',json:'application/json',csv:'text/csv;charset=utf-8',html:'text/html;charset=utf-8',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',ino:'text/plain;charset=utf-8'};
 var dl={save:function(o){return new Promise(function(res,rej){try{var n=(o&&o.filename)||'datei',x=(n.split('.').pop()||'').toLowerCase(),d=o.data,b=d instanceof Blob?d:new Blob([d],{type:T[x]||'application/octet-stream'});var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u);},4000);res();}catch(e){rej({code:'failed',message:String(e)});}});}};
-window.claude={use:function(n){return Promise.resolve(n==='downloads'?dl:null);}};})();</script><meta property="og:type" content="website"><meta property="og:title" content="mBot2-Challenges"><meta property="og:description" content="Selbstlernkonzept für den Roboter mBot2: elf Challenges vom ersten Gruß über Einparkhilfe und Linienfolger bis zum Rettungsroboter. In mBlock mit Blöcken programmieren, auf dem Boden testen, mit How-to-Guide, Tipps, Teillösungen, Fragen und Skill-Level. Ergebnis als PDF."><meta property="og:url" content="https://deintechniklehrer.github.io/Lernplattformen/mbot2-challenges/"><meta property="og:image" content="https://deintechniklehrer.github.io/Lernplattformen/vorschau/Vorschau_MBot2-Challenges.jpg?v=3f19777a"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Selbstlernkonzept für den Roboter mBot2: elf Challenges vom ersten Gruß über Einparkhilfe und Linienfolger bis zum Rettungsroboter. In mBlock mit Blöcken programmieren, auf dem Boden testen, mit How-to-Guide, Tipps, Teillösungen, Fragen und Skill-Level. Ergebnis als PDF."><script>try{var t=localStorage.getItem('lp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+window.claude={use:function(n){return Promise.resolve(n==='downloads'?dl:null);}};})();</script><meta property="og:type" content="website"><meta property="og:title" content="mBot2-Challenges"><meta property="og:description" content="Selbstlernkonzept für den Roboter mBot2: elf Challenges vom ersten Gruß über Einparkhilfe und Linienfolger bis zum Rettungsroboter. In mBlock mit Blöcken programmieren, auf dem Boden testen, mit How-to-Guide, Tipps, Teillösungen, Fragen und Skill-Level. Ergebnis als PDF."><meta property="og:url" content="https://deintechniklehrer.github.io/Lernplattformen/mbot2-challenges/"><meta property="og:image" content="https://deintechniklehrer.github.io/Lernplattformen/vorschau/Vorschau_MBot2-Challenges.jpg?v=fe35f1c9"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Selbstlernkonzept für den Roboter mBot2: elf Challenges vom ersten Gruß über Einparkhilfe und Linienfolger bis zum Rettungsroboter. In mBlock mit Blöcken programmieren, auf dem Boden testen, mit How-to-Guide, Tipps, Teillösungen, Fragen und Skill-Level. Ergebnis als PDF."><script>try{var t=localStorage.getItem('lp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>mBot2-Challenges</title>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
@@ -874,64 +874,67 @@ const cpTxt=l=>l.cp.map(n=>'#'+String(n).padStart(2,'0')).join(' oder ');
 
 /* ---------- Bauteile des mBot2 ---------- */
 const PARTS={
-  cyber:{n:'CyberPi',d:'Der Mikrocontroller oben auf dem mBot2, sein „Gehirn“: Er führt dein Programm aus. Im CyberPi stecken auch Sensoren: ein <b>Lichtsensor</b>, ein <b>Mikrofon</b> und ein <b>Lage- und Bewegungssensor</b>. Dazu kommt ein <b>Lautsprecher</b> für Töne.',u:[1,5,9,11]},
+  cyber:{n:'CyberPi',d:'Der Mikrocontroller, der quer hinten auf dem mBot2 sitzt, sein „Gehirn“: Er führt dein Programm aus. Im CyberPi stecken auch Sensoren: ein <b>Lichtsensor</b>, ein <b>Mikrofon</b> und ein <b>Lage- und Bewegungssensor</b>. Dazu kommt ein <b>Lautsprecher</b> für Töne.',u:[1,5,9,11]},
   disp:{n:'Display',d:'Ein kleiner Farbbildschirm (1,44 Zoll) auf dem CyberPi. Er zeigt Text, Zahlen und Messwerte.',u:[1,5,7,10,11]},
   leds:{n:'RGB-LEDs',d:'Fünf LEDs am CyberPi. Jede mischt <b>Rot</b>, <b>Grün</b> und <b>Blau</b> und leuchtet so in vielen Farben.',u:[1,4,5,6,7,11]},
-  ctrl:{n:'Joystick und Tasten A und B',d:'Den <b>Joystick</b> kannst du in fünf Richtungen bewegen: nach oben, unten, links, rechts und in der Mitte drücken. Die <b>Tasten A und B</b> kann dein Programm abfragen. Wo genau sie sitzen, siehst du an deinem CyberPi.',u:[7]},
+  ctrl:{n:'Joystick und Tasten A und B',d:'Den <b>Joystick</b> kannst du in fünf Richtungen bewegen: nach oben, unten, links, rechts und in der Mitte drücken. Rechts neben dem Display sitzen die <b>Tasten A und B</b>: ein Viereck und ein Dreieck. Dein Programm kann sie abfragen.',u:[7]},
   us:{n:'Ultraschallsensor 2',d:'Die zwei „Augen“ vorn. Der Sensor sendet <b>Ultraschall</b> aus und misst, wie lange das Echo braucht. So bestimmt er den <b>Abstand</b> zu einem Hindernis in cm, bis etwa 300 cm.',u:[5,6,9,11]},
   qrgb:{n:'Quad-RGB-Sensor',d:'Er sitzt vorn <b>unter</b> dem mBot2, kurz über dem Boden. Er hat vier Sensoren nebeneinander: <b>L2, L1, R1 und R2</b>. Sie erkennen <b>Linien</b> und <b>Farben</b> auf dem Boden.',u:[8,10,11]},
   mot:{n:'Encoder-Motoren und Räder',d:'Zwei Motoren treiben die Räder an. Sie messen, wie weit sich ihr Rad gedreht hat. Darum fährt der mBot2 <b>genaue Strecken</b> und dreht <b>genaue Winkel</b>. Wie schnell sich die Räder drehen, stellst du in <b>U/min</b> ein (Umdrehungen pro Minute).',u:[2,3,4,6,7,8,9,10,11]},
   shield:{n:'mBot2 Shield mit Akku',d:'Die Platine unter dem CyberPi. Darin steckt der <b>Akku</b>. An das Shield sind Motoren und Sensoren angeschlossen. Hier schaltest du den mBot2 ein und aus. Geladen wird er über das USB-C-Kabel.',u:[]}
 };
-/* Eigene, vereinfachte Zeichnung des mBot2 von oben (keine Vorlage übernommen, ohne Logo und Schriftzug) */
+/* Eigene Zeichnung des mBot2 von oben, vorn ist oben. Vorlage für Form und Proportionen: Fotos „CyberPi Mbot2.jpg“, „CyberPi.jpg“ und „Mbot2 front2.jpg“
+   von Mattruffoni, Wikimedia Commons, CC BY-SA 4.0. Nicht abgepaust, ohne Logo und Schriftzug. */
 function mbDrawing(){
   const r=(x,y,w,h,f,rx=6,ex='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" ${ex}/>`;
-  let s=`<defs><linearGradient id="mbme" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f4"/><stop offset=".55" stop-color="#b9c0c7"/><stop offset="1" stop-color="#dde2e6"/></linearGradient>`+
-    `<linearGradient id="mbch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb0bf"/><stop offset="1" stop-color="#7d8fa0"/></linearGradient>`+
-    `<filter id="mbsh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".28"/></filter></defs>`;
-  /* Fahrgestell mit Löchern, Stützrad hinten */
-  s+=`<g filter="url(#mbsh)">`+r(232,170,536,600,'url(#mbch)',64,'stroke="#62717f" stroke-width="4"')+`</g>`;
-  let holes='';for(let i=0;i<7;i++){holes+=`<circle cx="${290+i*70}" cy="205" r="9" fill="#5a6876"/><circle cx="${290+i*70}" cy="740" r="9" fill="#5a6876"/>`;}
-  for(let j=0;j<6;j++){holes+=`<circle cx="262" cy="${280+j*80}" r="8" fill="#5a6876"/><circle cx="738" cy="${280+j*80}" r="8" fill="#5a6876"/>`;}
-  s+=holes+`<circle cx="500" cy="752" r="20" fill="#3c4650" opacity=".55"/>`;
-  /* Kabel */
-  s+=`<g fill="none" stroke="#f3f5f7" stroke-width="7" stroke-linecap="round" opacity=".9"><path d="M470 190 C470 240 420 250 420 300"/><path d="M530 190 C530 240 580 250 580 300"/><path d="M340 470 C300 470 300 470 290 470"/><path d="M660 470 C700 470 700 470 710 470"/></g>`;
+  let s=`<defs><linearGradient id="mbbl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1e8fd0"/><stop offset=".5" stop-color="#36aee8"/><stop offset="1" stop-color="#1a84c4"/></linearGradient>`+
+    `<linearGradient id="mbcase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7480"/><stop offset="1" stop-color="#3d444d"/></linearGradient>`+
+    `<linearGradient id="mbbat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7eaee"/><stop offset=".5" stop-color="#aab2ba"/><stop offset="1" stop-color="#d8dde2"/></linearGradient>`+
+    `<filter id="mbsh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".3"/></filter></defs>`;
+  /* Blaues Fahrgestell aus Aluminium: Frontplatte und zwei Seitenschienen mit Löchern */
+  const holes=(x,y0,n,dy)=>Array.from({length:n},(_,k)=>`<circle cx="${x}" cy="${y0+k*dy}" r="7" fill="#0d4f78"/>`).join('');
+  s+=`<g filter="url(#mbsh)">`+r(296,150,408,52,'url(#mbbl)',12)+r(296,150,40,690,'url(#mbbl)',14)+r(664,150,40,690,'url(#mbbl)',14)+r(296,690,408,30,'url(#mbbl)',8)+`</g>`;
+  s+=holes(316,236,8,72)+holes(684,236,8,72)+[360,420,580,640].map(x=>`<circle cx="${x}" cy="176" r="7" fill="#0d4f78"/>`).join('');
+  /* Kabel hinten */
+  s+=`<g fill="none" stroke="#1b1e22" stroke-width="5" stroke-linecap="round"><path d="M450 612 C440 680 400 700 420 790"/><path d="M470 612 C470 690 455 720 480 800"/><path d="M530 612 C540 690 580 700 560 790"/><path d="M552 612 C570 680 610 720 590 780"/><path d="M640 300 C700 300 720 330 712 370"/></g>`;
   const P={};
-  /* Räder und Motoren */
-  const wheel=x=>r(x,330,84,280,'#23262b',24)+Array.from({length:9},(_,i)=>`<rect x="${x+8}" y="${348+i*29}" width="68" height="9" rx="4" fill="#3a3f47"/>`).join('');
-  P.mot=wheel(146)+wheel(770)+r(278,400,70,140,'#3b424b',10)+r(652,400,70,140,'#3b424b',10)+r(290,412,46,116,'url(#mbme)',8,'opacity=".55"')+r(664,412,46,116,'url(#mbme)',8,'opacity=".55"');
-  /* Shield mit Akku */
-  P.shield=r(300,290,400,450,'#22324b',30,'stroke="#16223a" stroke-width="4"')+r(320,676,360,46,'#1a273c',10)+`<g fill="#5f7aa3">${[0,1,2,3,4].map(i=>`<rect x="${336+i*70}" y="688" width="52" height="22" rx="4"/>`).join('')}</g>`;
-  /* Ultraschallsensor 2 vorn */
-  const eye=x=>`<circle cx="${x}" cy="128" r="50" fill="url(#mbme)" stroke="#8c959e" stroke-width="3"/><circle cx="${x}" cy="128" r="34" fill="#2b3036"/>`+Array.from({length:5},(_,i)=>`<path d="M${x-26} ${110+i*9} H${x+26}" stroke="#4a525b" stroke-width="3"/>`).join('');
-  P.us=r(352,66,296,126,'#e9edf1',28,'stroke="#b6bec6" stroke-width="3"')+eye(442)+eye(558)+`<path d="M372 176 H628" stroke="#3aa0ff" stroke-width="6" stroke-linecap="round" opacity=".8"/>`;
-  /* Quad-RGB-Sensor unter dem Fahrgestell (gestrichelt) */
-  P.qrgb=r(380,212,240,58,'#000',12,'fill-opacity=".25" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 7"')+[410,470,530,590].map(x=>`<circle cx="${x}" cy="241" r="11" fill="#ffffff" fill-opacity=".85"/>`).join('');
-  /* CyberPi */
-  P.cyber=r(330,320,340,340,'#f3f5f7',34,'stroke="#c4cbd2" stroke-width="4"')+r(352,640,296,12,'#d9dee3',6);
-  P.disp=r(372,360,184,180,'#0e1420',12,'stroke="#2c3442" stroke-width="5"')+`<text x="464" y="440" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="40" fill="#7fe0ff">Hallo</text><path d="M424 478 Q464 512 504 478" fill="none" stroke="#ffd23f" stroke-width="8" stroke-linecap="round"/>`;
-  P.leds=['#ff5252','#ffb300','#4caf50','#29b6f6','#ab47bc'].map((c,i)=>`<circle cx="${388+i*38}" cy="596" r="14" fill="${c}" stroke="#ffffff" stroke-width="3"/>`).join('');
-  P.ctrl=`<circle cx="612" cy="420" r="34" fill="#2b3036"/><circle cx="612" cy="420" r="17" fill="#5b636d"/>`+
-    `<circle cx="596" cy="512" r="20" fill="#3b424b"/><text x="596" y="520" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="22" fill="#fff">A</text>`+
-    `<circle cx="630" cy="566" r="20" fill="#3b424b"/><text x="630" y="574" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="22" fill="#fff">B</text>`;
+  /* Räder mit Motoren (seitlich, eher hinten) */
+  const wheel=x=>r(x,392,92,250,'#1c1f23',30,'stroke="#7a838d" stroke-width="4"')+Array.from({length:8},(_,k)=>`<rect x="${x+10}" y="${410+k*29}" width="72" height="10" rx="5" fill="#2f343a"/>`).join('')+r(x+30,392,32,250,'#000',10,'fill-opacity=".18"');
+  P.mot=wheel(202)+wheel(706)+r(336,430,26,150,'#2a2f35',6)+r(638,430,26,150,'#2a2f35',6);
+  /* Shield mit Akku in durchsichtigem Gehäuse */
+  P.shield=r(336,196,328,282,'url(#mbcase)',22,'stroke="#9aa3ad" stroke-width="4" fill-opacity=".92"')+
+    `<g fill="#20262c" opacity=".55">${[[430,260],[500,260],[570,260],[430,320],[500,320],[570,320]].map(([x,y])=>`<rect x="${x-18}" y="${y-14}" width="36" height="28" rx="4"/>`).join('')}</g>`+
+    [[465,282],[535,282],[465,330],[535,330]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="#c9d0d7" stroke-width="5" opacity=".8"/>`).join('')+
+    r(372,400,256,52,'url(#mbbat)',26,'opacity=".9"')+`<circle cx="352" cy="214" r="10" fill="#c9d0d7"/><circle cx="648" cy="214" r="10" fill="#c9d0d7"/>`;
+  /* Ultraschallsensor 2 vorn: schwarzes Gehäuse, zwei Zylinder nach vorn */
+  P.us=r(378,92,244,78,'#16191c',20,'stroke="#3a4047" stroke-width="3"')+r(402,46,86,70,'#121417',26)+r(512,46,86,70,'#121417',26)+
+    `<ellipse cx="445" cy="58" rx="34" ry="10" fill="#c7ccd2"/><ellipse cx="555" cy="58" rx="34" ry="10" fill="#c7ccd2"/>`+r(400,148,200,10,'#3aa0ff',5,'opacity=".75"');
+  /* Quad-RGB-Sensor unter der Frontplatte (gestrichelt) */
+  P.qrgb=r(392,206,216,50,'#000',10,'fill-opacity=".3" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 7"')+[420,473,527,580].map(x=>`<circle cx="${x}" cy="231" r="10" fill="#ffffff" fill-opacity=".9"/>`).join('');
+  /* CyberPi quer hinten: Joystick links, Display Mitte, Viereck- und Dreieck-Taste rechts, USB-C am rechten Ende */
+  P.cyber=r(304,474,392,146,'#22272d',20,'stroke="#68727d" stroke-width="5"')+r(696,526,20,40,'#9aa3ad',4)+`<path d="M318 486 H682" stroke="#ffffff" stroke-opacity=".18" stroke-width="4"/>`;
+  P.disp=r(436,490,128,112,'#0d2a6e',6,'stroke="#0a0d12" stroke-width="6"')+r(450,506,58,10,'#9fc3ff',4)+r(450,552,100,16,'#2f6fe0',4)+r(450,576,76,9,'#7fb2ff',4);
+  P.leds=['#ff5252','#ffb300','#4caf50','#29b6f6','#ab47bc'].map((c,k)=>`<circle cx="${420+k*40}" cy="628" r="11" fill="${c}" stroke="#ffffff" stroke-width="3"/>`).join('');
+  P.ctrl=`<circle cx="370" cy="546" r="40" fill="#3a4148"/><circle cx="370" cy="546" r="27" fill="#b8bec5"/><circle cx="370" cy="546" r="15" fill="#d6dbe0"/>`+
+    r(590,494,46,42,'#b8bec5',8,'stroke="#3a4148" stroke-width="5"')+`<path d="M613 552 L640 596 L586 596 Z" fill="#b8bec5" stroke="#3a4148" stroke-width="5" stroke-linejoin="round"/>`;
   return {s,P};
 }
 const CAL_HL={
-  mot:'<rect class="hl" x="134" y="318" width="108" height="304" rx="28"/><rect class="hl" x="758" y="318" width="108" height="304" rx="28"/>',
-  shield:'<rect class="hl" x="304" y="666" width="392" height="66" rx="16"/>',
-  us:'<rect class="hl" x="340" y="56" width="320" height="146" rx="32"/>',
-  qrgb:'<rect class="hl" x="370" y="204" width="260" height="74" rx="16"/>',
-  cyber:'<rect class="hl" x="326" y="316" width="348" height="348" rx="36" style="fill:none"/>',
-  disp:'<rect class="hl" x="364" y="352" width="200" height="196" rx="16"/>',
-  leds:'<rect class="hl" x="364" y="572" width="196" height="48" rx="24"/>',
-  ctrl:'<rect class="hl" x="566" y="378" width="96" height="216" rx="24"/>'
+  mot:'<rect class="hl" x="190" y="380" width="116" height="274" rx="34"/><rect class="hl" x="694" y="380" width="116" height="274" rx="34"/>',
+  shield:'<rect class="hl" x="328" y="188" width="344" height="298" rx="26" style="fill:none"/>',
+  us:'<rect class="hl" x="368" y="36" width="264" height="144" rx="26"/>',
+  qrgb:'<rect class="hl" x="382" y="198" width="236" height="66" rx="14"/>',
+  cyber:'<rect class="hl" x="296" y="466" width="428" height="162" rx="24" style="fill:none"/>',
+  disp:'<rect class="hl" x="426" y="482" width="148" height="128" rx="10"/>',
+  leds:'<rect class="hl" x="400" y="608" width="200" height="40" rx="20"/>',
+  ctrl:'<rect class="hl" x="322" y="498" width="96" height="96" rx="48"/><rect class="hl" x="574" y="486" width="78" height="120" rx="14"/>'
 };
 /* Beschriftungen: [Bauteil, Text, x, y, x schmal, y schmal] in Grafik-Koordinaten (viewBox 1000 × 870) */
-const CAL_LAB=[['us','ULTRASCHALLSENSOR 2',500,36],['qrgb','QUAD-RGB (UNTEN)',500,292],['disp','DISPLAY',464,384],['leds','LEDS',464,636,464,636],['ctrl','A · B · JOYSTICK',618,358,640,354],['mot','MOTOR + RAD',188,304,190,652],['mot','MOTOR + RAD',812,304,810,652],['shield','SHIELD + AKKU',500,760],['cyber','CYBERPI',372,682,380,684]];
+const CAL_LAB=[['us','ULTRASCHALLSENSOR 2',500,22],['qrgb','QUAD-RGB (UNTEN)',500,284,500,282],['shield','SHIELD + AKKU',500,372],['disp','DISPLAY',500,512],['leds','LEDS',500,668],['ctrl','JOYSTICK',370,464,360,462],['ctrl','A · B',613,464,630,462],['mot','MOTOR + RAD',248,704,248,708],['mot','MOTOR + RAD',752,704,752,708],['cyber','CYBERPI',846,548,850,548]];
 const CAL_PINLAB=[];
 function boardFig(){
   const {s,P}=mbDrawing();
-  const order=['mot','shield','us','qrgb','cyber','disp','leds','ctrl'];
+  const order=['mot','shield','qrgb','us','cyber','disp','leds','ctrl'];
   const g=id=>`<g class="bp" data-p="${id}" tabindex="0" role="button" aria-label="${PARTS[id].n}">${P[id]}${CAL_HL[id]}</g>`;
   const svg=`<svg class="cal-svg cal-draw" viewBox="0 0 1000 870" role="group" aria-label="Zeichnung des mBot2 von oben. Tippe auf ein Bauteil.">${s}${order.map(g).join('')}</svg>`;
   const pc=(x,y,xs=x,ys=y)=>`--x:${(x/10).toFixed(1)}%;--y:${(y/8.7).toFixed(1)}%;--xs:${(xs/10).toFixed(1)}%;--ys:${(ys/8.7).toFixed(1)}%`;
@@ -939,9 +942,9 @@ function boardFig(){
   return `<div class="cal-fig">${svg}${labs}</div>`;
 }
 /* Für Druckvorlagen und Vorschaubild: ganze Zeichnung ohne Beschriftung */
-function boardSvg(){const {s,P}=mbDrawing();return `<svg class="cal-svg" viewBox="0 0 1000 870" role="img" aria-label="mBot2 von oben">${s}${['mot','shield','us','qrgb','cyber','disp','leds','ctrl'].map(k=>`<g class="bp" data-p="${k}">${P[k]}${CAL_HL[k]}</g>`).join('')}</svg>`;}
+function boardSvg(){const {s,P}=mbDrawing();return `<svg class="cal-svg" viewBox="0 0 1000 870" role="img" aria-label="mBot2 von oben">${s}${['mot','shield','qrgb','us','cyber','disp','leds','ctrl'].map(k=>`<g class="bp" data-p="${k}">${P[k]}${CAL_HL[k]}</g>`).join('')}</svg>`;}
 const calDrawing=mbDrawing;
-const CAL_CREDIT='Eigene, vereinfachte Zeichnung des mBot2 von oben, Lizenz CC BY-NC-SA 4.0. Der Quad-RGB-Sensor sitzt unter dem Fahrgestell (gestrichelt).';
+const CAL_CREDIT='Eigene Zeichnung des mBot2 von oben (CC BY-NC-SA 4.0), nicht abgepaust. Vorlage für Form und Proportionen: Fotos von Mattruffoni auf Wikimedia Commons (CC BY-SA 4.0). Der Quad-RGB-Sensor sitzt unter dem Fahrgestell (gestrichelt).';
 
 /* ---------- Erklärgrafiken (Farben als Variablen für hell und dunkel) ---------- */
 const MBG={
