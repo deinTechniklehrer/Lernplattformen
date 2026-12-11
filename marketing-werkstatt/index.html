@@ -701,7 +701,7 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
 <script>
 (function(){
 "use strict";
-const CFG_W={"key": "marketing-werkstatt-v1", "title": "Marketing-Werkstatt", "ch": [[11, "Start", "Verkaufen"], [6, "Absatz", "Absatz und Marketing"], [9, "Produkt", "Ein Produkt entwickeln und vermarkten"], [7, "Arbeitsplätze", "Arbeitsplätze"], [8, "Abgabe", "Abgabe"]], "rate": ["Ich kann die vier Instrumente des Marketing-Mix erklären und eigene Maßnahmen entwickeln.", "Ich kann die Schritte der Produktentwicklung ordnen und einen Verkaufspreis ermitteln.", "Ich kann Merkmale von Arbeitsplätzen beschreiben.", "Ich kann Arbeitsplätze und ihre Anforderungen bewerten."]};
+const CFG_W={"key": "marketing-werkstatt-v1", "title": "Marketing-Werkstatt", "ch": [[11, "Start", "Verkaufen"], [6, "Absatz", "Absatz und Marketing"], [9, "Produkt", "Ein Produkt entwickeln und vermarkten"], [7, "Arbeitsplätze", "Arbeitsplätze"], [8, "Speichern", "Speichern und exportieren"]], "rate": ["Ich kann die vier Instrumente des Marketing-Mix erklären und eigene Maßnahmen entwickeln.", "Ich kann die Schritte der Produktentwicklung ordnen und einen Verkaufspreis ermitteln.", "Ich kann Merkmale von Arbeitsplätzen beschreiben.", "Ich kann Arbeitsplätze und ihre Anforderungen bewerten."]};
 const KEY=CFG_W.key;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const CHECK='<svg class="i" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>';
@@ -1043,7 +1043,7 @@ function go(i,scroll=true){i=Math.max(0,Math.min(parts.length-1,i|0));const ci=c
   const k=CHI.indexOf(ci);
   $('#where').textContent='Kapitel '+ci+' · '+(k+1)+' von '+CHI.length;
   $('#prev').disabled=k===0;
-  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Zur Abgabe':'Weiter';
+  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Weiter zum Speichern':'Weiter';
   if(ci===LAST)fillSum();
   paint();if(scroll)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
 $('#prev').onclick=()=>{const k=CHI.indexOf(chOf[S.st]);if(k>0)go(chStart(CHI[k-1]));};

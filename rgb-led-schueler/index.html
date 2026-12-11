@@ -1397,7 +1397,7 @@ var RG = (function () {
 (function(){
 "use strict";
 const VER='S';
-const CFG_W={key:'rgb-led-schueler-v1',title:'RGB-LED',ch:[[0,'Start','RGB-LED kennenlernen'],[1,'Aufbau','So ist eine RGB-LED aufgebaut'],[2,'Farben','Farben mischen'],[3,'Schaltplan','Den Schaltplan lesen'],[4,'Vorwiderstände','Vorwiderstände berechnen'],[5,'Steckbrett','Aufbau auf dem Steckbrett'],[6,'Fehlersuche','Fehler finden'],[7,'Unterricht','Hinweise für den Unterricht'],[8,'Selbsttest','Selbsttest'],[9,'Abgabe','Abgabe']].filter(c=>VER==='L'||c[0]!==7),
+const CFG_W={key:'rgb-led-schueler-v1',title:'RGB-LED',ch:[[0,'Start','RGB-LED kennenlernen'],[1,'Aufbau','So ist eine RGB-LED aufgebaut'],[2,'Farben','Farben mischen'],[3,'Schaltplan','Den Schaltplan lesen'],[4,'Vorwiderstände','Vorwiderstände berechnen'],[5,'Steckbrett','Aufbau auf dem Steckbrett'],[6,'Fehlersuche','Fehler finden'],[7,'Unterricht','Hinweise für den Unterricht'],[8,'Selbsttest','Selbsttest'],[9,'Speichern','Speichern und exportieren']].filter(c=>VER==='L'||c[0]!==7),
   rate:['Ich kann die vier Beine einer RGB-LED mit gemeinsamer Kathode benennen.','Ich kann erklären, wie aus Rot, Grün und Blau andere Farben entstehen.','Ich kann den Schaltplan der RGB-LED-Schaltung lesen.','Ich kann die Vorwiderstände für die drei Farben berechnen.','Ich kann die Schaltung auf dem Steckbrett aufbauen.','Ich kann Fehler in der Schaltung finden.']};
 const KEY=CFG_W.key;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1801,7 +1801,7 @@ function go(i,scroll=true){i=Math.max(0,Math.min(parts.length-1,i|0));const ci=c
   const k=CHI.indexOf(ci);
   $('#where').textContent='Kapitel '+ci+' · '+(k+1)+' von '+CHI.length;
   $('#prev').disabled=k===0;
-  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Zur Abgabe':'Weiter';
+  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Weiter zum Speichern':'Weiter';
   if(ci===LAST)fillSum();
   paint();if(scroll)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
 $('#prev').onclick=()=>{const k=CHI.indexOf(chOf[S.st]);if(k>0)go(chStart(CHI[k-1]));};

@@ -1481,7 +1481,7 @@ const OPS_AWT={'benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erl�
    BMEL, Flyer zum Mindesthaltbarkeits- und Verbrauchsdatum; RiSU 2023, II-6.2; Flyer „Lebensmittel richtig lagern“ (MLR Baden-Württemberg, 2025);
    LGL Bayern, „Schimmelbefall bei Lebensmitteln: Was ist zu tun?“. Preise im Rechner und in den Aufgaben sind erfundene Beispielpreise. */
 const CFG_W={key:'lebensmittel-retten-v1',title:'Lebensmittel retten',fach:'Hauswirtschaft',pdfCol:[46,110,38],
-  ch:[[0,'Start','Zu gut für den Müll'],[1,'Datum','Mindesthaltbarkeit und Verbrauchsdatum'],[2,'Lagern','Richtig lagern'],[3,'Noch gut?','Noch gut?'],[4,'Einkauf','Einkauf planen'],[5,'Reste','Reste verwerten'],[6,'Selbsttest','Selbsttest'],[7,'Abgabe','Abgabe']],
+  ch:[[0,'Start','Zu gut für den Müll'],[1,'Datum','Mindesthaltbarkeit und Verbrauchsdatum'],[2,'Lagern','Richtig lagern'],[3,'Noch gut?','Noch gut?'],[4,'Einkauf','Einkauf planen'],[5,'Reste','Reste verwerten'],[6,'Selbsttest','Selbsttest'],[7,'Speichern','Speichern und exportieren']],
   rate:['Ich kann Mindesthaltbarkeitsdatum und Verbrauchsdatum unterscheiden.','Ich kann einen Kühlschrank richtig einräumen und die Kühlkette einhalten.','Ich kann mit den Sinnen prüfen, ob ein Lebensmittel noch gut ist.','Ich weiß, was ich bei Schimmel tue.','Ich kann einen Einkauf planen und ausrechnen, was Wegwerfen kostet.','Ich kann aus Resten ein Gericht machen.']};
 const FIGLIB={svg:(vb,body,aria)=>LRG.svg(vb,body,aria),FIG:{kuehl:()=>LRG.kuehl()},POS:{kuehl:LRG.POS},tile:()=>''};
 const WEG=[['Brötchen','ein Brötchen',[0.4,0.45,0.5]],['Becher Joghurt','ein Becher',[0.6,0.7,0.8]],['Bananen','eine Banane',[0.3,0.35,0.4]],['Scheiben Käse','eine Scheibe',[0.25,0.3]],['Äpfel','ein Apfel',[0.5,0.6]]];
@@ -1699,7 +1699,7 @@ function go(i,scroll=true){i=Math.max(0,Math.min(parts.length-1,i|0));const ci=c
   const k=CHI.indexOf(ci);
   $('#where').textContent='Kapitel '+CFG_W.ch[ci][0]+' · '+(k+1)+' von '+CHI.length;
   $('#prev').disabled=k===0;
-  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Zur Abgabe':'Weiter';
+  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Weiter zum Speichern':'Weiter';
   if(ci===LAST)fillSum();
   paint();if(scroll)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
 $('#prev').onclick=()=>{const k=CHI.indexOf(chOf[S.st]);if(k>0)go(chStart(CHI[k-1]));};

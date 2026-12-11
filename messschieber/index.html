@@ -1513,7 +1513,7 @@ const OPS_AWT={'benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erl�
    Gefährdungsbeurteilung nach der Betriebsanweisung Tischbohrmaschinen der KGS Gronau (Stand 14.12.2018). Münzmaße: Europäische Zentralbank, „Gemeinsame Seiten“ der Euro-Münzen.
    Eigene Aufgabentypen: mstell (Messwert am Messschieber einstellen). Ablese-Aufgaben sind drill-Aufgaben mit Zufallswerten und eigener Zeichnung. */
 const CFG_W={key:'messschieber-v1',title:'Messschieber-Trainer',fach:'Technik',pdfCol:[0,121,72],
-  ch:[[0,'Start','Wie genau kannst du messen?'],[1,'Aufbau','Der Messschieber und seine Teile'],[2,'Zehntel','Ablesen auf 0,1 mm'],[3,'Zwanzigstel','Ablesen auf 0,05 mm'],[4,'Messen','Richtig messen'],[5,'Bohren','Bohren und Gewinde schneiden'],[6,'Selbsttest','Selbsttest'],[7,'Abgabe','Abgabe']],
+  ch:[[0,'Start','Wie genau kannst du messen?'],[1,'Aufbau','Der Messschieber und seine Teile'],[2,'Zehntel','Ablesen auf 0,1 mm'],[3,'Zwanzigstel','Ablesen auf 0,05 mm'],[4,'Messen','Richtig messen'],[5,'Bohren','Bohren und Gewinde schneiden'],[6,'Selbsttest','Selbsttest'],[7,'Speichern','Speichern und exportieren']],
   rate:['Ich kann die Teile des Messschiebers benennen.','Ich kann Messwerte auf 0,1 mm ablesen.','Ich kann Messwerte auf 0,05 mm ablesen.','Ich kann Außen-, Innen- und Tiefenmaße richtig messen.','Ich kenne die Gefährdungen an der Tischbohrmaschine und die Schutzmaßnahmen.','Ich kann beschreiben, wie ein Innengewinde geschnitten wird.']};
 const FIGLIB={svg:(vb,body,aria)=>MSG.svg(vb,body,aria),FIG:{ganz:()=>MSG.ganz()},POS:{ganz:MSG.POS},tile:()=>''};
 const T={
@@ -1797,7 +1797,7 @@ function go(i,scroll=true){i=Math.max(0,Math.min(parts.length-1,i|0));const ci=c
   const k=CHI.indexOf(ci);
   $('#where').textContent='Kapitel '+CFG_W.ch[ci][0]+' · '+(k+1)+' von '+CHI.length;
   $('#prev').disabled=k===0;
-  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Zur Abgabe':'Weiter';
+  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Weiter zum Speichern':'Weiter';
   if(ci===LAST)fillSum();
   paint();if(scroll)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
 $('#prev').onclick=()=>{const k=CHI.indexOf(chOf[S.st]);if(k>0)go(chStart(CHI[k-1]));};

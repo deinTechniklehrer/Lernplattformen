@@ -1544,7 +1544,7 @@ const OPS_AWT={'benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erl�
 /* Küchen-Start: Kapitel, Aufgaben, eigene Bausteine. Hauswirtschaft Jg. 7–8. Stand 25.11.2026.
    Grundlage: Küchenordnung, Hygiene-Aushang und Betriebsanweisungen (Vorlagen Daniel Beyrodt 2026), RiSU 2023, II-6.1 bis 6.3. */
 const CFG_W={key:'kuechen-start-v1',title:'Küchen-Start',fach:'Hauswirtschaft',pdfCol:[46,110,38],
-  ch:[[0,'Start','Willkommen in der Lehrküche'],[1,'Lehrküche','Die Lehrküche'],[2,'Hygiene','Hygiene'],[3,'Messer','Messer und Schneiden'],[4,'Herd','Herd, Backofen, Kleingeräte'],[5,'Rezept','Nach Rezept arbeiten'],[6,'Aufräumen','Abwaschen und Aufräumen'],[7,'Praxis','Küchen-Praxis'],[8,'Selbsttest','Selbsttest'],[9,'Abgabe','Abgabe']],
+  ch:[[0,'Start','Willkommen in der Lehrküche'],[1,'Lehrküche','Die Lehrküche'],[2,'Hygiene','Hygiene'],[3,'Messer','Messer und Schneiden'],[4,'Herd','Herd, Backofen, Kleingeräte'],[5,'Rezept','Nach Rezept arbeiten'],[6,'Aufräumen','Abwaschen und Aufräumen'],[7,'Praxis','Küchen-Praxis'],[8,'Selbsttest','Selbsttest'],[9,'Speichern','Speichern und exportieren']],
   rate:['Ich kann meinen Arbeitsplatz in der Lehrküche einrichten und Abfall trennen.','Ich kenne die Hygieneregeln und wasche meine Hände richtig.','Ich kann mit Krallengriff und Tunnelgriff sicher schneiden.','Ich kenne die Sicherheitsregeln an Herd, Backofen und Handrührgerät.','Ich kann ein Rezept lesen, Mengen umrechnen und die Arbeit planen.','Ich kann abwaschen und die Koje ordentlich abgeben.']};
 const FIGLIB={svg:(vb,body,aria)=>KG.svg(vb,body,aria),FIG:{platz:()=>KG.platz()},POS:{platz:KG.POS},tile:()=>''};
 const ZUT=[['Mehl','g',[200,300,400,500]],['Milch','ml',[200,300,400,600]],['Kartoffeln','g',[600,800,1000]],['Nudeln','g',[300,400,500]],['Gemüsebrühe','ml',[400,600,800]],['Haferflocken','g',[120,160,200]]];
@@ -1805,7 +1805,7 @@ function go(i,scroll=true){i=Math.max(0,Math.min(parts.length-1,i|0));const ci=c
   const k=CHI.indexOf(ci);
   $('#where').textContent='Kapitel '+CFG_W.ch[ci][0]+' · '+(k+1)+' von '+CHI.length;
   $('#prev').disabled=k===0;
-  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Zur Abgabe':'Weiter';
+  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Weiter zum Speichern':'Weiter';
   if(ci===LAST)fillSum();
   paint();if(scroll)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
 $('#prev').onclick=()=>{const k=CHI.indexOf(chOf[S.st]);if(k>0)go(chStart(CHI[k-1]));};

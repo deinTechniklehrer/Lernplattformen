@@ -1330,7 +1330,7 @@ let curPbar = null;
 function navItems() {
   const items = [{ href: '#/start', label: 'Start', key: 'start' }];
   MODULES.forEach((m, i) => { const s = modStats(m); items.push({ href: '#/m/' + m.id, label: `${i + 1}  ${m.short}`, key: 'm:' + m.id, cnt: m.lv.soon ? 'folgt' : (isLocked(m.lv) ? 'gesperrt' : `${s.done}/${s.total}`), done: !m.lv.soon && s.done === s.total, lock: isLocked(m.lv), passed: !!(S.dry[m.id] && S.dry[m.id].p) }); });
-  items.push({ href: '#/export', label: 'Abgabe', key: 'export' });
+  items.push({ href: '#/export', label: 'Speichern und exportieren', key: 'export' });
   return items;
 }
 function curKey() { return (route.name === 'm' || route.name === 'dry') ? 'm:' + route.id : route.name; }
@@ -1440,7 +1440,7 @@ function viewModule(id) {
       IS_L ? h('details', { class: 'tch' }, h('summary', null, `Alle ${lv.dry.length} Aufgaben des Pools mit Lösungen`), lv.dry.map((q, i) => h('div', { class: 'poolitem' }, h('p', { class: 'dq', html: `<span class="hintline">${q.id}</span> ${q.q}` }), solBox(q)))) : null),
     h('div', { class: 'modnav' },
       mi > 0 ? h('a', { class: 'btn ghost', href: '#/m/' + MODULES[mi - 1].id }, '‹ ' + MODULES[mi - 1].short) : h('a', { class: 'btn ghost', href: '#/start' }, '‹ Start'),
-      mi < MODULES.length - 1 ? h('a', { class: 'btn', href: '#/m/' + MODULES[mi + 1].id }, MODULES[mi + 1].short + ' ›') : h('a', { class: 'btn yellow', href: '#/export' }, 'Zur Abgabe ›')));
+      mi < MODULES.length - 1 ? h('a', { class: 'btn', href: '#/m/' + MODULES[mi + 1].id }, MODULES[mi + 1].short + ' ›') : h('a', { class: 'btn yellow', href: '#/export' }, 'Weiter zum Speichern ›')));
   curPbar.update();
   return root;
 }
@@ -1455,10 +1455,10 @@ function freigabe(lv, d) {
     h('div', null, `Level ${lv.name} · ${d.sc} von ${DRY_N} Punkten · bestanden am ${fmtDate(d.ts)}`),
     h('p', null, h('b', null, 'Bereit für den Live Run.')),
     h('ol', null,
-      h('li', null, 'Speichere jetzt deine Ergebnis-PDF unter „Abgabe“. Sie enthält den bestandenen Dry Run.'),
+      h('li', null, 'Speichere jetzt deine Ergebnis-PDF unter „Speichern und exportieren“. Sie enthält den bestandenen Dry Run.'),
       h('li', null, 'Führt eurer Lehrkraft an der Station alle vier Challenges vor.'),
       h('li', null, 'Öffne „Technik-Badges“, lade deinen Badge-Pass und diese Ergebnis-PDF und scanne den QR-Code der Lehrkraft.')),
-    h('div', { class: 'btnrow', style: 'justify-content:center' }, h('a', { class: 'btn yellow', href: '#/export' }, 'Zur Abgabe: Ergebnis-PDF speichern')));
+    h('div', { class: 'btnrow', style: 'justify-content:center' }, h('a', { class: 'btn yellow', href: '#/export' }, 'Weiter zum Speichern: Ergebnis-PDF speichern')));
 }
 function viewDry(id) {
   const lv = LEVELS.find(l => l.id === id && !l.soon); if (!lv) return viewStart();
@@ -1625,7 +1625,7 @@ function viewExport() {
     resetArmed = false; S = { name: S.name, klasse: S.klasse, theme: S.theme, tasks: {}, ch: {}, dry: {} }; save(); Object.keys(TASKCACHE).forEach(k => delete TASKCACHE[k]); dryRun = null; toast('Fortschritt gelöscht.'); location.hash = '#/start'; render();
   } }, 'Alles zurücksetzen'); resetArmed = false;
   return h('div', null,
-    h('header', { class: 'pagehead' }, h('h1', null, 'Abgabe'), h('p', { class: 'lead' }, 'Speichere deine Ergebnis-PDF. Du brauchst sie für die Badges und zum Weiterarbeiten.')),
+    h('header', { class: 'pagehead' }, h('h1', null, 'Speichern und exportieren'), h('p', { class: 'lead' }, 'Speichere deine Ergebnis-PDF. Du brauchst sie für die Badges und zum Weiterarbeiten.')),
     h('div', { class: 'card' }, h('div', { class: 'btnrow', style: 'margin:0;align-items:flex-end' }, h('div', { class: 'field' }, h('label', { for: 'ex-name' }, 'Name'), nameIn), h('div', { class: 'field' }, h('label', { for: 'ex-kl' }, 'Klasse / Kurs'), klIn))),
     h('div', { class: 'card', id: 'lpUp2' }, h('h3', null, 'Ergebnis-PDF'),
       h('p', null, 'Die PDF enthält deine Challenges, Aufgaben, die Dry Runs und deinen Arbeitsstand. Lade sie in „Technik-Badges“ zusammen mit deinem Badge-Pass, bevor du den QR-Code scannst.'),

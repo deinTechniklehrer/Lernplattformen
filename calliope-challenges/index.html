@@ -1333,7 +1333,7 @@ function page(id){const s=el('section',{class:'page','data-pg':id,hidden:true});
     el('div',{class:'hero'},el('p',{class:'eyebrow'},'Selbstlernkonzept · Technik'),el('h1',{},'Calliope-Challenges'),
       el('p',{class:'lead',html:'Löse Challenges in deinem eigenen Tempo: <b>in MakeCode programmieren, dann auf deinem Calliope mini testen</b>. Die Chilis zeigen, wie schwer eine Challenge ist. Mit den <b>Checkpoint-Challenges ★</b> erreichst du dein nächstes <b>Skill-Level</b>.'}),
       el('div',{class:'row'},el('button',{class:'btn primary',type:'button','data-go':'board'},'Calliope kennenlernen →'),el('button',{class:'btn',type:'button','data-go':'c1'},'Mit Challenge #01 starten'),el('button',{class:'btn',type:'button','data-go':'howto'},'📖 How-to-Guide'))),
-    el('div',{class:'card'},el('h2',{},'Deine Angaben'),el('label',{class:'field'},'Vorname',nameIn),el('label',{class:'field'},'Klasse',klIn),el('p',{class:'hint'},'Alles bleibt nur in diesem Browser. Unter „Abgabe“ speicherst du deinen Stand als Ergebnis-PDF.'))));
+    el('div',{class:'card'},el('h2',{},'Deine Angaben'),el('label',{class:'field'},'Vorname',nameIn),el('label',{class:'field'},'Klasse',klIn),el('p',{class:'hint'},'Alles bleibt nur in diesem Browser. Unter „Speichern und exportieren“ speicherst du deinen Stand als Ergebnis-PDF.'))));
   s.append(card(el('h2',{},'Schon angefangen?'),el('div',{id:'lpUp1'})));
   s.append(card(el('h2',{},'So arbeitest du'),el('ol',{class:'steps'},
     el('li',{html:'<b>Wähle eine Challenge.</b> Du musst dich nicht an die Reihenfolge halten und nicht alle machen. Du darfst auch gleich schwierigere nehmen.'}),
@@ -1341,7 +1341,7 @@ function page(id){const s=el('section',{class:'page','data-pg':id,hidden:true});
     el('li',{html:'<b>Kommst du nicht weiter?</b> Schau in den How-to-Guide, dann in den Tipp, dann in die Teillösung. Frag auch andere aus deiner Klasse.'}),
     el('li',{html:'<b>Übertrage dein Programm</b> auf den Calliope, teste es und setze den Haken „Läuft auf meinem Calliope“.'}),
     el('li',{html:'<b>Beantworte die Fragen</b> zur Challenge. Erst mit Haken und richtigen Fragen ist die Challenge geschafft.'}),
-    el('li',{html:'<b>Speichere am Ende die Ergebnis-PDF</b> unter „Abgabe“.'}))));
+    el('li',{html:'<b>Speichere am Ende die Ergebnis-PDF</b> unter „Speichern und exportieren“.'}))));
   s.append(card(el('h2',{},'Dein Skill-Level'),el('p',{},'Für jedes Level gibt es eine Checkpoint-Challenge ★. Schaffst du sie, hast du das Level erreicht, egal in welcher Reihenfolge.'),el('div',{class:'ladder',id:'ladder'}),el('p',{class:'hint',id:'ladderTxt'})));
   s.append(card(el('h2',{},'Challenges'),el('div',{class:'legend',html:[1,2,3,4].map(l=>'<span>'+chiliSvg(l,true,20)+['','leicht','mittel','schwer','sehr schwer'][l]+'</span>').join('')+'<span>★ Checkpoint</span>'}),el('div',{class:'ctiles',id:'tiles'})));
   s.append(card(el('h2',{},'Zum Einstieg'),el('div',{class:'row'},
@@ -1401,13 +1401,13 @@ CH.forEach((c,ci)=>{const s=page('c'+c.n),L=CHILI[c.lv],cp=cpOf(c.n);
   s.append(el('h2',{style:'margin-top:6px'},'Fragen zur Challenge'));
   c.tasks.forEach((id,i)=>s.append(taskCard(id,'#'+pad(c.n)+' '+c.t,i+1)));
   s.append(card(el('div',{class:'status','data-status':c.n})));
-  const prev=ci===0?['howto','How-to-Guide']:['c'+CH[ci-1].n,'#'+pad(CH[ci-1].n)],next=ci===CH.length-1?['abgabe','Zur Abgabe']:['c'+CH[ci+1].n,'#'+pad(CH[ci+1].n)+' '+CH[ci+1].t];
+  const prev=ci===0?['howto','How-to-Guide']:['c'+CH[ci-1].n,'#'+pad(CH[ci-1].n)],next=ci===CH.length-1?['abgabe','Weiter zum Speichern']:['c'+CH[ci+1].n,'#'+pad(CH[ci+1].n)+' '+CH[ci+1].t];
   s.append(pager(prev,next));
 });
 
 /* Abgabe */
 (function(){const s=page('abgabe');
-  s.append(el('div',{class:'hero'},el('p',{class:'eyebrow'},'Abgabe'),el('h1',{},'Ergebnis-PDF'),el('p',{class:'lead'},'Speichere deinen Stand als PDF und lege sie in deinem Ordner ab. Darin stehen deine geschafften Challenges, dein Skill-Level und deine Lernenergie.')));
+  s.append(el('div',{class:'hero'},el('p',{class:'eyebrow'},'Speichern und exportieren'),el('h1',{},'Ergebnis-PDF'),el('p',{class:'lead'},'Speichere deinen Stand als PDF und lege sie in deinem Ordner ab. Darin stehen deine geschafften Challenges, dein Skill-Level und deine Lernenergie.')));
   s.append(card(el('h2',{},'Dein Stand'),el('div',{id:'sumLvl'}),el('ul',{class:'sumlist',id:'sumList'})));
   const nm=el('input',{autocomplete:'off',maxlength:'30'}),kl=el('input',{autocomplete:'off',maxlength:'10'});nm.value=S.name;kl.value=S.kl;
   nm.oninput=()=>{S.name=nm.value;$('#fName').value=S.name;save();paintProf();};kl.oninput=()=>{S.kl=kl.value;$('#fKl').value=S.kl;save();};
@@ -1430,7 +1430,7 @@ function paintNav(){const tot=TASK_IDS.length+CH.length,done=TASK_IDS.filter(isD
     navItem('board','Calliope kennenlernen',['p1','p2'].filter(isDone).length/2),navItem('howto','How-to-Guide',isDone('h1')?1:0)];
   [1,2,3,4].forEach(lv=>{const list=CH.filter(c=>c.lv===lv);if(!list.length)return;kids.push(el('div',{class:'nav-mod',html:'<span class="nav-chili">'+chiliSvg(lv,true,16)+'</span> '+CHILI[lv].t}));
     list.forEach(c=>kids.push(navItem('c'+c.n,'<span class="nav-num">#'+pad(c.n)+'</span> '+esc(c.t),chDone(c.n)?1:chPart(c.n),cpOf(c.n)?el('span',{class:'nav-cp',title:'Checkpoint'},'★'):null)));});
-  kids.push(el('div',{class:'nav-mod'},'Abschluss'),navItem('abgabe','Abgabe (Ergebnis-PDF)'));
+  kids.push(el('div',{class:'nav-mod'},'Abschluss'),navItem('abgabe','Speichern und exportieren'));
   nav.replaceChildren(...kids);}
 function paintProf(){const lv=level();$('#prof').innerHTML=`<span class="av">${esc((S.name||'?').trim().charAt(0).toUpperCase()||'?')}</span><span class="n">${esc(S.name||'Noch kein Name')}</span><span class="nav-lvl">Skill-Level: ${lv>=0?levelBadge(LEVELS[lv],true):'<span class="lvl-badge sm none">noch keins</span>'}</span>`;}
 function paintStart(){const lv=level();
@@ -1459,7 +1459,7 @@ document.addEventListener('click',e=>{
 window.LPH={nav:null,color:'--accent',bar:'.topbar',tools:'.topbar .spacer',cls:'lps-ardu',chapters:()=>{const G0='Start',out=[{id:'start',label:'Start & Übersicht',group:G0,num:'0',done:0,total:0},
   {id:'board',label:'Calliope kennenlernen',group:G0,num:'1',done:['p1','p2'].filter(isDone).length,total:2},{id:'howto',label:'How-to-Guide',group:G0,num:'2',done:isDone('h1')?1:0,total:1}];
   CH.forEach(c=>out.push({id:'c'+c.n,label:c.t,group:CHILI[c.lv].t,num:'#'+pad(c.n),done:c.tasks.filter(isDone).length+(S.run[c.n]?1:0),total:c.tasks.length+1}));
-  out.push({id:'abgabe',label:'Abgabe (Ergebnis-PDF)',group:'Abschluss',num:'A',done:0,total:0});return out;},current:()=>S.pg||'start',go:id=>go(id)};
+  out.push({id:'abgabe',label:'Speichern und exportieren',group:'Abschluss',num:'A',done:0,total:0});return out;},current:()=>S.pg||'start',go:id=>go(id)};
 $('#navT').onclick=()=>{const o=document.body.classList.toggle('nav-open');$('#navT').setAttribute('aria-expanded',String(o));};
 $('#scrim').onclick=()=>{document.body.classList.remove('nav-open');$('#navT').setAttribute('aria-expanded','false');};
 /* Blöcke / Text */

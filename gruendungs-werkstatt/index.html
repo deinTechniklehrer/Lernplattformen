@@ -1230,7 +1230,7 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
 <script>
 (function(){
 "use strict";
-const CFG_W={"key": "gruendungs-werkstatt-v1", "title": "Gründungs-Werkstatt", "ch": [[12, "Start", "Gründen in unserer Stadt"], [18, "Design Thinking", "Design Thinking"], [13, "Verstehen", "Menschen verstehen"], [19, "Ideen", "Ideen finden"], [20, "Testen", "Prototyp bauen und testen"], [14, "Markt", "Markt und Konkurrenz"], [15, "Marketing", "Der Marketing-Mix"], [16, "Zahlen", "Kosten, Gewinn und Startkapital"], [17, "Pitch", "Der Pitch"], [8, "Abgabe", "Abgabe"]], "rate": ["Ich kann die Phasen von Design Thinking beschreiben und an einem Beispiel anwenden.", "Ich kann eine Geschäftsidee mit Zielgruppe und Nutzen beschreiben.", "Ich kann Annahmen mit einem Prototyp testen und meine Idee danach verbessern.", "Ich kann Zielgruppe, Konkurrenz und Alleinstellungsmerkmal unterscheiden.", "Ich kann Konflikte zwischen Gewinn und Gemeinwohl erkennen und faire Lösungen finden.", "Ich kann die vier Instrumente des Marketing-Mix erklären und eigene Maßnahmen entwickeln.", "Ich kann Umsatz, Kosten, Gewinn und Gewinnschwelle ermitteln.", "Ich kann ein Unternehmen in einem Pitch überzeugend vorstellen."]};
+const CFG_W={"key": "gruendungs-werkstatt-v1", "title": "Gründungs-Werkstatt", "ch": [[12, "Start", "Gründen in unserer Stadt"], [18, "Design Thinking", "Design Thinking"], [13, "Verstehen", "Menschen verstehen"], [19, "Ideen", "Ideen finden"], [20, "Testen", "Prototyp bauen und testen"], [14, "Markt", "Markt und Konkurrenz"], [15, "Marketing", "Der Marketing-Mix"], [16, "Zahlen", "Kosten, Gewinn und Startkapital"], [17, "Pitch", "Der Pitch"], [8, "Speichern", "Speichern und exportieren"]], "rate": ["Ich kann die Phasen von Design Thinking beschreiben und an einem Beispiel anwenden.", "Ich kann eine Geschäftsidee mit Zielgruppe und Nutzen beschreiben.", "Ich kann Annahmen mit einem Prototyp testen und meine Idee danach verbessern.", "Ich kann Zielgruppe, Konkurrenz und Alleinstellungsmerkmal unterscheiden.", "Ich kann Konflikte zwischen Gewinn und Gemeinwohl erkennen und faire Lösungen finden.", "Ich kann die vier Instrumente des Marketing-Mix erklären und eigene Maßnahmen entwickeln.", "Ich kann Umsatz, Kosten, Gewinn und Gewinnschwelle ermitteln.", "Ich kann ein Unternehmen in einem Pitch überzeugend vorstellen."]};
 const KEY=CFG_W.key;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const CHECK='<svg class="i" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>';
@@ -1870,7 +1870,7 @@ function go(i,scroll=true){i=Math.max(0,Math.min(parts.length-1,i|0));const ci=c
   const k=CHI.indexOf(ci);
   $('#where').textContent='Kapitel '+ci+' · '+(k+1)+' von '+CHI.length;
   $('#prev').disabled=k===0;
-  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Zur Abgabe':'Weiter';
+  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Weiter zum Speichern':'Weiter';
   if(ci===LAST)fillSum();
   paint();if(scroll)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
 $('#prev').onclick=()=>{const k=CHI.indexOf(chOf[S.st]);if(k>0)go(chStart(CHI[k-1]));};

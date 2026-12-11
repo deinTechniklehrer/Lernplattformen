@@ -83,7 +83,7 @@
     panel.innerHTML = '<button class="lp-x" type="button" aria-label="Schließen">×</button><h4>Deine Lernenergie: ' + p + ' %</h4>' +
       '<p>Richtig beim ersten Versuch hält deine Energie voll. Jeder Fehlversuch kostet etwas. Mit guten Antworten bei den nächsten Aufgaben steigt sie wieder.</p>' +
       (s.length ? '<p><b>Hier hat es gehakt:</b></p><ul>' + s.slice(0, 8).map(function (r) { return '<li>' + esc(r.l) + ' <span>(' + stuckTxt(r) + ')</span></li>'; }).join('') + '</ul>' : '<p>Bisher keine Aufgabe mit mehreren Fehlversuchen.</p>') +
-      '<p class="lp-small">Der Stand erscheint auch in deiner Abgabe.</p>';
+      '<p class="lp-small">Der Stand erscheint auch in deiner Ergebnis-PDF.</p>';
     panel.querySelector('.lp-x').onclick = function () { panel.hidden = true; pill.setAttribute('aria-expanded', 'false'); };
   }
 

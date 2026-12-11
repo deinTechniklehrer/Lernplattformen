@@ -1702,7 +1702,7 @@ const OPS_AWT={'benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erl�
 /* Haushalts-Check: Kapitel, Aufgaben, eigene Bausteine. Fall „Milas WG“. Kapitel 6 (Kühlen und Kochen) folgt später. Stand 25.11.2026 (Kapitel 3: Pflegesymbole selbst zeichnen, t21 und t22).
    Die Lösungen der Rechenaufgaben rechnet die Seite mit dem Modell aus haushalt-rechner.js (HR) und den Voreinstellungen. */
 const CFG_W={key:'haushalts-check-v1',title:'Haushalts-Check',fach:'Hauswirtschaft',pdfCol:[46,110,38],
-  ch:[[0,'Start','Milas WG'],[1,'Strom','Strom, Leistung, Kosten'],[2,'Label','Das Energielabel'],[3,'Waschen','Waschen'],[4,'Trocknen','Trocknen'],[5,'Spülen','Spülen und Reinigen'],[7,'Kaufen','Kaufen, behalten, reparieren'],[8,'Selbsttest','Selbsttest'],[9,'Abgabe','Abgabe']],
+  ch:[[0,'Start','Milas WG'],[1,'Strom','Strom, Leistung, Kosten'],[2,'Label','Das Energielabel'],[3,'Waschen','Waschen'],[4,'Trocknen','Trocknen'],[5,'Spülen','Spülen und Reinigen'],[7,'Kaufen','Kaufen, behalten, reparieren'],[8,'Selbsttest','Selbsttest'],[9,'Speichern','Speichern und exportieren']],
   rate:['Ich kann Leistung, Energie und Stromkosten berechnen.','Ich kann ein Typenschild und ein Energielabel lesen.','Ich kann Pflegeetiketten lesen, Wäsche sortieren und sparsam waschen.','Ich kann Trockenwege nach Strom und Kosten vergleichen.','Ich kann von Hand abwaschen und Reiniger sicher benutzen.','Ich kann beurteilen, ob sich ein sparsameres Gerät lohnt.']};
 const FIGLIB={svg:(vb,body,aria)=>HG.svg(vb,body,aria),FIG:{typenschild:()=>HG.typenschild(),label:()=>HG.label()},POS:{typenschild:HG.POS_TS,label:HG.POS_LAB},
   tile:k=>{const g=HG.etikett(k);return HG.svg(g.vb,g.body,'Pflegeetikett in Worten');}};
@@ -1969,7 +1969,7 @@ function go(i,scroll=true){i=Math.max(0,Math.min(parts.length-1,i|0));const ci=c
   const k=CHI.indexOf(ci);
   $('#where').textContent='Kapitel '+CFG_W.ch[ci][0]+' · '+(k+1)+' von '+CHI.length;
   $('#prev').disabled=k===0;
-  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Zur Abgabe':'Weiter';
+  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Weiter zum Speichern':'Weiter';
   if(ci===LAST)fillSum();
   paint();if(scroll)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
 $('#prev').onclick=()=>{const k=CHI.indexOf(chOf[S.st]);if(k>0)go(chStart(CHI[k-1]));};

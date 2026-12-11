@@ -1663,7 +1663,7 @@ const OPS_AWT={'benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erl�
    Rahmen: KC Wirtschaft RS 2009, Jg. 9 (S. 17), und KC AWT IGS 2024, 8-1 (S. 30). Alle Preise und Mengen sind erfundene Beispielwerte.
    Eigene Aufgabentypen: kurve (Punkte im Preis-Mengen-Diagramm setzen), markt (Gleichgewichtspreis mit dem Schieberegler finden), shift (Kurve und Richtung wählen). */
 const CFG_W={key:'preis-werkstatt-v1',title:'Preis-Werkstatt',fach:'Wirtschaft',pdfCol:[27,98,189],
-  ch:[[0,'Start','Was ist ein Preis wert?'],[1,'Markt','Markt und Marktteilnehmer'],[2,'Kurven','Angebot und Nachfrage'],[3,'Gleichgewicht','Der Gleichgewichtspreis'],[4,'Änderungen','Preise ändern sich'],[5,'Funktionen','Was Preise leisten'],[6,'Selbsttest','Selbsttest'],[7,'Abgabe','Abgabe']],
+  ch:[[0,'Start','Was ist ein Preis wert?'],[1,'Markt','Markt und Marktteilnehmer'],[2,'Kurven','Angebot und Nachfrage'],[3,'Gleichgewicht','Der Gleichgewichtspreis'],[4,'Änderungen','Preise ändern sich'],[5,'Funktionen','Was Preise leisten'],[6,'Selbsttest','Selbsttest'],[7,'Speichern','Speichern und exportieren']],
   rate:['Ich kann Märkte unterscheiden und Anbieter und Nachfrager benennen.','Ich kann Angebot und Nachfrage in einem Diagramm darstellen.','Ich kann den Gleichgewichtspreis ermitteln und Überschüsse erklären.','Ich kann erklären, warum sich Preise ändern.','Ich kann die Funktionen von Preisen an Beispielen erläutern.']};
 const FIGLIB={svg:(vb,body,aria)=>PWG.svg(vb,body,aria),FIG:{},POS:{},tile:()=>''};
 const EUR=p=>de2(p),EIS={xmax:120,xstep:20,ymax:3,ystep:0.5,xl:'Menge in Bechern',yl:'Preis in €',yfmt:EUR},KINO={xmax:300,xstep:50,ymax:12,ystep:2,xl:'Menge in Karten',yl:'Preis in €'};
@@ -1981,7 +1981,7 @@ function go(i,scroll=true){i=Math.max(0,Math.min(parts.length-1,i|0));const ci=c
   const k=CHI.indexOf(ci);
   $('#where').textContent='Kapitel '+CFG_W.ch[ci][0]+' · '+(k+1)+' von '+CHI.length;
   $('#prev').disabled=k===0;
-  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Zur Abgabe':'Weiter';
+  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Weiter zum Speichern':'Weiter';
   if(ci===LAST)fillSum();
   paint();if(scroll)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
 $('#prev').onclick=()=>{const k=CHI.indexOf(chOf[S.st]);if(k>0)go(chStart(CHI[k-1]));};

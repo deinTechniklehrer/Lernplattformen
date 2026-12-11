@@ -1434,7 +1434,7 @@ const OPS_AWT={'benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erl�
    Chapagain und Hoekstra für ein T-Shirt von 250 g, weltweiter Durchschnitt). Faserangabe auf dem Etikett: Verordnung (EU) Nr. 1007/2011.
    Pflegesymbole in Worten nach „Textilpflegesymbole“ (IKW und FORUM WASCHEN, Stand September 2025). Preise und Preisanteile sind erfundene Beispielwerte. */
 const CFG_W={key:'kleidungs-check-v1',title:'Kleidungs-Check',fach:'Textil',pdfCol:[199,91,0],
-  ch:[[0,'Start','Was steckt in deiner Kleidung?'],[1,'Fasern','Fasern und ihre Eigenschaften'],[2,'Weg','Der Weg eines T-Shirts'],[3,'Etikett','Das Etikett lesen'],[4,'Preis','Fast Fashion und der Preis'],[5,'Länger tragen','Länger tragen'],[6,'Selbsttest','Selbsttest'],[7,'Abgabe','Abgabe']],
+  ch:[[0,'Start','Was steckt in deiner Kleidung?'],[1,'Fasern','Fasern und ihre Eigenschaften'],[2,'Weg','Der Weg eines T-Shirts'],[3,'Etikett','Das Etikett lesen'],[4,'Preis','Fast Fashion und der Preis'],[5,'Länger tragen','Länger tragen'],[6,'Selbsttest','Selbsttest'],[7,'Speichern','Speichern und exportieren']],
   rate:['Ich kann Naturfasern und Chemiefasern unterscheiden und ihre Eigenschaften nennen.','Ich kann den Weg eines T-Shirts vom Feld bis in den Laden beschreiben.','Ich kann ein Etikett lesen: Zusammensetzung, Herkunft, Pflege.','Ich kann erklären, was Fast Fashion ist.','Ich kenne Wege, Kleidung länger zu nutzen.']};
 const FIGLIB={svg:(vb,body,aria)=>KCG.svg(vb,body,aria),FIG:{etikett:()=>KCG.etikett()},POS:{etikett:KCG.POS},tile:()=>''};
 const T={
@@ -1649,7 +1649,7 @@ function go(i,scroll=true){i=Math.max(0,Math.min(parts.length-1,i|0));const ci=c
   const k=CHI.indexOf(ci);
   $('#where').textContent='Kapitel '+CFG_W.ch[ci][0]+' · '+(k+1)+' von '+CHI.length;
   $('#prev').disabled=k===0;
-  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Zur Abgabe':'Weiter';
+  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Weiter zum Speichern':'Weiter';
   if(ci===LAST)fillSum();
   paint();if(scroll)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
 $('#prev').onclick=()=>{const k=CHI.indexOf(chOf[S.st]);if(k>0)go(chStart(CHI[k-1]));};

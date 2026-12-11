@@ -1851,7 +1851,7 @@ const OPS_AWT={'benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erl�
 
 /* Nähmaschine: Kapitel, Aufgaben, eigene Bausteine (Simulation Fadenspannung, Laufzettel Nähprobe). Stand 24.11.2026. */
 const CFG_W={key:'naehmaschine-v1',title:'Nähmaschine',fach:'Textil',pdfCol:[176,90,0],
-  ch:[[0,'Start','Die Nähmaschine kennenlernen'],[1,'Aufbau','Die Nähmaschine'],[2,'Stich','So entsteht ein Stich'],[3,'Einfädeln','Einfädeln und Spulen'],[4,'Sicherheit','Sicher arbeiten'],[5,'Nähte','Stiche und Nähte'],[6,'Fehler','Fehler finden'],[7,'Nähprobe','Nähprobe an der Maschine'],[8,'Selbsttest','Selbsttest'],[9,'Abgabe','Abgabe']],
+  ch:[[0,'Start','Die Nähmaschine kennenlernen'],[1,'Aufbau','Die Nähmaschine'],[2,'Stich','So entsteht ein Stich'],[3,'Einfädeln','Einfädeln und Spulen'],[4,'Sicherheit','Sicher arbeiten'],[5,'Nähte','Stiche und Nähte'],[6,'Fehler','Fehler finden'],[7,'Nähprobe','Nähprobe an der Maschine'],[8,'Selbsttest','Selbsttest'],[9,'Speichern','Speichern und exportieren']],
   rate:['Ich kann die Teile der Nähmaschine benennen und ihre Aufgabe erklären.','Ich kann erklären, wie ein Stich entsteht.','Ich kann Ober- und Unterfaden einfädeln.','Ich kenne die Sicherheitsregeln an Nähmaschine und Bügeleisen.','Ich kann Geradstich und Zickzackstich passend einsetzen, verriegeln und Ecken nähen.','Ich finde Fehler an der Naht und weiß, was ich dagegen tue.']};
 const FIGLIB={svg:(vb,body,aria)=>NG.svg(vb,body,aria),FIG:{maschine:()=>NG.machine()},POS:{maschine:NG.POS},
   tile:k=>{const g=NG.fehler(k);return NG.svg(g.vb,g.body,'Naht im Schnitt');}};
@@ -2159,7 +2159,7 @@ function go(i,scroll=true){i=Math.max(0,Math.min(parts.length-1,i|0));const ci=c
   const k=CHI.indexOf(ci);
   $('#where').textContent='Kapitel '+CFG_W.ch[ci][0]+' · '+(k+1)+' von '+CHI.length;
   $('#prev').disabled=k===0;
-  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Zur Abgabe':'Weiter';
+  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Weiter zum Speichern':'Weiter';
   if(ci===LAST)fillSum();
   paint();if(scroll)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
 $('#prev').onclick=()=>{const k=CHI.indexOf(chOf[S.st]);if(k>0)go(chStart(CHI[k-1]));};

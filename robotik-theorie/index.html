@@ -1907,7 +1907,7 @@ const OPS_AWT={'benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erl�
    Zahlen: IFR World Robotics 2025 (Roboterdichte), DLR-Institut für Robotik und Mechatronik (LBR, ROKVISS, Rollin' Justin), DGUV (Kollaborationsarten).
    Eigener Aufgabentyp: rtjog (Tischroboter im Joint- oder Koordinaten-Modus steuern, Würfel greifen oder ablegen). */
 const CFG_W={key:'robotik-theorie-v1',title:'Robotcademy',fach:'Technik',pdfCol:[0,121,72],
-  ch:[[0,'Start','Roboter überall'],[1,'Roboter','Was ist ein Roboter?'],[2,'Gelenke','Gelenke und Freiheitsgrade'],[3,'Bauformen','Bauformen und Arbeitsraum'],[4,'Bewegen','Joint-Bewegung und Koordinaten'],[5,'Technik','Antriebe, Sensoren, Greifer'],[6,'Cobots','Cobots: Mensch und Roboter'],[7,'Weltraum','Roboter im All'],[8,'Selbsttest','Selbsttest'],[9,'Abgabe','Abgabe']],
+  ch:[[0,'Start','Roboter überall'],[1,'Roboter','Was ist ein Roboter?'],[2,'Gelenke','Gelenke und Freiheitsgrade'],[3,'Bauformen','Bauformen und Arbeitsraum'],[4,'Bewegen','Joint-Bewegung und Koordinaten'],[5,'Technik','Antriebe, Sensoren, Greifer'],[6,'Cobots','Cobots: Mensch und Roboter'],[7,'Weltraum','Roboter im All'],[8,'Selbsttest','Selbsttest'],[9,'Speichern','Speichern und exportieren']],
   rate:['Ich kann erklären, was einen Roboter ausmacht.','Ich kann Freiheitsgrade an einem Roboter bestimmen.','Ich kann Bauformen von Robotern unterscheiden.','Ich kann einen Roboter im Joint-Modus und im Koordinaten-Modus bewegen.','Ich kann erklären, wie Sensoren, Antriebe und Steuerung im Gelenk zusammenarbeiten.','Ich kann beschreiben, wie Cobots sicher mit Menschen zusammenarbeiten.']};
 
 /* Pose und Marken für die Beschriftungsaufgabe */
@@ -2284,7 +2284,7 @@ function go(i,scroll=true){i=Math.max(0,Math.min(parts.length-1,i|0));const ci=c
   const k=CHI.indexOf(ci);
   $('#where').textContent='Kapitel '+CFG_W.ch[ci][0]+' · '+(k+1)+' von '+CHI.length;
   $('#prev').disabled=k===0;
-  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Zur Abgabe':'Weiter';
+  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Weiter zum Speichern':'Weiter';
   if(ci===LAST)fillSum();
   paint();if(scroll)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
 $('#prev').onclick=()=>{const k=CHI.indexOf(chOf[S.st]);if(k>0)go(chStart(CHI[k-1]));};

@@ -1830,7 +1830,7 @@ var MG = (function () {
 <script>
 (function(){
 "use strict";
-const CFG_W={key:'motorentechnik-v1',title:'Motorentechnik',ch:[[0,'Start','Motorentechnik kennenlernen'],[1,'Aufbau','Aufbau des Ottomotors'],[2,'Arbeitsweise','Viertakt, Zweitakt, Wankel'],[3,'Otto und Diesel','Ottomotor und Dieselmotor'],[4,'Einspritzung','Gemischbildung und Einspritzung'],[5,'Elektrik','Elektrik im Auto'],[6,'Elektroauto','Das Elektroauto'],[10,'Reichweite und Kosten','Reichweite und Kosten'],[11,'Umwelt','Klima, Brände und Recycling'],[7,'Praxis','Kfz-Stationen'],[8,'Selbsttest','Selbsttest'],[9,'Abgabe','Abgabe']],
+const CFG_W={key:'motorentechnik-v1',title:'Motorentechnik',ch:[[0,'Start','Motorentechnik kennenlernen'],[1,'Aufbau','Aufbau des Ottomotors'],[2,'Arbeitsweise','Viertakt, Zweitakt, Wankel'],[3,'Otto und Diesel','Ottomotor und Dieselmotor'],[4,'Einspritzung','Gemischbildung und Einspritzung'],[5,'Elektrik','Elektrik im Auto'],[6,'Elektroauto','Das Elektroauto'],[10,'Reichweite und Kosten','Reichweite und Kosten'],[11,'Umwelt','Klima, Brände und Recycling'],[7,'Praxis','Kfz-Stationen'],[8,'Selbsttest','Selbsttest'],[9,'Speichern','Speichern und exportieren']],
   rate:['Ich kann die Bauteile eines Ottomotors benennen und ihre Aufgaben erklären.','Ich kann den Viertaktprozess mit Ventilstellung, Druck und Temperatur beschreiben.','Ich kann Zweitakt-, Viertakt- und Wankelmotor unterscheiden.','Ich kann Otto- und Dieselmotor vergleichen.','Ich kann erklären, wie Kraftstoff eingespritzt wird und wie das Bordnetz funktioniert.','Ich kann den Aufbau eines Elektroautos beschreiben.','Ich kann Elektroauto und Verbrenner mit Kriterien bewerten.','Ich kann Umweltfolgen von Verbrenner und Elektroauto mit Zahlen einschätzen.']};
 const KEY=CFG_W.key;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -2599,7 +2599,7 @@ function go(i,scroll=true){i=Math.max(0,Math.min(parts.length-1,i|0));const ci=c
   const k=CHI.indexOf(ci);
   $('#where').textContent='Kapitel '+ci+' · '+(k+1)+' von '+CHI.length;
   $('#prev').disabled=k===0;
-  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Zur Abgabe':'Weiter';
+  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Weiter zum Speichern':'Weiter';
   if(ci===LAST)fillSum();
   paint();if(scroll)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
 $('#prev').onclick=()=>{const k=CHI.indexOf(chOf[S.st]);if(k>0)go(chStart(CHI[k-1]));};

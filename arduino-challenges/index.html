@@ -4449,7 +4449,7 @@ function renderExport() {
   <section class="card"><h2>Deine Übersicht</h2><p><b>${Ard.esc(S.name || 'Ohne Namen')}</b>${S.klasse ? ', Klasse ' + Ard.esc(S.klasse) : ''} · Gesamtfortschritt <b>${totalProgress()} %</b>${TEST.length ? ` · Abschlusstest: <b>${best !== null ? best + ' %' : 'noch nicht gemacht'}</b>` : ''}${CFG.exportExtra ? CFG.exportExtra() : ''}</p>
     <div class="tbl-wrap"><table class="overview"><thead><tr><th>Kapitel</th><th class="num">Fortschritt</th><th class="num">Übungen</th><th>Abgabe</th></tr></thead><tbody>${rows}</tbody></table></div></section>
   <section class="exp-grid">
-    <div class="card"><h3>Lernnachweis abgeben</h3><p>Eine Datei mit Fortschritt, Testergebnis, deinen Abgaben (Code, Prüfergebnisse, Screenshots). Du kannst sie im Browser öffnen, ausdrucken oder hochladen.</p><button class="btn primary" id="rep">Lernnachweis speichern (.html)</button></div>
+    <div class="card"><h3>Lernnachweis speichern und exportieren</h3><p>Eine Datei mit Fortschritt, Testergebnis, deinen Abgaben (Code, Prüfergebnisse, Screenshots). Du kannst sie im Browser öffnen, ausdrucken oder hochladen.</p><button class="btn primary" id="rep">Lernnachweis speichern (.html)</button></div>
     <div class="card"><h3>Fortschritt sichern</h3><p>Speichert alles in einer Datei. Damit machst du auf einem anderen Gerät weiter.</p><button class="btn" id="jsn">Fortschritt sichern (.json)</button></div>
     <div class="card"><h3>Fortschritt laden</h3><p>Lade eine gesicherte Datei. Der aktuelle Stand in diesem Browser wird dabei ersetzt.</p><label class="btn" for="ld">Datei auswählen …</label><input type="file" id="ld" accept=".json,application/json" hidden></div>
     <div class="card"><h3>Neu beginnen</h3><p>Löscht deinen Fortschritt in diesem Browser.</p><button class="btn" id="rs">Alles zurücksetzen</button><div id="rsc" hidden class="row"><span>Wirklich alles löschen?</span><button class="btn small" id="rsy" style="border-color:var(--bad);color:var(--bad)">Ja, löschen</button><button class="btn small" id="rsn">Abbrechen</button></div></div>
@@ -4496,7 +4496,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   function start() {
     var top = document.querySelector('.topbar');
     if (!top || typeof CH === 'undefined') return setTimeout(start, 50);
-    var G0 = 'Start & Abgabe';
+    var G0 = 'Start & Speichern';
     LPShell.init({
       bodyClass: 'lps-ardu', color: '--accent',
       chapters: function () {

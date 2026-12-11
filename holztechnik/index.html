@@ -1708,7 +1708,7 @@ const OPS_AWT={'benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erl�
    (Akku-Bohrschrauber 02.06.2025, Handstichsägen, Handschleifmaschinen 14.12.2018, Akku-Handkreissäge 12 V 31.08.2023, Tischbohrmaschinen 14.12.2018),
    Gefährdungsbeurteilungen der Schule, RiSU 2023 (I-4.3, II-5), Herstellerangaben (Datenblätter Bosch Professional). */
 const CFG_W={key:'holztechnik-v1',title:'Holztechnik Fachwissen',fach:'Technik',pdfCol:[46,110,38],
-  ch:[[0,'Start','Willkommen in der Holzwerkstatt'],[1,'Bohrschrauber','Der Akku-Bohrschrauber'],[2,'Schrauben','Schrauben und Bits'],[3,'Stichsäge','Die Stichsäge'],[4,'Schleifer','Der Exzenterschleifer'],[5,'Kreissäge','Akku-Handkreissäge mit Führungsschiene'],[6,'Bohrmaschine','Die Tischbohrmaschine'],[7,'Selbsttest','Selbsttest'],[8,'Abgabe','Abgabe']],
+  ch:[[0,'Start','Willkommen in der Holzwerkstatt'],[1,'Bohrschrauber','Der Akku-Bohrschrauber'],[2,'Schrauben','Schrauben und Bits'],[3,'Stichsäge','Die Stichsäge'],[4,'Schleifer','Der Exzenterschleifer'],[5,'Kreissäge','Akku-Handkreissäge mit Führungsschiene'],[6,'Bohrmaschine','Die Tischbohrmaschine'],[7,'Selbsttest','Selbsttest'],[8,'Speichern','Speichern und exportieren']],
   rate:['Ich kann den Akku-Bohrschrauber für Schrauben und Bohren richtig einstellen.','Ich wähle Schraubenkopf und Bit passend aus.','Ich stelle die Stichsäge passend zu Material und Schnitt ein.','Ich schleife mit dem Exzenterschleifer in der richtigen Reihenfolge der Körnungen.','Ich weiß, wie die Handkreissäge mit Führungsschiene eingestellt und benutzt wird.','Ich wähle an der Tischbohrmaschine Bohrer und Drehzahl passend aus.','Ich erstelle für jedes Gerät eine Gefährdungsbeurteilung.']};
 /* Nummern im Beschriften-Widget: Schrift bei 390 px mindestens 13 px, darum Größe nach Breite der Zeichenfläche (Bildbreite dort ca. 300 px) */
 function htMk(vb,body){const w=+String(vb).split(/\s+/)[2]||400,f=Math.max(15,Math.round(14.2*w/300)),r=Math.max(15,Math.round(f*0.82));
@@ -2079,7 +2079,7 @@ function go(i,scroll=true){i=Math.max(0,Math.min(parts.length-1,i|0));const ci=c
   const k=CHI.indexOf(ci);
   $('#where').textContent='Kapitel '+CFG_W.ch[ci][0]+' · '+(k+1)+' von '+CHI.length;
   $('#prev').disabled=k===0;
-  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Zur Abgabe':'Weiter';
+  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Weiter zum Speichern':'Weiter';
   if(ci===LAST)fillSum();
   paint();if(scroll)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
 $('#prev').onclick=()=>{const k=CHI.indexOf(chOf[S.st]);if(k>0)go(chStart(CHI[k-1]));};

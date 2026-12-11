@@ -697,7 +697,7 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
 <script>
 (function(){
 "use strict";
-const CFG_W={"key": "betriebs-werkstatt-v1", "title": "Betriebs-Werkstatt", "ch": [[10, "Start", "Hinter den Kulissen"], [3, "Grundfunktionen", "Beschaffung, Produktion, Absatz"], [4, "Beschaffung", "Beschaffung"], [5, "Produktion", "Produktion"], [8, "Abgabe", "Abgabe"]], "rate": ["Ich kann die Grundfunktionen Beschaffung, Produktion und Absatz beschreiben.", "Ich kann Zusammenhänge zwischen den Grundfunktionen erkennen.", "Ich kann die Produktionsfaktoren Arbeit, Betriebsmittel und Werkstoffe beschreiben.", "Ich kann Eigen- und Fremdfinanzierung unterscheiden.", "Ich kann Einzel-, Serien- und Massenfertigung unterscheiden."]};
+const CFG_W={"key": "betriebs-werkstatt-v1", "title": "Betriebs-Werkstatt", "ch": [[10, "Start", "Hinter den Kulissen"], [3, "Grundfunktionen", "Beschaffung, Produktion, Absatz"], [4, "Beschaffung", "Beschaffung"], [5, "Produktion", "Produktion"], [8, "Speichern", "Speichern und exportieren"]], "rate": ["Ich kann die Grundfunktionen Beschaffung, Produktion und Absatz beschreiben.", "Ich kann Zusammenhänge zwischen den Grundfunktionen erkennen.", "Ich kann die Produktionsfaktoren Arbeit, Betriebsmittel und Werkstoffe beschreiben.", "Ich kann Eigen- und Fremdfinanzierung unterscheiden.", "Ich kann Einzel-, Serien- und Massenfertigung unterscheiden."]};
 const KEY=CFG_W.key;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const CHECK='<svg class="i" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>';
@@ -1039,7 +1039,7 @@ function go(i,scroll=true){i=Math.max(0,Math.min(parts.length-1,i|0));const ci=c
   const k=CHI.indexOf(ci);
   $('#where').textContent='Kapitel '+ci+' · '+(k+1)+' von '+CHI.length;
   $('#prev').disabled=k===0;
-  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Zur Abgabe':'Weiter';
+  $('#next').disabled=k===CHI.length-1;$('#nextTxt').textContent=CHI[k+1]===LAST?'Weiter zum Speichern':'Weiter';
   if(ci===LAST)fillSum();
   paint();if(scroll)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
 $('#prev').onclick=()=>{const k=CHI.indexOf(chOf[S.st]);if(k>0)go(chStart(CHI[k-1]));};
