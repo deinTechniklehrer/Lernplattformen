@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maker Campus – Tag der offenen Tür (Design Hub)</title>
+<style>
+html,body{margin:0;height:100%;background:#1B2430;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.folie{position:absolute;max-width:100vw;max-height:100vh;width:100vw;height:56.25vw;object-fit:contain;opacity:0;transition:opacity 900ms ease}
+@media (min-aspect-ratio:16/9){.folie{height:100vh;width:177.78vh}}
+.folie.aktiv{opacity:1}
+#balken{position:fixed;left:0;bottom:0;height:6px;width:0;background:#D4226C;opacity:.85}
+#hinweis{position:fixed;left:50%;top:24px;transform:translateX(-50%);background:rgba(27,36,48,.85);color:#FBFAF6;padding:10px 18px;border-radius:10px;font-size:16px;opacity:0;transition:opacity .4s;pointer-events:none}
+#hinweis.zeigen{opacity:1}
+#recht{position:fixed;right:10px;bottom:10px;font-size:11px;color:rgba(255,255,255,.35)}
+#recht a{color:inherit;text-decoration:none}
+body.still{cursor:none}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="balken"></div>
+<div id="hinweis"></div>
+<div id="recht"><a href="../../impressum/">Impressum</a> · <a href="../../datenschutz/">Datenschutz</a></div>
+<script>
+(function(){
+  // Folien und Anzeigedauer in Sekunden (Titel und MakerSpace kürzer)
+  var alt=['Maker Campus, die Technikräume der KGS Gronau. Du bist hier: Design Hub','Raumkonzept: Sechs Räume, ein Campus','Raumkonzept oben: Design Hub, Tech Lab, Print Fab','Raumkonzept unten: Lager, MakerSpace, Werkstatt','Das Herzstück: MakerSpace','Badge-System: Ein Badge zeigt, das kann ich sicher','Badge-System: Vom Pass zum Badge','Badge-System: Alle Badges eines Raums ergeben den Access','Badges im Tech Lab: Fünf Level bis zum Expert','Lernplattformen: Lernen im eigenen Tempo, am iPad','Roadmap: Den eigenen Weg planen','Schau dich auf dem Maker Campus um'];
+  var param=new URLSearchParams(location.search);
+  var basis=Math.max(3,parseFloat(param.get('t'))||14);
+  var dauer=alt.map(function(_,i){return (i===0||i===4)?Math.round(basis*0.7):basis;});
+  var stage=document.getElementById('stage'),balken=document.getElementById('balken'),hinweis=document.getElementById('hinweis');
+  var bilder=alt.map(function(a,i){
+    var img=new Image();img.className='folie';img.alt=a;
+    img.src='folien/folie'+String(i+1).padStart(2,'0')+'.png';
+    stage.appendChild(img);return img;});
+  var nr=0,pause=false,start=0,rest=0,raf=null;
+  function zeige(n){
+    bilder[nr].classList.remove('aktiv');
+    nr=(n+bilder.length)%bilder.length;
+    bilder[nr].classList.add('aktiv');
+    rest=dauer[nr]*1000;start=performance.now();
+  }
+  function tick(t){
+    if(!pause){
+      var vergangen=t-start;
+      balken.style.width=Math.min(100,vergangen/rest*100)+'vw';
+      if(vergangen>=rest)zeige(nr+1);
+    }
+    raf=requestAnimationFrame(tick);
+  }
+  function melde(text){hinweis.textContent=text;hinweis.classList.add('zeigen');clearTimeout(melde.t);melde.t=setTimeout(function(){hinweis.classList.remove('zeigen');},1600);}
+  function umschalten(){
+    pause=!pause;
+    if(pause){rest=rest-(performance.now()-start);melde('Pause · Leertaste zum Weiterlaufen');}
+    else{start=performance.now();melde('Läuft');}
+  }
+  function vollbild(){
+    var d=document.documentElement;
+    if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(function(){});
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'){zeige(nr+1);}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){zeige(nr-1);}
+    else if(e.key===' '){e.preventDefault();umschalten();}
+    else if(e.key==='f'||e.key==='F'){vollbild();}
+  });
+  stage.addEventListener('click',vollbild);
+  // Mauszeiger nach 3 Sekunden ausblenden
+  var still;document.addEventListener('mousemove',function(){document.body.classList.remove('still');clearTimeout(still);still=setTimeout(function(){document.body.classList.add('still');},3000);});
+  zeige(0);raf=requestAnimationFrame(tick);
+  melde('Klick für Vollbild · ← → blättern · Leertaste Pause');
+})();
+</script>
+</body>
+</html>
