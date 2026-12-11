@@ -414,8 +414,8 @@ a.btn{text-decoration:none}
 .gs-grid{stroke:var(--line);stroke-width:1}
 .gs-ax{font:16.5px var(--body);fill:var(--muted)}
 /* Fahrplan */
-.gw-plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media (max-width:760px){.gw-plan{grid-template-columns:1fr}}
+.gw-fplan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.gw-fplan{grid-template-columns:1fr}}
 .gp-band{border-radius:14px;padding:10px 12px;border:1.5px solid var(--b);background:var(--bs)}
 .gp-dt{--b:var(--kultur);--bs:var(--kultur-soft);--bi:var(--kultur-ink)}
 .gp-bp{--b:var(--luxus);--bs:var(--luxus-soft);--bi:var(--luxus-ink)}
@@ -662,6 +662,41 @@ a.btn{text-decoration:none}
 .gw-start{display:grid;gap:4px}
 .cloze select{max-width:100%;white-space:normal}
 .tg td:last-child{white-space:nowrap}
+/* Annahmen */
+.gw-ann{display:grid;gap:8px}
+.an-card{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:12px;border-radius:12px;border:2px dashed var(--sichern);background:var(--sichern-soft)}
+.an-card>.gi{grid-row:span 2;width:30px;height:30px;color:var(--sichern-ink)}
+.an-card p{margin:0;line-height:1.35}
+.an-l{display:inline-block;min-width:6.2em;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--sichern-ink)}
+.an-test{display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--kultur-soft)}
+.an-test p{margin:0}.an-test .gi{color:var(--kultur-ink)}
+.an-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:620px){.an-out{grid-template-columns:1fr}}
+.ao{display:flex;gap:8px;align-items:flex-start;padding:10px;border-radius:12px;border:2px solid var(--z);background:var(--surface)}
+.ao p{margin:0;display:grid;gap:2px;line-height:1.3}.ao span{font-weight:700;color:var(--zi)}.ao small{font-size:14px;color:var(--muted)}
+.ao .gi{color:var(--zi)}
+.ao-ja{--z:var(--existenz);--zi:var(--existenz-ink)}.ao-knapp{--z:var(--luxus);--zi:var(--luxus-ink)}.ao-nein{--z:var(--bad);--zi:var(--bad-ink)}
+/* Stakeholder */
+.gw-sh{display:grid;gap:10px}
+.sh-core{justify-self:center;display:flex;gap:8px;align-items:center;padding:8px 16px;border-radius:999px;background:var(--existenz);color:var(--on-accent);font-size:17px}
+.sh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}
+.sh-c{padding:10px;border-radius:12px;background:var(--surface-2);display:grid;gap:4px;align-content:start}
+.sh-c p{margin:0;display:flex;gap:6px;align-items:flex-start;font-size:15px;line-height:1.3}
+.sh-h{font-weight:800}.sh-h .gi{color:var(--kultur-ink)}
+.sh-p .gi{color:var(--existenz-ink)}.sh-m .gi{color:var(--bad-ink)}
+.sh-fair{margin:0;display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--existenz-soft)}
+.sh-fair .gi{color:var(--existenz-ink)}
+/* Gründungstagebuch */
+.gw-tb{border:1.5px solid var(--gw-pink);background:var(--gw-pink-soft);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.gw-tb p{margin:0}
+.tb-h{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}.tb-h .gi{color:var(--gw-pink)}
+.tb-row{display:flex;flex-wrap:wrap;gap:6px}
+.tb-e{display:flex;gap:6px;align-items:center;padding:7px 12px;border-radius:999px;border:1.5px solid var(--gw-pink);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;min-height:40px}
+.tb-e .gf{width:22px;height:22px;color:var(--gw-pink)}
+.tb-e[aria-pressed="true"]{background:var(--gw-pink);color:var(--surface)}
+.tb-e[aria-pressed="true"] .gf{color:var(--surface)}
+.gw-tb textarea{width:100%;font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);box-sizing:border-box}
+@media (max-width:440px){.station .mi-row>span{flex:0 0 auto}}
 
 .gw-steps{margin:0;padding-left:24px;display:grid;gap:5px;max-width:66ch}
 .info ul{margin:0;padding-left:22px;display:grid;gap:4px;max-width:66ch}
@@ -885,6 +920,11 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
     <p class="q">Erstellt nach euren Interviews eine Persona und eine Wie-könnten-wir-Frage. Befragt vorher mindestens drei Menschen aus der Gruppe, für die ihr gründen wollt.</p>
     <div class="w" data-t="g22"></div>
   </article>
+  <div class="info">
+    <h3 class="gw-h3i" data-i="stift">Mein Gründungstagebuch</h3>
+    <p>Gründen fühlt sich mal toll und mal unsicher an. Beides gehört dazu. Gerade Momente mit <b>Unsicherheit</b>, mit <b>Menschen von außen</b> und im <b>Team</b> bringen besonders viel bei, das zeigt die Forschung. Halte am Ende von fünf Kapiteln kurz fest, wie es dir ging. Das Tagebuch schreibt jede:r für sich.</p>
+  </div>
+  <div class="gw-tb" data-tb="verstehen"></div>
 </section>
 
 <section class="station c-entdecken" data-ch="19" data-w="4" data-p="" aria-label="Ideen" hidden>
@@ -921,6 +961,7 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
     <p class="q">Entwickelt eine Geschäftsidee, die eure Wie-könnten-wir-Frage beantwortet, und beschreibt sie.</p>
     <div class="w" data-t="g4"></div>
   </article>
+  <div class="gw-tb" data-tb="ideen"></div>
 </section>
 
 <section class="station c-existenz" data-ch="20" data-w="4" data-p="" aria-label="Testen" hidden>
@@ -933,6 +974,23 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
     <header><span class="num"></span><h3>Prototypen von Snack-Spot</h3><button class="op" data-op="zuordnen" type="button">zuordnen</button></header>
     <p class="q">Ordne jeder Art von Prototyp das passende Beispiel von Snack-Spot zu. Ein Beispiel ist gar kein Prototyp.</p>
     <div class="w" data-t="g24"></div>
+  </article>
+  <div class="info">
+    <h3 class="gw-h3i" data-i="ziel">Annahmen testen wie Forscher:innen</h3>
+    <p>Hinter jeder Geschäftsidee stecken <b>Annahmen</b>: Menschen wollen das Angebot, zahlen den Preis, kommen damit zurecht. Schreibt eure riskantesten Annahmen auf, bevor ihr testet, und legt eine <b>Schwelle</b> fest: Ab welchem Ergebnis gilt die Annahme als bestätigt? Dann entscheidet der Test, nicht das Bauchgefühl.</p>
+    <div data-gw="annahme"></div>
+    <p>In einer Studie mit Startups in Italien gaben Teams, die so vorgingen, schwache Ideen früher auf. <b>Aufhören</b> ist deshalb kein Scheitern: Ihr spart Zeit und Geld für eine bessere Idee.</p>
+  </div>
+  <article class="task">
+    <header><span class="num"></span><h3>Die Annahmen von Snack-Spot</h3><button class="op" data-op="überprüfen" type="button">überprüfen</button></header>
+    <p class="q">Überprüfe jede Annahme von Snack-Spot mit dem Testergebnis: bestätigt oder widerlegt?</p>
+    <p class="hint"><b>Starthilfe:</b> Vergleiche die Zahl aus dem Test mit der Schwelle. „Mindestens 6“ heißt: 6 oder mehr. „Höchstens 3“ heißt: 3 oder weniger.</p>
+    <div class="w" data-t="g27"></div>
+  </article>
+  <article class="task gw-plan">
+    <header><span class="num"></span><h3>Businessplan Teil 3: Eure Annahmen</h3><button class="op" data-op="entwickeln" type="button">entwickeln</button></header>
+    <p class="q">Entwickelt die drei Annahmen, auf denen eure Idee am stärksten beruht, jeweils mit einer Schwelle. Testet sie danach mit eurem Prototyp.</p>
+    <div class="w" data-t="g28"></div>
   </article>
   <div class="gw-ki" data-ki="bild"></div>
   <div class="info">
@@ -949,10 +1007,11 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
   </article>
   <div class="gw-ki" data-ki="testfragen"></div>
   <article class="task gw-plan">
-    <header><span class="num"></span><h3>Businessplan Teil 3: Prototyp und Test</h3><button class="op" data-op="überprüfen" type="button">überprüfen</button></header>
-    <p class="q">Überprüft eure Idee mit einem Prototyp und mindestens drei Testpersonen. Tragt ein, was der Test ergeben hat.</p>
+    <header><span class="num"></span><h3>Businessplan Teil 4: Prototyp und Test</h3><button class="op" data-op="überprüfen" type="button">überprüfen</button></header>
+    <p class="q">Überprüft eure Idee und eure Annahmen mit einem Prototyp und mindestens drei Testpersonen. Tragt ein, was der Test ergeben hat und wie ihr euch entscheidet.</p>
     <div class="w" data-t="g26"></div>
   </article>
+  <div class="gw-tb" data-tb="testen"></div>
 </section>
 
 <section class="station c-luxus" data-ch="14" data-w="4" data-p="" aria-label="Markt" hidden>
@@ -973,9 +1032,19 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
     <p class="q">Unterscheide jeweils die hilfreiche Antwort von den weniger hilfreichen. Wähle eine Antwort.</p>
     <div class="w" data-t="g6"></div>
   </article>
+  <div class="info">
+    <h3 class="gw-h3i" data-i="herz">Fair und nachhaltig gründen</h3>
+    <p>Ein Unternehmen will Gewinn machen. Das ist sein <b>Eigeninteresse</b>. Seine Entscheidungen betreffen aber auch andere: Kund:innen, Team, Nachbarschaft, Umwelt und andere Firmen. Manchmal passt der eigene Vorteil nicht zum Wohl aller, dem <b>Gemeinwohl</b>. Gute Gründer:innen suchen dann eine Lösung, die beides verbindet, auch wenn sie etwas mehr kostet.</p>
+    <div data-gw="stakeholder"></div>
+  </div>
+  <article class="task">
+    <header><span class="num"></span><h3>Faire Lösungen für Snack-Spot</h3><button class="op" data-op="zuordnen" type="button">zuordnen</button></header>
+    <p class="q">Ordne jedem Konflikt zwischen Gewinn und Gemeinwohl die Lösung zu, die beides verbindet. Eine Lösung passt zu keinem Konflikt.</p>
+    <div class="w" data-t="g29"></div>
+  </article>
   <article class="task gw-plan">
-    <header><span class="num"></span><h3>Businessplan Teil 4: Euer Markt</h3><button class="op" data-op="beschreiben" type="button">beschreiben</button></header>
-    <p class="q">Beschreibt eure Zielgruppe, eure Konkurrenz und euer Alleinstellungsmerkmal.</p>
+    <header><span class="num"></span><h3>Businessplan Teil 5: Markt und Verantwortung</h3><button class="op" data-op="beschreiben" type="button">beschreiben</button></header>
+    <p class="q">Beschreibt eure Zielgruppe, eure Konkurrenz, euer Alleinstellungsmerkmal und wen euer Unternehmen noch betrifft.</p>
     <div class="w" data-t="g7"></div>
   </article>
 </section>
@@ -992,7 +1061,7 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
     <div class="w" data-t="g8"></div>
   </article>
   <article class="task gw-plan">
-    <header><span class="num"></span><h3>Businessplan Teil 5: Euer Marketing</h3><button class="op" data-op="entwickeln" type="button">entwickeln</button></header>
+    <header><span class="num"></span><h3>Businessplan Teil 6: Euer Marketing</h3><button class="op" data-op="entwickeln" type="button">entwickeln</button></header>
     <p class="q">Entwickelt für euer Unternehmen zu jedem Instrument mindestens eine Maßnahme.</p>
     <div class="w" data-t="g9"></div>
   </article>
@@ -1056,11 +1125,12 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
 
 <section class="station c-sichern" data-ch="16" data-w="4" data-p="" aria-label="Zahlen" hidden>
   <article class="task gw-plan">
-    <header><span class="num"></span><h3>Businessplan Teil 6: Eure Zahlen</h3><button class="op" data-op="ermitteln" type="button">ermitteln</button></header>
+    <header><span class="num"></span><h3>Businessplan Teil 7: Eure Zahlen</h3><button class="op" data-op="ermitteln" type="button">ermitteln</button></header>
     <p class="q">Tragt eure Zahlen ein. Die Werkstatt berechnet Umsatz, Gewinn, Gewinnschwelle und Startkapital. Begründet, warum ihr mit dieser Menge rechnet.</p>
     <p class="hint">Schätzt ehrlich. Investor:innen merken, wenn Zahlen zu schön sind. Recherchiert Preise ähnlicher Angebote im Internet.</p>
     <div class="w" data-t="g14"></div>
   </article>
+  <div class="gw-tb" data-tb="zahlen"></div>
 </section>
 
 <section class="station c-existenz" data-ch="17" data-w="4" data-p="" aria-label="Pitch" hidden>
@@ -1086,7 +1156,7 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
 
 <section class="station c-existenz" data-ch="17" data-w="4" data-p="" aria-label="Pitch" hidden>
   <article class="task gw-plan">
-    <header><span class="num"></span><h3>Businessplan Teil 7: Euer Pitch</h3><button class="op" data-op="entwickeln" type="button">entwickeln</button></header>
+    <header><span class="num"></span><h3>Businessplan Teil 8: Euer Pitch</h3><button class="op" data-op="entwickeln" type="button">entwickeln</button></header>
     <p class="q">Entwickelt den ersten und den letzten Satz eures Pitches und schreibt auf, wofür ihr das Geld der Investor:innen verwendet.</p>
     <div class="w" data-t="g17"></div>
   </article>
@@ -1099,6 +1169,7 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
     <p class="hint" id="bpNote" hidden aria-live="polite"></p>
   </div>
   <div class="gw-ki" data-ki="probe"></div>
+  <div class="gw-tb" data-tb="pitch"></div>
 </section>
 
 <section class="station c-existenz" data-ch="8" data-w="1 2 3 4" data-p="8.1" hidden>
@@ -1159,7 +1230,7 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
 <script>
 (function(){
 "use strict";
-const CFG_W={"key": "gruendungs-werkstatt-v1", "title": "Gründungs-Werkstatt", "ch": [[12, "Start", "Gründen in unserer Stadt"], [18, "Design Thinking", "Design Thinking"], [13, "Verstehen", "Menschen verstehen"], [19, "Ideen", "Ideen finden"], [20, "Testen", "Prototyp bauen und testen"], [14, "Markt", "Markt und Konkurrenz"], [15, "Marketing", "Der Marketing-Mix"], [16, "Zahlen", "Kosten, Gewinn und Startkapital"], [17, "Pitch", "Der Pitch"], [8, "Abgabe", "Abgabe"]], "rate": ["Ich kann die Phasen von Design Thinking beschreiben und an einem Beispiel anwenden.", "Ich kann eine Geschäftsidee mit Zielgruppe und Nutzen beschreiben.", "Ich kann einen Prototyp bauen, testen und meine Idee danach verbessern.", "Ich kann Zielgruppe, Konkurrenz und Alleinstellungsmerkmal unterscheiden.", "Ich kann die vier Instrumente des Marketing-Mix erklären und eigene Maßnahmen entwickeln.", "Ich kann Umsatz, Kosten, Gewinn und Gewinnschwelle ermitteln.", "Ich kann ein Unternehmen in einem Pitch überzeugend vorstellen."]};
+const CFG_W={"key": "gruendungs-werkstatt-v1", "title": "Gründungs-Werkstatt", "ch": [[12, "Start", "Gründen in unserer Stadt"], [18, "Design Thinking", "Design Thinking"], [13, "Verstehen", "Menschen verstehen"], [19, "Ideen", "Ideen finden"], [20, "Testen", "Prototyp bauen und testen"], [14, "Markt", "Markt und Konkurrenz"], [15, "Marketing", "Der Marketing-Mix"], [16, "Zahlen", "Kosten, Gewinn und Startkapital"], [17, "Pitch", "Der Pitch"], [8, "Abgabe", "Abgabe"]], "rate": ["Ich kann die Phasen von Design Thinking beschreiben und an einem Beispiel anwenden.", "Ich kann eine Geschäftsidee mit Zielgruppe und Nutzen beschreiben.", "Ich kann Annahmen mit einem Prototyp testen und meine Idee danach verbessern.", "Ich kann Zielgruppe, Konkurrenz und Alleinstellungsmerkmal unterscheiden.", "Ich kann Konflikte zwischen Gewinn und Gemeinwohl erkennen und faire Lösungen finden.", "Ich kann die vier Instrumente des Marketing-Mix erklären und eigene Maßnahmen entwickeln.", "Ich kann Umsatz, Kosten, Gewinn und Gewinnschwelle ermitteln.", "Ich kann ein Unternehmen in einem Pitch überzeugend vorstellen."]};
 const KEY=CFG_W.key;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const CHECK='<svg class="i" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>';
@@ -1226,20 +1297,20 @@ g6:{type:'quiz',qs:[
   {q:'Welche Frage hilft Rad-Retter bei der Marktanalyse am meisten?',o:['„Findest du Fahrräder gut?“','„Wie oft im Jahr lässt du dein Fahrrad reparieren, und wie viel zahlst du dafür?“','„Was ist deine Lieblingsfarbe?“'],a:1,why:'Die Antwort zeigt, wie oft eine Reparatur gebraucht wird und welcher Preis üblich ist. Damit kann Rad-Retter Menge und Preis planen.'},
   {q:'Die Konkurrenz beobachten heißt …',o:['die Preise und Angebote ähnlicher Unternehmen vergleichen.','die Konkurrenz im Internet schlechtmachen.','die eigenen Preise geheim halten.'],a:0,why:'Wer die Angebote und Preise der Konkurrenz kennt, kann sich besser abheben.'},
   {q:'Ein Alleinstellungsmerkmal ist …',o:['immer der niedrigste Preis in der Stadt.','etwas, das euer Angebot von anderen unterscheidet und Kund:innen überzeugt.','der Name eures Unternehmens.'],a:1,why:'Das Alleinstellungsmerkmal ist der Grund, warum Kund:innen zu euch kommen. Das kann der Preis sein, muss es aber nicht.'}]},
-g7:{type:'plan',part:4,title:'Euer Markt',ki:'Prüfe unsere Marktanalyse: Ist die Zielgruppe genau genug beschrieben? Haben wir wichtige Konkurrenz vergessen? Ist unser Alleinstellungsmerkmal wirklich besonders? Stell uns zwei Rückfragen.',ex:{zielgruppe:'Berufstätige zwischen 20 und 60, die jeden Tag mit dem Rad zur Arbeit fahren, dazu Schüler:innen und Familien in unserer Stadt',groesse:'Am Bahnhof stehen morgens etwa 300 Fahrräder. Von 20 Befragten hatten 15 im letzten Jahr eine Panne, 12 würden uns rufen.',konkurrenz:'Werkstatt in der Innenstadt (Reparatur ab 30 Euro, zwei Wochen Wartezeit), Baumarkt mit Flickzeug (6 Euro, aber selbst machen)',usp:'Wir kommen zu euch. Termin am selben oder nächsten Tag, die meisten Reparaturen dauern höchstens eine Stunde.'},f:[['zielgruppe','Zielgruppe: Wer soll bei euch kaufen? Alter, Wohnort, Interessen','area',30],['groesse','Marktgröße: Wie viele mögliche Kund:innen gibt es ungefähr? Woher wisst ihr das?','area',30,'z. B. Am Bahnhof stehen morgens etwa 300 Fahrräder. Von 20 Befragten würden 12 unseren Service nutzen.'],['konkurrenz','Konkurrenz: Wer bietet Ähnliches an, und zu welchem Preis?','area',30],['usp','Alleinstellungsmerkmal: Was macht euch besonders?','area',25]]},
+g7:{type:'plan',part:5,title:'Markt und Verantwortung',ki:'Prüfe unsere Marktanalyse: Ist die Zielgruppe genau genug beschrieben? Haben wir wichtige Konkurrenz vergessen? Ist unser Alleinstellungsmerkmal wirklich besonders? Haben wir übersehen, wem unser Unternehmen schaden könnte? Stell uns zwei Rückfragen.',ex:{fairNutzen:'Kund:innen sind schnell wieder mobil, und mehr Menschen fahren Rad. Die Werkstatt in der Innenstadt verliert Aufträge, und wir haben alte Reifen und Schläuche als Müll.',fairPlan:'Alte Reifen bringen wir zum Wertstoffhof. Bei großen Schäden empfehlen wir die Werkstatt in der Innenstadt.',zielgruppe:'Berufstätige zwischen 20 und 60, die jeden Tag mit dem Rad zur Arbeit fahren, dazu Schüler:innen und Familien in unserer Stadt',groesse:'Am Bahnhof stehen morgens etwa 300 Fahrräder. Von 20 Befragten hatten 15 im letzten Jahr eine Panne, 12 würden uns rufen.',konkurrenz:'Werkstatt in der Innenstadt (Reparatur ab 30 Euro, zwei Wochen Wartezeit), Baumarkt mit Flickzeug (6 Euro, aber selbst machen)',usp:'Wir kommen zu euch. Termin am selben oder nächsten Tag, die meisten Reparaturen dauern höchstens eine Stunde.'},f:[['zielgruppe','Zielgruppe: Wer soll bei euch kaufen? Alter, Wohnort, Interessen','area',30],['groesse','Marktgröße: Wie viele mögliche Kund:innen gibt es ungefähr? Woher wisst ihr das?','area',30,'z. B. Am Bahnhof stehen morgens etwa 300 Fahrräder. Von 20 Befragten würden 12 unseren Service nutzen.'],['konkurrenz','Konkurrenz: Wer bietet Ähnliches an, und zu welchem Preis?','area',30],['usp','Alleinstellungsmerkmal: Was macht euch besonders?','area',25],['fairNutzen','Wem nützt euer Unternehmen, wem könnte es schaden?','area',40,'z. B. Kund:innen, Team, Nachbarschaft, Umwelt, andere Firmen'],['fairPlan','So handelt ihr fair und nachhaltig','area',30]]},
 g8:{type:'sort',cats:['Produkt','Preis','Absatzweg','Kommunikation'],items:[['Reparatur-Abo mit zwei Durchsichten im Jahr',0],['Schüler:innen zahlen 20 Prozent weniger.',1],['Termin per App buchen, Reparatur vor Ort',2],['Flyer an den Fahrradständern am Bahnhof',3],['Ersatzteile in guter Qualität mit Garantie',0],['Festpreis von 25 Euro für eine Standard-Reparatur',1],['Stand auf dem Wochenmarkt am Samstag',2],['Kurze Video-Tipps zur Fahrradpflege auf Instagram',3]]},
-g9:{type:'plan',part:5,title:'Euer Marketing',ki:'Prüfe unseren Marketing-Mix: Passen Produkt, Preis, Absatzweg und Kommunikation zusammen und zu unserer Zielgruppe? Stell uns zwei Rückfragen und nenne einen Verbesserungsvorschlag.',ex:{produkt:'Standard-Reparatur vor Ort, Reparatur-Abo mit zwei Durchsichten im Jahr, Ersatzteile mit Garantie',preisMix:'25 Euro Festpreis für eine Standard-Reparatur, weil die Werkstatt ab 30 Euro nimmt. Schüler:innen zahlen 20 Prozent weniger.',absatzweg:'Termin per App oder Telefon, Reparatur vor der Haustür oder am Arbeitsplatz',kommunikation:'Flyer an den Fahrradständern am Bahnhof, kurze Tipp-Videos auf Instagram'},f:[['produkt','Produkt: Was genau bietet ihr an, und in welcher Qualität?','area',25],['preisMix','Preis: Wie viel kostet euer Angebot, und warum? Gibt es Rabatte?','area',25],['absatzweg','Absatzweg: Wo und wie bekommen die Kund:innen euer Angebot?','area',25],['kommunikation','Kommunikation: Wie erfahren die Menschen von euch?','area',25]]},
+g9:{type:'plan',part:6,title:'Euer Marketing',ki:'Prüfe unseren Marketing-Mix: Passen Produkt, Preis, Absatzweg und Kommunikation zusammen und zu unserer Zielgruppe? Stell uns zwei Rückfragen und nenne einen Verbesserungsvorschlag.',ex:{produkt:'Standard-Reparatur vor Ort, Reparatur-Abo mit zwei Durchsichten im Jahr, Ersatzteile mit Garantie',preisMix:'25 Euro Festpreis für eine Standard-Reparatur, weil die Werkstatt ab 30 Euro nimmt. Schüler:innen zahlen 20 Prozent weniger.',absatzweg:'Termin per App oder Telefon, Reparatur vor der Haustür oder am Arbeitsplatz',kommunikation:'Flyer an den Fahrradständern am Bahnhof, kurze Tipp-Videos auf Instagram'},f:[['produkt','Produkt: Was genau bietet ihr an, und in welcher Qualität?','area',25],['preisMix','Preis: Wie viel kostet euer Angebot, und warum? Gibt es Rabatte?','area',25],['absatzweg','Absatzweg: Wo und wie bekommen die Kund:innen euer Angebot?','area',25],['kommunikation','Kommunikation: Wie erfahren die Menschen von euch?','area',25]]},
 g10:{type:'seg',cats:['fixe Kosten','variable Kosten'],items:[['Miete für den Lagerraum',0],['Ersatzteile für eine Reparatur',1],['Versicherung',0],['Zucker und Mehl für jedes Brot',1],['Rate für das Lastenrad',0],['Verpackung für jedes verkaufte Stück',1],['Monatsgebühr für die Website',0],['Strom für jede Waschladung im Waschsalon',1]]},
 g11:{type:'num',answer:620,unit:'Euro',why:'Umsatz: 60 × 25 = 1.500 Euro. Variable Kosten: 60 × 8 = 480 Euro. Fixe Kosten: 180 + 120 + 60 + 40 = 400 Euro. Gewinn: 1.500 − 480 − 400 = 620 Euro im Monat.'},
 g12:{type:'num',answer:24,tol:0.5,unit:'Reparaturen',why:'400 Euro fixe Kosten geteilt durch 17 Euro je Reparatur sind etwa 23,5. Rad-Retter braucht also mindestens 24 Reparaturen im Monat. Mit 60 geplanten Reparaturen liegt es deutlich darüber.'},
 g13:{type:'num',answer:3600,unit:'Euro',why:'Anschaffungen 2.400 Euro plus Reserve 3 × 400 = 1.200 Euro ergeben 3.600 Euro Startkapital.'},
-g14:{type:'plan',part:6,title:'Eure Zahlen',calc:true,ki:'Prüfe unsere Zahlen: Ist der Preis höher als die variablen Kosten? Ist die geplante Menge realistisch und gut begründet? Rechne nach, ob Umsatz, Gewinn, Gewinnschwelle und Startkapital stimmen. Stell uns zwei Rückfragen.',ex:{einheit:'Reparatur',preis:'25',vk:'8',fix:'400',fixWas:'Lagerraum 180 Euro, Rate für das Lastenrad 120 Euro, Werbung und Handy 60 Euro, Versicherung 40 Euro',menge:'60',mengeWarum:'Von 20 Befragten würden 12 uns rufen. Wir schaffen drei Reparaturen am Tag an 20 Tagen.',ansch:'2400',anschWas:'Werkzeug 1.500 Euro, Ersatzteillager 900 Euro'},f:[['einheit','Wofür nehmt ihr Geld? (Einheit)','text',2,'z. B. Reparatur, Becher, Stunde'],['preis','Preis je Einheit in Euro','num',0.01],['vk','Variable Kosten je Einheit in Euro','num',0],['fix','Fixe Kosten je Monat in Euro','num',0],['fixWas','Wofür fallen die fixen Kosten an?','area',20,'z. B. Miete 180 Euro, Versicherung 40 Euro'],['menge','Geplante Menge je Monat','num',1],['mengeWarum','Warum rechnet ihr mit dieser Menge?','area',30,'z. B. Umfrage, Beobachtung, Vergleich mit der Konkurrenz'],['ansch','Anschaffungen vor dem Start in Euro','num',0],['anschWas','Was schafft ihr vor dem Start an?','area',10,'z. B. Werkzeug 1.500 Euro, Lastenrad-Anzahlung 900 Euro']]},
+g14:{type:'plan',part:7,title:'Eure Zahlen',calc:true,ki:'Prüfe unsere Zahlen: Ist der Preis höher als die variablen Kosten? Ist die geplante Menge realistisch und gut begründet? Rechne nach, ob Umsatz, Gewinn, Gewinnschwelle und Startkapital stimmen. Stell uns zwei Rückfragen.',ex:{einheit:'Reparatur',preis:'25',vk:'8',fix:'400',fixWas:'Lagerraum 180 Euro, Rate für das Lastenrad 120 Euro, Werbung und Handy 60 Euro, Versicherung 40 Euro',menge:'60',mengeWarum:'Von 20 Befragten würden 12 uns rufen. Wir schaffen drei Reparaturen am Tag an 20 Tagen.',ansch:'2400',anschWas:'Werkzeug 1.500 Euro, Ersatzteillager 900 Euro'},f:[['einheit','Wofür nehmt ihr Geld? (Einheit)','text',2,'z. B. Reparatur, Becher, Stunde'],['preis','Preis je Einheit in Euro','num',0.01],['vk','Variable Kosten je Einheit in Euro','num',0],['fix','Fixe Kosten je Monat in Euro','num',0],['fixWas','Wofür fallen die fixen Kosten an?','area',20,'z. B. Miete 180 Euro, Versicherung 40 Euro'],['menge','Geplante Menge je Monat','num',1],['mengeWarum','Warum rechnet ihr mit dieser Menge?','area',30,'z. B. Umfrage, Beobachtung, Vergleich mit der Konkurrenz'],['ansch','Anschaffungen vor dem Start in Euro','num',0],['anschWas','Was schafft ihr vor dem Start an?','area',10,'z. B. Werkzeug 1.500 Euro, Lastenrad-Anzahlung 900 Euro']]},
 g15:{type:'order',items:['Mit einer Frage neugierig machen: „Wer hatte schon mal einen Platten auf dem Schulweg?“','Das Problem zeigen','Die Lösung vorstellen: Rad-Retter kommt zu euch','Zielgruppe und Konkurrenz nennen','Marketing: So erreichen wir unsere Kund:innen','Die Zahlen: Preis, Gewinn und Gewinnschwelle','Startkapital: So viel brauchen wir und dafür','Das Team und ein starker Schlusssatz'],start:[5,2,0,7,3,6,1,4]},
 g16:{type:'quiz',qs:[
   {q:'Welcher Einstieg macht neugieriger?',o:['„Hallo, wir sind Gruppe 3 und stellen jetzt unser Unternehmen vor.“','„Wer von euch hatte schon mal einen Platten auf dem Schulweg? Genau dann kommen wir.“'],a:1,why:'Die Frage holt das Publikum ab und zeigt sofort das Problem.'},
   {q:'Welche Zahlen-Folie ist besser?',o:['Drei große Zahlen: 25 Euro Preis, 620 Euro Gewinn im Monat, 3.600 Euro Startkapital','Die ganze Kostentabelle in kleiner Schrift'],a:0,why:'Im Pitch zählen wenige, gut lesbare Zahlen. Die Details stehen im Businessplan.'},
   {q:'Was überzeugt Investor:innen am meisten?',o:['„Wir sind uns ganz sicher, dass es klappt.“','„Wir haben 40 Pendler:innen befragt. 28 würden unseren Service nutzen.“','„Unser Logo ist sehr schön geworden.“'],a:1,why:'Eine Umfrage belegt, dass es Kund:innen gibt. Behauptungen ohne Beleg überzeugen wenig.'}]},
-g17:{type:'plan',part:7,title:'Euer Pitch',ki:'Prüfe unseren Pitch-Anfang und -Schluss: Macht der erste Satz neugierig? Bleibt der letzte Satz im Kopf? Ist klar, wofür wir das Geld brauchen? Stell uns zwei Rückfragen.',ex:{hook:'Wer von euch hatte schon mal einen Platten auf dem Weg zur Arbeit und keine Zeit für die Werkstatt?',geld:'Mit 3.600 Euro kaufen wir Werkzeug und Ersatzteile und haben eine Reserve für drei Monate fixe Kosten.',schluss:'Rad-Retter: Wir kommen, bevor ihr den Bus nehmen müsst.'},f:[['hook','Euer erster Satz: Wie macht ihr das Publikum neugierig?','area',20],['geld','Startkapital: Wofür verwendet ihr das Geld der Investor:innen?','area',30],['schluss','Euer letzter Satz','area',15]]}
+g17:{type:'plan',part:8,title:'Euer Pitch',ki:'Prüfe unseren Pitch-Anfang und -Schluss: Macht der erste Satz neugierig? Bleibt der letzte Satz im Kopf? Ist klar, wofür wir das Geld brauchen? Stell uns zwei Rückfragen.',ex:{hook:'Wer von euch hatte schon mal einen Platten auf dem Weg zur Arbeit und keine Zeit für die Werkstatt?',geld:'Mit 3.600 Euro kaufen wir Werkzeug und Ersatzteile und haben eine Reserve für drei Monate fixe Kosten.',schluss:'Rad-Retter: Wir kommen, bevor ihr den Bus nehmen müsst.'},f:[['hook','Euer erster Satz: Wie macht ihr das Publikum neugierig?','area',20],['geld','Startkapital: Wofür verwendet ihr das Geld der Investor:innen?','area',30],['schluss','Euer letzter Satz','area',15]]}
 ,g18:{type:'sort',cats:['1 Verstehen','2 Beobachten','3 Standpunkt definieren','4 Ideen finden','5 Prototyp entwickeln','6 Testen'],items:[['Sie suchen im Internet, wie viele Fahrradwerkstätten es in ihrer Stadt gibt.',0],['Sie fragen eine Radfahrerin: „Erzähl mal, wann dein Rad zuletzt kaputt war.“',1],['Sie beschreiben Mira, eine typische Pendlerin, und fragen: Wie könnten wir ihr helfen?',2],['In zehn Minuten schreiben sie 30 Ideen auf Klebezettel.',3],['Sie zeichnen auf Papier, wie die Terminbuchung im Handy aussehen könnte.',4],['Fünf Pendler:innen probieren die Papier-Buchung aus und sagen, was sie stört.',5],['Sie stehen morgens am Bahnhof und zählen Räder mit plattem Reifen.',1],['Aus Karton bauen sie die Werkzeugkiste für das Lastenrad nach.',4]]}
 ,g19:{type:'gap',text:'Design Thinking stellt {0} in den Mittelpunkt, nicht die Lieblingsidee des Teams. Zuerst versucht das Team, das {1} genau zu verstehen. Erst danach sucht es nach {2}. Mit einem {3} zeigt das Team eine Idee schnell und billig. Zeigt der Test einen Fehler, geht das Team {4} und verbessert die Idee. Fehler am Anfang sind {5}, weil sie wenig kosten.',gaps:[[['die Technik','die Kund:innen','den Preis'],1],[['Problem','Logo','Budget'],0],[['Fehlern','Investor:innen','Lösungen'],2],[['Businessplan','Pitch','Prototyp'],2],[['einen Schritt zurück','sofort zum Pitch','zur Bank'],0],[['verboten','erwünscht','peinlich'],1]]}
 ,g20:{type:'seg',cats:['offen','geschlossen'],items:[['„Fährst du gern Fahrrad?“',1],['„Erzähl mal, wann dein Fahrrad dich zuletzt im Stich gelassen hat.“',0],['„Würdest du 25 Euro für eine Reparatur zahlen?“',1],['„Wie hast du das Problem damals gelöst?“',0],['„Ist dir ein schneller Service wichtig?“',1],['„Was war daran besonders ärgerlich?“',0],['„Hast du ein Handy?“',1],['„Warum bringst du dein Rad nicht gleich in die Werkstatt?“',0]]}
@@ -1248,7 +1319,10 @@ g17:{type:'plan',part:7,title:'Euer Pitch',ki:'Prüfe unseren Pitch-Anfang und -
 ,g23:{type:'sort',cats:['Jetzt umsetzen','Großes Ziel für später','Schnell gemacht, wenig Wirkung','Lieber lassen'],items:[['Smoothies am Schulkiosk: Viele wünschen sich das, ein Mixer und eine Kühlbox reichen.',0],['Eigene Snack-App mit Lieferung ins Klassenzimmer: Würden viele nutzen, braucht aber Programmierer:innen und viel Geld.',1],['Sticker mit dem Logo verteilen: Geht in fünf Minuten, verkauft aber keinen einzigen Smoothie.',2],['Einen eigenen Obstgarten anlegen: Dauert Jahre, und kaum jemand will so lange warten.',3],['Probierbecher in der großen Pause: Kostet wenig, und alle lernen den Geschmack kennen.',0],['Ein eigenes Café in der Innenstadt eröffnen: Wäre toll, braucht aber Miete, Personal und einen Kredit.',1],['Ein neues Logo jede Woche: Macht Spaß, bringt den Kund:innen aber nichts.',2],['Smoothies mit Gold-Glitzer für 12 Euro: Teuer in der Herstellung, und niemand will so viel zahlen.',3]]}
 ,g24:{type:'pair',left:['Papier-Prototyp','Storyboard','Rollenspiel','Modell'],right:['Ein fertiger Stand aus Holz mit echtem Mixer wird für 900 Euro gekauft.','Auf einem Blatt ist der Bestellzettel gezeichnet. Mitschüler:innen kreuzen ihren Wunsch an.','Zwei aus dem Team spielen den Verkauf am Stand vor, eine Testperson ist die Kundin.','Ein Stand aus Schuhkartons zeigt, wo Mixer, Becher und Kasse stehen.','Ein Comic in vier Bildern zeigt, wie Ben in der Pause einen Smoothie holt.'],ans:[1,4,2,3]}
 ,g25:{type:'sort',cats:['Das gefällt','Das stört','Fragen','Ideen'],items:[['„Der Mango-Smoothie schmeckt richtig gut.“',0],['„In der großen Pause ist die Schlange viel zu lang.“',1],['„Gibt es auch Smoothies ohne Banane?“',2],['„Ihr könntet im Winter warmen Tee verkaufen.“',3],['„Die Stempelkarte finde ich super.“',0],['„Der Becher ist mir zu klein für 2,50 Euro.“',1],['„Was passiert mit den Bechern nach der Pause?“',2],['„Mit Vorbestellen am Morgen wäre die Schlange kürzer.“',3]]}
-,g26:{type:'plan',part:3,title:'Prototyp und Test',ki:'Hilf uns, unseren Test auszuwerten: Was sollten wir an unserer Idee ändern, und was sollten wir beim nächsten Test anders fragen? Stell uns zwei Rückfragen. Entscheide nicht für uns.',f:[['prototyp','Unser Prototyp: Was habt ihr gebaut, gezeichnet oder vorgespielt?','area',30],['tester','Wer hat getestet? Nur Rollen, keine Namen','area',10,'z. B. drei Pendler:innen am Bahnhof, eine Lehrkraft'],['gefaellt','Das gefällt den Testpersonen','area',20],['stoert','Das stört sie oder das wünschen sie sich','area',20],['aenderung','Das ändern wir an unserer Idee','area',30]],ex:{prototyp:'Ein Lastenrad aus Pappe mit Werkzeugkiste und ein Papier-Prototyp der Terminbuchung im Handy',tester:'fünf Pendler:innen am Bahnhof',gefaellt:'Alle finden gut, dass wir zu ihnen kommen. Der Festpreis von 25 Euro ist für die meisten in Ordnung.',stoert:'Drei von fünf wollen lieber anrufen als eine App laden. Eine Person fragt, was passiert, wenn ein Ersatzteil fehlt.',aenderung:'Termine gibt es jetzt per App und per Telefon. Fehlt ein Ersatzteil, bringen wir es am nächsten Tag ohne Aufpreis.'}}
+,g26:{type:'plan',part:4,title:'Prototyp und Test',ki:'Hilf uns, unseren Test auszuwerten: Was sollten wir an unserer Idee ändern, und was sollten wir beim nächsten Test anders fragen? Stell uns zwei Rückfragen. Entscheide nicht für uns.',f:[['prototyp','Unser Prototyp: Was habt ihr gebaut, gezeichnet oder vorgespielt?','area',30],['tester','Wer hat getestet? Nur Rollen, keine Namen','area',10,'z. B. drei Pendler:innen am Bahnhof, eine Lehrkraft'],['gefaellt','Das gefällt den Testpersonen','area',20],['stoert','Das stört sie oder das wünschen sie sich','area',20],['annErg','Das zeigt der Test zu euren drei Annahmen','area',30,'z. B. Annahme 1 bestätigt: 7 von 10 …'],['entscheidung','Eure Entscheidung','sel',['weitermachen','ändern und neu testen','aufhören und neu denken']],['aenderung','Das ändern wir an unserer Idee, und warum','area',30]],ex:{prototyp:'Ein Lastenrad aus Pappe mit Werkzeugkiste und ein Papier-Prototyp der Terminbuchung im Handy',tester:'fünf Pendler:innen am Bahnhof',gefaellt:'Alle finden gut, dass wir zu ihnen kommen. Der Festpreis von 25 Euro ist für die meisten in Ordnung.',stoert:'Drei von fünf wollen lieber anrufen als eine App laden. Eine Person fragt, was passiert, wenn ein Ersatzteil fehlt.',annErg:'Annahme 1 bestätigt (7 von 10 zahlen 25 €). Annahme 2 widerlegt (nur 2 von 5 schaffen die App-Buchung allein). Annahme 3 bestätigt (3 von 3 Reparaturen unter einer Stunde).',entscheidung:'ändern und neu testen',aenderung:'Termine gibt es jetzt per App und per Telefon. Fehlt ein Ersatzteil, bringen wir es am nächsten Tag ohne Aufpreis.'}}
+,g27:{type:'seg',cats:['bestätigt','widerlegt'],items:[['Annahme: Mindestens 6 von 10 Befragten kaufen einen Smoothie für 2,50 €. Test: 7 von 10 kaufen einen.',0],['Annahme: Mindestens 15 Bestellzettel kommen jeden Tag zurück. Test: Es kamen 9 zurück.',1],['Annahme: Höchstens 3 von 20 Bechern gehen verloren. Test: 2 von 20 Bechern fehlten.',0],['Annahme: Mindestens die Hälfte wählt Mango. Test: 8 von 20 wählten Mango.',1],['Annahme: Niemand wartet länger als 5 Minuten. Test: Die längste Wartezeit waren 8 Minuten.',1],['Annahme: Mindestens 4 von 5 Testpersonen finden den Stand ohne Hilfe. Test: Alle 5 fanden ihn.',0]]}
+,g28:{type:'plan',part:3,title:'Eure Annahmen',ki:'Prüfe unsere drei Annahmen: Sind das wirklich die riskantesten? Sind die Schwellen klar messbar? Wie könnten wir jede Annahme mit wenig Aufwand testen? Stell uns zwei Rückfragen.',f:[['ann1','Annahme 1 mit Schwelle','area',30,'Wir glauben, dass … Das stimmt, wenn mindestens … von …'],['ann2','Annahme 2 mit Schwelle','area',30,'Wir glauben, dass … Das stimmt, wenn …'],['ann3','Annahme 3 mit Schwelle','area',30,'Wir glauben, dass … Das stimmt, wenn …']],ex:{ann1:'Wir glauben, dass Pendler:innen für eine Reparatur vor Ort 25 € zahlen. Das stimmt, wenn mindestens 6 von 10 Befragten Ja sagen.',ann2:'Wir glauben, dass Kund:innen den Termin allein mit dem Handy buchen. Das stimmt, wenn mindestens 4 von 5 Testpersonen es ohne Hilfe schaffen.',ann3:'Wir glauben, dass eine Reparatur höchstens eine Stunde dauert. Das stimmt, wenn wir es bei 3 von 3 Probe-Reparaturen schaffen.'}}
+,g29:{type:'pair',left:['Einwegbecher sind billig, machen aber viel Müll auf dem Schulhof.','Mit Zucker schmecken die Smoothies vielen besser, aber sie werden ungesund.','Mango aus Übersee verkauft sich gut, hat aber einen weiten Transportweg.','Ein hoher Preis bringt mehr Gewinn, aber nicht alle können ihn bezahlen.'],right:['Snack-Spot macht mehr Werbung auf Instagram.','Gäste zahlen 50 Cent Pfand und bekommen es bei der Rückgabe zurück.','Die Süße kommt nur aus reifen Früchten.','Im Winter gibt es Äpfel und Birnen vom Hof nebenan.','Neben dem großen gibt es einen kleinen für 1,50 €.'],ans:[1,2,3,4]}
 };
 
 const RATE=CFG_W.rate;
@@ -1538,7 +1612,7 @@ const GW_PLAN=[
   ['dt','Design Thinking',[['lupe','Menschen verstehen','Fragen, zuhören, beobachten'],['birne','Ideen finden','Viele Ideen, dann die beste'],['bau','Prototyp testen','Bauen, zeigen, verbessern']]],
   ['bp','Businessplan',[['gruppe','Markt prüfen','Zielgruppe und Konkurrenz'],['megafon','Marketing planen','Produkt, Preis, Weg, Werbung'],['rechner','Zahlen rechnen','Gewinn und Startkapital']]],
   ['wb','Wettbewerb',[['pitch','Pitch halten','3 Minuten mit Keynote'],['geld','Investieren','10.000 € Spielgeld verteilen'],['kalender','Ein Jahr später','Die KI wertet aus']]]];
-function gwFahrplan(){let n=0;return '<figure class="gwfig"><div class="gw-plan" role="list">'+GW_PLAN.map(g=>'<div class="gp-band gp-'+g[0]+'" role="listitem"><p class="gp-h">'+g[1]+'</p><ol class="gp-ol">'+g[2].map(s=>{n++;return '<li><span class="gp-i">'+ICO(s[0])+'<b>'+n+'</b></span><span><b>'+s[1]+'</b><small>'+s[2]+'</small></span></li>';}).join('')+'</ol></div>').join('')+'</div><figcaption>Der Weg durch das Planspiel in neun Schritten.</figcaption></figure>';}
+function gwFahrplan(){let n=0;return '<figure class="gwfig"><div class="gw-fplan" role="list">'+GW_PLAN.map(g=>'<div class="gp-band gp-'+g[0]+'" role="listitem"><p class="gp-h">'+g[1]+'</p><ol class="gp-ol">'+g[2].map(s=>{n++;return '<li><span class="gp-i">'+ICO(s[0])+'<b>'+n+'</b></span><span><b>'+s[1]+'</b><small>'+s[2]+'</small></span></li>';}).join('')+'</ol></div>').join('')+'</div><figcaption>Der Weg durch das Planspiel in neun Schritten.</figcaption></figure>';}
 
 /* ---------- Design-Thinking-Prozess (interaktiv) ---------- */
 const GW_DT=[
@@ -1717,14 +1791,49 @@ function gwKi(box){const k=GW_KI[box.dataset.ki];if(!k)return;const note=el('p',
     k.regeln?el('ul',{class:'gk-r'},...k.regeln.map(r=>el('li',{},r))):null,el('div',{class:'row'},cp,el('a',{class:'btn soft',href:'https://go.fobizz.com',target:'_blank',rel:'noopener'},'fobizz öffnen')),note));
   d.addEventListener('toggle',upd);box.replaceWith(d);}
 
+
+/* ---------- Annahmen testen (seit 11.12.2026) ---------- */
+function gwAnnahme(){return '<figure class="gwfig"><div class="gw-ann">'+
+  '<div class="an-card">'+ICO('ziel')+'<p><span class="an-l">Annahme</span>Wir glauben, dass <b>Pendler:innen für eine Reparatur vor Ort 25 € zahlen</b>.</p><p><span class="an-l">Schwelle</span>Das stimmt, wenn <b>mindestens 6 von 10</b> Befragten Ja sagen.</p></div>'+
+  '<div class="an-test">'+ICO('test')+'<p><b>Test:</b> Rad-Retter fragt 10 Pendler:innen am Bahnhof.</p></div>'+
+  '<div class="an-out"><div class="ao ao-ja">'+ICO('ok')+'<p><b>Schwelle erreicht</b><span>weitermachen</span><small>7 von 10 sagen Ja.</small></p></div>'+
+  '<div class="ao ao-knapp">'+ICO('zurueck')+'<p><b>Knapp verfehlt</b><span>ändern und neu testen</span><small>4 von 10 sagen Ja. Kleine Reparaturen kosten jetzt 15 €.</small></p></div>'+
+  '<div class="ao ao-nein">'+ICO('nein')+'<p><b>Weit verfehlt</b><span>aufhören oder neu denken</span><small>1 von 10 sagt Ja. Die Idee braucht einen neuen Ansatz.</small></p></div></div></div>'+
+  '<figcaption>Vom Glauben zum Wissen: Rad-Retter legt die Schwelle vor dem Test fest. Das Ergebnis entscheidet, wie es weitergeht.</figcaption></figure>';}
+
+/* ---------- Wen betrifft unser Unternehmen? (Rad-Retter) ---------- */
+function gwStakeholder(){const g=[['person','Kund:innen','schnell wieder mobil',''],['team','Team','eigenes Einkommen','Arbeit bei Regen und Kälte'],['rad','Umwelt','mehr Menschen fahren Rad','alte Reifen und Schläuche'],['laden','Werkstatt in der Innenstadt','','verliert Aufträge'],['gruppe','Nachbarschaft','weniger Autoverkehr','Lastenrad parkt auf dem Gehweg']];
+  return '<figure class="gwfig"><div class="gw-sh"><div class="sh-core">'+ICO('rad')+'<b>Rad-Retter</b></div><div class="sh-grid">'+g.map(x=>'<div class="sh-c"><p class="sh-h">'+ICO(x[0])+x[1]+'</p>'+(x[2]?'<p class="sh-p">'+ICO('ok')+'<span>'+x[2]+'</span></p>':'')+(x[3]?'<p class="sh-m">'+ICO('blitz')+'<span>'+x[3]+'</span></p>':'')+'</div>').join('')+'</div>'+
+  '<p class="sh-fair">'+ICO('herz')+'<span><b>Fair gelöst:</b> Rad-Retter bringt alte Reifen zum Wertstoffhof, parkt nur auf Parkplätzen und empfiehlt bei großen Schäden die Werkstatt in der Innenstadt.</span></p></div>'+
+  '<figcaption>Wem nützt Rad-Retter, wem kann es schaden? Grün: Vorteil, rot: Nachteil.</figcaption></figure>';}
+
+/* ---------- Gründungstagebuch (seit 11.12.2026) ---------- */
+const FACE={stolz:'<path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M8.5 9.5h.01M15.5 9.5h.01"/>',
+  ueberrascht:'<circle cx="12" cy="15.5" r="2"/><path d="M8.5 9h.01M15.5 9h.01M7.5 6.5l2 .8M16.5 6.5l-2 .8"/>',
+  neugierig:'<path d="M9 15h6"/><path d="M8.5 10h.01M15.5 10h.01M7 7l3-.5M14.5 6.5 17 7.5"/>',
+  unsicher:'<path d="M8.5 15.5c1-1 2-1 3.5 0s2.5 1 3.5 0"/><path d="M8.5 9.5h.01M15.5 9.5h.01"/>',
+  genervt:'<path d="M9 15.5h6"/><path d="M7.5 9.5h3M13.5 9.5h3"/>',
+  enttaeuscht:'<path d="M8.5 16a4.5 4.5 0 0 1 7 0"/><path d="M8.5 9.5h.01M15.5 9.5h.01"/>'};
+const TB_E=[['stolz','stolz'],['ueberrascht','überrascht'],['neugierig','neugierig'],['unsicher','unsicher'],['genervt','genervt'],['enttaeuscht','enttäuscht']];
+const TB_Q={verstehen:['Interviews','Wie ging es dir bei den Interviews?'],ideen:['Ideen','Wie ging es dir beim Ideen finden?'],testen:['Testen','Wie ging es dir, als andere euren Prototyp getestet haben?'],zahlen:['Zahlen','Wie ging es dir mit den Zahlen?'],pitch:['Pitch','Wie ging es dir beim Pitch?']};
+window.GW_TB={E:TB_E,Q:TB_Q};
+function faceIco(k){return '<svg class="gi gf" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/>'+FACE[k]+'</svg>';}
+function gwTb(box){const k=box.dataset.tb,q=TB_Q[k];if(!q)return;S.tb=S.tb&&typeof S.tb==='object'?S.tb:{};
+  const cur=()=>S.tb[k]||(S.tb[k]={e:[],t:''});
+  const chips=TB_E.map(([id,lab])=>{const b=el('button',{type:'button',class:'tb-e','aria-pressed':String((S.tb[k]&&S.tb[k].e||[]).includes(id)),html:faceIco(id)+'<span>'+lab+'</span>'});
+    b.onclick=()=>{const c=cur(),i=c.e.indexOf(id);if(i<0)c.e.push(id);else c.e.splice(i,1);b.setAttribute('aria-pressed',String(i<0));c.d=new Date().toISOString().slice(0,10);save();};return b;});
+  const ta=el('textarea',{rows:'3',placeholder:'Das hat mich überrascht, oder das habe ich gelernt …','aria-label':'Eigene Notiz zum Gründungstagebuch'});ta.value=(S.tb[k]&&S.tb[k].t)||'';
+  ta.oninput=()=>{const c=cur();c.t=ta.value;c.d=new Date().toISOString().slice(0,10);save();};
+  box.replaceChildren(el('p',{class:'tb-h',html:ICO('stift')+' <b>Mein Gründungstagebuch:</b> '+q[1]}),el('p',{class:'hint'},'Tippe an, was passt. Mehrere gehen auch.'),el('div',{class:'tb-row'},...chips),ta,el('p',{class:'hint'},'Nur für dich. Das Tagebuch steht in deiner Ergebnis-PDF.'));}
 /* ---------- Rendern ---------- */
-const GW_STATIC={fahrplan:gwFahrplan,kiweg:gwKiWeg,interview:gwInterview,persona:gwPersona,hmw:gwHMW,matrix:gwMatrix,proto:gwProto,feedback:gwFeedback,iteration:gwIteration,markt:gwMarkt,mix:gwMix,fixvar:gwFixVar,formeln:gwFormeln,balken:gwBalken,startkapital:gwStart,slides:gwSlides,folienvgl:gwFolienVgl,
+const GW_STATIC={fahrplan:gwFahrplan,kiweg:gwKiWeg,interview:gwInterview,persona:gwPersona,hmw:gwHMW,matrix:gwMatrix,proto:gwProto,feedback:gwFeedback,iteration:gwIteration,markt:gwMarkt,mix:gwMix,fixvar:gwFixVar,formeln:gwFormeln,balken:gwBalken,startkapital:gwStart,slides:gwSlides,folienvgl:gwFolienVgl,annahme:gwAnnahme,stakeholder:gwStakeholder,
   radretter:()=>GW_ILL.radretter,snackspot:()=>GW_ILL.snackspot};
 $$('[data-gw]').forEach(b=>{const k=b.dataset.gw;
   if(k==='dt')gwDT(b);else if(k==='schwelle')gwSchwelle(b);
   else if(GW_TILES[k])b.innerHTML=gwTiles(GW_TILES[k],'gt-'+k);
   else if(GW_STATIC[k])b.innerHTML=GW_STATIC[k]();});
 $$('.gw-ki[data-ki]').forEach(gwKi);
+$$('.gw-tb[data-tb]').forEach(gwTb);
 $$('.gw-h3i[data-i]').forEach(h=>h.insertAdjacentHTML('afterbegin',ICO(h.dataset.i)));
 
 $$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],art=w.closest('.task');({plan:wPlan,seg:wSeg,sort:wSort,quiz:wQuiz,multi:wMulti,order:wOrder,open:wOpen,gap:wGap,pair:wPair,mark:wMark,num:wNum})[t.type](id,t,w,art);});
@@ -1794,6 +1903,8 @@ $('#pdfBtn').onclick=()=>{const note=$('#pdfNote');note.hidden=false;
   const done=TASK_IDS.filter(isDone).length;txt('Bearbeitet: '+done+' von '+TASK_IDS.length+' Aufgaben',{b:1});y+=3;
   const BPB=bpBlocks();if(BPB.length){need(14);y+=2;txt('Unser Businessplan'+(S.bp.name?': '+S.bp.name:''),{b:1,size:14,col:[3,85,145],lh:7});
     BPB.forEach(([h,rows])=>{need(12);y+=1.5;txt(h,{b:1,size:12,lh:6});rows.forEach(([k,v])=>{txt(k,{b:1,size:9.5,col:[86,103,107],lh:4.6});txt(v||'(noch leer)',{ind:4,col:v?[20,35,47]:[120,130,135]});});});y+=3;}
+  if(S.tb&&window.GW_TB&&Object.keys(S.tb).some(k=>(S.tb[k].e||[]).length||String(S.tb[k].t||'').trim())){need(14);y+=2;txt('Mein Gründungstagebuch',{b:1,size:14,col:[3,85,145],lh:7});
+    Object.keys(window.GW_TB.Q).forEach(k=>{const e=S.tb[k];if(!e||!((e.e||[]).length||String(e.t||'').trim()))return;const lab=window.GW_TB.E.filter(x=>(e.e||[]).includes(x[0])).map(x=>x[1]).join(', ');need(10);txt(window.GW_TB.Q[k][0]+(e.d?' ('+e.d.split('-').reverse().join('.')+')':''),{b:1,size:11,lh:5.6});if(lab)txt('Gefühl: '+lab,{ind:4});if(String(e.t||'').trim())txt(e.t,{ind:4});});y+=3;}
   CH.slice(1,LAST).forEach((c,i)=>{const ci=i+1;const ids=TASK_IDS.filter(id=>chOf[home[id]]===ci);need(14);y+=2;txt('Kapitel '+ci+': '+c,{b:1,size:13,col:[3,85,145],lh:6.5});
     ids.forEach(id=>{const t=T[id];const l=label[id].replace(/^Kapitel \d+ · /,'');
       if(t.type==='plan'){const ok=isDone(id);d.setFont('helvetica','bold');d.setFontSize(10.5);d.setTextColor(ok?31:194,ok?138:59,ok?76:46);need(5.5);d.text(ok?'fertig':'offen',M,y);txt(l+' (siehe Businessplan)',{ind:16});}
