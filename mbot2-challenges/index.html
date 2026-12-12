@@ -1373,7 +1373,8 @@ CH.forEach((c,ci)=>{const s=page('c'+c.n),L=CHILI[c.lv],cp=cpOf(c.n);
   const chk=el('input',{type:'checkbox'});chk.checked=!!S.run[c.n];const lab=el('label',{class:'runchk'+(chk.checked?' on':'')},chk,'Läuft auf meinem mBot2');
   chk.onchange=()=>{S.run[c.n]=chk.checked;lab.classList.toggle('on',chk.checked);save();refresh();};
   s.append(card(el('h2',{},'Testen'),el('p',{},'Lade dein Programm auf den mBot2 hoch und teste alles, was im Auftrag steht.'),el('div',{class:'sotest'},el('b',{},'So testest du: '),c.test),
-    el('p',{},'Läuft es'+(c.pflicht?' und hast du die Pflicht erfüllt':'')+'? Dann setze den Haken und zeig es deiner Lehrkraft.'),lab));
+    el('p',{},'Läuft es'+(c.pflicht?' und hast du die Pflicht erfüllt':'')+'? Dann setze den Haken und zeig es deiner Lehrkraft.'),lab,
+    cp?el('div',{class:'pflicht cpbadge',html:'<b>★ Checkpoint '+esc(cp.t)+':</b> Zeig die Challenge deiner Lehrkraft und hol dir dein Level-Badge. Es kommt in deinen <a href="../technik-badges/" target="_blank" rel="noopener">Badge-Pass</a>.'}):null));
   s.append(el('h2',{style:'margin-top:6px'},'Fragen zur Challenge'));
   c.tasks.forEach((id,i)=>s.append(taskCard(id,'#'+pad(c.n)+' '+c.t,i+1)));
   s.append(card(el('div',{class:'status','data-status':c.n})));
