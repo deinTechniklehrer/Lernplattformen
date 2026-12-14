@@ -477,15 +477,17 @@ button.bd.bt{position:relative;background:var(--surface-2);border-radius:14px;pa
 .lvx.got{background:var(--ok);border:2px solid var(--ok);color:var(--on-accent)}.lvx.got .flag{stroke:currentColor}
 .lvs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
 .lvst{position:relative;min-height:48px;padding:4px 2px;border-radius:9px;border:2px dashed var(--sc);background:var(--surface);color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:inherit;cursor:pointer;min-width:0}
-.lvst span{font-size:12.5px;font-weight:700;line-height:1.15;text-align:center;hyphens:none;overflow-wrap:normal;word-break:normal}
-@media (max-width:480px){.lvr{padding:8px}.lvs{gap:3px}.lvst{padding:3px 0;min-height:44px;border-width:1.5px}.lvst span{font-size:9.5px;letter-spacing:-.02em}}
+.lvst span{font-size:16px;font-weight:700;line-height:1.15;text-align:center;hyphens:none;overflow-wrap:normal;word-break:normal}
+.lvst{min-height:54px}
+@media (max-width:700px){.lvst span{font-size:13px}}  /* größer (Daniel, 15.12.2026) */
+@media (max-width:480px){.lvr{padding:8px}.lvs{gap:3px}.lvst{padding:3px 0;min-height:44px;border-width:1.5px}.lvst span{font-size:10px;letter-spacing:-.02em}}
 .lvst.on{background:var(--sc);color:var(--si);border-style:solid}
 .lvst .flag{position:absolute;top:2px;right:2px;width:12px;height:12px;stroke:currentColor}
 .access{border:0!important;padding:0!important;background:none!important}
 .accs2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media (max-width:640px){.accs2{grid-template-columns:1fr 1fr}}
-.ac2{display:flex;align-items:center;gap:10px;text-align:left;min-height:86px;padding:10px;border-radius:16px;border:2px solid color-mix(in srgb,var(--rc) 40%,var(--surface));background:color-mix(in srgb,var(--rc) 9%,var(--surface));color:var(--ink);font:inherit;cursor:pointer;min-width:0}
-.ac2 .rl{width:48px;height:48px;flex:none;opacity:.5;filter:saturate(.55)}
+.ac2{display:flex;align-items:center;gap:10px;text-align:left;min-height:86px;padding:10px;border-radius:16px;border:2px dashed var(--line);background:var(--surface-2);color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+.ac2 .rl{width:48px;height:48px;flex:none;opacity:.55;filter:grayscale(1)}  /* noch nicht erreicht: grau (Daniel, 15.12.2026) */
 .ac2 .at{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ac2 b{font-size:15px;line-height:1.2}.ac2 .st{font-size:13px;font-weight:700;color:var(--muted)}.ac2 .nd{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .ac2.got{background:var(--rc);color:var(--ri);border-color:var(--rc)}.ac2.got .rl{opacity:1;filter:none;border-radius:50%;box-shadow:0 0 0 3px #fff}.ac2.got .st,.ac2.got .nd{color:inherit}
