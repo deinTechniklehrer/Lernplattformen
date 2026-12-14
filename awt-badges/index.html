@@ -492,6 +492,8 @@ button.bd.bt{position:relative;background:var(--surface-2);border-radius:14px;pa
 .ac2 b{font-size:15px;line-height:1.2}.ac2 .st{font-size:13px;font-weight:700;color:var(--muted)}.ac2 .nd{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .ac2.got{background:var(--rc);color:var(--ri);border-color:var(--rc)}.ac2.got .rl{opacity:1;filter:none;border-radius:50%;box-shadow:0 0 0 3px #fff}.ac2.got .st,.ac2.got .nd{color:inherit}
 @media (max-width:640px){.ac2{flex-direction:column;align-items:flex-start;gap:6px}.ac2 .rl{width:40px;height:40px}}
+.ovbox.film{max-width:min(960px,94vw);width:100%}.ovbox.film video{display:block;width:100%;height:auto;border-radius:12px;background:#000;aspect-ratio:16/9}
+.btn.film.sm{min-height:44px;padding:0 12px}
 .pacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pacts .btn{min-height:52px;justify-content:center;text-align:center;line-height:1.2;padding:6px 8px}
 @media (max-width:520px){.pacts .btn{font-size:14px;flex-direction:column;gap:4px}}
@@ -871,6 +873,7 @@ body.tab-rm #sAdd{display:none!important}
   <main>
     <section class="card" id="sSo" aria-labelledby="h-so">
       <h2 id="h-so">So funktioniert dein Badge-Pass</h2>
+      <div class="row"><button class="btn soft film" type="button" data-film><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor"/></svg><span>Film: So geht dein Pass (1 Min.)</span></button></div>
       <p class="lead">Ein <b>Badge</b> zeigt, dass du eine Maschine sicher bedienen kannst oder eine Lernplattform abgeschlossen hast. Oben im Pass wählst du deine Fächer: Technik, Textil, Hauswirtschaft und Wirtschaft. In Technik bekommst du mit allen Badges für einen Raum <b>Access</b>. Mit deiner <b>Roadmap</b> planst du, welche Badges du als Nächstes holst. Alles bleibt auf deinem iPad, nichts wird an einen Server geschickt.</p>
       <ol class="flow" aria-describedby="flowcap">
         <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="5" width="28" height="38" rx="4"/><circle cx="24" cy="18" r="5"/><path d="M16 31c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path class="a" d="M17 37h14"/></svg><b>1 · Pass anlegen</b><span>Name und Klasse eintragen</span></li>
@@ -924,7 +927,7 @@ body.tab-rm #sAdd{display:none!important}
     <section class="card" id="sPass" aria-labelledby="h-pass" hidden>
       <div class="passhead">
         <div class="who"><span class="av" id="pAv" aria-hidden="true">?</span><div><h2 id="h-pass" class="sr">Dein Badge-Pass</h2><b id="pName"></b><span id="pKl"></span></div></div>
-        <div class="row"><span class="count" id="pCount"></span><button class="btn soft" id="pEdit" type="button">Angaben ändern</button></div>
+        <div class="row"><span class="count" id="pCount"></span><button class="btn soft film sm" type="button" data-film aria-label="Film: So geht dein Pass, 1 Minute"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor"/></svg><span>Film</span></button><button class="btn soft" id="pEdit" type="button">Angaben ändern</button></div>
       </div>
       <!-- Schnellzugriff (Design 14.12.2026): dieselben Knöpfe wie unten unter „Badge eintragen“ und „Pass speichern“ -->
       <div class="pacts">
@@ -1380,7 +1383,12 @@ function showInfo(k){
   $('#ov').hidden=false;$('#ovOk').focus();$('#ovOk').onclick=closeOv;
 }
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-info]');if(t&&P)showInfo(t.dataset.info);});
-function closeOv(){$('#ov').hidden=true;if(ovBack&&ovBack.focus)ovBack.focus();}
+/* Erklärfilm für Schüler:innen (seit 15.12.2026, tools/badge_clip): im Fenster, ohne Ton */
+function showFilm(){ovBack=document.activeElement;$('#ovBox').className='ovbox film';
+  $('#ovBox').innerHTML='<h2 id="ovT">So geht dein Badge-Pass</h2><video controls playsinline autoplay muted poster="clip/badge-pass.jpg" aria-describedby="filmTxt"><source src="clip/badge-pass.mp4" type="video/mp4"></video><p class="small muted" id="filmTxt">Film ohne Ton, etwa 1 Minute: Pass anlegen, QR-Code scannen, Access, Themen und Räume, Level, Roadmap und Pass speichern.</p><button class="btn accent c-verstehen" id="ovOk" type="button">Schließen</button>';
+  $('#ov').hidden=false;$('#ovOk').focus();$('#ovOk').onclick=closeOv;}
+document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-film]');if(t)showFilm();});
+function closeOv(){const v=$('#ovBox video');if(v){try{v.pause();}catch(e){}}$('#ov').hidden=true;if(ovBack&&ovBack.focus)ovBack.focus();}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeOv();});
 
 /* ---------- Eintragen ---------- */
