@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="de">
-<head><script>/* Lernplattformen auf GitHub Pages: Speichern ohne claude.ai */
+<head><script>(function(){try{var q=location.search,on=localStorage.getItem("lp-badges")==="1";if(/[?&]badges=(0|aus)(&|$)/.test(q)){localStorage.removeItem("lp-badges");on=false;}else if(/[?&]badges(=1|=an)?(&|$)/.test(q)){localStorage.setItem("lp-badges","1");on=true;}if(on)document.documentElement.classList.add("lp-badges");}catch(e){}})();</script><style>html:not(.lp-badges) .lpb{display:none!important}html.lp-badges .lpnb{display:none!important}</style><script>/* Lernplattformen auf GitHub Pages: Speichern ohne claude.ai */
 (function(){if(window.claude)return;var T={pdf:'application/pdf',txt:'text/plain;charset=utf-8',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',json:'application/json',csv:'text/csv;charset=utf-8',html:'text/html;charset=utf-8',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',ino:'text/plain;charset=utf-8'};
 var dl={save:function(o){return new Promise(function(res,rej){try{var n=(o&&o.filename)||'datei',x=(n.split('.').pop()||'').toLowerCase(),d=o.data,b=d instanceof Blob?d:new Blob([d],{type:T[x]||'application/octet-stream'});var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u);},4000);res();}catch(e){rej({code:'failed',message:String(e)});}});}};
-window.claude={use:function(n){return Promise.resolve(n==='downloads'?dl:null);}};})();</script><meta property="og:type" content="website"><meta property="og:title" content="Smart-Home-Challenges"><meta property="og:description" content="Eine echte Smart-Home-Station mit Home Assistant: Geräte selbst koppeln, schalten und messen, Automationen bauen, Energie auswerten, LED-Effekte programmieren und YAML lesen. Fünf Level von Noob bis Code Wizard mit How-to-Guide, Challenges, Selbsttest (Dry Run) und Badge. Ergebnis als PDF."><meta property="og:url" content="https://deintechniklehrer.github.io/Lernplattformen/smarthome-challenges/"><meta property="og:image" content="https://deintechniklehrer.github.io/Lernplattformen/vorschau/Vorschau_Smart-Home-Challenges.jpg?v=7d935673"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Eine echte Smart-Home-Station mit Home Assistant: Geräte selbst koppeln, schalten und messen, Automationen bauen, Energie auswerten, LED-Effekte programmieren und YAML lesen. Fünf Level von Noob bis Code Wizard mit How-to-Guide, Challenges, Selbsttest (Dry Run) und Badge. Ergebnis als PDF."><script>try{var t=localStorage.getItem('lp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+window.claude={use:function(n){return Promise.resolve(n==='downloads'?dl:null);}};})();</script><meta property="og:type" content="website"><meta property="og:title" content="Smart-Home-Challenges"><meta property="og:description" content="Eine echte Smart-Home-Station mit Home Assistant: Geräte selbst koppeln, schalten und messen, Automationen bauen, Energie auswerten, LED-Effekte programmieren und YAML lesen. Fünf Level von Noob bis Code Wizard mit How-to-Guide, Challenges und Selbsttest (Dry Run). Ergebnis als PDF."><meta property="og:url" content="https://deintechniklehrer.github.io/Lernplattformen/smarthome-challenges/"><meta property="og:image" content="https://deintechniklehrer.github.io/Lernplattformen/vorschau/Vorschau_Smart-Home-Challenges.jpg?v=7d935673"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Eine echte Smart-Home-Station mit Home Assistant: Geräte selbst koppeln, schalten und messen, Automationen bauen, Energie auswerten, LED-Effekte programmieren und YAML lesen. Fünf Level von Noob bis Code Wizard mit How-to-Guide, Challenges und Selbsttest (Dry Run). Ergebnis als PDF."><script>try{var t=localStorage.getItem('lp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Smart-Home-Challenges – Lernplattform</title>
@@ -926,6 +926,8 @@ const LOCK_SVG = '<svg class="lockic" viewBox="0 0 24 24" aria-hidden="true"><re
 const DRY_N = 8, DRY_PASS = 6;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmtDate = ts => { const d = new Date(ts); const p = n => String(n).padStart(2, '0'); return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}, ${p(d.getHours())}:${p(d.getMinutes())} Uhr`; };
+/* Badge-System an? (Klasse lp-badges am html, gesetzt über ?badges, seit 15.12.2026) */
+const BADGES_ON = () => document.documentElement.classList.contains('lp-badges');
 const path = (...a) => `<span class="path">${a.join(' → ')}</span>`;
 const sgFig = (svgBody, w, hh, label, cap) => `<figure class="sg"><svg viewBox="0 0 ${w} ${hh}" role="img" aria-label="${esc(label)}">${svgBody}</svg>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
 const tx = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.sz || 15}" font-weight="${o.w || 500}" text-anchor="${o.a || 'start'}"${o.c ? ` class="${o.c}"` : ''}${o.mono ? ' font-family="ui-monospace,Menlo,Consolas,monospace"' : ''}>${s}</text>`;
@@ -2163,11 +2165,11 @@ function viewStart() {
       h('ol', null,
         h('li', null, h('b', null, 'Challenges: '), 'Jedes Level hat vier Challenges. Du arbeitest an der Station am Tablet. Zu jeder Challenge gibt es hier Aufgaben, die dir sofort sagen, ob du richtig liegst. Bei jeder Challenge steht, welcher Abschnitt im How-to-Guide dazu passt.'),
         h('li', null, h('b', null, 'Dry Run: '), `Ein Selbsttest mit ${DRY_N} Aufgaben auf der Plattform. Ab ${DRY_PASS} richtigen Antworten hast du ihn bestanden. Sonst bekommst du eine neue Mischung.`),
-        h('li', null, h('b', null, 'Live Run: '), 'Ihr führt eurer Lehrkraft an der Station alle vier Challenges vor. Danach zeigt sie euch den QR-Code für das Badge.'),
-        h('li', null, h('b', null, 'Badge: '), 'Speichere deine Ergebnis-PDF. In der Plattform „Technik-Badges“ lädst du deinen Badge-Pass und diese PDF und scannst den QR-Code. Der QR-Code gilt nur, wenn die PDF den bestandenen Dry Run enthält.'))),
-    h('div', { class: 'lvgrid' }, LEVELS.map((lv, i) => h('a', { class: 'lvcard' + (lv.soon ? ' soon' : '') + (isLocked(lv) && !lv.soon ? ' islocked' : ''), href: '#/m/' + lv.id }, h('span', { class: 'st' }, `Level ${i + 1} · Badge ${lv.badge}`), h('b', { html: (isLocked(lv) && !lv.soon ? LOCK_SVG + ' ' : '') + lv.name }), h('span', null, lv.lead), h('br'), lvStatus(lv)))),
+        h('li', null, h('b', null, 'Live Run: '), 'Ihr führt eurer Lehrkraft an der Station alle vier Challenges vor. Dann habt ihr das Level geschafft.', h('span', { class: 'lpb' }, ' Danach zeigt sie euch den QR-Code für das Badge.')),
+        h('li', { class: 'lpb' }, h('b', null, 'Badge: '), 'Speichere deine Ergebnis-PDF. Im ', h('a', { href: '../awt-badges/?fach=technik', target: '_blank', rel: 'noopener' }, 'Badge-Pass'), ' lädst du diese PDF und scannst den QR-Code. Der QR-Code gilt nur, wenn die PDF den bestandenen Dry Run enthält.'))),
+    h('div', { class: 'lvgrid' }, LEVELS.map((lv, i) => h('a', { class: 'lvcard' + (lv.soon ? ' soon' : '') + (isLocked(lv) && !lv.soon ? ' islocked' : ''), href: '#/m/' + lv.id }, h('span', { class: 'st' }, `Level ${i + 1}`, h('span', { class: 'lpb' }, ` · Badge ${lv.badge}`)), h('b', { html: (isLocked(lv) && !lv.soon ? LOCK_SVG + ' ' : '') + lv.name }), h('span', null, lv.lead), h('br'), lvStatus(lv)))),
     h('div', { class: 'card' }, h('h3', null, 'Dein Name auf der Ergebnis-PDF'),
-      h('p', { style: 'margin-top:4px' }, 'Trage deinen Namen ein. Er steht auf deiner Ergebnis-PDF, damit dein Badge-Pass sie dir zuordnen kann. Er wird nur in diesem Browser gespeichert.'),
+      h('p', { style: 'margin-top:4px' }, 'Trage deinen Namen ein. Er steht auf deiner Ergebnis-PDF.', h('span', { class: 'lpb' }, ' So kann dein Badge-Pass sie dir zuordnen.'), ' Er wird nur in diesem Browser gespeichert.'),
       h('div', { class: 'btnrow', style: 'align-items:flex-end' }, h('div', { class: 'field' }, h('label', { for: 'in-name' }, 'Name'), nameIn), h('div', { class: 'field' }, h('label', { for: 'in-kl' }, 'Klasse / Kurs (optional)'), klIn))),
     h('details', { class: 'tch' }, h('summary', null, 'Hinweise für Lehrkräfte'),
       h('p', { html: 'Aufbau und Einrichtung der Stationen, Ablauf mit Dry Run und Live Run, Sicherheit, Zurücksetzen und alle Lösungen findest du in der <a href="../smarthome-challenges-lehrkraefte/">Lehrkräftefassung</a> (mit Passwort, es steht in der Übersicht für Lehrkräfte).' })));
@@ -2198,7 +2200,7 @@ function viewModule(id) {
   const locked = !lv.soon && isLocked(lv);
   const head = h('header', { class: 'pagehead' }, h('h1', { html: (locked ? LOCK_SVG + ' ' : '') + `${mi + 1}  ${esc(lv.title)}` }),
     locked ? h('div', { class: 'lockbanner', role: 'status', html: `${LOCK_SVG}<div><b>Dieses Level ist noch gesperrt.</b><br>${lockNote(lv)} Die Einführung unten kannst du schon lesen.</div>` }) : null,
-    h('p', { class: 'lead' }, lv.lead), h('span', { class: 'hintline' }, `Badge ${lv.badge} · ${lv.zeit}`));
+    h('p', { class: 'lead' }, lv.lead), h('span', { class: 'hintline' }, h('span', { class: 'lpb' }, `Badge ${lv.badge} · `), lv.zeit));
   if (lv.soon) {
     return h('div', null, head, h('div', { class: 'planned' }, h('h3', null, 'Dieses Level folgt'), h('p', null, 'Geplant sind diese vier Challenges:'), h('ol', null, lv.plan.map(p => h('li', null, p)))),
       h('div', { class: 'modnav' }, h('a', { class: 'btn ghost', href: '#/start' }, '‹ Start')));
@@ -2239,7 +2241,7 @@ function freigabe(lv, d) {
     h('ol', null,
       h('li', null, 'Speichere jetzt deine Ergebnis-PDF unter „Speichern und exportieren“. Sie enthält den bestandenen Dry Run.'),
       h('li', null, 'Führt eurer Lehrkraft an der Station alle vier Challenges vor.'),
-      h('li', null, 'Öffne „Technik-Badges“, lade deinen Badge-Pass und diese Ergebnis-PDF und scanne den QR-Code der Lehrkraft.')),
+      h('li', { class: 'lpb' }, 'Öffne den ', h('a', { href: '../awt-badges/?fach=technik', target: '_blank', rel: 'noopener' }, 'Badge-Pass'), ', lade diese Ergebnis-PDF und scanne den QR-Code der Lehrkraft.')),
     h('div', { class: 'btnrow', style: 'justify-content:center' }, h('a', { class: 'btn yellow', href: '#/export' }, 'Weiter zum Speichern: Ergebnis-PDF speichern')));
 }
 function viewDry(id) {
@@ -2314,7 +2316,7 @@ function viewStartL() {
       P('Jedes Level hat vier Challenges. In der Schülerfassung sind die Challenges eines Levels <b>gesperrt (Schloss)</b>, bis der Dry Run des vorigen Levels bestanden ist. Level 1 ist immer offen. Den Infotext eines gesperrten Levels können die Schüler:innen schon lesen.'),
       OL([`<b>Dry Run</b> auf der Plattform: ${DRY_N} Aufgaben, zufällig aus einem Pool von 12 gezogen, je Aufgabe ein Versuch, bestanden ab ${DRY_PASS} richtig. Wer nicht besteht, sieht die Erklärungen und startet eine neue Mischung. Nach dem Bestehen zeigt die Plattform eine Freigabe mit Name, Level, Datum und Uhrzeit.`,
         '<b>Live Run</b> an der Station: Die Gruppe führt dir alle vier Challenges vor, etwa 5 Minuten. Die Checkliste steht am Ende jedes Levels. Lass dir einen Teil von einer Person erklären, die du auswählst, damit niemand nur mitläuft.',
-        '<b>Badge</b>: Danach zeigst du den QR-Code des Levels (H1–H5). Die Schüler:innen laden in „Technik-Badges“ ihren Badge-Pass und die Ergebnis-PDF der Smart-Home-Challenges und scannen den Code. Der Code gilt nur, wenn die PDF den bestandenen Dry Run dieses Levels enthält. Die Codes stehen auf dem Codeblatt der Fortbildung „Das Badge-System“.'])),
+        '<span class="lpb"><b>Badge</b>: Danach zeigst du den QR-Code des Levels (H1–H5). Die Schüler:innen laden im Badge-Pass ihren Pass und die Ergebnis-PDF der Smart-Home-Challenges und scannen den Code. Der Code gilt nur, wenn die PDF den bestandenen Dry Run dieses Levels enthält. Die Codes stehen auf dem Codeblatt der Fortbildung „Das Badge-System“.</span>'])),
     card('Station aufbauen',
       UL(['Kleinstrechner (Einplatinenrechner) mit Home Assistant OS und Netzteil', 'Zigbee-Stick (Zigbee 3.0, USB), am besten mit kurzer USB-Verlängerung, damit der Stick Abstand zu den USB-3-Buchsen und zum Rechner hat', 'zwei Zwischenstecker mit Energiemessung (Zigbee)', 'Temperatur- und Feuchtesensor, Türsensor mit Magnet, Bewegungsmelder (alle Zigbee, mit Batterie)', 'Zigbee-Lampe RGBW mit Fassung E27', 'WLED-Controller mit 1 m adressierbarem LED-Streifen (WS2812B, 5 V) und Tischnetzteil', 'ein Router mit eigenem 2,4-GHz-WLAN für alle Stationen (als Repeater ins Schul-WLAN), ein Tablet je Station']),
       P('Alle Verbindungen (Netzteile, LED-Streifen am Controller, Stick am Rechner) stellst du vorher her. Am besten ist alles fest auf einer Grundplatte montiert, die Steckdosenleiste mit Schalter eingeschlossen.')),
@@ -2387,7 +2389,7 @@ function dryTxt(d) { return d && d.p ? `bestanden am ${fmtDate(d.ts)} (${d.sc}/$
 function reportLines(r) {
   const L2 = ['ERGEBNIS – Smart-Home-Challenges', '', `Name: ${r.name || '(nicht angegeben)'}`, `Klasse/Kurs: ${r.klasse || '(nicht angegeben)'}`, `Datum: ${r.date}`, ''];
   r.lvs.forEach(x => { L2.push(`${x.lv.badge} ${x.lv.name}:`, `- Challenges an der Station: ${x.ch}`, `- Aufgaben gelöst: ${x.aufg}` + (x.hilfe ? ` (davon ${x.hilfe} mit Lösungshilfe)` : ''), `- Dry Run: ${dryTxt(x.d)}`, ''); });
-  L2.push('Live Run: wird mit dem QR-Code der Lehrkraft im Badge-Pass (Technik-Badges) bestätigt.');
+  if (BADGES_ON()) L2.push('Live Run: wird mit dem QR-Code der Lehrkraft im Badge-Pass bestätigt.');
   if (window.LP) L2.push(...LP.textLines());
   return L2;
 }
@@ -2410,7 +2412,7 @@ function makePDF(r) {
   row(['Level', 'Challenges', 'Aufgaben', 'Dry Run'], true, true);
   r.lvs.forEach(x => row([`${x.lv.badge} ${x.lv.name}`, x.ch, x.aufg + (x.hilfe ? ` (${x.hilfe} Hilfe)` : ''), x.d && x.d.p ? `bestanden ${fmtDate(x.d.ts)} · ${x.d.sc}/${DRY_N}` : x.d ? `offen (beste Runde ${x.d.best}/${DRY_N})` : 'offen'], false, false, x.d && x.d.p ? [23, 128, 63] : [194, 59, 46]));
   y += 4; line('Live Run', 13, 'bold', [3, 85, 145]); y += 1;
-  line('Der Live Run an der Station wird mit dem QR-Code der Lehrkraft in der Plattform „Technik-Badges“ bestätigt. Dafür lädst du dort deinen Badge-Pass und diese PDF. Der QR-Code eines Levels gilt nur, wenn hier der Dry Run dieses Levels als bestanden steht.', 10); y += 3;
+  line(BADGES_ON() ? 'Der Live Run an der Station wird mit dem QR-Code der Lehrkraft im Badge-Pass bestätigt. Dafür lädst du dort diese PDF. Der QR-Code eines Levels gilt nur, wenn hier der Dry Run dieses Levels als bestanden steht.' : 'Den Live Run an der Station führst du deiner Lehrkraft vor.', 10); y += 3;
   r.lvs.forEach(x => { line(`${x.lv.badge} ${x.lv.name}: Challenges an der Station`, 12, 'bold', [3, 85, 145]); x.lv.challenges.forEach((c, i) => line(`${S.ch[c.id] ? '[x]' : '[ ]'}  ${i + 1}. ${c.title}`, 10)); y += 2; });
   y += 2; line('In dieser PDF steckt dein Arbeitsstand. Lade sie auf der Startseite der Plattform, um weiterzuarbeiten. Lizenz der Plattform: CC BY-NC-SA 4.0, dein Technik Lehrer.', 9, 'normal', [86, 104, 122]);
   return doc.output('blob');
@@ -2430,10 +2432,10 @@ function viewExport() {
     resetArmed = false; S = { name: S.name, klasse: S.klasse, theme: S.theme, tasks: {}, ch: {}, dry: {} }; save(); Object.keys(TASKCACHE).forEach(k => delete TASKCACHE[k]); dryRun = null; toast('Fortschritt gelöscht.'); location.hash = '#/start'; render();
   } }, 'Alles zurücksetzen'); resetArmed = false;
   return h('div', null,
-    h('header', { class: 'pagehead' }, h('h1', null, 'Speichern und exportieren'), h('p', { class: 'lead' }, 'Speichere deine Ergebnis-PDF. Du brauchst sie für die Badges und zum Weiterarbeiten.')),
+    h('header', { class: 'pagehead' }, h('h1', null, 'Speichern und exportieren'), h('p', { class: 'lead' }, 'Speichere deine Ergebnis-PDF. Du brauchst sie zum Weiterarbeiten', h('span', { class: 'lpb' }, ' und für die Badges'), '.')),
     h('div', { class: 'card' }, h('div', { class: 'btnrow', style: 'margin:0;align-items:flex-end' }, h('div', { class: 'field' }, h('label', { for: 'ex-name' }, 'Name'), nameIn), h('div', { class: 'field' }, h('label', { for: 'ex-kl' }, 'Klasse / Kurs'), klIn))),
     h('div', { class: 'card', id: 'lpUp2' }, h('h3', null, 'Ergebnis-PDF'),
-      h('p', null, 'Die PDF enthält deine Challenges, Aufgaben, die Dry Runs und deinen Arbeitsstand. Lade sie in „Technik-Badges“ zusammen mit deinem Badge-Pass, bevor du den QR-Code scannst.'),
+      h('p', null, 'Die PDF enthält deine Challenges, Aufgaben, die Dry Runs und deinen Arbeitsstand.', h('span', { class: 'lpb' }, ' Lade sie im Badge-Pass, bevor du den QR-Code scannst.')),
       !dlReady ? h('p', { class: 'hintline' }, 'Speicherfunktion wird geladen …') : null,
       h('div', { class: 'btnrow' },
         (pdfOk && canSave) ? h('button', { class: 'btn yellow', type: 'button', onclick: async () => { const blob = makePDF(buildReport()); if (!blob) return toast('PDF konnte nicht erstellt werden.'); await saveFile(`Ergebnis_Smart-Home_${safe}.pdf`, blob); } }, 'Ergebnis-PDF speichern') : null,
