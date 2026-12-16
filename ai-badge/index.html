@@ -791,6 +791,15 @@ table.tg{border-collapse:collapse;width:100%;font-size:14px}
 .filebtn{position:relative;overflow:hidden;cursor:pointer}
 .filebtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
 
+/* Name und Klasse (Pflicht vor dem Speichern, seit 16.12.2026) */
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,9.5rem);gap:12px;align-items:end}
+.who.one{grid-template-columns:minmax(0,1fr)}
+.who label{display:block;margin-bottom:6px}
+.who .req{font-weight:600;font-size:13px;color:var(--muted)}
+.who input[aria-invalid="true"]{border-color:var(--rot);box-shadow:0 0 0 3px var(--rot-soft)}
+.who-err{color:var(--rot-ink);font-weight:700;font-size:15px}
+@media(max-width:430px){.who{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 
 <div class="app">
@@ -1988,8 +1997,14 @@ table.tg{border-collapse:collapse;width:100%;font-size:14px}
     <div id="licBlock" class="station-sub">
       <article class="task">
         <header><span class="num">✓</span><h3>Dein AI Badge</h3></header>
-        <label for="abgName"><b>Dein Name</b></label>
-        <input type="text" id="abgName" placeholder="z. B. Lea Meyer" autocomplete="off">
+        <div class="who" id="who">
+          <div><label for="abgName"><b>Vor- und Nachname</b> <span class="req">(Pflicht)</span></label>
+            <input type="text" id="abgName" placeholder="z. B. Lea Meyer" autocomplete="off" maxlength="40" aria-required="true" aria-describedby="whoHint whoNote"></div>
+          <div id="klWrap"><label for="abgKl"><b>Klasse</b> <span class="req">(Pflicht)</span></label>
+            <input type="text" id="abgKl" placeholder="z. B. 8b" autocomplete="off" maxlength="10" aria-required="true" aria-describedby="whoHint whoNote"></div>
+        </div>
+        <p class="hint" id="whoHint">Ohne Vor- und Nachname und Klasse kannst du nichts speichern. Beides steht dann in deiner Datei und in deinem Sicherungscode.</p>
+        <p class="hint who-err" id="whoNote" hidden role="alert"></p>
         <div class="lock" id="lock"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Dein Badge kannst du jederzeit ansehen. Für ein Level brauchst du alle fünf Stationen und die Prüfung. Die Punkte auf den Kacheln zeigen, in welchen Level du einen Bereich schon geschafft hast.</span></div>
         <div class="lic-wrap">
           <img class="lic-img" id="licImg" alt="Vorschau deines AI Badge">
@@ -2638,7 +2653,7 @@ const QC={because:/\b(weil|denn|da\s|deshalb|daher|darum|deswegen)/i,openq:/\b(w
 
 /* ---------- Zustand ---------- */
 const KEY='ki-fuehrerschein-level';
-const blank=()=>({g:{},fut:'steil',pos:{},kz:{},feed:null,qf1:{},qf2:{},ka:{},kaDec:'',s3:{},q4:{},st:0,wv:'a',wvPick:{},wvSeen:{},q1:{},tf:{},s4:{},dim:'ind',s5:{},q6:{},w:{},duel:{},ans:{},fb:{},cp:{},chk:{},name:'',qm:{},qv:{},sy:{},md:{},jb:{},xq:{},fcs:{},me:{p:null,t:'',w:{},y:2046},kb:{goal:null,sel:{},built:false},mw:{},srt:{},ord:{},gap:{},mrk:{},pair:{},num:{},sld:{},wgt:{},lb:{},ex:{1:{},2:{},3:{}},xt:{1:0,2:0,3:0},xf:{1:0,2:0,3:0},xo:{},xb:{1:0,2:0,3:0},xat:{1:'',2:'',3:''},lvAt:{1:'',2:'',3:''}});
+const blank=()=>({g:{},fut:'steil',pos:{},kz:{},feed:null,qf1:{},qf2:{},ka:{},kaDec:'',s3:{},q4:{},st:0,wv:'a',wvPick:{},wvSeen:{},q1:{},tf:{},s4:{},dim:'ind',s5:{},q6:{},w:{},duel:{},ans:{},fb:{},cp:{},chk:{},name:'',kl:'',qm:{},qv:{},sy:{},md:{},jb:{},xq:{},fcs:{},me:{p:null,t:'',w:{},y:2046},kb:{goal:null,sel:{},built:false},mw:{},srt:{},ord:{},gap:{},mrk:{},pair:{},num:{},sld:{},wgt:{},lb:{},ex:{1:{},2:{},3:{}},xt:{1:0,2:0,3:0},xf:{1:0,2:0,3:0},xo:{},xb:{1:0,2:0,3:0},xat:{1:'',2:'',3:''},lvAt:{1:'',2:'',3:''}});
 let S=blank();
 try{const raw=localStorage.getItem(KEY); if(raw){S=Object.assign(blank(),JSON.parse(raw));}}catch(e){}
 let saveT=null;
@@ -3179,8 +3194,7 @@ function renderLic(){
   clearTimeout(licT);licT=setTimeout(async()=>{try{const c=await drawLic();$('#licImg').src=c.toDataURL('image/png');}catch(e){}},200);
 }
 async function saveLic(kind){
-  const note=$('#licNote');note.hidden=false;S.name=$('#abgName').value.trim();save();
-  if(!S.name){note.textContent='Trag zuerst deinen Namen ein.';$('#abgName').focus();return;}
+  const note=$('#licNote');if(!whoCheck()){note.hidden=true;return;}note.hidden=false;
   if(kind==='pdf'&&!window.jspdf){note.textContent='Das PDF-Werkzeug konnte nicht geladen werden. Speichere das Badge als Bild.';return;}
   if(!dl){note.textContent='Speichern ist in dieser Ansicht nicht verfügbar. Öffne die Lernplattform über den Link deiner Lehrkraft.';return;}
   const btns=[$('#licPng'),$('#licPdf')];btns.forEach(b=>b.disabled=true);note.textContent='Dein Badge wird erstellt …';
@@ -3252,7 +3266,7 @@ function buildReport(){
 function nowDE(){const d=new Date();return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';}
 function reportText(){
   const name=$('#abgName').value.trim();
-  const out=['AI BADGE – MEINE ERGEBNISSE','Klasse 7–9 · Wie KI arbeitet, was sie bewirkt und wie du sie richtig nutzt',`Name: ${name||'–'} · Stand: ${nowDE()} · Höchstes Level: ${lvTxt()}`];
+  const out=['AI BADGE – MEINE ERGEBNISSE','Klasse 7–9 · Wie KI arbeitet, was sie bewirkt und wie du sie richtig nutzt',`Name: ${name||'–'}${TEACHER?'':' · Klasse: '+(S.kl||'–')} · Stand: ${nowDE()} · Höchstes Level: ${lvTxt()}`];
   buildReport().forEach(sec=>{out.push('','== '+sec.title.toUpperCase()+' ==');sec.items.forEach(it=>{
     if(it.t==='q'){out.push('',it.q,it.a||'(keine Antwort)');if(it.ki)out.push(it.ki);}else{out.push('',it.label);it.lines.forEach(l=>out.push('  '+l));}
   });});
@@ -3269,7 +3283,7 @@ function makePdfBlob(code){
   doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(...INK);doc.text(pdfClean('AI Badge'),M,y+6);
   doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...MUTED);doc.text(pdfClean('Meine Ergebnisse · AI Badge'),M,y+11.5);y+=18;
   const name=$('#abgName').value.trim();
-  doc.setFillColor(231,237,230);doc.roundedRect(M,y,CW,10,2,2,'F');doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(...INK);doc.text(pdfClean(`Name: ${name||'–'}`),M+4,y+6.5);
+  doc.setFillColor(231,237,230);doc.roundedRect(M,y,CW,10,2,2,'F');doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(...INK);doc.text(pdfClean(`Name: ${name||'–'}${TEACHER?'':'   ·   Klasse: '+(S.kl||'–')}`),M+4,y+6.5);
   doc.setFont('helvetica','normal');doc.text(pdfClean(`Stand: ${nowDE()}   ·   Höchstes Level: ${lvTxt()}`),M+CW-4,y+6.5,{align:'right'});y+=16;
   buildReport().forEach(sec=>{ensure(24);doc.setFillColor(...sec.rgb);doc.roundedRect(M,y,CW,9,2,2,'F');doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(255,255,255);doc.text(pdfClean(sec.title),M+4,y+6.2);y+=13;
     sec.items.forEach(it=>{ensure(14);
@@ -3282,7 +3296,7 @@ function makePdfBlob(code){
   return doc.output('blob');
 }
 async function savePdf(){
-  const note=$('#pdfNote'),btn=$('#pdfBtn');note.hidden=false;S.name=$('#abgName').value.trim();save();
+  const note=$('#pdfNote'),btn=$('#pdfBtn');if(TEACHER)whoRead();else if(!whoCheck(note))return;note.hidden=false;
   if(!window.jspdf){note.textContent='Das PDF-Werkzeug konnte nicht geladen werden. Nutze „Als Text kopieren“.';return;}
   if(!dl){note.textContent='PDF-Speichern ist in dieser Ansicht nicht verfügbar. Nutze „Als Text kopieren“.';return;}
   btn.disabled=true;note.textContent='PDF wird erstellt …';
@@ -3291,7 +3305,7 @@ async function savePdf(){
   finally{btn.disabled=false;}
 }
 async function copyText(){
-  const note=$('#pdfNote'),ta=$('#txtOut');S.name=$('#abgName').value.trim();save();const t=reportText();ta.value=t;note.hidden=false;
+  const note=$('#pdfNote'),ta=$('#txtOut');whoRead();const t=reportText();ta.value=t;note.hidden=false;
   try{await navigator.clipboard.writeText(t);ta.hidden=true;note.textContent='Kopiert! Füge den Text z. B. in IServ, Pages oder Word ein.';}
   catch(e){ta.hidden=false;ta.focus();ta.select();note.textContent='Der Text ist markiert. Kopiere ihn mit Strg+C (am iPad: gedrückt halten → Kopieren).';}
 }
@@ -3327,9 +3341,41 @@ async function onLoadFile(n,inp){
 /* ---------- Sicherungscode ---------- */
 function b64urlFromBytes(bytes){let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function bytesFromB64url(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const bin=atob(t);const b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return b;}
+/* ---------- Name und Klasse: Pflicht vor dem Speichern (seit 16.12.2026) ----------
+   Im Sicherungscode stehen beide im Stand (o.s.name, o.s.kl, wie P.name und P.kl im Badge-Pass)
+   und noch einmal in der Auswertung (o.a). Alte Codes ohne kl und ohne a laden weiter. */
+const cleanWho=v=>String(v||'').trim().replace(/\s+/g,' ');
+function nameOk(v){return cleanWho(v).split(' ').filter(w=>w.replace(/[^\p{L}]/gu,'').length>=2).length>=2;}
+function klOk(v){v=cleanWho(v);return v.length>0&&v.length<=10&&/\d/.test(v);}
+function whoRead(){const n=$('#abgName'),k=$('#abgKl');S.name=cleanWho(n.value);if(k)S.kl=cleanWho(k.value);save();}
+function whoState(){return {n:TEACHER?!!S.name:nameOk(S.name),k:TEACHER||klOk(S.kl)};}
+function whoCheck(note){
+  whoRead();const st=whoState(),n=$('#abgName'),k=$('#abgKl'),w=$('#whoNote');n.value=S.name;if(k)k.value=S.kl;
+  n.setAttribute('aria-invalid',st.n?'false':'true');if(k)k.setAttribute('aria-invalid',st.k?'false':'true');
+  if(st.n&&st.k){w.hidden=true;return true;}
+  const msg=TEACHER?'Trag zuerst deinen Namen ein.':!st.n&&!st.k?'Trag zuerst deinen Vor- und Nachnamen und deine Klasse ein.':!st.n?'Trag zuerst deinen Vor- und Nachnamen ein, zum Beispiel Lea Meyer.':'Trag zuerst deine Klasse ein, zum Beispiel 8b.';
+  w.hidden=false;w.textContent=msg;
+  if(note){note.hidden=false;note.textContent=msg+' Die Felder stehen oben bei „Dein AI Badge“.';}
+  const t=st.n?k:n;t.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});t.focus({preventScroll:true});
+  return false;
+}
+function whoLive(){
+  whoRead();const st=whoState(),n=$('#abgName'),k=$('#abgKl'),w=$('#whoNote');
+  if(n.getAttribute('aria-invalid')==='true'&&st.n)n.setAttribute('aria-invalid','false');
+  if(k&&k.getAttribute('aria-invalid')==='true'&&st.k)k.setAttribute('aria-invalid','false');
+  if(st.n&&st.k)w.hidden=true;
+}
+/* Auswertung im Sicherungscode: Level mit Datum, Prüfungen, Fortschritt je Station */
+function codeSummary(){
+  const ex={},pc={};
+  [1,2,3].forEach(lv=>{ex[lv]={b:S.xb[lv]||0,n:EXAMS[lv].length,p:LV[lv].pass,t:S.xt[lv]||0,at:S.xat[lv]||'',ok:passedLv(lv)};pc[lv]=levelPct(lv);});
+  return {v:1,f:TEACHER?'l':'s',name:S.name||'',kl:S.kl||'',lv:reachedLevel(),lvAt:Object.assign({},S.lvAt),ex,pc,
+    st:STATIONS.map((st,i)=>[st.n===5?st.lv+'.P':st.lv+'.'+(st.n+1),STEPS[i].filter(z=>z[1]()).length,STEPS[i].length])};
+}
 async function makeSaveCode(){
-  const data=Object.assign({},S,{name:$('#abgName').value.trim()||S.name||''});
-  const raw=new TextEncoder().encode(JSON.stringify({v:1,p:'level',d:new Date().toISOString(),s:data}));
+  const kf=$('#abgKl');
+  const data=Object.assign({},S,{name:cleanWho($('#abgName').value)||S.name||'',kl:(kf?cleanWho(kf.value):'')||S.kl||''});
+  const raw=new TextEncoder().encode(JSON.stringify({v:1,p:'level',d:new Date().toISOString(),s:data,a:Object.assign(codeSummary(),{name:data.name,kl:data.kl})}));
   if(typeof CompressionStream==='function'){try{const cs=new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));const buf=new Uint8Array(await new Response(cs).arrayBuffer());return 'KIL2.'+b64urlFromBytes(buf);}catch(e){}}
   return 'KIL1.'+b64urlFromBytes(raw);
 }
@@ -3344,16 +3390,15 @@ async function readSaveCode(text){
   return o;
 }
 async function onMakeCode(){
-  S.name=$('#abgName').value.trim();save();
-  const note=$('#codeNote'),ta=$('#codeOut');note.hidden=false;note.textContent='Code wird erstellt …';
-  try{const c=await makeSaveCode();ta.value=c;ta.hidden=false;$('#cpCode').hidden=false;note.textContent=S.name?`Code für ${S.name} erstellt. Kopiere ihn vollständig.`:'Code erstellt. Tipp: Trag oben deinen Namen ein, dann weiß deine Lehrkraft, von wem der Code ist.';}
+  const note=$('#codeNote'),ta=$('#codeOut');if(TEACHER)whoRead();else if(!whoCheck(note)){ta.hidden=true;$('#cpCode').hidden=true;return;}note.hidden=false;note.textContent='Code wird erstellt …';
+  try{const c=await makeSaveCode();ta.value=c;ta.hidden=false;$('#cpCode').hidden=false;note.textContent=S.name?`Code für ${S.name}${S.kl?', Klasse '+S.kl:''} erstellt. Kopiere ihn vollständig.`:'Code erstellt. Tipp: Trag oben deinen Namen ein, dann weiß deine Lehrkraft, von wem der Code ist.';}
   catch(e){note.textContent='Der Code konnte nicht erstellt werden. Nutze „Als Text kopieren“.';}
 }
 const loadArmed={};
 async function onLoad(n){
   const box=$('#loadBox'+n),note=$('#loadNote'+n),btn=$('#loadBtn'+n);note.hidden=false;
   let o;try{o=await readSaveCode(box.value);}catch(e){note.textContent=e.message==='nocode'?'Kein Sicherungscode gefunden. Er beginnt mit „KIL“.':e.message==='other'?'Das ist ein Code aus dem früheren KI-Führerschein. Er passt nicht zum AI Badge.':e.message==='nodecomp'?'Dieser Browser kann den Code nicht entpacken. Öffne die Seite in einem aktuellen Browser.':'Der Code ist unvollständig oder beschädigt. Kopiere ihn noch einmal ganz.';return;}
-  if(!loadArmed[n]){loadArmed[n]=true;btn.textContent='Ja, Stand ersetzen';note.textContent=`Gefunden: Stand von ${o.s.name||'ohne Namen'} vom ${new Date(o.d).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} Uhr. Dein aktueller Stand auf diesem Gerät wird ersetzt. Tippe noch einmal zum Bestätigen.`;setTimeout(()=>{loadArmed[n]=false;if(btn.isConnected)btn.textContent='Code laden';},8000);return;}
+  if(!loadArmed[n]){loadArmed[n]=true;btn.textContent='Ja, Stand ersetzen';note.textContent=`Gefunden: Stand von ${o.s.name||'ohne Namen'}${o.s.kl?', Klasse '+o.s.kl:''} vom ${new Date(o.d).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} Uhr. Dein aktueller Stand auf diesem Gerät wird ersetzt. Tippe noch einmal zum Bestätigen.`;setTimeout(()=>{loadArmed[n]=false;if(btn.isConnected)btn.textContent='Code laden';},8000);return;}
   try{localStorage.setItem(KEY,JSON.stringify(Object.assign(blank(),o.s)));}catch(e){note.textContent='Speichern auf diesem Gerät ist nicht möglich (z. B. privates Fenster).';return;}
   location.reload();
 }
@@ -3514,7 +3559,10 @@ watchPower();renderMK();renderSolar();renderAgent();if($('#agNext')){$('#agNext'
 [1,2,3].forEach(lv=>{renderQuiz($('#exam'+lv),examList(lv),S.ex[lv],'x'+lv,'ex'+lv);$('#chk-x'+lv).onclick=()=>doExam(lv);});
 $('#chk-e2').onclick=doE2;$('#chk-f3').onclick=doF3;$('#chk-f4').onclick=doF4;$('#chk-g1').onclick=doG1;$('#feedNew').onclick=()=>{newFeed();save();renderFeed();};$('#feedReset').onclick=()=>{S.feed=null;save();renderFeed();};$('#chk-d3').onclick=doD3;$('#chk-d4').onclick=doD4;$('#chk-e4').onclick=doE4;$('#chk-e5').onclick=doE5;$('#chk-e9').onclick=doE9;
 $('#chk-qm').onclick=doQM;$('#chk-sy').onclick=doSY;$('#chk-md').onclick=doMD;$('#chk-jb').onclick=doJB;
-$('#abgName').value=S.name||'';$('#abgName').addEventListener('input',()=>{S.name=$('#abgName').value.trim();save();renderLic();});
+$('#abgName').value=S.name||'';$('#abgName').addEventListener('input',()=>{whoLive();renderLic();});
+$('#abgName').addEventListener('change',()=>{$('#abgName').value=cleanWho($('#abgName').value);});
+if(TEACHER){$('#klWrap').remove();$('#who').classList.add('one');$('#whoHint').hidden=true;$('label[for="abgName"]').innerHTML='<b>Dein Name</b>';}
+else{$('#abgKl').value=S.kl||'';$('#abgKl').addEventListener('input',whoLive);$('#abgKl').addEventListener('change',()=>{$('#abgKl').value=cleanWho($('#abgKl').value);});}
 $('#licPng').onclick=()=>saveLic('png');$('#licPdf').onclick=()=>saveLic('pdf');$('#pdfBtn').onclick=savePdf;$('#txtBtn').onclick=copyText;
 $('#mkCode').onclick=onMakeCode;$('#cpCode').onclick=()=>copyTo2($('#codeOut').value,$('#codeNote'),$('#codeOut'),'Kopiert! Füge den Code in deine IServ-Nachricht ein.');
 $('#loadBtn1').onclick=()=>onLoad(1);$('#loadBtn6').onclick=()=>onLoad(6);
