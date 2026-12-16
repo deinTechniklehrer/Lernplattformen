@@ -855,6 +855,7 @@ body.tab-rm #sAdd{display:none!important}
 /* Badge-Pass: Technik-Ansicht (Standard) oder freigeschaltet zum Badge-Pass AWT (html.awt-on), seit 15.12.2026 */
 html:not(.awt-on) .va{display:none!important}html.awt-on .vt{display:none!important}
 .awtx h2{margin-top:0}
+.awtn{border-left:4px solid var(--accent,#0F716F);padding:6px 10px;background:color-mix(in srgb,var(--accent,#0F716F) 10%,transparent);border-radius:6px;text-align:left}
 
 </style>
 <script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["awt-badges-v1"], "pdfSection": false, "anchors": [], "ziel": false, "slug": "awt-badges", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script>
@@ -1268,7 +1269,10 @@ const AWTF_KEY='lp-awt';
   else if(/[?&]awt(=1|=an)?(&|$)/.test(q))localStorage.setItem(AWTF_KEY,'1');}catch(e){}})();
 function awtOn(){if(ART!=='awt')return false;try{if(localStorage.getItem(AWTF_KEY)==='1')return true;}catch(e){}
   if(P&&P.awt)return true;if(P&&P.b&&Object.keys(P.b).some(k=>BK[k]&&BK[k].f&&BK[k].f!=='technik'))return true;return false;}
-function awtUnlock(all){try{localStorage.setItem(AWTF_KEY,'1');}catch(e){}if(P){const neu=!P.awt;P.awt=1;if(all&&neu)P.fa=FA_DEF.slice();save();setTimeout(()=>{try{render();}catch(e){}},0);}awtTitle();const ax=document.getElementById('sAwt');if(ax)ax.hidden=true;}
+/* Kurze Meldung, wenn ein Badge eines anderen Fachs den Pass zum Badge-Pass AWT erweitert (Daniel, 16.12.2026); say() hängt sie an die nächste Meldung an */
+var AWTNOTE=null;
+function awtUnlock(all,k){if(!all&&k&&BK[k]){const F=(typeof BFAECHER!=='undefined'?BFAECHER:[]).find(f=>f.id===BK[k].f);
+    AWTNOTE='<p class="awtn"><b>Dein Pass ist jetzt der Badge-Pass AWT.</b> '+esc(k+' '+BK[k].t)+' gehört zum Fach '+esc(F?F.t:BK[k].f)+'. Deine Technik-Badges bleiben. Oben wählst du jetzt deine Fächer.</p>';}try{localStorage.setItem(AWTF_KEY,'1');}catch(e){}if(P){const neu=!P.awt;P.awt=1;if(all&&neu)P.fa=FA_DEF.slice();save();setTimeout(()=>{try{render();}catch(e){}},0);}awtTitle();const ax=document.getElementById('sAwt');if(ax)ax.hidden=true;}
 function awtTitle(){if(ART!=='awt')return;const on=awtOn();document.documentElement.classList.toggle('awt-on',on);const t=on?'Badge-Pass AWT':'Badge-Pass';
   try{const h=document.querySelector('header h1');if(h)h.textContent=t;document.title=t;document.querySelectorAll('.lic .tt').forEach(e=>e.textContent=t);}catch(e){}}
 function ttl(){return ART==='awt'?(awtOn()?'Badge-Pass AWT':'Badge-Pass'):TITLE;}
@@ -1316,7 +1320,7 @@ function zielSet(o){
   return '<p class="small"><b>Meine Ziele</b> in '+esc(z.t)+': '+esc(zielTxt(z))+'</p>';}
 
 /* ---------- Meldungen ---------- */
-function say(where,type,html,keep){const box=$(where);box.innerHTML='<div class="msg '+type+'">'+html+'</div>';if(!keep)box.firstChild.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+function say(where,type,html,keep){if(AWTNOTE&&where!=='#msgNew'){html+=AWTNOTE;AWTNOTE=null;}const box=$(where);box.innerHTML='<div class="msg '+type+'">'+html+'</div>';if(!keep)box.firstChild.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
 function clearMsg(where){$(where).innerHTML='';}
 
 /* ---------- Darstellung ---------- */
@@ -1407,6 +1411,7 @@ $('#delGo').onclick=()=>{
 /* ---------- Bestätigung (für die Lehrkraft gut sichtbar) ---------- */
 let ovBack=null;
 function showOk(k,extra){
+  if(AWTNOTE){extra=(extra||'')+AWTNOTE;AWTNOTE=null;}
   const b=BK[k],d=P.b[k].d;ovBack=document.activeElement;
   $('#ovBox').className='ovbox g-'+b.g;
   $('#ovBox').innerHTML='<div class="bd got">'+medal(b)+'</div><h2 id="ovT">'+esc(b.k+' · '+b.t)+'</h2><p class="when">'+dStr(d)+', '+tStr(d)+' Uhr</p><p>ist jetzt in deinem Pass von <b>'+esc(P.name)+'</b>.</p>'+(extra||'')+'<p class="small muted">Speichere jetzt deinen Pass als PDF.</p><button class="btn accent c-verstehen" id="ovOk" type="button">Fertig</button>';
@@ -1480,7 +1485,7 @@ async function useCode(raw,via){
       return;
     }
     if(!BK[k]){say('#msgAdd','warn','<p>Dieser Code gehört zu einem Badge aus dem <b>Badge-Pass AWT</b> (zum Beispiel Textil). Öffne den <a href="../awt-badges/">Badge-Pass AWT</a> und scanne ihn dort. Deinen Technik-Pass kannst du dort übernehmen.</p>');return;}
-    if(ART==='awt'&&BK[k].f!=='technik'&&!awtOn())awtUnlock(false);
+    if(ART==='awt'&&BK[k].f!=='technik'&&!awtOn())awtUnlock(false,k);
     if(ART==='awt'&&Array.isArray(P.fa)&&P.fa.indexOf(BK[k].f)<0){P.fa.push(BK[k].f);save();}
     if(BK[k].dry&&!P.b[k]&&!missChain(k).length&&!SHDRY[BK[k].dry]){say('#msgAdd','warn','<p>Lade zuerst deine Ergebnis-PDF mit bestandenem Dry Run '+k+'.</p><p class="small">Die Ergebnis-PDF speicherst du in den <a href="../smarthome-challenges/">Smart-Home-Challenges</a>. Lade sie hier unter „Badge eintragen“ und scanne danach den QR-Code noch einmal.</p>');return;}
     const r=addBadge(k,via,BK[k].dry&&SHDRY[BK[k].dry]?{dry:SHDRY[BK[k].dry].ts}:null);
@@ -1615,7 +1620,7 @@ function onFile(inp){
     let hint=zh;
     if(!e.name)hint='<div class="msg warn"><p>In der Ergebnis-PDF steht kein Name. Zeig deiner Lehrkraft, dass es deine Datei ist.</p></div>';
     else if(!sameName(e.name,P.name))hint='<div class="msg warn"><p>Der Name in der Ergebnis-PDF („'+esc(e.name)+'“) passt nicht zum Namen im Pass. Das Badge ist trotzdem eingetragen. Deine Lehrkraft kann das prüfen.</p></div>';
-    if(ART==='awt'&&BK[r.badge].f!=='technik'&&!awtOn())awtUnlock(false);
+    if(ART==='awt'&&BK[r.badge].f!=='technik'&&!awtOn())awtUnlock(false,r.badge);
     if(ART==='awt'&&Array.isArray(P.fa)&&P.fa.indexOf(BK[r.badge].f)<0){P.fa.push(BK[r.badge].f);save();}
     const res=addBadge(r.badge,'pdf',{src:o.s,sd:o.d});
     if(!res.ok){say(where,res.type,res.html+hint);return;}
