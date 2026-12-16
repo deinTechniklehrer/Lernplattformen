@@ -5,7 +5,7 @@ window.claude={use:function(n){return Promise.resolve(n==='downloads'?dl:null);}
 .open-ta{width:100%;min-height:130px;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:inherit;font:inherit;font-size:16px}
 .open-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.open-chips .oc{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.open-chips .oc.on{border-color:var(--accent);color:var(--accent);font-weight:600}
 .mus-box{border-left:4px solid var(--accent);padding:8px 12px;background:var(--accent-soft);border-radius:8px}.mus-box ul{margin:4px 0 0;padding-left:18px}
-</style><link rel="stylesheet" href="../assets/lp-shell.css"><script src="../assets/lp-shell.js"></script><style>/* Grafiken Arduino-Lernheft / Schritt für Schritt (arduino-grafik.js). Pilot Grafik-Standard 13.11.2026.
+</style><link rel="stylesheet" href="../assets/lp-shell.css"><script src="../assets/lp-shell.js"></script><script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"uploadTitle": "Mit Lernnachweis weiterarbeiten", "uploadText": "Lade den Lernnachweis (PDF) hoch, den du hier gespeichert hast. Darin steckt dein Arbeitsstand mit den Fotos deiner Abgaben.", "noCodeText": "In dieser Datei steckt kein Arbeitsstand. Das klappt nur mit der Original-PDF aus der Lernplattform. Eine aus Notability neu exportierte PDF oder ein Bildschirmfoto enthält ihn meist nicht.", "anchors": [{"sel": "#lpUp2", "mode": "append"}], "keys": ["arduino-lernheft-v1"], "who": {"n": ["#nm"], "k": ["#kl"], "f": ["name", "klasse"]}, "slug": "arduino-lernheft", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script><style>/* Grafiken Arduino-Lernheft / Schritt für Schritt (arduino-grafik.js). Pilot Grafik-Standard 13.11.2026.
    Farben nur über Variablen, hell und dunkel. Kein color-mix() in fill/stroke. */
 :root{--ag-plus:#c8402e;--ag-minus:#2a6fb0;--ag-sig:#1f8a4c;--ag-in:#2a6fb0;--ag-pr:#0a7570;--ag-out:#d9481f;--ag-dist:#c23b3b;--ag-fb:#7046c2;
   --ag-in-soft:#e1ecf7;--ag-pr-soft:#d6ecea;--ag-out-soft:#fbe3da;--ag-fb-soft:#ece5f8;--ag-glow:#ffcc33;--ag-blk:#ffffff}
@@ -630,7 +630,7 @@ var AG = (function () {
 
   return { eva: eva, sr: sr, relais: relais, signal: signal };
 })();
-</script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"accept": ".html,text/html", "uploadLabel": "Lernnachweis laden", "uploadTitle": "Mit gespeichertem Lernnachweis weiterarbeiten", "uploadText": "Lade den Lernnachweis (.html) hoch, den du hier gespeichert hast. Darin steckt dein Arbeitsstand. Fotos deiner Abgaben musst du danach neu hinzufügen.", "noCodeText": "In dieser Datei steckt kein Arbeitsstand. Das klappt nur mit Lernnachweisen, die ab dem 31.10.2026 gespeichert wurden. Ältere Stände lädst du mit der .json-Datei.", "pdfSection": false, "anchors": [{"sel": "#ld", "closest": ".card", "mode": "append"}], "keys": ["arduino-lernheft-v1"], "slug": "arduino-lernheft", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script></head><body>
+</script></head><body>
 <title>Arduino-Lernheft Tinkercad</title>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>[hidden]{display:none!important}
@@ -3625,7 +3625,7 @@ const App = (() => {
     const doit = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); setSaved(true); } catch (e) { setSaved(false); } };
     if (immediate) doit(); else saveTimer = setTimeout(doit, 250);
   }
-  function setSaved(ok) { const el = document.getElementById('savestate'); if (!el) return; el.innerHTML = ok ? 'Gespeichert <b>✓</b> ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : '<span style="color:var(--bad)">Nur in diesem Fenster – bitte „Fortschritt sichern“</span>'; }
+  function setSaved(ok) { const el = document.getElementById('savestate'); if (!el) return; el.innerHTML = ok ? 'Gespeichert <b>✓</b> ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : '<span style="color:var(--bad)">Nur in diesem Fenster – bitte Lernnachweis als PDF speichern</span>'; }
   const ch = (id) => (S.ch[id] = S.ch[id] || { tasks: {}, ex: {}, sub: {} });
   return {
     get S() { return S; }, set S(v) { S = v; },
@@ -3737,9 +3737,9 @@ function renderStart() {
       <p class="lead">${CFG.heroLead}</p>
       <div class="row"><button class="btn primary" id="cont">${last ? 'Weiter mit: ' + last.title : 'Los geht’s'} →</button></div></div>
     <div class="card"><h2>Deine Angaben</h2>
-      <label class="field">Vorname <input id="nm" value="${Ard.esc(S.name)}" autocomplete="given-name" placeholder="z. B. Mia"></label>
-      <label class="field">Klasse <input id="kl" value="${Ard.esc(S.klasse)}" placeholder="z. B. 9b"></label>
-      <p class="hint">Dein Fortschritt wird automatisch in diesem Browser gespeichert. Auf einem anderen Gerät? Unter „Lernnachweis &amp; Export“ kannst du ihn als Datei sichern und wieder laden.</p></div>
+      <label class="field">Vor- und Nachname <input id="nm" maxlength="40" value="${Ard.esc(S.name)}" autocomplete="name" placeholder="z. B. Mia Schulz"></label>
+      <label class="field">Klasse <input id="kl" maxlength="10" value="${Ard.esc(S.klasse)}" placeholder="z. B. 9b"></label>
+      <p class="hint">Dein Fortschritt wird automatisch in diesem Browser gespeichert. Auf einem anderen Gerät? Unter „Lernnachweis &amp; Export“ speicherst du ihn als PDF und lädst ihn wieder.</p></div>
   </section>
   <section class="card" ${CFG.forceMode ? 'hidden' : ''}><h2>Wie möchtest du programmieren?</h2><p>Du kannst jederzeit oben rechts umschalten. Jedes Programm hat außerdem eigene Reiter „Blöcke“ und „Text“.</p>
     <div class="modecards"><button class="modecard" data-m="block" aria-pressed="${S.mode === 'block'}"><b>Blöcke</b><span>Puzzle-Teile zusammenstecken. Gut für den Einstieg.</span>${Ard.snippet('digitalWrite(13, HIGH);\ndelay(1000);')}</button>
@@ -3931,46 +3931,20 @@ function renderExport() {
   const page = document.getElementById('page'); const S = App.S;
   const rows = CH.filter(c => chItems(c).length).map(c => { const st = S.ch[c.id] || { ex: {}, sub: {} }; const ex = c.sec.filter(s => s.w).map(s => st.ex[s.w.id]).filter(Boolean); const sc = ex.reduce((a, r) => a + (r.best || 0), 0), mx = ex.reduce((a, r) => a + (r.max || 0), 0); return `<tr><td>${c.title}</td><td class="num">${chProgress(c)} %</td><td class="num">${mx ? sc + '/' + mx : '–'}</td><td>${c.sec.some(s => s.sub) ? (subDone(st.sub) ? '✓' : st.sub && (st.sub.code || st.sub.check) ? 'begonnen' : '–') : ''}</td></tr>`; }).join('');
   const best = S.test.attempts.length ? Math.max(...S.test.attempts.map(a => Math.round(a.score / a.max * 100))) : null;
-  page.innerHTML = `<div class="hero"><div class="eyebrow">Abschluss</div><h1>Lernnachweis &amp; Export</h1><div class="goal"><span class="gi">Tipp</span><span>Sichere deinen Fortschritt regelmäßig als Datei – besonders, wenn du an verschiedenen Computern arbeitest.</span></div></div>
+  page.innerHTML = `<div class="hero"><div class="eyebrow">Abschluss</div><h1>Lernnachweis &amp; Export</h1><div class="goal"><span class="gi">Tipp</span><span>Speichere deinen Lernnachweis regelmäßig als PDF – besonders, wenn du an verschiedenen Computern arbeitest.</span></div></div>
   <section class="card"><h2>Deine Übersicht</h2><p><b>${Ard.esc(S.name || 'Ohne Namen')}</b>${S.klasse ? ', Klasse ' + Ard.esc(S.klasse) : ''} · Gesamtfortschritt <b>${totalProgress()} %</b>${TEST.length ? ` · Abschlusstest: <b>${best !== null ? best + ' %' : 'noch nicht gemacht'}</b>` : ''}${CFG.exportExtra ? CFG.exportExtra() : ''}</p>
     <div class="tbl-wrap"><table class="overview"><thead><tr><th>Kapitel</th><th class="num">Fortschritt</th><th class="num">Übungen</th><th>Abgabe</th></tr></thead><tbody>${rows}</tbody></table></div></section>
   <section class="exp-grid">
-    <div class="card"><h3>Lernnachweis speichern und exportieren</h3><p>Eine Datei mit Fortschritt, Testergebnis, deinen Abgaben (Code, Prüfergebnisse, Screenshots). Du kannst sie im Browser öffnen, ausdrucken oder hochladen.</p><button class="btn primary" id="rep">Lernnachweis speichern (.html)</button></div>
-    <div class="card"><h3>Fortschritt sichern</h3><p>Speichert alles in einer Datei. Damit machst du auf einem anderen Gerät weiter.</p><button class="btn" id="jsn">Fortschritt sichern (.json)</button></div>
-    <div class="card"><h3>Fortschritt laden</h3><p>Lade eine gesicherte Datei. Der aktuelle Stand in diesem Browser wird dabei ersetzt.</p><label class="btn" for="ld">Datei auswählen …</label><input type="file" id="ld" accept=".json,application/json" hidden></div>
+    <div class="card"><h3>Lernnachweis speichern und exportieren</h3><p>Eine PDF mit Fortschritt, Testergebnis und deinen Abgaben (Code, Prüfergebnisse, Screenshots). Darin steckt auch dein Arbeitsstand. Heb die Original-PDF auf: Eine aus Notability neu exportierte PDF oder ein Bildschirmfoto enthält ihn meist nicht.</p><button class="btn primary" id="rep">Lernnachweis als PDF speichern</button></div>
+    <div class="card"><h3>Fortschritt laden</h3><p>Der aktuelle Stand in diesem Browser wird dabei ersetzt.</p><div id="lpUp2"></div></div>
     <div class="card"><h3>Neu beginnen</h3><p>Löscht deinen Fortschritt in diesem Browser.</p><button class="btn" id="rs">Alles zurücksetzen</button><div id="rsc" hidden class="row"><span>Wirklich alles löschen?</span><button class="btn small" id="rsy" style="border-color:var(--bad);color:var(--bad)">Ja, löschen</button><button class="btn small" id="rsn">Abbrechen</button></div></div>
   </section>`;
   const fname = (ext) => CFG.fileTag + '_' + (S.name || 'Schueler').replace(/[^\wÄÖÜäöüß-]+/g, '_') + (S.klasse ? '_' + S.klasse.replace(/[^\w-]+/g, '') : '') + '_' + new Date().toISOString().slice(0, 10) + '.' + ext;
-  page.querySelector('#rep').onclick = async () => saveFile(fname('html'), await buildReport(), 'text/html');
-  page.querySelector('#jsn').onclick = async () => { const imgs = {}; for (const c of CH) for (const k of ((S.ch[c.id] || {}).sub || {}).imgs || []) { const u = await ImgStore.get(k); if (u) imgs[k] = u; } saveFile(fname('json'), JSON.stringify({ app: CFG.key, v: 1, state: S, imgs }), 'application/json'); };
-  page.querySelector('#ld').onchange = (e) => { const f = e.target.files[0]; if (!f) return; const fr = new FileReader(); fr.onload = async () => { try { const d = JSON.parse(fr.result); if (d.app !== CFG.key || !d.state) throw 0; App.S = Object.assign({ ch: {}, sims: {}, test: { attempts: [] } }, d.state); for (const [k, u] of Object.entries(d.imgs || {})) await ImgStore.set(k, u); App.save(true); document.body.dataset.mode = App.mode(); syncModeBtns(); toast('Fortschritt geladen.'); route(); } catch (err) { toast('Diese Datei ist kein gesicherter Fortschritt.'); } }; fr.readAsText(f); };
+  page.querySelector('#rep').onclick = async () => { const b = await arduPdf(); if (b) saveFile(fname('pdf'), b, 'application/pdf'); };
   page.querySelector('#rs').onclick = () => { page.querySelector('#rsc').hidden = false; };
   page.querySelector('#rsn').onclick = () => { page.querySelector('#rsc').hidden = true; };
   page.querySelector('#rsy').onclick = async () => { App.S = { v: 1, name: '', klasse: '', mode: App.mode(), ch: {}, sims: {}, test: { attempts: [] }, last: null }; await ImgStore.clear(); App.save(true); toast('Zurückgesetzt.'); go('start'); };
 }
-async function buildReport() {
-  const S = App.S, e = Ard.esc; const best = S.test.attempts.length ? S.test.attempts.reduce((a, b) => (b.score / b.max > a.score / a.max ? b : a)) : null;
-  let subs = '';
-  for (const c of CH) {
-    const st = S.ch[c.id]; const sdef = c.sec.find(s => s.sub); if (!sdef || !st || !st.sub || !(st.sub.code || st.sub.check || (st.sub.imgs || []).length )) continue;
-    const sb = st.sub; let imgs = ''; for (const k of sb.imgs || []) { const u = await ImgStore.get(k); if (u) imgs += `<figure><img src="${u}" alt=""><figcaption>${k.endsWith('schaltung') ? 'Schaltung' : 'Programm'}</figcaption></figure>`; }
-    subs += `<section><h3>${e(c.title)}</h3><p class="m">${e(sdef.sub.desc)}</p>
-      ${sb.check ? `<h4>Automatische Code-Prüfung ${sb.autoOk ? '<span class="ok">bestanden</span>' : ''}</h4><ul>${sb.check.map(([s, t]) => `<li>${s === 'ok' ? '✓' : s === 'wa' ? '!' : '✗'} ${t}</li>`).join('')}</ul>` : ''}
-      <h4>Selbstcheck</h4><ul>${sdef.sub.rubric.map((r, i) => `<li>${(sb.self || [])[i] ? '☑' : '☐'} ${r}</li>`).join('')}</ul>
-      ${sb.code ? `<h4>Code</h4><pre>${e(sb.code)}</pre>` : ''}${imgs ? `<div class="imgs">${imgs}</div>` : ''}</section>`;
-  }
-  const rows = CH.filter(c => chItems(c).length).map(c => { const st = S.ch[c.id] || { ex: {}, tasks: {} }; const ex = c.sec.filter(s => s.w).map(s => ({ t: s.t, r: (st.ex || {})[s.w.id] })); return `<tr><td>${e(c.title)}</td><td>${chProgress(c)} %</td><td>${ex.map(x => e(x.t) + ': ' + (x.r ? x.r.best + '/' + x.r.max : '–')).join('<br>') || '–'}</td></tr>`; }).join('');
-  return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lernnachweis ${CFG.reportTitle} – ${e(S.name || '')}</title>
-<style>body{font:15px/1.5 system-ui,sans-serif;color:#1c2a2d;max-width:900px;margin:0 auto;padding:24px 16px}h1{margin:0 0 4px}h2{border-bottom:2px solid #0a7570;padding-bottom:4px;margin-top:32px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left;vertical-align:top}pre{background:#f6f7f3;border:1px solid #ddd;padding:10px;overflow:auto;font-size:12.5px}.m{color:#56676b}.ok{color:#1f8a4c}section{page-break-inside:avoid;border:1px solid #ddd;border-radius:8px;padding:12px 16px;margin:12px 0}.imgs{display:flex;gap:12px;flex-wrap:wrap}.imgs img{max-width:420px;max-height:340px;border:1px solid #ccc;border-radius:6px}figure{margin:0}figcaption{font-size:12px;color:#56676b}.kpi{display:flex;gap:24px;flex-wrap:wrap;margin:12px 0}.kpi div{background:#eef0ea;border-radius:8px;padding:10px 14px}.kpi b{display:block;font-size:24px}</style></head><body>
-<img src="${IMG.logo.src}" alt="dein Technik Lehrer" style="height:44px;float:right;margin:0 0 8px 12px"><h1>Lernnachweis: ${CFG.reportTitle}</h1><p class="m">${e(S.name || 'Ohne Namen')}${S.klasse ? ' · Klasse ' + e(S.klasse) : ''} · erstellt am ${new Date().toLocaleString('de-DE')} · Programmier-Modus: ${S.mode === 'block' ? 'Blöcke' : 'Text'}</p>
-<div class="kpi"><div>Gesamtfortschritt<b>${totalProgress()} %</b></div>${TEST.length ? `<div>Abschlusstest (bester Versuch)<b>${best ? Math.round(best.score / best.max * 100) + ' %' : '–'}</b>${best ? best.score + ' von ' + best.max + ' Punkten' : ''}</div><div>Testversuche<b>${S.test.attempts.length}</b></div>` : ''}${CFG.reportKpi ? CFG.reportKpi() : ''}</div>
-${window.LP?LP.htmlSummary():''}<h2>Kapitel</h2><table><thead><tr><th>Kapitel</th><th>Fortschritt</th><th>Übungen (beste Punktzahl)</th></tr></thead><tbody>${rows}</tbody></table>
-${TEST.length ? '<h2>Abschlusstest</h2>' : ''}${!TEST.length ? '' : S.test.attempts.length ? `<table><tr><th>Datum</th><th>Punkte</th><th>%</th></tr>${S.test.attempts.map(a => `<tr><td>${new Date(a.at).toLocaleString('de-DE')}</td><td>${a.score}/${a.max}</td><td>${Math.round(a.score / a.max * 100)} %</td></tr>`).join('')}</table>` : '<p>Noch nicht bearbeitet.</p>'}
-${CFG.reportExtra ? CFG.reportExtra() : ''}<h2>Abgaben</h2>${subs || '<p>Noch keine Abgaben.</p>'}
-<p class="m" style="display:flex;gap:10px;align-items:center;margin-top:28px;font-size:12px">${licenseHtml(CFG.workTitle)}</p>
-<style>.lp-legal{font:13px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:20px 16px calc(96px + env(safe-area-inset-bottom,0px));opacity:.8;clear:both}.lp-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}</style><div class="lp-legal">Privates Angebot von Daniel Beyrodt · Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt · <a href="../ueber-mich/">Über mich</a> · <a href="../impressum/">Impressum</a> · <a href="../datenschutz/">Datenschutz</a></div></body></html>`;
-}
-
 /* ---------- Start ---------- */
 function boot() { try { document.documentElement.lang = 'de'; } catch (e) { } shell(); route(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
@@ -4003,4 +3977,54 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
-</script><script>(function(){var H="../schueler/technik/",L='Zur Übersicht '+"Technik",RX=/logo|technik ?lehrer|piktogramm|symbol der/i;function top(e){var x=e;while(x&&x.getBoundingClientRect&&!x.getBoundingClientRect().height)x=x.parentElement;return x?x.getBoundingClientRect().top+scrollY:1e9}function go(v){if(v.type==='keydown'&&v.key!=='Enter'&&v.key!==' ')return;v.preventDefault();location.href=H}function run(){document.querySelectorAll('img,svg').forEach(function(e){if(e.getAttribute('data-lph')||e.closest('a,button,.lp-legal'))return;var c=e.getAttribute('class')||'',t=(e.getAttribute('alt')||'')+' '+c;if(e.tagName.toLowerCase()==='svg'?!/(^|\s)logo(\s|$)/.test(c):!RX.test(t))return;if(top(e)>320)return;e.setAttribute('data-lph','1');e.style.cursor='pointer';e.setAttribute('role','link');e.setAttribute('tabindex','0');e.setAttribute('aria-label',L);e.setAttribute('title',L);e.addEventListener('click',go);e.addEventListener('keydown',go)})}document.addEventListener('DOMContentLoaded',run);addEventListener('load',run);[600,2000,4000].forEach(function(t){setTimeout(run,t)})})();</script></body></html>
+</script><script>window.LPD={setWho:(n,k)=>{App.S.name=n;App.S.klasse=k;App.save(true);try{route();}catch(e){}},who:()=>[App.S.name||'',App.S.klasse||''],
+prog:()=>{const p=CH.filter(c=>chItems(c).length).map(chProgress);return p.length?p.reduce((a,b)=>a+b,0)/p.length:0;},nurTasks:1,
+tasks:()=>CH.flatMap(c=>{const st=(App.S.ch||{})[c.id]||{},o=[];(c.sec||[]).forEach(s=>{if(s.w){const r=(st.ex||{})[s.w.id],fr=s.w.type==='open'||s.w.t==='open';o.push({id:s.w.id,l:c.title+' · '+(s.t||'Übung'),s:exSolved(r)?1:0,g:fr?0:1,t:r&&r.state&&typeof r.state.t==='string'?r.state.t.trim():''});}
+if(s.sub){const b=st.sub||{};if(b.code||b.check||subDone(b))o.push({id:c.id+'-abgabe',l:c.title+' · Abgabe Programm',s:subDone(b)?1:0,t:String(b.code||'').trim().slice(0,2000)});}});return o;}),
+test:()=>{const a=(App.S.test&&App.S.test.attempts)||[];return a.length?Math.max(...a.map(q=>Math.round(100*q.score/(q.max||1)))):null;}};</script><script>/* Lernnachweis der drei Arduino-Plattformen als PDF (seit 16.12.2026, vorher HTML-Datei). Eingesetzt von lp_patches.ardu_pdf() hinter dem Hauptskript.
+   Nutzt CFG, App, CH, TEST, chItems, chProgress, totalProgress, ImgStore, IMG der Plattform. Den Arbeitsstand, die Lernenergie und die Ziele hängt
+   lp-support.js an. Die Fotos der Abgaben stehen in der PDF und zusätzlich als img im Arbeitsstand, damit sie beim Laden der PDF zurückkommen. */
+async function arduPdf() {
+  const J = window.jspdf && window.jspdf.jsPDF; if (!J) { toast('Das PDF-Werkzeug konnte nicht geladen werden. Lade die Seite neu.'); return null; }
+  const S = App.S, d = new J({ unit: 'mm', format: 'a4' }), M = 16, W = 210 - 2 * M, BLAU = [3, 85, 145], INK = [20, 35, 47], MUT = [86, 103, 107]; let y = 20;
+  const box = document.createElement('div'), CP = '€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ';
+  const strip = t => { box.innerHTML = String(t == null ? '' : t).replace(/<br\s*\/?>/gi, '\n'); return box.textContent; };
+  const clean = t => String(t || '').replace(/→/g, '->').replace(/←/g, '<-').replace(/[−‑]/g, '-').replace(/Ω/g, 'Ohm').replace(/≥/g, '>=').replace(/≤/g, '<=').replace(/\t/g, '  ').split('').filter(c => { const n = c.charCodeAt(0); return n === 10 || (n >= 32 && n <= 126) || (n >= 160 && n <= 255) || CP.includes(c); }).join('');
+  const need = h => { if (y + h > 280) { d.addPage(); y = 20; } };
+  const txt = (t, o = {}) => { d.setFont(o.f || 'helvetica', o.b ? 'bold' : 'normal'); d.setFontSize(o.s || 10); d.splitTextToSize(clean(t), W - (o.i || 0)).forEach(l => { const h = (o.s || 10) * 0.45; need(h); d.setFont(o.f || 'helvetica', o.b ? 'bold' : 'normal'); d.setFontSize(o.s || 10); d.setTextColor(...(o.c || INK)); d.text(l, M + (o.i || 0), y); y += h; }); };
+  const h2 = t => { need(18); y += 5; txt(t, { b: 1, s: 13, c: BLAU }); y += 1.5; };
+  const table = (cols, head, rows) => {
+    const line = (cells, b) => { d.setFont('helvetica', b ? 'bold' : 'normal'); d.setFontSize(9); const ls = cells.map((c, i) => d.splitTextToSize(clean(strip(c)), cols[i] - 2)), h = Math.max(...ls.map(l => l.length)) * 4 + 1.6; need(h); d.setFont('helvetica', b ? 'bold' : 'normal'); d.setFontSize(9); d.setTextColor(...(b ? MUT : INK)); let x = M; ls.forEach((l, i) => { d.text(l, x, y); x += cols[i]; }); y += h - 1.2; d.setDrawColor(215, 221, 224); d.setLineWidth(0.2); d.line(M, y - 2.2, M + W, y - 2.2); y += 1.2; };
+    line(head, 1); rows.forEach(r => line(r));
+  };
+  try { const im = new Image(); im.src = IMG.logo.src; await im.decode(); const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); d.addImage(c.toDataURL('image/png'), 'PNG', M + W - 34, 11, 34, 34 * c.height / c.width, 'logo', 'FAST'); } catch (e) { }
+  txt('Lernnachweis', { c: MUT }); y += 1.5; d.setFontSize(17); d.splitTextToSize(clean(strip(CFG.reportTitle)), W - 40).forEach(l => { d.setFont('helvetica', 'bold'); d.setFontSize(17); d.setTextColor(...BLAU); d.text(l, M, y + 3); y += 7.5; }); y += 2;
+  txt('Name: ' + (S.name || '') + '   ·   Klasse: ' + (S.klasse || '') + '   ·   ' + new Date().toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' }) + ' Uhr', { b: 1, s: 10.5 }); y += 1;
+  txt('Programmier-Modus: ' + (App.mode() === 'block' ? 'Blöcke' : 'Text'), { c: MUT, s: 9 }); y += 2;
+  const pct = a => Math.round(a.score / a.max * 100), best = S.test.attempts.length ? Math.max(...S.test.attempts.map(pct)) : null;
+  txt('Gesamtfortschritt: ' + totalProgress() + ' %' + (TEST.length ? '   ·   Abschlusstest: ' + (best === null ? 'noch nicht bearbeitet' : best + ' % (bester von ' + S.test.attempts.length + ')') : ''), { b: 1, s: 11 });
+  if (window.LPD && LPD.lv) { const l = LPD.lv(); txt('Skill-Level: ' + (l.n || 'noch keins') + '   ·   ' + l.g, { b: 1, s: 11 }); h2('Challenge-Progress'); table([84, 30, 24, 20, 20], ['Challenge', 'Schwierigkeit', 'Tinkercad', 'echt', 'Checkpoint'], CHALS.map(c => { const s = chalState(c), lv = cpLevel(c.n); return ['#' + String(c.n).padStart(2, '0') + ' ' + c.t, CHILI[c.chili].t, s.tc ? 'ja' : '', s.real ? 'ja' : '', lv ? (s.cp ? lv.t : '(' + lv.t + ')') : '']; })); }
+  if (!LPD.lv) h2('Kapitel');  // bei den Challenges steht alles in der Tabelle darüber
+  if (!LPD.lv) table([66, 22, 90], ['Kapitel', 'Fortschritt', 'Übungen (beste Punktzahl)'], CH.filter(c => chItems(c).length).map(c => { const st = S.ch[c.id] || {}; return [c.title, chProgress(c) + ' %', c.sec.filter(s => s.w).map(s => { const r = (st.ex || {})[s.w.id]; return strip(s.t || 'Übung') + ': ' + (r ? r.best + '/' + r.max : '–'); }).join('\n') || '–']; }));
+  const offen = LPD.tasks().filter(t => t.t && !/-abgabe$/.test(t.id));
+  if (offen.length) { h2('Offene Antworten'); offen.forEach(t => { need(12); txt(strip(t.l), { b: 1 }); txt(t.t); y += 2; }); }
+  h2('Abgaben'); const imgs = {}; let n = 0;
+  for (const c of CH) {
+    const sb = (S.ch[c.id] || {}).sub, def = c.sec.find(s => s.sub); if (!def || !sb || !(sb.code || sb.check || (sb.imgs || []).length)) continue; n++;
+    need(24); y += 2; txt(strip(c.title), { b: 1, s: 11.5 }); txt(strip(def.sub.desc), { c: MUT, s: 9 }); y += 1;
+    if (sb.check) { txt('Automatische Code-Prüfung' + (sb.autoOk ? ': bestanden' : ''), { b: 1, s: 9.5 }); sb.check.forEach(([s, t]) => txt((s === 'ok' ? 'ok: ' : s === 'wa' ? 'prüfen: ' : 'fehlt: ') + strip(t), { s: 9, i: 3 })); }
+    need(14); txt('Selbstcheck', { b: 1, s: 9.5 }); def.sub.rubric.forEach((r, i) => txt(((sb.self || [])[i] ? '[x] ' : '[  ] ') + strip(r), { s: 9, i: 3 }));
+    if (sb.code) { need(18); txt('Code', { b: 1, s: 9.5 }); txt(sb.code, { f: 'courier', s: 8, i: 3 }); }
+    let x = M, zeile = 0;
+    for (const k of sb.imgs || []) {
+      const u = await ImgStore.get(k); if (!u) continue; imgs[k] = u;
+      try { const im = new Image(); im.src = u; await im.decode(); let w = 85, h = w * im.naturalHeight / im.naturalWidth; if (h > 75) { w *= 75 / h; h = 75; } if (x > M + 90) { x = M; y += zeile; zeile = 0; } if (y + h + 6 > 280) { d.addPage(); y = 20; x = M; zeile = 0; } d.addImage(u, /^data:image\/png/.test(u) ? 'PNG' : /^data:image\/webp/.test(u) ? 'WEBP' : 'JPEG', x, y, w, h, k, 'FAST'); d.setFont('helvetica', 'normal'); d.setFontSize(8); d.setTextColor(...MUT); d.text(k.endsWith('schaltung') ? 'Schaltung' : 'Programm', x, y + h + 3.5); zeile = Math.max(zeile, h + 8); x += 91; } catch (e) { }
+    }
+    y += zeile + 2;
+  }
+  if (!n) txt('Noch keine Abgaben.', { c: MUT });
+  y += 4; txt(strip(CFG.workTitle || CFG.title) + ' von Daniel Beyrodt (dein Technik Lehrer) · CC BY-NC-SA 4.0', { s: 8.5, c: MUT });
+  LPD.img = imgs; return d.output('blob');
+}
+LPD.setImg = async o => { for (const k of Object.keys(o || {})) if (/^data:image\//.test(o[k])) await ImgStore.set(k, o[k]); await new Promise(r => setTimeout(r, 300)); };
+</script><style>.lp-legal{font:13px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:20px 16px calc(96px + env(safe-area-inset-bottom,0px));opacity:.8;clear:both}.lp-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}</style><div class="lp-legal">Privates Angebot von Daniel Beyrodt · Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt · <a href="../ueber-mich/">Über mich</a> · <a href="../impressum/">Impressum</a> · <a href="../datenschutz/">Datenschutz</a></div><script>(function(){var H="../schueler/technik/",L='Zur Übersicht '+"Technik",RX=/logo|technik ?lehrer|piktogramm|symbol der/i;function top(e){var x=e;while(x&&x.getBoundingClientRect&&!x.getBoundingClientRect().height)x=x.parentElement;return x?x.getBoundingClientRect().top+scrollY:1e9}function go(v){if(v.type==='keydown'&&v.key!=='Enter'&&v.key!==' ')return;v.preventDefault();location.href=H}function run(){document.querySelectorAll('img,svg').forEach(function(e){if(e.getAttribute('data-lph')||e.closest('a,button,.lp-legal'))return;var c=e.getAttribute('class')||'',t=(e.getAttribute('alt')||'')+' '+c;if(e.tagName.toLowerCase()==='svg'?!/(^|\s)logo(\s|$)/.test(c):!RX.test(t))return;if(top(e)>320)return;e.setAttribute('data-lph','1');e.style.cursor='pointer';e.setAttribute('role','link');e.setAttribute('tabindex','0');e.setAttribute('aria-label',L);e.setAttribute('title',L);e.addEventListener('click',go);e.addEventListener('keydown',go)})}document.addEventListener('DOMContentLoaded',run);addEventListener('load',run);[600,2000,4000].forEach(function(t){setTimeout(run,t)})})();</script></body></html>

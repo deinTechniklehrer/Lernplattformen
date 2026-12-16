@@ -39,7 +39,7 @@ window.claude={use:function(n){return Promise.resolve(n==='downloads'?dl:null);}
 textarea.bt-in{min-height:96px;resize:vertical}
 .bt-src{font-size:.85rem;color:var(--muted);margin-top:12px}
 @media(max-width:520px){.bt-pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.bt-pl{grid-column:1/-1;width:auto}.bt-s{min-width:0}.bt-cnt div{font-size:.8rem}}
-</style><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["makerspace-kompass-v1"], "pdfSection": false, "uploadTitle": "Mit gespeicherter PDF weitermachen", "uploadText": "Lade dein Ergebnis-PDF hoch, das du hier gespeichert hast. Darin steckt dein ganzer Stand.", "anchors": [{"sel": "#codein", "closest": ".card", "mode": "append"}], "ziel": false, "slug": "makerspace-kompass", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script></head><body>
+</style><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["makerspace-kompass-v1"], "pdfSection": false, "uploadTitle": "Mit gespeicherter PDF weitermachen", "uploadText": "Lade dein Ergebnis-PDF hoch, das du hier gespeichert hast. Darin steckt dein ganzer Stand.", "anchors": [{"sel": "#lpUp1", "mode": "append"}, {"sel": "#lpUp2", "mode": "append"}], "ziel": false, "slug": "makerspace-kompass", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script></head><body>
 <title>MakerSpace-Kompass</title>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <script defer src="../assets/jspdf.umd.min.js"></script>
@@ -1258,7 +1258,7 @@ function viewBeteiligung() {
   return h('div', null,
     h('header', { class: 'pagehead' }, h('h1', null, 'Werkstatt D: Beteiligungs-Check'), h('p', { class: 'lead' }, 'Auftrag D aus dem Workshop, digital. Alle Eingaben landen im Export.')),
     widgetBT(),
-    h('div', { class: 'modnav' }, h('a', { class: 'btn ghost', href: '#/werkstatt' }, '‹ Werkstatt'), h('a', { class: 'btn', href: '#/export' }, 'Export & Code ›')));
+    h('div', { class: 'modnav' }, h('a', { class: 'btn ghost', href: '#/werkstatt' }, '‹ Werkstatt'), h('a', { class: 'btn', href: '#/export' }, 'Export ›')));
 }
 
 /* ---------- Selbstcheck ---------- */
@@ -1514,7 +1514,7 @@ function navItems() {
   items.push({ href: '#/material', label: 'Material & FAQ', key: 'material' });
   const b = bestTest();
   items.push({ href: '#/test', label: 'Abschlusstest', key: 'test', cnt: b ? `${b.score}/${b.max}` : '', done: !!b });
-  items.push({ href: '#/export', label: 'Export & Code', key: 'export' });
+  items.push({ href: '#/export', label: 'Export', key: 'export' });
   return items;
 }
 function curKey() { return route.name === 'm' ? 'm:' + route.id : route.name; }
@@ -1573,7 +1573,7 @@ function viewStart() {
       h('p', null, h('b', null, 'Werkstatt: '), 'Die Aufträge A bis D für deine eigene Schule: Zonenplaner, Projekt-Canvas, Nutzungskonzept-Check und Beteiligungs-Check. Unter „Werkstatt“ gibt es außerdem Druckvorlagen als PDF.'),
       h('p', null, h('b', null, 'Material & FAQ: '), 'Präsentation zum Download, Druckvorlagen, Ergebnisse aus dem Workshop, Antworten auf häufige Fragen und die Nachlese zum Parkplatz.'),
       h('p', null, h('b', null, 'Netzwerk: '), 'Die TaskCard „Netzwerk Techniklehrkräfte“ sammelt Materialien und Fortbildungen: ', h('a', { href: NETZ_URL, target: '_blank', rel: 'noopener' }, 'bit.ly/techniklehrer'), '.'),
-      h('p', null, h('b', null, 'Export: '), 'Werkstatt-Ergebnisse als Word-Datei zum Weiterbearbeiten oder als PDF. Mit Sicherungsdatei oder Bearbeitungscode machst du später – auch auf einem anderen Gerät – weiter.')),
+      h('p', null, h('b', null, 'Export: '), 'Werkstatt-Ergebnisse als Word-Datei zum Weiterbearbeiten oder als PDF. Mit der PDF machst du später – auch auf einem anderen Gerät – weiter.')),
     h('h2', { style: 'margin:30px 0 10px' }, 'Module'),
     h('div', { class: 'vgrid' }, MODULES.map((m, i) => { const s = modStats(m); return h('a', { class: 'vcard', href: '#/m/' + m.id, style: 'text-decoration:none;color:inherit' }, h('h3', null, `${i + 1}  ${m.title}`), h('p', null, m.lead), h('p', { class: 'hintline' }, `${s.done} von ${s.total} Aufgaben gelöst`)); })),
     resumeCard(),
@@ -1854,24 +1854,7 @@ function applyState(d) {
   S.tasks = S.tasks || {}; S.test = S.test || { attempts: [] };
   save(); Object.keys(TASKCACHE).forEach(k => delete TASKCACHE[k]); run = null;
 }
-function resumeCard() {
-  const ta = h('textarea', { class: 'codein', id: 'codein', placeholder: 'MSK2Z.…', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Bearbeitungscode' });
-  const msg = h('div', { 'aria-live': 'polite' }); let pending = null;
-  const btn = h('button', { class: 'btn', type: 'button' }, 'Code laden');
-  const fin = d => { applyState(d); pending = null; toast('Stand geladen.'); location.hash = '#/start'; render(); };
-  const offer = d => {
-    if (overall().done > 0 || S.test.attempts.length > 0 || hasWerk(S)) { pending = d; btn.textContent = 'Ja, ersetzen und laden'; msg.replaceChildren(h('div', { class: 'note' }, 'Gefunden: ' + describeState(d) + '. Achtung: Dein aktueller Stand in diesem Browser wird ersetzt.')); }
-    else fin(d);
-  };
-  btn.onclick = async () => { if (pending) return fin(pending); try { offer(await readEditCode(ta.value)); } catch (e) { msg.replaceChildren(h('div', { class: 'note bad' }, e.message)); } };
-  const file = h('input', { type: 'file', id: 'statefile', accept: '.json,application/json' });
-  file.addEventListener('change', async () => { const f = file.files && file.files[0]; if (!f) return; try { offer(readStateFile(await f.text())); } catch (e) { msg.replaceChildren(h('div', { class: 'note bad' }, e.message)); } file.value = ''; });
-  ta.addEventListener('input', () => { if (pending) { pending = null; btn.textContent = 'Code laden'; } msg.replaceChildren(); });
-  return h('div', { class: 'card' }, h('h3', null, 'Weitermachen: Sicherungsdatei oder Code'),
-    h('p', { style: 'margin-top:4px' }, 'Du hast schon auf einem anderen Gerät oder in einem anderen Browser gearbeitet? Öffne deine Sicherungsdatei (.json) oder füge deinen Bearbeitungscode ein. Beides stellt alles wieder her – auch die Werkstatt-Eingaben.'),
-    h('div', { class: 'field' }, h('label', { for: 'statefile' }, 'Sicherungsdatei (.json)'), file),
-    h('label', { for: 'codein', class: 'hintline', style: 'display:block;margin-top:14px' }, 'oder Bearbeitungscode'), ta, h('div', { class: 'btnrow' }, btn), msg);
-}
+function resumeCard() { return h('div', { class: 'card', id: 'lpUp1' }, h('h3', null, 'Weitermachen')); }  // Knopf „PDF laden“ setzt lp-support.js ein
 
 /* ---------- Export ---------- */
 let dlNS = null, dlReady = false;
@@ -1937,7 +1920,7 @@ function reportLines(r) {
   if (r.b) {
     L.push('ABSCHLUSSTEST:', `- Bester Versuch: ${r.b.score}/${r.b.max} Punkte (${Math.round(100 * r.b.score / r.b.max)} %)`, `- Letzter Versuch: ${r.last.score}/${r.last.max} Punkte`, `- Anzahl Versuche: ${r.attempts}`, '');
   } else L.push('ABSCHLUSSTEST: noch nicht bearbeitet.', '');
-  L.push('Weiterarbeiten: Sicherungsdatei (.json) oder Bearbeitungscode unter „Export & Code“ – stellt alles wieder her, auch die Werkstatt-Eingaben.');
+  L.push('Weiterarbeiten: PDF speichern und auf der Startseite unter „Weitermachen“ laden. Darin steckt alles, auch die Werkstatt-Eingaben.');
   return L;
 }
 async function saveFile(name, data) {
@@ -1997,7 +1980,7 @@ function makePDF(r) {
   y += 4; line('Selbstkontrolle und Test', 13, 'bold', [3, 85, 145]);
   r.mods.forEach(m => line(`${m.titel}: ${m.geloest}/${m.gesamt} gelöst` + (m.mitLoesungshilfe ? ` (${m.mitLoesungshilfe} mit Lösungshilfe)` : ''), 9.5));
   line(r.b ? `Abschlusstest – bester Versuch: ${r.b.score} von ${r.b.max} Punkten, Versuche: ${r.attempts}` : 'Abschlusstest: noch nicht bearbeitet.', 9.5, 'bold');
-  y += 4; line('Zum Weiterarbeiten: Sicherungsdatei (.json) oder Bearbeitungscode unter „Export & Code“, als Word-Datei zum Bearbeiten ebenfalls dort.', 9, 'italic', [86, 104, 122]);
+  y += 4; line('Zum Weiterarbeiten: diese PDF auf der Startseite unter „Weitermachen“ laden. Als Word-Datei zum Bearbeiten unter „Export“.', 9, 'italic', [86, 104, 122]);
   pdfFoot(doc, W, H);
   return doc.output('blob');
 }
@@ -2072,9 +2055,6 @@ function viewExport() {
   const safe = (r.name || 'Ergebnis').replace(/[^\wäöüÄÖÜß\-]+/g, '_').replace(/^_+|_+$/g, '') || 'Ergebnis';
   const dd = new Date(); const ymd = `${dd.getFullYear()}-${String(dd.getMonth() + 1).padStart(2, '0')}-${String(dd.getDate()).padStart(2, '0')}`;
   const ta = h('textarea', { class: 'rep', readonly: true, 'aria-label': 'Ergebnisblatt als Text', id: 'ex-text' }); ta.value = txt;
-  const codeEl = h('textarea', { class: 'codein', readonly: true, id: 'ex-code', 'aria-label': 'Bearbeitungscode', spellcheck: 'false' }); codeEl.value = 'Code wird erstellt …';
-  const codeInfo = h('span', { class: 'hintline' });
-  makeEditCode().then(c => { codeEl.value = c; codeInfo.textContent = `${c.length} Zeichen`; }).catch(() => { codeEl.value = 'Der Code konnte nicht erstellt werden. Nutze die Sicherungsdatei.'; });
   const pdfOk = !!(window.jspdf && window.jspdf.jsPDF);
   const canSave = dlReady && (!!dlNS || !window.claude);
   const nameIn = h('input', { id: 'ex-name', type: 'text', value: S.name || '', autocomplete: 'off' });
@@ -2085,9 +2065,9 @@ function viewExport() {
     if (!resetArmed) { resetArmed = true; resetBtn.textContent = 'Wirklich alles löschen?'; resetBtn.classList.remove('ghost'); resetBtn.style.background = 'var(--bad)'; resetBtn.style.borderColor = 'var(--bad)'; resetBtn.style.color = '#fff'; return; }
     resetArmed = false; S = { name: S.name, klasse: S.klasse, theme: S.theme, tasks: {}, test: { attempts: [] } }; save(); Object.keys(TASKCACHE).forEach(k => delete TASKCACHE[k]); run = null; toast('Alles gelöscht.'); location.hash = '#/start'; render();
   } }, 'Alles zurücksetzen'); resetArmed = false;
-  const noSave = (dlReady && !canSave) ? h('div', { class: 'note' }, 'In dieser Ansicht können keine Dateien gespeichert werden. Öffne die Plattform im Browser – oder kopiere Text und Code.') : null;
+  const noSave = (dlReady && !canSave) ? h('div', { class: 'note' }, 'In dieser Ansicht können keine Dateien gespeichert werden. Öffne die Plattform im Browser – oder kopiere den Text.') : null;
   return h('div', null,
-    h('header', { class: 'pagehead' }, h('h1', null, 'Export & Code'), h('p', { class: 'lead' }, 'Nimm deine Werkstatt-Ergebnisse mit an deine Schule – und sichere deinen Stand, um später weiterzumachen.')),
+    h('header', { class: 'pagehead' }, h('h1', null, 'Export'), h('p', { class: 'lead' }, 'Nimm deine Werkstatt-Ergebnisse mit an deine Schule – und speichere deinen Stand als PDF, um später weiterzumachen.')),
     h('div', { class: 'card' }, h('div', { class: 'btnrow', style: 'margin:0;align-items:flex-end' },
       h('div', { class: 'field' }, h('label', { for: 'ex-name' }, 'Name'), nameIn), h('div', { class: 'field' }, h('label', { for: 'ex-kl' }, 'Schule'), klIn))),
     h('div', { class: 'card' }, h('h3', null, 'Ergebnisse zum Weiterarbeiten'),
@@ -2099,14 +2079,8 @@ function viewExport() {
         canSave ? h('button', { class: 'btn ghost', type: 'button', onclick: () => saveFile(`MakerSpace-Kompass_${safe}.txt`, txt) }, 'Textdatei') : null,
         h('button', { class: 'btn ghost', type: 'button', onclick: () => copyText(txt, ta) }, 'Text kopieren')),
       noSave),
-    h('div', { class: 'card' }, h('h3', null, 'Bearbeitung sichern'),
-      h('p', null, 'So kannst du später – auch auf einem anderen Gerät – genau hier weitermachen. Beide Wege sichern alles: gelöste Aufgaben, Test und alle Werkstatt-Eingaben. Wiederherstellen: Startseite → „Weitermachen“.'),
-      h('h4', { style: 'margin:14px 0 4px' }, '1  Sicherungsdatei (empfohlen)'),
-      h('p', { class: 'hintline', style: 'margin:0' }, 'Eine kleine .json-Datei – zuverlässig, auch bei langen Texten.'),
-      h('div', { class: 'btnrow' }, canSave ? h('button', { class: 'btn yellow', type: 'button', onclick: () => saveFile(`MakerSpace-Kompass_Stand_${safe}_${ymd}.json`, new Blob([stateFileText()], { type: 'application/json' })) }, 'Sicherungsdatei speichern') : h('span', { class: 'hintline' }, 'Im Browser verfügbar.')),
-      h('h4', { style: 'margin:18px 0 4px' }, '2  Bearbeitungscode'),
-      h('p', { class: 'hintline', style: 'margin:0' }, 'Zum Kopieren, z. B. in eine Mail an dich selbst. Je mehr Text du eingegeben hast, desto länger wird er.'),
-      codeEl, h('div', { class: 'btnrow', style: 'align-items:center' }, h('button', { class: 'btn', type: 'button', onclick: () => copyText(codeEl.value, codeEl) }, 'Code kopieren'), codeInfo), noSave),
+    h('div', { class: 'card', id: 'lpUp2' }, h('h3', null, 'Später weitermachen'),
+      h('p', null, 'In der PDF steckt dein ganzer Stand: gelöste Aufgaben, Test und alle Werkstatt-Eingaben. Heb die Original-PDF auf und lade sie hier oder auf der Startseite, auch auf einem anderen Gerät.')),
     h('h3', { style: 'margin:24px 0 8px' }, 'Ergebnisblatt als Text'), ta,
     h('details', { class: 'tch' }, h('summary', null, 'Lernstand zurücksetzen'), h('p', null, 'Löscht gelöste Aufgaben und Testversuche in diesem Browser. Werkstatt-Eingaben bleiben erhalten. Sichere vorher, wenn du den Stand behalten willst.'), resetBtn));
 }

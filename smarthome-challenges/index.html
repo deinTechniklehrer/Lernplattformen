@@ -525,7 +525,7 @@ figure.shot figcaption{font-size:.92rem;color:var(--muted);padding:6px 10px}
 @media (max-width:560px){details.guide{padding:0 12px}details.guide>summary{font-size:1.1rem}}
 
 </style>
-<link rel="stylesheet" href="../assets/lp-shell.css"><script src="../assets/lp-shell.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["smarthome-challenges-v1"], "uploadTitle": "Mit Ergebnis-PDF weiterarbeiten", "uploadText": "Lade deine Ergebnis-PDF hoch, die du hier gespeichert hast. Dann machst du dort weiter, wo du aufgehört hast.", "anchors": [{"sel": "#lpUp1", "mode": "row"}, {"sel": "#lpUp2", "mode": "append"}], "slug": "smarthome-challenges", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script></head>
+<link rel="stylesheet" href="../assets/lp-shell.css"><script src="../assets/lp-shell.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["smarthome-challenges-v1"], "uploadTitle": "Mit Ergebnis-PDF weiterarbeiten", "uploadText": "Lade deine Ergebnis-PDF hoch, die du hier gespeichert hast. Dann machst du dort weiter, wo du aufgehört hast.", "anchors": [{"sel": "#lpUp1", "mode": "row"}, {"sel": "#lpUp2", "mode": "append"}], "who": {"n": ["#ex-name", "#in-name"], "k": ["#ex-kl", "#in-kl"], "f": ["name", "klasse"]}, "slug": "smarthome-challenges", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script></head>
 <body>
 <div class="app">
   <aside id="side"></aside>
@@ -2149,8 +2149,8 @@ function lvStatus(lv) {
 }
 function viewStart() {
   if (IS_L) return viewStartL();
-  const nameIn = h('input', { type: 'text', value: S.name || '', autocomplete: 'off', id: 'in-name', placeholder: 'Vor- und Nachname' });
-  const klIn = h('input', { type: 'text', value: S.klasse || '', autocomplete: 'off', id: 'in-kl', placeholder: 'z. B. 9b Technik' });
+  const nameIn = h('input', { maxlength: 40, type: 'text', value: S.name || '', autocomplete: 'off', id: 'in-name', placeholder: 'Vor- und Nachname' });
+  const klIn = h('input', { type: 'text', value: S.klasse || '', autocomplete: 'off', id: 'in-kl', maxlength: 10, placeholder: 'z. B. 9b' });
   nameIn.addEventListener('input', () => { S.name = nameIn.value; save(); });
   klIn.addEventListener('input', () => { S.klasse = klIn.value; save(); });
   const next = LEVELS.find(lv => !lv.soon && !(dryOf(lv.id) && dryOf(lv.id).p)) || LEVELS[0];
@@ -2168,9 +2168,9 @@ function viewStart() {
         h('li', null, h('b', null, 'Live Run: '), 'Ihr führt eurer Lehrkraft an der Station alle vier Challenges vor. Dann habt ihr das Level geschafft.', h('span', { class: 'lpb' }, ' Danach zeigt sie euch den QR-Code für das Badge.')),
         h('li', { class: 'lpb' }, h('b', null, 'Badge: '), 'Speichere deine Ergebnis-PDF. Im ', h('a', { href: '../awt-badges/?fach=technik', target: '_blank', rel: 'noopener' }, 'Badge-Pass'), ' lädst du diese PDF und scannst den QR-Code. Der QR-Code gilt nur, wenn die PDF den bestandenen Dry Run enthält.'))),
     h('div', { class: 'lvgrid' }, LEVELS.map((lv, i) => h('a', { class: 'lvcard' + (lv.soon ? ' soon' : '') + (isLocked(lv) && !lv.soon ? ' islocked' : ''), href: '#/m/' + lv.id }, h('span', { class: 'st' }, `Level ${i + 1}`, h('span', { class: 'lpb' }, ` · Badge ${lv.badge}`)), h('b', { html: (isLocked(lv) && !lv.soon ? LOCK_SVG + ' ' : '') + lv.name }), h('span', null, lv.lead), h('br'), lvStatus(lv)))),
-    h('div', { class: 'card' }, h('h3', null, 'Dein Name auf der Ergebnis-PDF'),
-      h('p', { style: 'margin-top:4px' }, 'Trage deinen Namen ein. Er steht auf deiner Ergebnis-PDF.', h('span', { class: 'lpb' }, ' So kann dein Badge-Pass sie dir zuordnen.'), ' Er wird nur in diesem Browser gespeichert.'),
-      h('div', { class: 'btnrow', style: 'align-items:flex-end' }, h('div', { class: 'field' }, h('label', { for: 'in-name' }, 'Name'), nameIn), h('div', { class: 'field' }, h('label', { for: 'in-kl' }, 'Klasse / Kurs (optional)'), klIn))),
+    h('div', { class: 'card' }, h('h3', null, 'Name und Klasse auf der Ergebnis-PDF'),
+      h('p', { style: 'margin-top:4px' }, 'Trag deinen Vor- und Nachnamen und deine Klasse ein. Beides steht auf deiner Ergebnis-PDF und wird vor dem Speichern gebraucht.', h('span', { class: 'lpb' }, ' So kann dein Badge-Pass sie dir zuordnen.'), ' Beides wird nur in diesem Browser gespeichert.'),
+      h('div', { class: 'btnrow', style: 'align-items:flex-end' }, h('div', { class: 'field' }, h('label', { for: 'in-name' }, 'Vor- und Nachname'), nameIn), h('div', { class: 'field' }, h('label', { for: 'in-kl' }, 'Klasse'), klIn))),
     h('details', { class: 'tch' }, h('summary', null, 'Hinweise für Lehrkräfte'),
       h('p', { html: 'Aufbau und Einrichtung der Stationen, Ablauf mit Dry Run und Live Run, Sicherheit, Zurücksetzen und alle Lösungen findest du in der <a href="../smarthome-challenges-lehrkraefte/">Lehrkräftefassung</a> (mit Passwort, es steht in der Übersicht für Lehrkräfte).' })));
 }
@@ -2387,7 +2387,7 @@ function buildReport() {
 }
 function dryTxt(d) { return d && d.p ? `bestanden am ${fmtDate(d.ts)} (${d.sc}/${DRY_N})` : d ? `noch nicht bestanden (beste Runde ${d.best}/${DRY_N}, ${d.n} Versuch(e))` : 'noch nicht bearbeitet'; }
 function reportLines(r) {
-  const L2 = ['ERGEBNIS – Smart-Home-Challenges', '', `Name: ${r.name || '(nicht angegeben)'}`, `Klasse/Kurs: ${r.klasse || '(nicht angegeben)'}`, `Datum: ${r.date}`, ''];
+  const L2 = ['ERGEBNIS – Smart-Home-Challenges', '', `Name: ${r.name || '(nicht angegeben)'}`, `Klasse: ${r.klasse || '(nicht angegeben)'}`, `Datum: ${r.date}`, ''];
   r.lvs.forEach(x => { L2.push(`${x.lv.badge} ${x.lv.name}:`, `- Challenges an der Station: ${x.ch}`, `- Aufgaben gelöst: ${x.aufg}` + (x.hilfe ? ` (davon ${x.hilfe} mit Lösungshilfe)` : ''), `- Dry Run: ${dryTxt(x.d)}`, ''); });
   if (BADGES_ON()) L2.push('Live Run: wird mit dem QR-Code der Lehrkraft im Badge-Pass bestätigt.');
   if (window.LP) L2.push(...LP.textLines());
@@ -2406,7 +2406,7 @@ function makePDF(r) {
   doc.setFillColor(3, 85, 145); doc.rect(0, 0, W, 10, 'F'); doc.setFillColor(245, 183, 0); doc.rect(0, 10, W, 1.6, 'F');
   try { doc.addImage(LOGO_L, 'PNG', W - M - 50, 14, 50, 50 * 217 / 760); } catch (e) { }
   y = 36; line(IS_L ? 'Probelauf – Smart-Home-Challenges (Lehrkräftefassung)' : 'Ergebnis – Smart-Home-Challenges', 17, 'bold', [3, 85, 145]); y += 3;
-  line(`Name: ${r.name || '________________________'}     Klasse/Kurs: ${r.klasse || '__________'}     Datum: ${r.date}`, 11); y += 5;
+  line(`Name: ${r.name || '________________________'}     Klasse: ${r.klasse || '__________'}     Datum: ${r.date}`, 11); y += 5;
   const col = [M, 72, 108, 136];
   const row = (cells, bold, fill, okc) => { need(8); if (fill) { doc.setFillColor(232, 239, 245); doc.rect(M - 1, y - 4.8, W - 2 * M + 2, 7, 'F'); } doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(10); let nl = 1; cells.forEach((c, i) => { doc.setTextColor(...(i === 3 && okc ? okc : [20, 35, 47])); const ls = doc.splitTextToSize(String(c), (col[i + 1] || W - M) - col[i] - 2); nl = Math.max(nl, ls.length); doc.text(ls, col[i], y); }); y += 3.5 + nl * 4.4; };
   row(['Level', 'Challenges', 'Aufgaben', 'Dry Run'], true, true);
@@ -2423,8 +2423,8 @@ function viewExport() {
   const r = buildReport(); const txt = reportLines(r).join('\n');
   const safe = (r.name || 'Ergebnis').replace(/[^\wäöüÄÖÜß\-]+/g, '_').replace(/^_+|_+$/g, '') || 'Ergebnis';
   const pdfOk = !!(window.jspdf && window.jspdf.jsPDF); const canSave = dlReady && (!!dlNS || !window.claude);
-  const nameIn = h('input', { id: 'ex-name', type: 'text', value: S.name || '', autocomplete: 'off' });
-  const klIn = h('input', { id: 'ex-kl', type: 'text', value: S.klasse || '', autocomplete: 'off' });
+  const nameIn = h('input', { id: 'ex-name', maxlength: 40, type: 'text', value: S.name || '', autocomplete: 'off' });
+  const klIn = h('input', { id: 'ex-kl', maxlength: 10, type: 'text', value: S.klasse || '', autocomplete: 'off' });
   nameIn.addEventListener('input', () => { S.name = nameIn.value; save(); }); klIn.addEventListener('input', () => { S.klasse = klIn.value; save(); });
   nameIn.addEventListener('change', render); klIn.addEventListener('change', render);
   const resetBtn = h('button', { class: 'btn ghost', type: 'button', onclick: () => {
@@ -2433,7 +2433,7 @@ function viewExport() {
   } }, 'Alles zurücksetzen'); resetArmed = false;
   return h('div', null,
     h('header', { class: 'pagehead' }, h('h1', null, 'Speichern und exportieren'), h('p', { class: 'lead' }, 'Speichere deine Ergebnis-PDF. Du brauchst sie zum Weiterarbeiten', h('span', { class: 'lpb' }, ' und für die Badges'), '.')),
-    h('div', { class: 'card' }, h('div', { class: 'btnrow', style: 'margin:0;align-items:flex-end' }, h('div', { class: 'field' }, h('label', { for: 'ex-name' }, 'Name'), nameIn), h('div', { class: 'field' }, h('label', { for: 'ex-kl' }, 'Klasse / Kurs'), klIn))),
+    h('div', { class: 'card' }, h('div', { class: 'btnrow', style: 'margin:0;align-items:flex-end' }, h('div', { class: 'field' }, h('label', { for: 'ex-name' }, 'Vor- und Nachname'), nameIn), h('div', { class: 'field' }, h('label', { for: 'ex-kl' }, 'Klasse'), klIn))),
     h('div', { class: 'card', id: 'lpUp2' }, h('h3', null, 'Ergebnis-PDF'),
       h('p', null, 'Die PDF enthält deine Challenges, Aufgaben, die Dry Runs und deinen Arbeitsstand.', h('span', { class: 'lpb' }, ' Lade sie im Badge-Pass, bevor du den QR-Code scannst.')),
       !dlReady ? h('p', { class: 'hintline' }, 'Speicherfunktion wird geladen …') : null,
@@ -2510,5 +2510,7 @@ document.addEventListener('DOMContentLoaded', init);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
 })();
-</script><style>.lp-legal{font:13px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:20px 16px calc(96px + env(safe-area-inset-bottom,0px));opacity:.8;clear:both}.lp-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}</style><div class="lp-legal">Privates Angebot von Daniel Beyrodt · Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt · <a href="../ueber-mich/">Über mich</a> · <a href="../impressum/">Impressum</a> · <a href="../datenschutz/">Datenschutz</a></div><script>(function(){var H="../schueler/technik/",L='Zur Übersicht '+"Technik",RX=/logo|technik ?lehrer|piktogramm|symbol der/i;function top(e){var x=e;while(x&&x.getBoundingClientRect&&!x.getBoundingClientRect().height)x=x.parentElement;return x?x.getBoundingClientRect().top+scrollY:1e9}function go(v){if(v.type==='keydown'&&v.key!=='Enter'&&v.key!==' ')return;v.preventDefault();location.href=H}function run(){document.querySelectorAll('img,svg').forEach(function(e){if(e.getAttribute('data-lph')||e.closest('a,button,.lp-legal'))return;var c=e.getAttribute('class')||'',t=(e.getAttribute('alt')||'')+' '+c;if(e.tagName.toLowerCase()==='svg'?!/(^|\s)logo(\s|$)/.test(c):!RX.test(t))return;if(top(e)>320)return;e.setAttribute('data-lph','1');e.style.cursor='pointer';e.setAttribute('role','link');e.setAttribute('tabindex','0');e.setAttribute('aria-label',L);e.setAttribute('title',L);e.addEventListener('click',go);e.addEventListener('keydown',go)})}document.addEventListener('DOMContentLoaded',run);addEventListener('load',run);[600,2000,4000].forEach(function(t){setTimeout(run,t)})})();</script></body>
+</script><script>window.LPD={tasks:()=>MODULES.flatMap(m=>(m.tasks||[]).map((t,i)=>{const x=S.tasks[t.id]||{};return {id:t.id,l:(m.lv?m.lv.name+' · ':'')+'Aufgabe '+(i+1)+(t.title?': '+t.title:''),s:x.done?1:0,g:t.type==='open'?0:1,h:x.assisted?'L':'',t:t.type==='open'?String(x.text||'').trim():''};})),nurTasks:1,
+lv:()=>{const g=LEVELS.filter(l=>S.dry&&S.dry[l.id]&&S.dry[l.id].p),c=LEVELS.flatMap(l=>(l.challenges||[]).filter(x=>S.ch&&S.ch[x.id]).map(x=>x.title));return g.length||c.length?{n:g.length?g[g.length-1].name:'',c:c}:null;},
+dry:()=>LEVELS.filter(l=>S.dry&&S.dry[l.id]).map(l=>{const d=S.dry[l.id];return {l:(l.badge||l.id)+' '+l.name,p:d.p?1:0,sc:d.sc||0,d:d.ts||'',n:d.n||0};})};</script><style>.lp-legal{font:13px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:20px 16px calc(96px + env(safe-area-inset-bottom,0px));opacity:.8;clear:both}.lp-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}</style><div class="lp-legal">Privates Angebot von Daniel Beyrodt · Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt · <a href="../ueber-mich/">Über mich</a> · <a href="../impressum/">Impressum</a> · <a href="../datenschutz/">Datenschutz</a></div><script>(function(){var H="../schueler/technik/",L='Zur Übersicht '+"Technik",RX=/logo|technik ?lehrer|piktogramm|symbol der/i;function top(e){var x=e;while(x&&x.getBoundingClientRect&&!x.getBoundingClientRect().height)x=x.parentElement;return x?x.getBoundingClientRect().top+scrollY:1e9}function go(v){if(v.type==='keydown'&&v.key!=='Enter'&&v.key!==' ')return;v.preventDefault();location.href=H}function run(){document.querySelectorAll('img,svg').forEach(function(e){if(e.getAttribute('data-lph')||e.closest('a,button,.lp-legal'))return;var c=e.getAttribute('class')||'',t=(e.getAttribute('alt')||'')+' '+c;if(e.tagName.toLowerCase()==='svg'?!/(^|\s)logo(\s|$)/.test(c):!RX.test(t))return;if(top(e)>320)return;e.setAttribute('data-lph','1');e.style.cursor='pointer';e.setAttribute('role','link');e.setAttribute('tabindex','0');e.setAttribute('aria-label',L);e.setAttribute('title',L);e.addEventListener('click',go);e.addEventListener('keydown',go)})}document.addEventListener('DOMContentLoaded',run);addEventListener('load',run);[600,2000,4000].forEach(function(t){setTimeout(run,t)})})();</script></body>
 </html>

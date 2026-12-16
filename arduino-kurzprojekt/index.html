@@ -5,7 +5,7 @@ window.claude={use:function(n){return Promise.resolve(n==='downloads'?dl:null);}
 <title>Arduino-Kurzprojekt</title>
 <meta name="description" content="Dein eigenes Arduino-Projekt planen, bauen und dokumentieren: Bauteile, Variablen und Pinbelegung mit Prüfung, Code-Abgleich und Projektmappe als PDF.">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
-<script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["arduino-kurzprojekt-v1"], "uploadTitle": "Schon angefangen?", "uploadText": "Lade deine Ergebnis-PDF hoch, die du hier gespeichert hast. Dann machst du dort weiter, wo du aufgehört hast. Fehlen auf diesem Gerät Schaltplan oder Foto, füge sie danach neu hinzu.", "anchors": [{"sel": "#lpUp1", "mode": "append"}, {"sel": "#lpUp2", "mode": "append"}], "slug": "arduino-kurzprojekt", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script>
+<script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["arduino-kurzprojekt-v1"], "uploadTitle": "Schon angefangen?", "uploadText": "Lade deine Ergebnis-PDF hoch, die du hier gespeichert hast. Dann machst du dort weiter, wo du aufgehört hast. Fehlen auf diesem Gerät Schaltplan oder Foto, füge sie danach neu hinzu.", "anchors": [{"sel": "#lpUp1", "mode": "append"}, {"sel": "#lpUp2", "mode": "append"}], "who": {"n": ["#sName"], "k": ["#sKlasse"], "f": ["sName", "sKlasse"]}, "slug": "arduino-kurzprojekt", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script>
 <style>
 /* Farben wie die übrigen Arduino-Plattformen: Petrol für Sensoren und Bedienung, Orange für Aktoren */
 :root{
@@ -434,8 +434,8 @@ textarea.code{font-family:var(--mono);font-size:14px;min-height:220px;white-spac
     <div class="task">
       <div class="task-h"><span class="op">Speichere</span><h3>Deine Projektmappe</h3></div>
       <div class="form">
-        <div><label class="lab" for="sName">Vorname</label><input type="text" id="sName" maxlength="40" autocomplete="off"></div>
-        <div><label class="lab" for="sKlasse">Klasse oder Kurs</label><input type="text" id="sKlasse" maxlength="20" autocomplete="off"></div>
+        <div><label class="lab" for="sName">Vor- und Nachname</label><input type="text" id="sName" maxlength="40" autocomplete="name" placeholder="z. B. Mia Schulz"></div>
+        <div><label class="lab" for="sKlasse">Klasse</label><input type="text" id="sKlasse" maxlength="10" autocomplete="off" placeholder="z. B. 8b"></div>
         <div><label class="lab" for="sDatum">Datum</label><input type="date" id="sDatum"></div>
       </div>
       <ul class="checklist" id="checklist"></ul>
@@ -534,6 +534,9 @@ textarea.code{font-family:var(--mono);font-size:14px;min-height:220px;white-spac
   /* ---------- Navigation ---------- */
   function okBau() { return !!(S.code.trim().length > 20 || IMG.schaltplan || IMG.codebild); }
   function okOf(i) { return [S.okFit, S.okIdee, S.okParts, S.okVars, S.okPins, okBau(), false][i]; }
+  window.LPD = { nurTasks: 1, prog: function () { return Math.round([0, 1, 2, 3, 4, 5].filter(okOf).length / 6 * 100); }, tasks: function () {
+    return ['Startklar-Check', 'Idee und Anforderungen', 'Bauteilliste', 'Variablen', 'Pinbelegung', 'Schaltplan und Code'].map(function (l, i) { return { id: 'k' + i, l: l, s: okOf(i) ? 1 : 0, g: i < 5 ? 1 : 0 }; })
+      .concat([['name', 'Name des Projekts'], ['ziel', 'Ziel'], ['rText', 'Rückblick'], ['rVerb', 'Verbesserungen'], ['rZusatz', 'Zusatz'], ['code', 'Programmcode']].map(function (x) { var v = String(S[x[0]] || '').trim(); return { id: x[0], l: x[1], s: v ? 1 : 0, t: v }; }), [{ id: 'anf', l: 'Anforderungen', s: S.anf.some(function (a) { return a.trim(); }) ? 1 : 0, t: S.anf.filter(function (a) { return a.trim(); }).join('\n') }]); } }; // Zusammenfassung für den Badge-Pass
   function renderNav() {
     var nav = $('#stations'); nav.innerHTML = '';
     STATIONS.forEach(function (t, i) {
@@ -964,7 +967,7 @@ textarea.code{font-family:var(--mono);font-size:14px;min-height:220px;white-spac
     d.setFont('helvetica', 'bold'); d.setFontSize(10); color(AC); d.text(cl('PROJEKTMAPPE · ARDUINO-KURZPROJEKT'), M, y); y += 8;
     d.setFontSize(20); color(INK); d.splitTextToSize(cl(S.name || 'Mein Arduino-Projekt'), CW).forEach(function (l) { d.text(l, M, y); y += 8; });
     d.setFont('helvetica', 'normal'); d.setFontSize(10.5); color(MUT);
-    d.text(cl('Name: ' + (S.sName || '________________') + '   ·   Klasse/Kurs: ' + (S.sKlasse || '______') + '   ·   Datum: ' + (fmtDate(S.sDatum) || '__________') + '   ·   Board: Arduino ' + (S.board === 'nano' ? 'Nano' : 'Uno')), M, y); y += 5;
+    d.text(cl('Name: ' + (S.sName || '________________') + '   ·   Klasse: ' + (S.sKlasse || '______') + '   ·   Datum: ' + (fmtDate(S.sDatum) || '__________') + '   ·   Board: Arduino ' + (S.board === 'nano' ? 'Nano' : 'Uno')), M, y); y += 5;
     d.setFontSize(9.5); d.splitTextToSize(cl('Aufgabe: Plane, baue und dokumentiere ein eigenes Arduino-Projekt mit mindestens einem Sensor und einem Aktor, das kein Beispiel aus dem Lernheft ist.'), CW).forEach(function (l) { d.text(l, M, y); y += 4.3; }); y += 2;
     head('Beschreibung des Projekts');
     para('Ziel', { bold: 1, after: 0.5 }); para(S.ziel);

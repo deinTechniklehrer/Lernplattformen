@@ -834,12 +834,8 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
     <p class="hint">Beide Teams sind ausgedacht. Eure eigene Idee darf ganz anders sein.</p>
   </div>
   <details class="fbox resume" id="lpUp1">
-    <summary>Schon angefangen? Mit Ergebnis-PDF oder Sicherungscode weiterarbeiten</summary>
+    <summary>Schon angefangen? Mit Ergebnis-PDF weiterarbeiten</summary>
     <div class="fbox-in">
-      <label class="fbl" for="codeIn1">Sicherungscode einfügen</label>
-      <textarea id="codeIn1" class="code" placeholder="LPS0.…"></textarea>
-      <div class="row"><button class="btn accent" type="button" data-loadcode="codeIn1">Code laden</button></div>
-      <p class="hint" data-loadnote="codeIn1" hidden aria-live="polite"></p>
     </div>
   </details>
   <article class="task">
@@ -1187,23 +1183,15 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
   <article class="task">
     <header><span class="num">✓</span><h3>Dein Ergebnis</h3></header>
     <ul class="sumlist" id="sumList"></ul>
-    <label class="fbl" for="abgName">Dein Vorname</label>
-    <input type="text" id="abgName" autocomplete="off" placeholder="z. B. Lea">
+    <label class="fbl" for="abgName">Vor- und Nachname</label>
+    <input type="text" id="abgName" maxlength="40" autocomplete="name" placeholder="z. B. Mia Schulz">
     <div class="row"><button class="btn accent" id="pdfBtn" type="button">Ergebnis als PDF speichern</button></div>
     <p class="hint" id="pdfNote" hidden aria-live="polite"></p>
     <p class="hint">Leg die PDF zum Beispiel in Notability ab oder gib sie deiner Lehrkraft. Darin steckt auch dein Arbeitsstand.</p>
   </article>
   <details class="fbox" id="lpUp2">
-    <summary>Sicherungscode und weiterarbeiten</summary>
+    <summary>Mit Ergebnis-PDF weiterarbeiten</summary>
     <div class="fbox-in">
-      <p class="hint">Mit diesem Code kannst du auf einem anderen Gerät weiterarbeiten.</p>
-      <code class="cd" id="codeOut"></code>
-      <div class="row"><button class="btn soft" id="codeCopy" type="button">Code kopieren</button></div>
-      <p class="hint" id="codeNote" hidden aria-live="polite"></p>
-      <label class="fbl" for="codeIn2">Sicherungscode einfügen</label>
-      <textarea id="codeIn2" class="code" placeholder="LPS0.…"></textarea>
-      <div class="row"><button class="btn accent" type="button" data-loadcode="codeIn2">Code laden</button></div>
-      <p class="hint" data-loadnote="codeIn2" hidden aria-live="polite"></p>
     </div>
   </details>
 </section>
@@ -1226,7 +1214,7 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
   </div>
 </footer>
 
-<script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["gruendungs-werkstatt-v1"], "bottom": 78, "uploadTitle": "Mit Ergebnis-PDF weiterarbeiten", "uploadText": "Lade dein Ergebnis-PDF hoch, das du hier gespeichert hast. Dann machst du dort weiter, wo du aufgehört hast.", "anchors": [{"sel": "#lpUp1 .fbox-in", "mode": "append"}, {"sel": "#lpUp2 .fbox-in", "mode": "append"}], "slug": "gruendungs-werkstatt", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script>
+<script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["gruendungs-werkstatt-v1"], "bottom": 78, "uploadTitle": "Mit Ergebnis-PDF weiterarbeiten", "uploadText": "Lade dein Ergebnis-PDF hoch, das du hier gespeichert hast. Dann machst du dort weiter, wo du aufgehört hast.", "anchors": [{"sel": "#lpUp1 .fbox-in", "mode": "append"}, {"sel": "#lpUp2 .fbox-in", "mode": "append"}], "who": {"n": ["#abgName"], "k": null, "f": ["name"]}, "slug": "gruendungs-werkstatt", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script>
 <script>
 (function(){
 "use strict";
@@ -1343,6 +1331,7 @@ const pids=parts.map((p,pi)=>chOf[pi]+'.'+(chOf.slice(0,pi).filter(c=>c===chOf[p
 let num=0;const label={},home={};
 parts.forEach((p,pi)=>{$$('.task',p).forEach(a=>{const w=$('.w',a);const n=$('.num',a);if(w){num++;n.textContent=num;const id=w.dataset.t;label[id]='Kapitel '+chOf[pi]+' · Aufgabe '+num+': '+$('h3',a).textContent;home[id]=pi;}});});
 const TASK_IDS=$$('.w[data-t]').map(w=>w.dataset.t);
+window.LPD={T,get S(){return S;},ids:TASK_IDS,label,done:isDone}; // Zusammenfassung für den Badge-Pass (assets/lp-support.js)
 window.__UW={T,TASK_IDS}; // für tools/badge_rules.py (Wirtschafts-Badges UN, BE, MK im Badge-Pass AWT), nicht entfernen
 function isDone(id){const t=T[id];if(t.type==='plan')return t.f.every(bpFilled);if(t.type==='open')return (S.a[id]||'').trim().length>=t.min;return !!S.ok[id];}
 function partDone(pi){const ids=TASK_IDS.filter(id=>home[id]===pi);if(!ids.length)return !!S.seen[pids[pi]];return ids.every(isDone);}
@@ -1881,15 +1870,8 @@ function paint(){const done=TASK_IDS.filter(isDone).length;const p=Math.round(10
 
 /* ---------- Abgabe ---------- */
 function fillSum(){$('#sumList').replaceChildren(...CH.slice(1,LAST).map((c,i)=>{const ci=i+1;const ids=TASK_IDS.filter(id=>chOf[home[id]]===ci);const d=ids.filter(isDone).length;return el('li',{},el('span',{},ci+' · '+c),el('b',{},d+' von '+ids.length));}));
-  $('#codeOut').textContent=window.LP?LP.stateCode():'(nur in der veröffentlichten Fassung)';}
+  }
 const nm=$('#abgName');nm.value=S.name;nm.oninput=()=>{S.name=nm.value.slice(0,40);save();};
-$('#codeCopy').onclick=async()=>{const n=$('#codeNote');n.hidden=false;try{await navigator.clipboard.writeText($('#codeOut').textContent);n.textContent='Kopiert. Heb den Code gut auf.';}catch(e){n.textContent='Kopieren hat nicht geklappt. Markiere den Code und kopiere ihn selbst.';}};
-$$('[data-loadcode]').forEach(b=>b.onclick=()=>{const id=b.dataset.loadcode,n=$('[data-loadnote="'+id+'"]');n.hidden=false;
-  const o=window.LP&&LP._codeFrom($('#'+id).value||'');
-  if(!o){n.textContent='Das ist kein gültiger Sicherungscode. Kopiere ihn vollständig.';return;}
-  if(window.LP_CFG&&o.s!==LP_CFG.slug){n.textContent='Dieser Code gehört zu einer anderen Lernplattform.';return;}
-  try{Object.keys(o.ls).forEach(k=>localStorage.setItem(k,o.ls[k]));}catch(e){n.textContent='Speichern auf diesem Gerät ist nicht möglich.';return;}
-  n.textContent='Geladen. Die Seite startet neu …';setTimeout(()=>location.reload(),400);});
 
 const CP='€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ';
 function clean(t){return String(t||'').replace(/→/g,'->').replace(/₂/g,'2').replace(/[\u{1F300}-\u{1FAFF}☀-➿️‍]/gu,'').split('').filter(ch=>{const c=ch.charCodeAt(0);return c===10||(c>=32&&c<=126)||(c>=160&&c<=255)||CP.indexOf(ch)>=0;}).join('');}

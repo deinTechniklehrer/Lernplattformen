@@ -350,10 +350,6 @@ table.mt{border-collapse:collapse;width:100%;min-width:420px;font-size:.95rem;ma
 .vgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:640px){.vgrid.two{grid-template-columns:1fr}}
 .vcard svg{background:#fff!important;border:1px solid var(--line)}
-/* Code */
-.codebox{font:600 1.05rem/1.6 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;word-break:break-all;background:var(--paper);border:2px dashed var(--accent);border-radius:6px;padding:12px 14px;user-select:all;-webkit-user-select:all}
-textarea.codein{width:100%;min-height:74px;font:600 1rem/1.5 ui-monospace,Menlo,Consolas,monospace;border:2px solid var(--line);border-radius:4px;padding:8px 10px;background:var(--card);color:var(--ink);text-transform:uppercase}
-textarea.codein:focus{border-color:var(--accent)}
 .note{padding:10px 14px;border-radius:4px;border-left:5px solid var(--miss);background:var(--miss-bg);margin:10px 0}
 .note.good{border-color:var(--ok);background:var(--ok-bg)}.note.bad{border-color:var(--bad);background:var(--bad-bg)}
 
@@ -383,7 +379,7 @@ textarea.codein:focus{border-color:var(--accent)}
 figure.photo{margin:0}figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:4px;text-align:center}
 .h1mit{margin:.15rem 0 .4rem;font-weight:700;font-size:1.15rem;color:var(--ink)}
 </style>
-<link rel="stylesheet" href="../assets/lp-shell.css"><script src="../assets/lp-shell.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["ender3v2-lernplattform-v1"], "anchors": [{"sel": "#codein", "closest": ".card", "mode": "append"}], "slug": "3d-druck", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script></head>
+<link rel="stylesheet" href="../assets/lp-shell.css"><script src="../assets/lp-shell.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["ender3v2-lernplattform-v1"], "anchors": [{"sel": "#lpUp1", "mode": "append"}, {"sel": "#lpUp2", "mode": "append"}], "who": {"n": ["#ex-name", "#in-name"], "k": ["#ex-kl", "#in-kl"], "f": ["name", "klasse"]}, "slug": "3d-druck", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script></head>
 <body>
 <div class="app">
   <aside id="side"></aside>
@@ -963,7 +959,7 @@ const IMG = '';
 
 /* ---------- Druckerwahl (seit 28.11.2026) ----------
    Vier Drucker: Ender 3 V2, CR-10 S Pro, Bambu Lab A1, Anycubic Kobra X. Die Wahl steht in S.drucker
-   (gleicher Speicher wie bisher, steckt damit in PDF-Arbeitsstand und Fortsetzungscode). Ändert sich die
+   (gleicher Speicher wie bisher, steckt damit im Arbeitsstand der PDF). Ändert sich die
    Wahl, lädt die Seite neu, weil die Inhalte beim Laden aus P gebaut werden.
    Quellen: Ender 3 V2 wie bisher; CR-10 S Pro Bedienungsanleitung V1.3 (Creality); Bambu Lab A1
    Technical Specification und Bambu Lab Wiki; Anycubic Kobra X Produktseite (Specifications) und Anycubic Wiki. */
@@ -1543,7 +1539,7 @@ function navItems() {
   MODULES.forEach((m, i) => { const s = modStats(m); items.push({ href: '#/m/' + m.id, label: `${i + 1}  ${m.short}`, key: 'm:' + m.id, cnt: `${s.done}/${s.total}`, done: s.done === s.total }); });
   const b = bestTest();
   items.push({ href: '#/test', label: 'Abschlusstest', key: 'test', cnt: b ? `${b.score}/${b.max}` : '', done: !!b });
-  items.push({ href: '#/export', label: 'Export & Code', key: 'export' });
+  items.push({ href: '#/export', label: 'Speichern', key: 'export' });
   return items;
 }
 function curKey() { return route.name === 'm' ? 'm:' + route.id : route.name; }
@@ -1575,8 +1571,8 @@ function toast(msg) { const t = h('div', { class: 'toast', role: 'status' }, msg
 /* ---------- Seiten ---------- */
 function viewStart() {
   const o = overall();
-  const nameIn = h('input', { type: 'text', value: S.name || '', autocomplete: 'off', id: 'in-name', placeholder: 'Vor- und Nachname' });
-  const klIn = h('input', { type: 'text', value: S.klasse || '', autocomplete: 'off', id: 'in-kl', placeholder: 'z. B. 9b Technik' });
+  const nameIn = h('input', { maxlength: 40, type: 'text', value: S.name || '', autocomplete: 'off', id: 'in-name', placeholder: 'Vor- und Nachname' });
+  const klIn = h('input', { type: 'text', value: S.klasse || '', autocomplete: 'off', id: 'in-kl', maxlength: 10, placeholder: 'z. B. 9b' });
   nameIn.addEventListener('input', () => { S.name = nameIn.value; save(); });
   klIn.addEventListener('input', () => { S.klasse = klIn.value; save(); });
   const first = MODULES.find(m => modStats(m).done < m.tasks.length) || MODULES[0];
@@ -1596,18 +1592,18 @@ function viewStart() {
       h('div', { class: 'fact' }, h('b', null, '0,4 mm'), h('span', null, 'Düse, Filament 1,75 mm')),
       h('div', { class: 'fact' }, h('b', null, 'PLA: 200 °C / 60 °C'), h('span', null, 'übliche Temperaturen für Düse / Bett'))),
     h('div', { class: 'card' }, h('h3', null, 'Dein Name auf dem Ergebnisblatt'),
-      h('p', { style: 'margin-top:4px' }, 'Trage deinen Namen ein, damit er auf deinem Ergebnisblatt steht. Er wird nur in diesem Browser gespeichert.'),
-      h('div', { class: 'btnrow', style: 'align-items:flex-end' }, h('div', { class: 'field' }, h('label', { for: 'in-name' }, 'Name'), nameIn), h('div', { class: 'field' }, h('label', { for: 'in-kl' }, 'Klasse / Kurs (optional)'), klIn))),
-    codeLoadCard(),
+      h('p', { style: 'margin-top:4px' }, 'Trag deinen Vor- und Nachnamen und deine Klasse ein. Beides steht auf deinem Ergebnisblatt und wird vor dem Speichern gebraucht. Es wird nur in diesem Browser gespeichert.'),
+      h('div', { class: 'btnrow', style: 'align-items:flex-end' }, h('div', { class: 'field' }, h('label', { for: 'in-name' }, 'Vor- und Nachname'), nameIn), h('div', { class: 'field' }, h('label', { for: 'in-kl' }, 'Klasse'), klIn))),
+    pdfLoadCard('lpUp1'),
     PR_ID ? printerPicker(false) : null,
     h('div', { class: 'card' }, h('h3', null, 'So funktioniert die Plattform'),
       h('p', null, h('b', null, 'Prüfen: '), 'Bei jeder Aufgabe zeigt dir „Prüfen“ sofort, was richtig ist (grün) und was nicht (rot). Du darfst so oft probieren, wie du willst.'),
       h('p', null, h('b', null, 'Lösung: '), 'Nach zwei Fehlversuchen kannst du dir die Lösung anzeigen lassen. Das wird im Ergebnisblatt als „mit Lösungshilfe“ vermerkt.'),
-      h('p', null, h('b', null, 'Info: '), 'Jede Aufgabe hat einen Infokasten mit Text und Grafiken. Öffne ihn, wenn du etwas nachlesen willst.'), h('p', null, h('b', null, 'Test & Export: '), 'Am Ende wartet ein Test mit 20 Fragen. Danach speicherst du dein Ergebnisblatt als PDF oder Text.'), h('p', null, h('b', null, 'Weitermachen: '), 'Unter „Export & Code“ bekommst du einen Fortsetzungscode. Damit machst du auf einem anderen Gerät weiter.')),
+      h('p', null, h('b', null, 'Info: '), 'Jede Aufgabe hat einen Infokasten mit Text und Grafiken. Öffne ihn, wenn du etwas nachlesen willst.'), h('p', null, h('b', null, 'Test & Export: '), 'Am Ende wartet ein Test mit 20 Fragen. Danach speicherst du dein Ergebnisblatt als PDF.'), h('p', null, h('b', null, 'Weitermachen: '), 'Unter „Speichern“ speicherst du dein Ergebnisblatt als PDF. Damit machst du auch auf einem anderen Gerät weiter.')),
     h('h2', { style: 'margin:30px 0 10px' }, 'Deine Module'),
     h('div', { class: 'vgrid' }, MODULES.map((m, i) => { const s = modStats(m); return h('a', { class: 'vcard', href: '#/m/' + m.id, style: 'text-decoration:none;color:inherit' }, h('h3', null, `${i + 1}  ${m.title}`), h('p', null, `${s.done} von ${s.total} Aufgaben gelöst`)); })),
     h('details', { class: 'tch' }, h('summary', null, 'Hinweise für Lehrkräfte'),
-      h('p', null, 'Die Plattform braucht keine Anmeldung und speichert keine Daten auf einem Server. Der Fortschritt liegt nur im Browser der Lernenden. Mit dem Fortsetzungscode (enthält Name, Klasse, gelöste Aufgaben und Testergebnisse) lässt sich die Arbeit auf jedem Gerät fortsetzen. Als Nachweis geben Lernende ihr Ergebnisblatt (PDF oder Text) oder den Code ab – mit dem Code können Sie das Ergebnisblatt selbst aufrufen. Alle Aufgaben werden lokal ohne KI ausgewertet.'),
+      h('p', null, 'Die Plattform braucht keine Anmeldung und speichert keine Daten auf einem Server. Der Fortschritt liegt nur im Browser der Lernenden. In der Ergebnis-PDF steckt der Arbeitsstand. Damit lässt sich die Arbeit auf jedem Gerät fortsetzen. Als Nachweis geben die Lernenden diese PDF ab. Alle Aufgaben werden lokal ohne KI ausgewertet.'),
       h('p', null, 'Am Anfang wählen die Lernenden ihren Drucker (Ender 3 V2, CR-10 S Pro, Bambu Lab A1 oder Anycubic Kobra X). Davon hängen Steckbrief, Aufbau, Nivellieren, Filamentwechsel und einzelne Testfragen ab. Die Zeichnungen der Drucker sind vereinfacht. Geräte anderer Hersteller passen meist zu dem Drucker mit derselben Bauart (Bowden oder Direktantrieb, Nivellieren von Hand oder automatisch).'),
       h('p', null, 'Das Slicer-Labor rechnet mit einem vereinfachten Modell und zeigt Tendenzen, keine exakten Cura-Werte. Aufgaben zu Cura-Einstellungen und Füllung orientieren sich an den Arbeitsblättern von Daniel Beyrodt (KGS Technik, CC BY-SA 4.0).')),
     null);
@@ -1699,79 +1695,8 @@ function viewTest() {
   return root;
 }
 
-/* ---------- Fortsetzungscode ---------- */
-const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-const CODE_PREFIX = 'PF3D';
-const CODE_PREFIX_ALT = ['E3V2'];  /* Codes vor dem 28.11.2026 */
-function taskOrder() { return MODULES.flatMap(m => m.tasks.map(t => t.id)); }
-function utf8Cut(s, max) { const enc = new TextEncoder(); let b = enc.encode(s || ''); while (b.length > max) { s = s.slice(0, -1); b = enc.encode(s); } return b; }
-function pushStr(out, s, max) { const b = utf8Cut(s, max); out.push(b.length); b.forEach(x => out.push(x)); }
-function fletcher(bytes) { let a = 0, b = 0; for (const x of bytes) { a = (a + x) % 255; b = (b + a) % 255; } return [a, b]; }
-function b32enc(bytes) { let bits = 0, val = 0, out = ''; for (const x of bytes) { val = (val << 8) | x; bits += 8; while (bits >= 5) { out += B32[(val >>> (bits - 5)) & 31]; bits -= 5; } val &= (1 << bits) - 1; } if (bits > 0) out += B32[(val << (5 - bits)) & 31]; return out; }
-function b32dec(str) { let bits = 0, val = 0; const out = []; for (const ch of str) { const i = B32.indexOf(ch); if (i < 0) throw new Error('char'); val = (val << 5) | i; bits += 5; if (bits >= 8) { out.push((val >>> (bits - 8)) & 255); bits -= 8; } val &= (1 << bits) - 1; } return out; }
-function makeCode() {
-  const b = [3, Math.max(0, PRN_IDS.indexOf(S.drucker || 'ender'))];
-  pushStr(b, (S.name || '').trim(), 40); pushStr(b, (S.klasse || '').trim(), 16);
-  const ids = taskOrder(); let acc = 0, n = 0;
-  ids.forEach(id => { const s = S.tasks[id]; const v = s && s.done ? (s.assisted ? 2 : 1) : 0; acc |= v << (2 * (n % 4)); n++; if (n % 4 === 0) { b.push(acc); acc = 0; } });
-  if (n % 4) b.push(acc);
-  const g = (S.tasks.s7 && S.tasks.s7.goals) || []; b.push((g[0] ? 1 : 0) | (g[1] ? 2 : 0) | (g[2] ? 4 : 0));
-  const atts = S.test.attempts.slice(-6); b.push(atts.length); atts.forEach(a => b.push(Math.min(255, a.score)));
-  if (atts.length) {
-    const items = atts[atts.length - 1].items || [];
-    for (let k = 0; k < TEST_BANK.length; k += 8) { let m = 0; for (let j = 0; j < 8 && k + j < TEST_BANK.length; j++) if (items[k + j] && items[k + j].ok) m |= 1 << j; b.push(m); }
-  }
-  const code = b32enc(b.concat(fletcher(b)));
-  return (CODE_PREFIX + code).match(/.{1,4}/g).join('-');
-}
-function readCode(raw) {
-  let s = String(raw || '').toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').replace(/[^0-9A-Z]/g, '');
-  const pre = [CODE_PREFIX].concat(CODE_PREFIX_ALT).find(x => s.startsWith(x));
-  if (!pre) throw new Error('Der Code muss mit „PF3D“ beginnen. Prüfe, ob du ihn vollständig eingefügt hast.');
-  s = s.slice(pre.length);
-  let b; try { b = b32dec(s); } catch (e) { throw new Error('Der Code enthält ungültige Zeichen.'); }
-  if (b.length < 6) throw new Error('Der Code ist zu kurz. Vermutlich fehlt ein Teil.');
-  const body = b.slice(0, -2), ck = b.slice(-2), f = fletcher(body);
-  if (ck[0] !== f[0] || ck[1] !== f[1]) throw new Error('Der Code stimmt nicht. Vermutlich ist ein Zeichen falsch oder es fehlt ein Teil.');
-  let p = 0; const dec = new TextDecoder();
-  const rd = () => { if (p >= body.length) throw new Error('Der Code ist unvollständig.'); return body[p++]; };
-  const rs = () => { const n = rd(); const arr = body.slice(p, p + n); p += n; return dec.decode(new Uint8Array(arr)); };
-  const ver = rd(); if (ver !== 2 && ver !== 3) throw new Error('Dieser Code gehört zu einer anderen Version der Plattform.');
-  const drucker = ver === 3 ? (PRN_IDS[rd()] || 'ender') : 'ender';
-  const out = { name: rs(), klasse: rs(), drucker, tasks: {}, test: { attempts: [] } };
-  const ids = taskOrder(); let byte = 0;
-  ids.forEach((id, i) => { if (i % 4 === 0) byte = rd(); const v = (byte >> (2 * (i % 4))) & 3; if (v) out.tasks[id] = { done: true, assisted: v === 2, attempts: 0 }; });
-  const g = rd(); const goals = [!!(g & 1), !!(g & 2), !!(g & 4)];
-  if (goals.some(Boolean)) { out.tasks.s7 = Object.assign(out.tasks.s7 || { done: false, assisted: false, attempts: 0 }, { goals }); }
-  const n = rd(); const scores = []; for (let i = 0; i < n; i++) scores.push(rd());
-  const oks = [];
-  if (n) for (let k = 0; k < TEST_BANK.length; k += 8) { const m = rd(); for (let j = 0; j < 8 && k + j < TEST_BANK.length; j++) oks.push(!!(m & (1 << j))); }
-  const now = Date.now();
-  out.test.attempts = scores.map(sc => ({ ts: now, score: sc, max: TEST_BANK.length }));
-  if (n) out.test.attempts[n - 1].items = TEST_BANK.map((q, i) => ({ q: strip(q.q), ok: oks[i], given: '(nicht im Code gespeichert)', correct: correctText(q), why: q.explain || '' }));
-  return out;
-}
-function applyCode(data) {
-  const prev = PR_ID; S = { name: data.name, klasse: data.klasse, theme: S.theme, drucker: data.drucker || S.drucker || 'ender', tasks: data.tasks, test: data.test }; save(); if (S.drucker !== prev) { location.hash = '#/start'; location.reload(); return; }
-  Object.keys(TASKCACHE).forEach(k => delete TASKCACHE[k]); run = null;
-}
-function codeLoadCard() {
-  const ta = h('textarea', { class: 'codein', id: 'codein', placeholder: 'PF3D-…', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Fortsetzungscode' });
-  const msg = h('div', { 'aria-live': 'polite' }); let pending = null;
-  const has = overall().done > 0 || S.test.attempts.length > 0;
-  const btn = h('button', { class: 'btn', type: 'button' }, 'Code laden');
-  btn.onclick = () => {
-    if (pending) { applyCode(pending); pending = null; toast('Fortschritt geladen.'); location.hash = '#/start'; render(); return; }
-    let d; try { d = readCode(ta.value); } catch (e) { msg.replaceChildren(h('div', { class: 'note bad' }, e.message)); return; }
-    const sum = `Gefunden: ${d.name || '(ohne Namen)'} – ${Object.values(d.tasks).filter(x => x.done).length} gelöste Aufgaben, ${d.test.attempts.length} Testversuch(e).`;
-    if (has) { pending = d; btn.textContent = 'Ja, überschreiben und laden'; msg.replaceChildren(h('div', { class: 'note' }, sum + ' Achtung: Dein aktueller Fortschritt in diesem Browser wird ersetzt.')); return; }
-    applyCode(d); toast('Fortschritt geladen.'); render();
-  };
-  ta.addEventListener('input', () => { if (pending) { pending = null; btn.textContent = 'Code laden'; } msg.replaceChildren(); });
-  return h('div', { class: 'card' }, h('h3', null, 'Mit Code weitermachen'),
-    h('p', { style: 'margin-top:4px' }, 'Du hast schon auf einem anderen Gerät gearbeitet? Füge hier deinen Fortsetzungscode ein. Er steht auf deinem Ergebnisblatt oder unter „Export & Code“.'),
-    h('label', { for: 'codein', class: 'hintline' }, 'Fortsetzungscode'), ta, h('div', { class: 'btnrow' }, btn), msg);
-}
+/* ---------- Mit Ergebnis-PDF weiterarbeiten (der Fortsetzungscode ist seit 16.12.2026 entfallen) ---------- */
+function pdfLoadCard(id) { return h('div', { class: 'card no-print', id }, h('h3', null, 'Schon angefangen?')); }  // Knopf „PDF laden“ setzt lp-support.js ein
 
 /* ---------- Export ---------- */
 let dlNS = null, dlReady = false;
@@ -1785,12 +1710,12 @@ function buildReport() {
   const d = new Date(); const date = `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`;
   const mods = MODULES.map((m, i) => { const s = modStats(m); return { titel: `${i + 1} ${m.title}`, geloest: s.done, gesamt: s.total, mitLoesungshilfe: s.assisted }; });
   const opens = MODULES.flatMap(m => m.tasks.filter(t => t.type === 'open').map(t => ({ titel: t.title, auftrag: strip(t.q), text: ((S.tasks[t.id] && S.tasks[t.id].text) || '').trim() })));
-  return { date, name: S.name || '', klasse: S.klasse || '', mods, o, b, last, opens, attempts: S.test.attempts.length, code: makeCode() };
+  return { date, name: S.name || '', klasse: S.klasse || '', mods, o, b, last, opens, attempts: S.test.attempts.length };
 }
 function reportLines(r) {
   const L = [];
   L.push(`ERGEBNISBLATT – 3D-Druck mit dem ${P.voll}`, '');
-  L.push(`Name: ${r.name || '(nicht angegeben)'}`, `Klasse/Kurs: ${r.klasse || '(nicht angegeben)'}`, `Datum: ${r.date}`, '');
+  L.push(`Name: ${r.name || '(nicht angegeben)'}`, `Klasse: ${r.klasse || '(nicht angegeben)'}`, `Datum: ${r.date}`, '');
   L.push('Module:');
   r.mods.forEach(m => L.push(`- ${m.titel}: ${m.geloest}/${m.gesamt} Aufgaben gelöst` + (m.mitLoesungshilfe ? ` (davon ${m.mitLoesungshilfe} mit Lösungshilfe)` : '')));
   L.push(`Gesamt: ${r.o.done}/${r.o.total} Aufgaben (${r.o.pct} %)`, '');
@@ -1803,7 +1728,6 @@ function reportLines(r) {
     else if (items.length) L.push('Im letzten Versuch waren alle Antworten richtig.');
   } else L.push('Abschlusstest: noch nicht bearbeitet.');
   if (window.LP) L.push(...LP.textLines());
-  L.push('', 'Fortsetzungscode:', r.code);
   return L;
 }
 async function saveFile(name, data) {
@@ -1825,7 +1749,7 @@ function makePDF(r) {
   doc.setFillColor(3, 85, 145); doc.rect(0, 0, W, 10, 'F'); doc.setFillColor(245, 183, 0); doc.rect(0, 10, W, 1.6, 'F');
   try { doc.addImage(LOGO_L, 'PNG', W - M - 50, 14, 50, 50 * 448 / 1568); } catch (e) { }
   y = 36; line(`Ergebnisblatt – Print Fab: 3D-Druck mit dem ${P.voll}`, 17, 'bold', [3, 85, 145]); y += 3;
-  line(`Name: ${r.name || '________________________'}     Klasse/Kurs: ${r.klasse || '__________'}     Datum: ${r.date}`, 11); y += 4;
+  line(`Name: ${r.name || '________________________'}     Klasse: ${r.klasse || '__________'}     Datum: ${r.date}`, 11); y += 4;
   line('Module', 13, 'bold', [3, 85, 145]); y += 1;
   const col = [M, 130, 160];
   const row = (a, b, c, bold, fill) => { need(7); if (fill) { doc.setFillColor(232, 239, 245); doc.rect(M - 1, y - 4.6, W - 2 * M + 2, 6.6, 'F'); } doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(10.5); doc.setTextColor(20, 35, 47); doc.text(a, col[0], y); doc.text(b, col[1], y); doc.text(c, col[2], y); y += 6.6; };
@@ -1838,8 +1762,6 @@ function makePDF(r) {
     line(`Bester Versuch: ${r.b.score} von ${r.b.max} Punkten (${Math.round(100 * r.b.score / r.b.max)} %)   |   Letzter Versuch: ${r.last.score} von ${r.last.max}   |   Versuche: ${r.attempts}`); y += 2;
     (r.last.items || []).forEach((it, i) => { need(6); doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5); doc.setTextColor(...(it.ok ? [23, 128, 63] : [194, 59, 46])); doc.text(it.ok ? 'richtig' : 'falsch', W - M, y, { align: 'right' }); doc.setFont('helvetica', 'normal'); doc.setTextColor(20, 35, 47); const ls = doc.splitTextToSize(`${i + 1}. ${it.q}`, W - 2 * M - 22); ls.forEach(l => { need(4.4); doc.text(l, M, y); y += 4.3; }); y += 0.8; });
   } else line('Noch nicht bearbeitet.');
-  y += 5; line('Fortsetzungscode', 13, 'bold', [3, 85, 145]); y += 1; doc.setFont('courier', 'bold'); doc.setFontSize(10.5); doc.splitTextToSize(r.code, W - 2 * M).forEach(l => { need(5); doc.text(l, M, y); y += 5; });
-  y += 1; line('Mit diesem Code lässt sich die Bearbeitung auf der Startseite der Lernplattform fortsetzen.', 9, 'normal', [86, 104, 122]);
   return doc.output('blob');
 }
 async function copyText(txt, selectEl) {
@@ -1853,49 +1775,42 @@ function viewExport() {
   const r = buildReport(); const lines = reportLines(r); const txt = lines.join('\n');
   const safe = (r.name || 'Ergebnis').replace(/[^\wäöüÄÖÜß\-]+/g, '_').replace(/^_+|_+$/g, '') || 'Ergebnis';
   const ta = h('textarea', { class: 'rep', readonly: true, 'aria-label': 'Ergebnisblatt als Text' }); ta.value = txt;
-  const codeEl = h('div', { class: 'codebox', tabindex: '0', 'aria-label': 'Fortsetzungscode' }, r.code);
   const pdfOk = !!(window.jspdf && window.jspdf.jsPDF);
   const canSave = dlReady && (!!dlNS || !window.claude);
   const pct = r.b ? Math.round(100 * r.b.score / r.b.max) : null;
-  const nameIn = h('input', { id: 'ex-name', type: 'text', value: S.name || '', autocomplete: 'off' });
-  const klIn = h('input', { id: 'ex-kl', type: 'text', value: S.klasse || '', autocomplete: 'off' });
+  const nameIn = h('input', { id: 'ex-name', maxlength: 40, type: 'text', value: S.name || '', autocomplete: 'off' });
+  const klIn = h('input', { id: 'ex-kl', maxlength: 10, type: 'text', value: S.klasse || '', autocomplete: 'off' });
   nameIn.addEventListener('input', () => { S.name = nameIn.value; save(); }); klIn.addEventListener('input', () => { S.klasse = klIn.value; save(); });
   nameIn.addEventListener('change', render); klIn.addEventListener('change', render);
   const sheet = h('div', { class: 'sheet' },
     h('div', { class: 'shead' }, h('h2', null, `Ergebnisblatt – Print Fab: 3D-Druck mit dem ${P.voll}`), h('img', { src: LOGO_L, alt: 'Logo: dein Technik Lehrer' })),
-    h('div', { class: 'meta' }, h('div', null, h('b', null, 'Name: '), r.name || '________________'), h('div', null, h('b', null, 'Klasse/Kurs: '), r.klasse || '________'), h('div', null, h('b', null, 'Datum: '), r.date)),
+    h('div', { class: 'meta' }, h('div', null, h('b', null, 'Name: '), r.name || '________________'), h('div', null, h('b', null, 'Klasse: '), r.klasse || '________'), h('div', null, h('b', null, 'Datum: '), r.date)),
     h('table', null, h('thead', null, h('tr', null, h('th', null, 'Modul'), h('th', null, 'Gelöst'), h('th', null, 'Mit Lösungshilfe'))),
       h('tbody', null, r.mods.map(m => h('tr', null, h('td', null, m.titel), h('td', null, `${m.geloest} / ${m.gesamt}`), h('td', null, String(m.mitLoesungshilfe)))), h('tr', null, h('th', null, 'Gesamt'), h('th', null, `${r.o.done} / ${r.o.total}`), h('th', null, r.o.pct + ' %')))),
     r.b ? h('div', null, h('h3', null, 'Abschlusstest'),
       h('p', null, `Bester Versuch: ${r.b.score} von ${r.b.max} Punkten (${pct} %). Letzter Versuch: ${r.last.score} von ${r.last.max}. Versuche: ${r.attempts}.`),
       (r.last.items && r.last.items.length) ? h('table', null, h('thead', null, h('tr', null, h('th', null, 'Nr.'), h('th', null, 'Frage'), h('th', null, 'Ergebnis'))),
-        h('tbody', null, r.last.items.map((it, i) => h('tr', null, h('td', null, String(i + 1)), h('td', null, it.q), h('td', { class: it.ok ? 'ok' : 'no' }, it.ok ? 'richtig' : 'falsch'))))) : null) : h('p', null, 'Der Abschlusstest wurde noch nicht bearbeitet.'),
-    h('h3', null, 'Fortsetzungscode'), h('p', { style: 'font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;font-weight:700' }, r.code));
+        h('tbody', null, r.last.items.map((it, i) => h('tr', null, h('td', null, String(i + 1)), h('td', null, it.q), h('td', { class: it.ok ? 'ok' : 'no' }, it.ok ? 'richtig' : 'falsch'))))) : null) : h('p', null, 'Der Abschlusstest wurde noch nicht bearbeitet.'));
   const resetBtn = h('button', { class: 'btn ghost', type: 'button', onclick: () => {
     if (!resetArmed) { resetArmed = true; resetBtn.textContent = 'Wirklich alles löschen?'; resetBtn.classList.remove('ghost'); resetBtn.style.background = 'var(--bad)'; resetBtn.style.borderColor = 'var(--bad)'; resetBtn.style.color = '#fff'; return; }
     resetArmed = false; S = { name: S.name, klasse: S.klasse, theme: S.theme, drucker: S.drucker, tasks: {}, test: { attempts: [] } }; save(); Object.keys(TASKCACHE).forEach(k => delete TASKCACHE[k]); run = null; toast('Fortschritt gelöscht.'); location.hash = '#/start'; render();
   } }, 'Alles zurücksetzen'); resetArmed = false;
   return h('div', null,
-    h('header', { class: 'pagehead no-print' }, h('h1', null, 'Export & Code'), h('p', { class: 'lead' }, 'Sichere dein Ergebnis für deine Lehrkraft oder hol dir einen Code, mit dem du später weitermachst.')),
+    h('header', { class: 'pagehead no-print' }, h('h1', null, 'Speichern und exportieren'), h('p', { class: 'lead' }, 'Speichere dein Ergebnisblatt als PDF. Darin steckt auch dein Arbeitsstand: Mit dieser PDF machst du später weiter.')),
     h('div', { class: 'card no-print' }, h('div', { class: 'btnrow', style: 'margin:0;align-items:flex-end' },
-      h('div', { class: 'field' }, h('label', { for: 'ex-name' }, 'Name'), nameIn), h('div', { class: 'field' }, h('label', { for: 'ex-kl' }, 'Klasse / Kurs'), klIn))),
-    h('div', { class: 'card no-print' }, h('h3', null, 'Fortsetzungscode'),
-      h('p', null, 'Der Code enthält deinen Namen, deine Klasse, alle gelösten Aufgaben und deine Testergebnisse (Punkte und welche Fragen richtig waren). Schreib ihn ab, kopiere oder speichere ihn. Auf der Startseite gibst du ihn unter „Mit Code weitermachen“ wieder ein.'),
-      codeEl,
-      h('div', { class: 'btnrow' }, h('button', { class: 'btn', type: 'button', onclick: () => copyText(r.code, codeEl) }, 'Code kopieren'), canSave ? h('button', { class: 'btn ghost', type: 'button', onclick: () => saveFile(`Code_${P.datei}_${safe}.txt`, `Fortsetzungscode Lernplattform Print Fab: 3D-Druck (${P.voll})\n${r.name ? 'Name: ' + r.name + '\n' : ''}Datum: ${r.date}\n\n${r.code}\n`) }, 'Code als Datei speichern') : null),
-      h('p', { class: 'hintline' }, 'Der Code ändert sich, sobald du weitere Aufgaben löst. Hol dir am Ende der Stunde immer den neuesten.')),
+      h('div', { class: 'field' }, h('label', { for: 'ex-name' }, 'Vor- und Nachname'), nameIn), h('div', { class: 'field' }, h('label', { for: 'ex-kl' }, 'Klasse'), klIn))),
     h('div', { class: 'card no-print' }, h('h3', null, 'Ergebnisblatt'),
-      h('p', null, 'Speichere das Ergebnisblatt als PDF oder Textdatei und gib es deiner Lehrkraft. Der Fortsetzungscode steht mit darauf.'),
+      h('p', null, 'Speichere das Ergebnisblatt als PDF und heb die Original-Datei auf. Eine aus Notability neu exportierte PDF oder ein Bildschirmfoto enthält deinen Arbeitsstand meist nicht.'),
       !dlReady ? h('p', { class: 'hintline' }, 'Speicherfunktion wird geladen …') : null,
       h('div', { class: 'btnrow' },
-        (pdfOk && canSave) ? h('button', { class: 'btn yellow', type: 'button', onclick: async () => { const blob = makePDF(buildReport()); if (!blob) return toast('PDF konnte nicht erstellt werden. Nutze die Textdatei.'); await saveFile(`Ergebnis_${P.datei}_${safe}.pdf`, blob); } }, 'Als PDF speichern') : null,
-        canSave ? h('button', { class: 'btn', type: 'button', onclick: () => saveFile(`Ergebnis_${P.datei}_${safe}.txt`, txt) }, 'Als Textdatei speichern') : null,
+        (pdfOk && canSave) ? h('button', { class: 'btn yellow', type: 'button', onclick: async () => { const blob = makePDF(buildReport()); if (!blob) return toast('PDF konnte nicht erstellt werden. Lade die Seite neu und versuche es noch einmal.'); await saveFile(`Ergebnis_${P.datei}_${safe}.pdf`, blob); } }, 'Als PDF speichern') : null,
         h('button', { class: 'btn ghost', type: 'button', onclick: () => copyText(txt, ta) }, 'Text kopieren'),
         h('button', { class: 'btn ghost', type: 'button', onclick: () => { try { window.print(); } catch (e) { toast('Drucken ist hier nicht möglich.'); } } }, 'Drucken')),
-      (canSave || !dlReady) ? null : h('div', { class: 'note' }, 'In dieser Ansicht können keine Dateien gespeichert werden. Kopiere den Text oder den Code und füge ihn z. B. in ein Dokument oder eine Nachricht an deine Lehrkraft ein.')),
+      (canSave || !dlReady) ? null : h('div', { class: 'note' }, 'In dieser Ansicht können keine Dateien gespeichert werden. Kopiere den Text und füge ihn z. B. in ein Dokument oder eine Nachricht an deine Lehrkraft ein.')),
+    pdfLoadCard('lpUp2'),
     sheet,
     h('div', { class: 'no-print' }, h('h3', { style: 'margin:24px 0 8px' }, 'Ergebnisblatt als Text'), ta,
-      h('details', { class: 'tch' }, h('summary', null, 'Fortschritt zurücksetzen'), h('p', null, 'Löscht alle gelösten Aufgaben und Testversuche in diesem Browser. Hol dir vorher einen Code, falls du den Stand behalten willst.'), resetBtn)));
+      h('details', { class: 'tch' }, h('summary', null, 'Fortschritt zurücksetzen'), h('p', null, 'Löscht alle gelösten Aufgaben und Testversuche in diesem Browser. Speichere vorher deine Ergebnis-PDF, falls du den Stand behalten willst.'), resetBtn)));
 }
 
 /* ---------- Router ---------- */
@@ -1965,5 +1880,6 @@ document.addEventListener('DOMContentLoaded', init);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
 })();
-</script><style>.lp-legal{font:13px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:20px 16px calc(96px + env(safe-area-inset-bottom,0px));opacity:.8;clear:both}.lp-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}</style><div class="lp-legal">Privates Angebot von Daniel Beyrodt · Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt · <a href="../ueber-mich/">Über mich</a> · <a href="../impressum/">Impressum</a> · <a href="../datenschutz/">Datenschutz</a></div><script>(function(){var H="../schueler/technik/",L='Zur Übersicht '+"Technik",RX=/logo|technik ?lehrer|piktogramm|symbol der/i;function top(e){var x=e;while(x&&x.getBoundingClientRect&&!x.getBoundingClientRect().height)x=x.parentElement;return x?x.getBoundingClientRect().top+scrollY:1e9}function go(v){if(v.type==='keydown'&&v.key!=='Enter'&&v.key!==' ')return;v.preventDefault();location.href=H}function run(){document.querySelectorAll('img,svg').forEach(function(e){if(e.getAttribute('data-lph')||e.closest('a,button,.lp-legal'))return;var c=e.getAttribute('class')||'',t=(e.getAttribute('alt')||'')+' '+c;if(e.tagName.toLowerCase()==='svg'?!/(^|\s)logo(\s|$)/.test(c):!RX.test(t))return;if(top(e)>320)return;e.setAttribute('data-lph','1');e.style.cursor='pointer';e.setAttribute('role','link');e.setAttribute('tabindex','0');e.setAttribute('aria-label',L);e.setAttribute('title',L);e.addEventListener('click',go);e.addEventListener('keydown',go)})}document.addEventListener('DOMContentLoaded',run);addEventListener('load',run);[600,2000,4000].forEach(function(t){setTimeout(run,t)})})();</script></body>
+</script><script>window.LPD={tasks:()=>MODULES.flatMap((m,mi)=>(m.tasks||[]).map((t,i)=>{const x=S.tasks[t.id]||{};return {id:t.id,l:(mi+1)+' '+(m.title||m.titel||m.name||m.short||'')+' · Aufgabe '+(i+1)+(t.title?': '+t.title:''),s:x.done?1:0,g:t.type==='open'?0:1,h:x.assisted?'L':'',t:t.type==='open'?String(x.text||'').trim():''};})),nurTasks:1,
+test:()=>{const a=(S.test&&S.test.attempts)||[];return a.length?Math.max(...a.map(q=>Math.round(100*q.score/(q.max||1)))):null;}};</script><style>.lp-legal{font:13px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:20px 16px calc(96px + env(safe-area-inset-bottom,0px));opacity:.8;clear:both}.lp-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}</style><div class="lp-legal">Privates Angebot von Daniel Beyrodt · Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt · <a href="../ueber-mich/">Über mich</a> · <a href="../impressum/">Impressum</a> · <a href="../datenschutz/">Datenschutz</a></div><script>(function(){var H="../schueler/technik/",L='Zur Übersicht '+"Technik",RX=/logo|technik ?lehrer|piktogramm|symbol der/i;function top(e){var x=e;while(x&&x.getBoundingClientRect&&!x.getBoundingClientRect().height)x=x.parentElement;return x?x.getBoundingClientRect().top+scrollY:1e9}function go(v){if(v.type==='keydown'&&v.key!=='Enter'&&v.key!==' ')return;v.preventDefault();location.href=H}function run(){document.querySelectorAll('img,svg').forEach(function(e){if(e.getAttribute('data-lph')||e.closest('a,button,.lp-legal'))return;var c=e.getAttribute('class')||'',t=(e.getAttribute('alt')||'')+' '+c;if(e.tagName.toLowerCase()==='svg'?!/(^|\s)logo(\s|$)/.test(c):!RX.test(t))return;if(top(e)>320)return;e.setAttribute('data-lph','1');e.style.cursor='pointer';e.setAttribute('role','link');e.setAttribute('tabindex','0');e.setAttribute('aria-label',L);e.setAttribute('title',L);e.addEventListener('click',go);e.addEventListener('keydown',go)})}document.addEventListener('DOMContentLoaded',run);addEventListener('load',run);[600,2000,4000].forEach(function(t){setTimeout(run,t)})})();</script></body>
 </html>

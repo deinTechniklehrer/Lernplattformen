@@ -531,27 +531,14 @@ select{appearance:auto;min-height:46px}
       </article>
 
       <article class="task">
-        <header><span class="num">↗</span><h3>Speichern und abgeben</h3></header>
-        <label for="abgName"><b>Dein Name oder Kürzel</b></label>
-        <input type="text" id="abgName" placeholder="z. B. Lea M." autocomplete="off">
-        <div class="split">
-          <div class="half">
-            <h4>Für dich: als PDF</h4>
-            <p class="hint">Alle Antworten, Prüfergebnisse und dein Feedback – zum Abheften, Ausdrucken oder Hochladen.</p>
+        <header><span class="num">↗</span><h3>Speichern und exportieren</h3></header>
+        <label for="abgName"><b>Vor- und Nachname</b></label>
+        <input type="text" id="abgName" maxlength="40" placeholder="z. B. Mia Schulz" autocomplete="name">
+        <p class="hint">Alle Antworten, Prüfergebnisse und dein Feedback – zum Abheften, Ausdrucken oder Hochladen.</p>
             <div class="row"><button class="btn accent" id="pdfBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF speichern</button><button class="btn soft" id="txtBtn" type="button">Als Text kopieren</button></div>
             <p class="hint" id="pdfNote" hidden aria-live="polite"></p>
             <label class="sr" for="txtOut">Deine Ergebnisse als Text</label>
             <textarea id="txtOut" class="code" readonly hidden></textarea>
-          </div>
-          <div class="half">
-            <h4>Für deine Lehrkraft: Abgabe-Code</h4>
-            <p class="hint">Darin stehen alle deine Antworten. Schick ihn über IServ an deine Lehrkraft, dann bekommst du Rückmeldung.</p>
-            <div class="row"><button class="btn accent" id="mkCode" type="button">Abgabe-Code erstellen</button><button class="btn soft" id="cpCode" type="button" hidden>Code kopieren</button></div>
-            <label class="sr" for="abgCode">Abgabe-Code</label>
-            <textarea id="abgCode" class="code" readonly hidden></textarea>
-            <p class="hint" id="cpNote" hidden aria-live="polite"></p>
-          </div>
-        </div>
         <div class="row" style="margin-top:6px"><button class="btn soft" id="reset" type="button">Alles löschen und neu beginnen</button></div>
       </article>
     </section>
@@ -572,7 +559,7 @@ select{appearance:auto;min-height:46px}
   </div>
 </footer>
 
-<script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["beduerfnis-werkstatt-v1"], "bottom": 78, "anchors": [{"sel": "section[data-st=\"0\"] .lp-kifrei", "mode": "after"}, {"sel": "#pdfNote", "mode": "after"}], "slug": "beduerfnis-werkstatt", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script>
+<script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["beduerfnis-werkstatt-v1"], "bottom": 78, "anchors": [{"sel": "section[data-st=\"0\"] .lp-kifrei", "mode": "after"}, {"sel": "#pdfNote", "mode": "after"}], "who": {"n": ["#abgName"], "k": null, "f": ["name"]}, "slug": "beduerfnis-werkstatt", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script>
 <script>
 (function(){
 "use strict";
@@ -975,18 +962,6 @@ function renderOverview(){
   items.forEach(([c,t,lines])=>box.append(el('div',{class:'ov c-'+c},el('b',{},t),...lines.map(l=>el('span',{},l)))));
   if(kiState==='on'){const n=k(Object.keys(OPEN).concat(['a6'])); box.append(el('div',{class:'ov c-sichern'},el('b',{},'KI-Feedback'),el('span',{},`${n} Aufgaben mit Feedback`)));}
 }
-function b64(str){const bytes=new TextEncoder().encode(str);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin);}
-function makeCode(){
-  const name=$('#abgName').value.trim(); S.name=name; save();
-  if(!name){$('#abgName').focus();$('#cpNote').hidden=false;$('#cpNote').textContent='Trag zuerst deinen Namen oder dein Kürzel ein.';return;}
-  const ki={}; for(const id in S.ki) ki[id]=S.ki[id].stufe;
-  const payload={v:1,n:name.slice(0,40),d:new Date().toISOString(),sort:S.sort,mi:S.mi,cz:S.cloze,jt:S.jt,gap:S.gap,rank:S.rank,pos:S.pos,pyr:S.pyr,f3:S.f3,f2:S.f2,f1:S.f1,warm:S.warm,a:S.ans,k:ki};
-  const code='BDK1.'+b64(JSON.stringify(payload));
-  const ta=$('#abgCode'); ta.hidden=false; ta.value=code; $('#cpCode').hidden=false;
-  $('#cpNote').hidden=false; $('#cpNote').textContent='Kopiere den ganzen Code und schick ihn über IServ an deine Lehrkraft.';
-}
-
-
 /* ---------- Export: PDF und Text ---------- */
 const POSL={'1':'stimme voll zu','2':'stimme eher zu','3':'teils, teils','4':'stimme eher nicht zu','5':'stimme gar nicht zu'};
 const COLNAME={existenz:'Unbedingt notwendig (Existenz)',kultur:'Schön, aber verzichtbar (Kultur)',luxus:'Luxus'};
@@ -1135,6 +1110,7 @@ function stationDone(i){
   if(i===3) return ['a8','a9'].every(answered) && !!S.pos;
   if(i===4) return !!S.chk.f3 && S.f2.some(x=>x.trim()) && !!S.f1.trim();
 }
+window.LPD={prog:()=>parseInt($('#progTxt').textContent,10),tasks:()=>Object.keys(OPEN).map(id=>{const t=OPEN[id];return {id:id,l:'Aufgabe '+(t.nr||id.replace(/^a/,''))+': '+(t.title||String(t.q||'').split(/[.?]/)[0]),s:answered(id)?1:0,t:String(S.ans[id]||'').trim()};})};
 function progress(){
   const steps=[Object.keys(S.sort).length===12,answered('a2'),!!S.chk.a3a,answered('a3b'),!!S.chk.a4a,answered('a4b'),!!S.chk.a5,answered('a5b'),
     ['luxus','kultur','existenz'].every(k=>S.pyr[k].some(x=>x.trim())),!!S.chk.a7b,!!S.chk.a7a,answered('a7c'),answered('a8'),answered('a9')&&!!S.pos,!!S.chk.f3,S.f2.some(x=>x.trim()),!!S.f1.trim()];
@@ -1179,8 +1155,7 @@ $$('input[name="pos"]').forEach(r=>{ if(r.value===S.pos) r.checked=true; r.addEv
 $('#f1-0').value=S.f1; $('#f1-0').addEventListener('input',e=>{S.f1=e.target.value;save();});
 $('#chk-f3').onclick=checkTerms;
 $('#abgName').value=S.name||'';
-$('#mkCode').onclick=makeCode; $('#pdfBtn').onclick=savePdf; $('#txtBtn').onclick=copyText;
-$('#cpCode').onclick=async()=>{const ta=$('#abgCode'); try{await navigator.clipboard.writeText(ta.value);$('#cpNote').textContent='Kopiert! Füge den Code jetzt in deine IServ-Nachricht ein.';}catch(e){ta.focus();ta.select();$('#cpNote').textContent='Der Code ist markiert. Kopiere ihn mit Strg+C (am iPad: gedrückt halten → Kopieren).';}};
+$('#pdfBtn').onclick=savePdf; $('#txtBtn').onclick=copyText;
 let resetArmed=false;
 $('#reset').onclick=()=>{const b=$('#reset'); if(!resetArmed){resetArmed=true;b.textContent='Wirklich alles löschen? Nochmal tippen';b.style.background='var(--bad)';b.style.color='var(--on-accent)';setTimeout(()=>{resetArmed=false;b.textContent='Alles löschen und neu beginnen';b.style.background='';b.style.color='';},4000);return;}
   try{localStorage.removeItem(KEY);}catch(e){} location.reload();};

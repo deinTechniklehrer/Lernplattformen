@@ -209,9 +209,14 @@
     else L.push('Keine Aufgabe mit mehreren Fehlversuchen.');
     return L;
   }
-  function stateCode() {
-    var ls = {}; (C.keys || []).concat([EK, FK], ZON ? [ZK] : []).forEach(function (k) { try { var v = localStorage.getItem(k); if (v != null) ls[k] = v; } catch (e) { } });
-    return 'LPS0.' + b64u(JSON.stringify({ s: SLUG, d: new Date().toISOString(), ls: ls }));
+  /* voll = true beim Speichern einer Datei: zusätzlich e (Zusammenfassung für den Badge-Pass). w = Vor- und Nachname, Klasse. */
+  function stateCode(voll) {
+    if (WON) whoSync();
+    var ls = {}; (C.keys || []).concat([EK, FK], ZON ? [ZK] : [], WON ? [WK] : []).forEach(function (k) { try { var v = localStorage.getItem(k); if (v != null) ls[k] = v; } catch (e) { } });
+    var o = { s: SLUG, d: new Date().toISOString(), ls: ls };
+    if (WON) { o.w = { n: W.n || '', k: W.k || '' }; if (voll) { try { o.e = ergebnis(); } catch (e) { } } }
+    if (voll && window.LPD && LPD.img && Object.keys(LPD.img).length) o.img = LPD.img;  // Fotos der Abgaben (Arduino, src_tpl/ardu-pdf.js)
+    return 'LPS0.' + b64u(JSON.stringify(o));
   }
   function htmlSummary() {
     var p = energy(), s = stuck();
@@ -225,7 +230,7 @@
     if (ZON && Z.log.length) h += '<h2>Meine Ziele</h2><table style="border-collapse:collapse;font-size:14px"><tr><th style="text-align:left;padding:4px 8px">Datum</th><th style="text-align:left;padding:4px 8px">Ziel</th><th style="text-align:left;padding:4px 8px">Ergebnis</th><th style="text-align:left;padding:4px 8px">Nächstes Mal</th></tr>' + zRows(10).map(function (g) { return '<tr><td style="padding:4px 8px;border-top:1px solid #ccc">' + dm(g.d) + '</td><td style="padding:4px 8px;border-top:1px solid #ccc">' + esc(zText(g)) + '</td><td style="padding:4px 8px;border-top:1px solid #ccc">' + (g.e ? ZE[g.e] : 'nicht eingeschätzt') + '</td><td style="padding:4px 8px;border-top:1px solid #ccc">' + esc(g.n || '') + '</td></tr>'; }).join('') + '</table>';
     zAfterSave();
     if (C.keys && C.keys.length) setTimeout(askSend, 700);
-    if (C.keys && C.keys.length) h += '<script type="application/json" id="lp-state">' + stateCode() + '<\/script><p style="font-size:12px;color:#56676b">In dieser Datei steckt dein Arbeitsstand. Du kannst sie in der Lernplattform wieder hochladen und weiterarbeiten.</p>';
+    if (C.keys && C.keys.length) h += '<script type="application/json" id="lp-state">' + stateCode(true) + '<\/script><p style="font-size:12px;color:#56676b">In dieser Datei steckt dein Arbeitsstand. Du kannst sie in der Lernplattform wieder hochladen und weiterarbeiten.</p>';
     return h;
   }
   var CP = '€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ';
@@ -274,6 +279,16 @@
       d.text(clean('Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt · CC BY-NC-SA 4.0'), W / 2, H - 2.5 * upm, { align: 'center' });
     } catch (e) { }
   }
+  /* Name und Klasse klein oben auf jeder Seite, wenn die Plattform selbst kein Klassenfeld in ihre PDF druckt (seit 16.12.2026) */
+  function whoLine(d, upm) {
+    if (!WON || C.who.k || !(W.n || W.k)) return;
+    try {
+      for (var i = 1, n = d.internal.getNumberOfPages(); i <= n; i++) {
+        d.setPage(i); d.setFont('helvetica', 'normal'); d.setFontSize(8.5); d.setTextColor(70, 84, 90);
+        d.text(clean(W.n + ' · Klasse ' + W.k), d.internal.pageSize.getWidth() - 16 * upm, 8 * upm, { align: 'right' });
+      }
+    } catch (e) { }
+  }
   function wrapPdf() {
     var ns = window.jspdf; if (!ns || !ns.jsPDF || ns.jsPDF.__lp) return;
     var J0 = ns.jsPDF;
@@ -286,7 +301,8 @@
           var w = d.internal.pageSize.getWidth(), h = d.internal.pageSize.getHeight(), k = d.internal.scaleFactor, mm = function (v) { return v * k * 25.4 / 72; };
           if (Math.min(mm(w), mm(h)) >= 190 && Math.max(mm(w), mm(h)) >= 270) {
             if (C.pdfSection !== false) addSection(d);
-            if (C.keys && C.keys.length) { d.setProperties({ keywords: stateCode() }); setTimeout(askSend, 700); zAfterSave(); }
+            if (C.keys && C.keys.length) { d.setProperties({ keywords: stateCode(true) }); setTimeout(askSend, 700); zAfterSave(); }
+            whoLine(d, w / mm(w));
             kiLine(d, w / mm(w));
           }
         } catch (e) { }
@@ -300,6 +316,113 @@
   }
   wrapPdf();
 
+  /* ---------- Vor- und Nachname und Klasse: Pflicht vor dem Speichern (seit 16.12.2026, Badge-Pass mit strengem Abgleich) ----------
+     LP_CFG.who = {n: [Selektoren Namensfeld], k: [Selektoren Klassenfeld] | null, f: [Feld Name, Feld Klasse] im Stand der Plattform (C.keys[0])}.
+     Ohne who (Fortbildungen, AI Badge, Badge-Pass, Boards) ändert sich nichts. Speicher lp-wer:<kürzel> = {n, k, eins, p}, geht in den Arbeitsstand.
+     lp-wer (ohne Kürzel) = zuletzt auf diesem Gerät eingetragen, nur als Vorschlag im Kasten. Plattformen ohne eigenes Klassenfeld bekommen es hier.
+     Plattformen, deren Namensfeld auf einer anderen Seite liegt, setzen window.LPD.setWho(name, klasse). */
+  var WON = !!(C.who && C.keys && C.keys.length), WK = 'lp-wer:' + SLUG, WD = 'lp-wer', W = {};
+  try { W = JSON.parse(localStorage.getItem(WK) || '{}') || {}; } catch (e) { W = {}; }
+  function saveW() { try { localStorage.setItem(WK, JSON.stringify(W)); } catch (e) { } }
+  function wNorm(s) { return String(s == null ? '' : s).normalize('NFC').toLowerCase().replace(/[’‘´`ʼ]/g, "'").replace(/[\s.\-­‐-―]+/g, ''); }
+  function wEls(list) { var r = []; (list || []).forEach(function (q) { [].forEach.call(document.querySelectorAll(q), function (n) { r.push(n); }); }); return r; }
+  function wState(i) { try { var S = JSON.parse(localStorage.getItem(C.keys[0]) || 'null') || {}; return S[(C.who.f || ['name'])[i]]; } catch (e) { return ''; } }
+  function wVal(i) {
+    if (window.LPD && LPD.who) { try { var a = LPD.who(); if (a && a[i] != null) return txt(a[i]); } catch (e) { } }
+    if (i && !C.who.k) return txt(W.k);
+    var e = wEls(i ? C.who.k : C.who.n); return txt(e.length ? e[0].value : wState(i));
+  }
+  function whoSync() { var n = wVal(0), k = wVal(1); if (n !== (W.n || '') || k !== (W.k || '')) { W.n = n; W.k = k; saveW(); } }
+  function wPass() { try { var p = JSON.parse(localStorage.getItem('awt-badges-v1') || 'null'); return p && p.name && p.kl ? { n: p.name, k: p.kl } : null; } catch (e) { return null; } }
+  function wBadges() { return document.documentElement.classList.contains('lp-badges'); }
+  function wTwo(n) { return txt(n).split(' ').filter(function (x) { return x.replace(/[^A-Za-zÀ-ɏ]/g, '').length; }).length > 1; }
+  function wSame(a, b) { return wNorm(a.n) === wNorm(b.n) && wNorm(a.k) === wNorm(b.k); }
+  function whoOpen() {
+    whoSync(); if (!wNorm(W.k) || !(wTwo(W.n) || (W.eins && W.eins === wNorm(W.n)))) return true;
+    var p = wBadges() && wPass(); return !!(p && !wSame(p, W) && W.p !== wNorm(p.n) + '|' + wNorm(p.k));
+  }
+  function whoSet(n, k) {
+    W.n = n; W.k = k; saveW(); try { localStorage.setItem(WD, JSON.stringify({ n: n, k: k })); } catch (e) { }
+    if (window.LPD && LPD.setWho) { try { LPD.setWho(n, k); } catch (e) { } }
+    [[C.who.n, n], [(C.who.k || []).concat(['#lpKl']), k]].forEach(function (x) { wEls(x[0]).forEach(function (el) { el.value = x[1]; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }); });
+    W.n = n; W.k = k; saveW();
+  }
+  function whoDlg(cont) {
+    whoSync(); var p = wPass(), dev = {}; try { dev = JSON.parse(localStorage.getItem(WD) || '{}') || {}; } catch (e) { }
+    var sug = p || dev, n0 = W.n || sug.n || '', k0 = W.k || sug.k || '';
+    if (sug.n && !wTwo(n0) && wNorm(sug.n).indexOf(wNorm(n0)) === 0) n0 = sug.n;
+    var diff = p && (W.n || W.k) && !wSame(p, { n: n0, k: k0 });
+    var box = zDlg('<p id="lp-z-h" class="lp-zh"><b>Vor- und Nachname und Klasse</b></p><p>Trag beides ein, bevor du speicherst. Es steht dann auf deiner Datei.</p>' +
+      (p && diff ? '<p class="lpb lp-znext">In deinem Badge-Pass steht: <b>' + esc(p.n) + ', Klasse ' + esc(p.k) + '</b>. <button type="button" class="lp-no" data-z="pass">So übernehmen</button></p>' : '<p class="lpb lp-askm">Schreib beides so wie in deinem Badge-Pass, sonst nimmt der Pass die Datei nicht an.</p>') +
+      '<label class="lp-zin"><span>Vor- und Nachname</span><input type="text" id="lpWn" maxlength="40" autocomplete="name" required value="' + esc(n0) + '" placeholder="z. B. Mia Schulz"></label>' +
+      '<label class="lp-zin"><span>Klasse</span><input type="text" id="lpWk" maxlength="10" autocomplete="off" required value="' + esc(k0) + '" placeholder="z. B. 8b"></label>' +
+      '<p class="lp-znote" aria-live="polite"></p><div class="lp-askb"><button type="button" class="lp-ok" data-z="ok">Weiter zum Speichern</button><button type="button" class="lp-no" data-z="skip">Abbrechen</button></div>');
+    var q = function (s) { return box.querySelector(s); }, n = q('#lpWn'), k = q('#lpWk'), note = q('.lp-znote'), eins = null;
+    if (q('[data-z="pass"]')) q('[data-z="pass"]').onclick = function () { n.value = p.n; k.value = p.k; };
+    q('[data-z="skip"]').onclick = function () { box.remove(); };
+    var ok = q('[data-z="ok"]'); ok.onclick = function () {
+      var a = txt(n.value), b = txt(k.value);
+      if (!wNorm(a)) { note.textContent = 'Trag deinen Vor- und Nachnamen ein.'; n.focus(); return; }
+      if (!wTwo(a) && eins !== wNorm(a)) { eins = wNorm(a); note.textContent = 'Da fehlt noch ein Teil deines Namens. Hast du nur einen Namen, tippe noch einmal auf „Weiter zum Speichern“.'; n.focus(); return; }
+      if (!wNorm(b)) { note.textContent = 'Trag deine Klasse ein, zum Beispiel 8b.'; k.focus(); return; }
+      if (!wTwo(a)) W.eins = wNorm(a); else delete W.eins;
+      if (p) W.p = wNorm(p.n) + '|' + wNorm(p.k);
+      whoSet(a, b); box.remove(); if (cont) cont();
+    };
+    [n, k].forEach(function (i) { i.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); ok.click(); } }); });
+    (n.value && wTwo(n.value) ? k : n).focus();
+  }
+  /* Klassenfeld neben dem Namensfeld, wo die Plattform keins hat */
+  function whoField() {
+    if (!WON || C.who.k) return; var n = wEls(C.who.n)[0]; if (!n || document.getElementById('lpKl')) return;
+    var l0 = document.querySelector('label[for="' + n.id + '"]'), l = mk('label', l0 ? l0.className : '', l0 && l0.querySelector('b') ? '<b>Klasse</b>' : 'Klasse'); l.htmlFor = 'lpKl';
+    var i = mk('input', n.className); i.type = 'text'; i.id = 'lpKl'; i.maxLength = 10; i.autocomplete = 'off'; i.placeholder = 'z. B. 8b'; i.value = W.k || '';
+    i.oninput = function () { W.k = txt(i.value); saveW(); };
+    n.parentNode.insertBefore(l, n.nextSibling); l.parentNode.insertBefore(i, l.nextSibling);
+  }
+  function isSave(b) { var t = txt(b.textContent); return /PDF|Lernnachweis|Planungsmappe/i.test(t) && /speicher|erstell|herunter|sichern/i.test(t) && !/laden|^weiter|ohne Namen/i.test(t); }
+  if (WON) document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest && ev.target.closest('button'); if (!b || b.closest('.lp-ask, .lp-up, .lps, .lps-side, .lp-panel') || !isSave(b) || !whoOpen()) return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    var t = txt(b.textContent), go = function () { if (!b.isConnected) b = [].filter.call(document.querySelectorAll('button'), function (x) { return txt(x.textContent) === t; })[0]; if (b) b.click(); };
+    whoDlg(function () { if (b.isConnected) go(); else setTimeout(go, 60); });
+  }, true);
+
+  /* ---------- Zusammenfassung für den Badge-Pass (seit 16.12.2026) ----------
+     Steckt als e im Arbeitsstand jeder gespeicherten Datei, der Badge-Pass legt sie ab, die Seite „Auswertung Badge-Pässe“ zeigt sie Lehrkräften.
+     Quelle: window.LPD, gesetzt in der Plattform. Entweder {T, S, ids, label, done} (Aufgaben-Plattformen) oder {tasks()} und optional prog(), lv(), dry(), test().
+     e = {v, p Fortschritt %, d/n erledigt/gesamt, r/rn richtig/geprüfte Aufgaben, le Lernenergie, k [[Kapitel, erledigt, gesamt]], a [Aufgaben], lv, dry, t Test %}.
+     Aufgabe = {l Titel, s 1 erledigt, g 1 automatisch geprüft, f Fehlversuche, h Hilfen (T Tipp, E Teillösung, L Lösung gezeigt, M Musterlösung verglichen, I Info-Hilfe), t offene Antwort}. Ohne Fotos und Zeichnungen. */
+  var TMAX = 4000;
+  function eTasks() {
+    var D = window.LPD; if (!D) return [];
+    if (D.tasks) return D.tasks().map(function (x) { return x; });
+    var S = D.S, help = S.help || {}, tip = S.tip || {}, mus = S.muster || {};
+    return D.ids.map(function (id) {
+      var t = D.T[id], o = { id: id, l: D.label[id], s: D.done(id) ? 1 : 0, h: '' }, a = (S.a || {})[id];
+      var frei = /^(open|est|draw|plan)$/.test(t.type); if (!frei) o.g = 1;
+      if (help[id] || tip['q-' + id]) o.h += help[id] === 2 ? 'TE' : 'T'; if (mus[id]) o.h += 'M';
+      if (t.type === 'open') o.t = String(a || '').trim();
+      else if (t.type === 'est' && a != null) o.t = 'Schätzung: ' + a + ' ' + (t.unit || '');
+      else if (t.type === 'draw' && a && a.t) o.t = t.fields.map(function (f, i) { return (a.t[i] || '').trim() ? f + ': ' + a.t[i].trim() : ''; }).filter(Boolean).join('\n');
+      else if (t.type === 'plan') o.t = t.f.map(function (fd) { var v = String((S.bp || {})[fd[0]] || '').trim(); return v ? fd[1].split(/[:?(]/)[0].trim() + ': ' + v : ''; }).filter(Boolean).join('\n');
+      return o;
+    }).concat(D.extra ? D.extra() : []);
+  }
+  function ergebnis() {
+    var D = window.LPD || {}, A = eTasks(), seen = {}, ch = [], o = { v: 1 };
+    A.forEach(function (a) { var r = E.t[a.id]; if (r) { seen[a.id] = 1; if (r.f) a.f = r.f; if (r.a && !/[EL]/.test(a.h || '')) a.h = (a.h || '') + 'L'; if (r.h) a.h = (a.h || '') + 'I'; if (!a.l) a.l = r.l; } });
+    if (!D.nurTasks) Object.keys(E.t).forEach(function (k) { if (seen[k]) return; var r = E.t[k]; A.push({ l: r.l || k, s: r.ok ? 1 : 0, g: 1, f: r.f || 0, h: (r.a ? 'L' : '') + (r.h ? 'I' : '') }); });
+    try { ch = ((window.LPShell && LPShell.chapters && LPShell.chapters()) || []).filter(function (c) { return c && c.total > 0; }); } catch (e) { }
+    var d = ch.reduce(function (x, c) { return x + c.done; }, 0), n = ch.reduce(function (x, c) { return x + c.total; }, 0);
+    var g = A.filter(function (a) { return a.g; });
+    o.n = A.length; o.d = A.filter(function (a) { return a.s; }).length; o.rn = g.length; o.r = g.filter(function (a) { return a.s; }).length;
+    var pr = D.prog ? D.prog() : null; o.p = pr != null && !isNaN(pr) ? Math.round(pr) : n ? Math.round(100 * d / n) : o.n ? Math.round(100 * o.d / o.n) : 0;
+    o.le = energy(); if (ch.length) o.k = ch.map(function (c) { return [txt(c.label), c.done, c.total]; });
+    o.a = A.map(function (a) { var x = { l: txt(a.l).slice(0, 160), s: a.s ? 1 : 0 }; if (a.g) x.g = 1; if (a.f) x.f = a.f; if (a.h) x.h = a.h; if (a.t) x.t = String(a.t).slice(0, TMAX); return x; });
+    ['lv', 'dry', 'test'].forEach(function (k) { if (D[k]) { var v = D[k](); if (v != null) o[k] = v; } });
+    return o;
+  }
 
   /* ---------- Stundenziel (seit 29.11.2026, Karte „Mein Ziel“) ----------
      Einmal pro Tag und überspringbar: Kasten „Mein Ziel heute“ mit Kapiteln (aus LPShell) und freiem Feld. Beim Speichern der PDF bzw. des
@@ -429,7 +552,8 @@
         note.querySelector('.lp-ok').onclick = function () {
           try { Object.keys(pending.ls).forEach(function (k) { localStorage.setItem(k, pending.ls[k]); }); }
           catch (e) { note.textContent = 'Speichern auf diesem Gerät ist nicht möglich (zum Beispiel im privaten Fenster).'; return; }
-          note.textContent = 'Geladen. Die Seite startet neu …'; setTimeout(function () { location.reload(); }, 400);
+          note.textContent = 'Geladen. Die Seite startet neu …'; try { sessionStorage.setItem('lp-geladen', SLUG); } catch (e) { }
+          Promise.resolve(pending.img && window.LPD && LPD.setImg ? LPD.setImg(pending.img) : 0).catch(function () { }).then(function () { setTimeout(function () { location.reload(); }, 400); });
         };
       }).catch(function () { note.textContent = 'Die Datei konnte nicht gelesen werden.'; });
     };
@@ -447,11 +571,13 @@
   }
   var mt = null;
   function boot() {
-    wrapPdf(); mountAnchors(); paint(false); zBoot();
+    wrapPdf(); mountAnchors(); whoField(); paint(false); zBoot();
+    /* nach „PDF laden“: Name und Klasse wieder in die Felder, falls der Stand der Plattform sie (noch) nicht enthielt */
+    if (WON) { var neu = 0; try { neu = sessionStorage.getItem('lp-geladen') === SLUG; sessionStorage.removeItem('lp-geladen'); } catch (e) { } if (neu && W.n && !wVal(0)) whoSet(W.n, W.k || ''); else whoSync(); }
     if (C.anchors && C.anchors.length) new MutationObserver(function () { clearTimeout(mt); mt = setTimeout(mountAnchors, 120); }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   window.addEventListener('load', wrapPdf);
 
-  window.LP = { result: result, assist: assist, fb: fb, textLines: textLines, htmlSummary: htmlSummary, energy: energy, stuck: stuck, stateCode: stateCode, _codeFrom: codeFrom, _askSend: askSend, _unsent: unsent, ziel: { log: function () { return Z.log; }, show: function () { zShow('start'); }, rate: function () { var g = zCur(); if (g) zRate(g, null); } } };
+  window.LP = { result: result, assist: assist, fb: fb, textLines: textLines, htmlSummary: htmlSummary, energy: energy, stuck: stuck, stateCode: stateCode, _codeFrom: codeFrom, _askSend: askSend, _unsent: unsent, wer: function () { if (WON) whoSync(); return { n: W.n || '', k: W.k || '' }; }, ergebnis: ergebnis, _werFrage: function () { whoDlg(null); }, ziel: { log: function () { return Z.log; }, show: function () { zShow('start'); }, rate: function () { var g = zCur(); if (g) zRate(g, null); } } };
 })();

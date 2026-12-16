@@ -785,7 +785,7 @@ details.info[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10p
 </div>
 <div class="pop" id="pop" hidden role="dialog" aria-labelledby="popH"><button class="x" id="popX" type="button" aria-label="Schließen">×</button><h4 id="popH"></h4><p id="popP"></p></div>
 
-<script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["calliope-challenges-v1"], "uploadTitle": "Mit Ergebnis-PDF weiterarbeiten", "uploadText": "Lade deine Ergebnis-PDF hoch, die du hier gespeichert hast. Dann machst du dort weiter, wo du aufgehört hast.", "anchors": [{"sel": "#lpUp1", "mode": "append"}, {"sel": "#lpUp2", "mode": "append"}], "slug": "calliope-challenges", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script>
+<script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["calliope-challenges-v1"], "uploadTitle": "Mit Ergebnis-PDF weiterarbeiten", "uploadText": "Lade deine Ergebnis-PDF hoch, die du hier gespeichert hast. Dann machst du dort weiter, wo du aufgehört hast.", "anchors": [{"sel": "#lpUp1", "mode": "append"}, {"sel": "#lpUp2", "mode": "append"}], "who": {"n": ["#fName", "#sfName"], "k": ["#fKl", "#sfKl"], "f": ["name", "kl"]}, "slug": "calliope-challenges", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script>
 <script>
 /* Calliope-Challenges: MakeCode-Blöcke als eigene Grafik (HTML/CSS) und Text-Code mit Hervorhebung.
    Wird von make_calliope.py in die Schülerseite und in die Lösungsseite eingesetzt.
@@ -1327,13 +1327,13 @@ function page(id){const s=el('section',{class:'page','data-pg':id,hidden:true});
 
 /* Start */
 (function(){const s=page('start');
-  const nameIn=el('input',{id:'fName',autocomplete:'off',placeholder:'z. B. Mia',maxlength:'30'});const klIn=el('input',{id:'fKl',autocomplete:'off',placeholder:'z. B. 6b',maxlength:'10'});
+  const nameIn=el('input',{id:'fName',autocomplete:'off',placeholder:'z. B. Mia Schulz',maxlength:'40'});const klIn=el('input',{id:'fKl',autocomplete:'off',placeholder:'z. B. 6b',maxlength:'10'});
   nameIn.value=S.name;klIn.value=S.kl;nameIn.oninput=()=>{S.name=nameIn.value;save();paintProf();};klIn.oninput=()=>{S.kl=klIn.value;save();};
   s.append(el('div',{class:'start-hero'},
     el('div',{class:'hero'},el('p',{class:'eyebrow'},'Selbstlernkonzept · Technik'),el('h1',{},'Calliope-Challenges'),
       el('p',{class:'lead',html:'Löse Challenges in deinem eigenen Tempo: <b>in MakeCode programmieren, dann auf deinem Calliope mini testen</b>. Die Chilis zeigen, wie schwer eine Challenge ist. Mit den <b>Checkpoint-Challenges ★</b> erreichst du dein nächstes <b>Skill-Level</b>.'}),
       el('div',{class:'row'},el('button',{class:'btn primary',type:'button','data-go':'board'},'Calliope kennenlernen →'),el('button',{class:'btn',type:'button','data-go':'c1'},'Mit Challenge #01 starten'),el('button',{class:'btn',type:'button','data-go':'howto'},'📖 How-to-Guide'))),
-    el('div',{class:'card'},el('h2',{},'Deine Angaben'),el('label',{class:'field'},'Vorname',nameIn),el('label',{class:'field'},'Klasse',klIn),el('p',{class:'hint'},'Alles bleibt nur in diesem Browser. Unter „Speichern und exportieren“ speicherst du deinen Stand als Ergebnis-PDF.'))));
+    el('div',{class:'card'},el('h2',{},'Deine Angaben'),el('label',{class:'field'},'Vor- und Nachname',nameIn),el('label',{class:'field'},'Klasse',klIn),el('p',{class:'hint'},'Alles bleibt nur in diesem Browser. Unter „Speichern und exportieren“ speicherst du deinen Stand als Ergebnis-PDF.'))));
   s.append(card(el('h2',{},'Schon angefangen?'),el('div',{id:'lpUp1'})));
   s.append(card(el('h2',{},'So arbeitest du'),el('ol',{class:'steps'},
     el('li',{html:'<b>Wähle eine Challenge.</b> Du musst dich nicht an die Reihenfolge halten und nicht alle machen. Du darfst auch gleich schwierigere nehmen.'}),
@@ -1409,15 +1409,12 @@ CH.forEach((c,ci)=>{const s=page('c'+c.n),L=CHILI[c.lv],cp=cpOf(c.n);
 (function(){const s=page('abgabe');
   s.append(el('div',{class:'hero'},el('p',{class:'eyebrow'},'Speichern und exportieren'),el('h1',{},'Ergebnis-PDF'),el('p',{class:'lead'},'Speichere deinen Stand als PDF und lege sie in deinem Ordner ab. Darin stehen deine geschafften Challenges, dein Skill-Level und deine Lernenergie.')));
   s.append(card(el('h2',{},'Dein Stand'),el('div',{id:'sumLvl'}),el('ul',{class:'sumlist',id:'sumList'})));
-  const nm=el('input',{autocomplete:'off',maxlength:'30'}),kl=el('input',{autocomplete:'off',maxlength:'10'});nm.value=S.name;kl.value=S.kl;
+  const nm=el('input',{id:'sfName',autocomplete:'off',maxlength:'40',placeholder:'z. B. Mia Schulz'}),kl=el('input',{id:'sfKl',autocomplete:'off',maxlength:'10',placeholder:'z. B. 6b'});nm.value=S.name;kl.value=S.kl;
   nm.oninput=()=>{S.name=nm.value;$('#fName').value=S.name;save();paintProf();};kl.oninput=()=>{S.kl=kl.value;$('#fKl').value=S.kl;save();};
-  s.append(card(el('h2',{},'Speichern'),el('div',{class:'two'},el('label',{class:'field'},'Vorname',nm),el('label',{class:'field'},'Klasse',kl)),
+  s.append(card(el('h2',{},'Speichern'),el('div',{class:'two'},el('label',{class:'field'},'Vor- und Nachname',nm),el('label',{class:'field'},'Klasse',kl)),
     el('div',{class:'row'},el('button',{class:'btn primary',type:'button',id:'pdfBtn'},'Ergebnis-PDF speichern')),el('p',{class:'hint',id:'pdfNote',hidden:true}),
     el('div',{class:'note warn'},'Heb die Original-PDF auf. Darin steckt dein Arbeitsstand. Eine aus Notability neu exportierte PDF oder ein Bildschirmfoto enthält ihn meist nicht.')));
   s.append(card(el('div',{id:'lpUp2'})));
-  s.append(card(el('h2',{},'Sicherungscode'),el('p',{},'Zusätzlich kannst du deinen Stand als Code kopieren und später hier einfügen.'),el('textarea',{class:'codeout',id:'codeOut',readonly:true,'aria-label':'Sicherungscode'}),
-    el('div',{class:'row'},el('button',{class:'btn',type:'button',id:'codeCopy'},'Code kopieren')),el('p',{class:'hint',id:'codeNote',hidden:true}),
-    el('label',{class:'field'},'Code einfügen',el('textarea',{class:'codeout',id:'codeIn'})),el('div',{class:'row'},el('button',{class:'btn',type:'button',id:'codeLoad'},'Code laden')),el('p',{class:'hint',id:'codeLoadNote',hidden:true})));
   s.append(card(licenseBlock()));
   s.append(pager(['c11','#11 Liegestützzähler'],null));
 })();
@@ -1443,8 +1440,7 @@ function statusTxt(n){const c=CHN[n],q=c.tasks.filter(isDone).length;if(chDone(n
 function paintStatus(){$$('[data-status]').forEach(d=>{const [cls,t]=statusTxt(+d.dataset.status);d.className='status '+cls;d.textContent=t;});}
 function paintSum(){const lv=level();$('#sumLvl').innerHTML='<p>Skill-Level: '+(lv>=0?levelBadge(LEVELS[lv]):'<span class="lvl-badge none">noch keins</span>')+'</p>';
   $('#sumList').replaceChildren(...CH.map(c=>{const d=chDone(c.n);return el('li',{class:d?'done':''},el('span',{html:chiliSvg(c.lv,true,18)}),el('span',{class:'t'},'#'+pad(c.n)+' '+c.t),el('span',{class:'st'},d?'geschafft':S.run[c.n]?'läuft, Fragen offen':c.tasks.some(isDone)?'Fragen begonnen':'offen'));}),
-    el('li',{},el('span',{class:'t'},'Calliope kennenlernen und How-to-Guide'),el('span',{class:'st'},['p1','p2','h1'].filter(isDone).length+' von 3 Fragen')));
-  const co=$('#codeOut');if(co)co.value=window.LP?LP.stateCode():'(nur in der veröffentlichten Fassung)';}
+    el('li',{},el('span',{class:'t'},'Calliope kennenlernen und How-to-Guide'),el('span',{class:'st'},['p1','p2','h1'].filter(isDone).length+' von 3 Fragen')));}
 function refresh(){paintNav();paintProf();paintStart();paintStatus();if(S.pg==='abgabe')paintSum();}
 
 function go(pg,opt){if(!PAGES[pg])pg='start';S.pg=pg;save();Object.keys(PAGES).forEach(k=>PAGES[k].hidden=k!==pg);
@@ -1456,6 +1452,8 @@ document.addEventListener('click',e=>{
   const h=e.target.closest('button[data-how]');if(h){go('howto');const d=$('details[data-how="'+h.dataset.how+'"]',PAGES.howto);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),30);}return;}
 });
 /* lp-shell (seit 19.11.2026): Kapitel und Fortschritt für den gemeinsamen Rahmen (Seitenleiste wird ausgeblendet, wie Arduino) */
+window.LPD={T,get S(){return S;},ids:TASK_IDS,label,done:isDone,extra:()=>CH.filter(c=>S.run[c.n]||(S.tip[c.n]|0)).map(c=>({id:'ch'+c.n,l:'#'+pad(c.n)+' '+c.t+' · am Gerät getestet',s:S.run[c.n]?1:0,h:(S.tip[c.n]|0)>=2?'TE':(S.tip[c.n]|0)?'T':''})),
+  lv:()=>{const l=level();return {n:l>=0?LEVELS[l].t:'',c:[...new Set(LEVELS.flatMap(x=>x.cp))].filter(chDone).map(n=>'#'+pad(n)+' '+CHN[n].t),g:CH.filter(c=>chDone(c.n)).length+' von '+CH.length+' Challenges geschafft'};}}; // Zusammenfassung für den Badge-Pass (assets/lp-support.js)
 window.LPH={nav:null,color:'--accent',bar:'.topbar',tools:'.topbar .spacer',cls:'lps-ardu',chapters:()=>{const G0='Start',out=[{id:'start',label:'Start & Übersicht',group:G0,num:'0',done:0,total:0},
   {id:'board',label:'Calliope kennenlernen',group:G0,num:'1',done:['p1','p2'].filter(isDone).length,total:2},{id:'howto',label:'How-to-Guide',group:G0,num:'2',done:isDone('h1')?1:0,total:1}];
   CH.forEach(c=>out.push({id:'c'+c.n,label:c.t,group:CHILI[c.lv].t,num:'#'+pad(c.n),done:c.tasks.filter(isDone).length+(S.run[c.n]?1:0),total:c.tasks.length+1}));
@@ -1472,13 +1470,6 @@ $('#popX').onclick=()=>{pop.hidden=true;};document.addEventListener('keydown',e=
 /* Hilfe-Knopf des Lernenergie-Moduls: Infotexte der aktuellen Seite */
 if(window.LP_CFG)window.LP_CFG.help=c=>{const pg=c.closest('section.page');if(!pg)return [];if(pg.dataset.pg==='howto')return $$('details[data-how="uebertragen"]',pg);return $$('details.info',pg);};
 
-/* Sicherungscode */
-$('#codeCopy').onclick=async()=>{const n=$('#codeNote');n.hidden=false;try{await navigator.clipboard.writeText($('#codeOut').value);n.textContent='Kopiert. Heb den Code gut auf.';}catch(e){n.textContent='Kopieren hat nicht geklappt. Markiere den Code und kopiere ihn selbst.';}};
-$('#codeLoad').onclick=()=>{const n=$('#codeLoadNote');n.hidden=false;const o=window.LP&&LP._codeFrom($('#codeIn').value||'');
-  if(!o){n.textContent='Das ist kein gültiger Sicherungscode. Kopiere ihn vollständig.';return;}
-  if(window.LP_CFG&&o.s!==LP_CFG.slug){n.textContent='Dieser Code gehört zu einer anderen Lernplattform.';return;}
-  try{Object.keys(o.ls).forEach(k=>localStorage.setItem(k,o.ls[k]));}catch(e){n.textContent='Speichern auf diesem Gerät ist nicht möglich.';return;}
-  n.textContent='Geladen. Die Seite startet neu …';setTimeout(()=>location.reload(),400);};
 
 /* ---------- Ergebnis-PDF ---------- */
 const CP='€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ';

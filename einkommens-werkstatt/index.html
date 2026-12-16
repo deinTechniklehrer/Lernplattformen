@@ -429,14 +429,9 @@ a.btn{text-decoration:none}
         <div class="st-icon"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15 8.6a4 4 0 1 0 0 6.8M7.5 11h6M7.5 13.4h6"/></svg></div>
         <div><p class="eyebrow">Station 1 · Kennenlernen</p><h2 id="h-s1">Die vier Einkommensquellen</h2><p class="goal">Du übst: Einkommensquellen benennen</p></div>
       </div>
-      <details class="fbox resume">
-        <summary>Schon angefangen? Mit Sicherungscode oder gespeicherter PDF weiterarbeiten</summary>
-        <div class="fbox-in">
-          <label class="fbl" for="loadBox1">Sicherungscode einfügen</label>
-          <textarea id="loadBox1" class="code" placeholder="EKW…"></textarea>
-          <div class="row"><button class="btn accent" id="loadBtn1" type="button">Code laden</button></div>
-          <p class="hint" id="loadNote1" hidden aria-live="polite"></p>
-        </div>
+      <details class="fbox resume" id="lpUp1">
+        <summary>Schon angefangen? Mit Ergebnis-PDF weiterarbeiten</summary>
+        <div class="fbox-in"></div>
       </details>
       <div class="info">
         <h3>Woher kommt das Geld?</h3>
@@ -625,32 +620,15 @@ a.btn{text-decoration:none}
       </article>
 
       <article class="task">
-        <header><span class="num">↗</span><h3>Speichern, abgeben, weiterarbeiten</h3></header>
-        <label for="abgName"><b>Dein Name oder Kürzel</b></label>
-        <input type="text" id="abgName" placeholder="z. B. Lea M." autocomplete="off">
-        <p class="hint">Speichere alle Antworten, Prüfergebnisse und dein freiwilliges KI-Feedback als PDF, oder kopiere sie als Text, z. B. für IServ.</p>
+        <header><span class="num">↗</span><h3>Speichern und exportieren</h3></header>
+        <label for="abgName"><b>Vor- und Nachname</b></label>
+        <input type="text" id="abgName" maxlength="40" placeholder="z. B. Mia Schulz" autocomplete="name">
+        <p class="hint">Speichere alle Antworten, Prüfergebnisse und dein freiwilliges KI-Feedback als PDF. Darin steckt auch dein Arbeitsstand.</p>
         <div class="row"><button class="btn accent" id="pdfBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF speichern</button><button class="btn soft" id="txtBtn" type="button">Als Text kopieren</button></div>
         <p class="hint" id="pdfNote" hidden aria-live="polite"></p>
         <label class="sr" for="txtOut">Deine Ergebnisse als Text</label>
         <textarea id="txtOut" class="code" readonly hidden></textarea>
-        <div class="split">
-          <div class="half">
-            <h4>Sicherungscode erstellen</h4>
-            <p class="hint">Im Code steckt dein ganzer Stand. Schick ihn über IServ an deine Lehrkraft (Abgabe) oder an dich selbst, um später oder auf einem anderen Gerät weiterzuarbeiten.</p>
-            <div class="row"><button class="btn accent" id="mkCode" type="button">Code erstellen</button><button class="btn soft" id="cpCode" type="button" hidden>Code kopieren</button></div>
-            <label class="sr" for="codeOut">Sicherungscode</label>
-            <textarea id="codeOut" class="code" readonly hidden></textarea>
-            <p class="hint" id="codeNote" hidden aria-live="polite"></p>
-          </div>
-          <div class="half">
-            <h4>Mit Code weiterarbeiten</h4>
-            <p class="hint">Füge einen Sicherungscode ein. Dein aktueller Stand auf diesem Gerät wird dabei ersetzt.</p>
-            <label class="sr" for="loadBox5">Sicherungscode einfügen</label>
-            <textarea id="loadBox5" class="code" placeholder="EKW…"></textarea>
-            <div class="row"><button class="btn soft" id="loadBtn5" type="button">Code laden</button></div>
-            <p class="hint" id="loadNote5" hidden aria-live="polite"></p>
-          </div>
-        </div>
+        <div id="lpUp2"></div>
         <div class="row" style="margin-top:6px"><button class="btn soft" id="reset" type="button">Alles löschen und neu beginnen</button></div>
       </article>
     </section>
@@ -671,7 +649,7 @@ a.btn{text-decoration:none}
   </div>
 </footer>
 
-<script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["einkommens-werkstatt-v1"], "bottom": 78, "anchors": [{"sel": "#loadBtn1", "mode": "row"}, {"sel": "#loadBtn5", "mode": "row"}], "slug": "einkommens-werkstatt", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script>
+<script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["einkommens-werkstatt-v1"], "bottom": 78, "anchors": [{"sel": "#lpUp1 .fbox-in", "mode": "append"}, {"sel": "#lpUp2", "mode": "append"}], "who": {"n": ["#abgName"], "k": null, "f": ["name"]}, "slug": "einkommens-werkstatt", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script>
 <script>
 (function(){
 "use strict";
@@ -799,7 +777,6 @@ async function copyTo(text,note,ta){
   try{await navigator.clipboard.writeText(text);ta.hidden=true;note.hidden=false;note.textContent='Kopiert! Öffne fobizz und füge den Text im Chat ein.';}
   catch(e){ta.hidden=false;ta.value=text;ta.focus();ta.select();note.hidden=false;note.textContent='Der Text ist markiert. Kopiere ihn (Strg+C, am iPad: gedrückt halten → Kopieren) und füge ihn bei fobizz ein.';}
 }
-async function copyTo2(text,note,ta){try{await navigator.clipboard.writeText(text);note.hidden=false;note.textContent='Kopiert! Füge den Code in deine IServ-Nachricht ein.';}catch(e){ta.hidden=false;ta.focus();ta.select();note.hidden=false;note.textContent='Der Code ist markiert. Kopiere ihn (Strg+C, am iPad: gedrückt halten → Kopieren).';}}
 const KI_OPT=["e7", "e12"];
 function mountOpen(){
   $$('[data-open]').forEach(host=>{
@@ -1044,41 +1021,6 @@ async function copyText(){
 }
 
 
-/* ---------- Sicherungscode ---------- */
-function b64urlFromBytes(bytes){let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
-function bytesFromB64url(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const bin=atob(t);const b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return b;}
-async function makeSaveCode(){
-  const data=Object.assign({},S,{name:$('#abgName').value.trim()||S.name||''});
-  const raw=new TextEncoder().encode(JSON.stringify({v:1,d:new Date().toISOString(),s:data}));
-  if(typeof CompressionStream==='function'){
-    try{const cs=new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));const buf=new Uint8Array(await new Response(cs).arrayBuffer());return 'EKW2.'+b64urlFromBytes(buf);}catch(e){}
-  }
-  return 'EKW1.'+b64urlFromBytes(raw);
-}
-async function readSaveCode(text){
-  const m=String(text||'').replace(/\s+/g,'').match(/EKW([12])\.([A-Za-z0-9_-]+)/);
-  if(!m) throw new Error('nocode');
-  let bytes=bytesFromB64url(m[2]);
-  if(m[1]==='2'){ if(typeof DecompressionStream!=='function') throw new Error('nodecomp'); const ds=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')); bytes=new Uint8Array(await new Response(ds).arrayBuffer()); }
-  const o=JSON.parse(new TextDecoder().decode(bytes));
-  if(!o||o.v!==1||!o.s) throw new Error('bad');
-  return o;
-}
-async function onMakeCode(){
-  S.name=$('#abgName').value.trim(); save();
-  const note=$('#codeNote'), ta=$('#codeOut'); note.hidden=false; note.textContent='Code wird erstellt …';
-  try{ const c=await makeSaveCode(); ta.value=c; ta.hidden=false; $('#cpCode').hidden=false; note.textContent=S.name?`Code für ${S.name} erstellt. Kopiere ihn vollständig.`:'Code erstellt. Tipp: Trag oben deinen Namen oder dein Kürzel ein, dann weiß deine Lehrkraft, von wem der Code ist.'; }
-  catch(e){ note.textContent='Der Code konnte nicht erstellt werden. Nutze „Als Text kopieren“.'; }
-}
-const loadArmed={};
-async function onLoad(n){
-  const box=$('#loadBox'+n), note=$('#loadNote'+n), btn=$('#loadBtn'+n); note.hidden=false;
-  let o; try{ o=await readSaveCode(box.value); }catch(e){ note.textContent = e.message==='nocode' ? 'Kein Sicherungscode gefunden. Er beginnt mit „EKW“.' : e.message==='nodecomp' ? 'Dieser Browser kann den Code nicht entpacken. Öffne die Seite in einem aktuellen Browser.' : 'Der Code ist unvollständig oder beschädigt. Kopiere ihn noch einmal ganz.'; return; }
-  if(!loadArmed[n]){ loadArmed[n]=true; btn.textContent='Ja, Stand ersetzen'; note.textContent=`Gefunden: Stand von ${o.s.name||'ohne Namen'} vom ${new Date(o.d).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} Uhr. Dein aktueller Stand auf diesem Gerät wird ersetzt. Tippe noch einmal zum Bestätigen.`; setTimeout(()=>{loadArmed[n]=false; if(btn.isConnected) btn.textContent='Code laden';},8000); return; }
-  try{ localStorage.setItem(KEY,JSON.stringify(Object.assign(blank(),o.s))); }catch(e){ note.textContent='Speichern auf diesem Gerät ist nicht möglich (z. B. privates Fenster).'; return; }
-  location.reload();
-}
-
 /* ---------- Popover ---------- */
 const pop=$('#pop'); let popFrom=null;
 function openPop(btn,h,p){$('#popH').textContent=h;$('#popP').textContent=p;pop.hidden=false;popFrom=btn;const r=btn.getBoundingClientRect(),w=pop.offsetWidth;let left=r.left+window.scrollX;left=Math.min(left,window.scrollX+document.documentElement.clientWidth-w-16);left=Math.max(16+window.scrollX,left);pop.style.left=left+'px';pop.style.top=(r.bottom+window.scrollY+8)+'px';$('#popX').focus({preventScroll:true});}
@@ -1094,6 +1036,7 @@ function stationDone(i){
   if(i===3) return !!(S.chk.e8&&S.chk.e9) && answered('e10');
   if(i===4) return S.planTouched && answered('e12') && !!S.chk.e13;
 }
+window.LPD={prog:()=>parseInt($('#progTxt').textContent,10),tasks:()=>Object.keys(OPEN).map(id=>{const t=OPEN[id];return {id:id,l:'Aufgabe '+(t.nr||id.replace(/^a/,''))+': '+(t.title||String(t.q||'').split(/[.?]/)[0]),s:answered(id)?1:0,t:String(S.ans[id]||'').trim()};})};
 function progress(){
   const steps=[!!S.chk.e1,!!S.chk.e2,answered('e3'),answered('e4'),!!S.chk.e5a,answered('e5b'),!!S.chk.e6,answered('e7'),!!S.chk.e8,!!S.chk.e9,answered('e10'),S.planTouched,answered('e12'),!!S.chk.e13];
   const p=Math.round(steps.filter(Boolean).length/steps.length*100); $('#progTxt').textContent=p+' %'; $('#progBar').style.width=p+'%';
@@ -1121,8 +1064,6 @@ $$('.tier').forEach(t=>t.addEventListener('click',()=>t.setAttribute('aria-expan
 $('#chk-e1').onclick=checkSrc; $('#chk-e2').onclick=checkPeople; $('#chk-e5a').onclick=checkE5a; $('#chk-e6').onclick=checkCases; $('#chk-e8').onclick=checkG1; $('#chk-e9').onclick=checkG2; $('#chk-e13').onclick=checkQuiz;
 $('#e5a').value=S.e5a; $('#e5a').oninput=e=>{S.e5a=e.target.value;save();};
 $('#abgName').value=S.name||''; $('#pdfBtn').onclick=savePdf; $('#txtBtn').onclick=copyText;
-$('#mkCode').onclick=onMakeCode; $('#cpCode').onclick=()=>copyTo2($('#codeOut').value,$('#codeNote'),$('#codeOut'));
-$('#loadBtn1').onclick=()=>onLoad(1); $('#loadBtn5').onclick=()=>onLoad(5);
 let resetArmed=false;
 $('#reset').onclick=()=>{const b=$('#reset');if(!resetArmed){resetArmed=true;b.textContent='Wirklich alles löschen? Nochmal tippen';b.style.background='var(--bad)';b.style.color='var(--on-accent)';setTimeout(()=>{resetArmed=false;b.textContent='Alles löschen und neu beginnen';b.style.background='';b.style.color='';},4000);return;}try{localStorage.removeItem(KEY);}catch(e){}location.reload();};
 $('#prev').onclick=()=>go(S.st-1); $('#next').onclick=()=>go(S.st+1);
