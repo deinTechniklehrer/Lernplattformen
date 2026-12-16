@@ -800,6 +800,7 @@ table.tg{border-collapse:collapse;width:100%;font-size:14px}
 .who-err{color:var(--rot-ink);font-weight:700;font-size:15px}
 @media(max-width:430px){.who{grid-template-columns:minmax(0,1fr)}}
 
+
 </style>
 
 <div class="app">
@@ -834,12 +835,10 @@ table.tg{border-collapse:collapse;width:100%;font-size:14px}
         <div><p class="eyebrow">Level 1 · Station 1.1 · KI begegnen · ca. 30 Min.</p><h2 id="h-s0">Was ist KI?</h2><p class="goal">Du lernst: KI erkennt Muster und begegnet dir jeden Tag.</p><p class="lits"><span class="lit">KI begegnen</span><span class="lit dd">🙋 individuell</span></p></div>
       </div>
       <details class="fbox resume">
-        <summary>Schon angefangen? Mit Sicherungscode oder gespeicherter Datei weiterarbeiten</summary>
+        <summary>Schon angefangen? Mit deiner Ergebnis-PDF weitermachen</summary>
         <div class="fbox-in">
-          <label class="fbl" for="loadBox1">Sicherungscode einfügen</label>
-          <textarea id="loadBox1" class="code" placeholder="KIL…"></textarea>
-          <div class="row"><button class="btn accent" id="loadBtn1" type="button">Code laden</button><label class="btn soft filebtn" for="loadFile1">PNG oder PDF laden<input type="file" id="loadFile1" accept=".png,.pdf,image/png,application/pdf"></label></div>
-          <p class="hint">Oder lade dein gespeichertes Badge (PNG/PDF) oder dein Ergebnis-PDF hoch. Darin steckt dein Sicherungscode.</p>
+          <p class="hint">In deiner Ergebnis-PDF steckt dein ganzer Arbeitsstand. Lade sie hier, dann geht es an derselben Stelle weiter. Das klappt nur mit der Original-PDF, die du hier gespeichert hast. Eine aus Notability neu exportierte PDF oder ein Bildschirmfoto enthält den Arbeitsstand meist nicht. Ein älteres Badge-Bild (PNG) kannst du auch laden.</p>
+          <div class="row"><label class="btn accent filebtn" for="loadFile1">PDF laden<input type="file" id="loadFile1" accept=".pdf,application/pdf,.png,image/png"></label><button class="btn soft" id="loadOk1" type="button" hidden>Ja, Stand laden</button></div>
           <p class="hint" id="loadNote1" hidden aria-live="polite"></p>
         </div>
       </details>
@@ -2003,16 +2002,14 @@ table.tg{border-collapse:collapse;width:100%;font-size:14px}
           <div id="klWrap"><label for="abgKl"><b>Klasse</b> <span class="req">(Pflicht)</span></label>
             <input type="text" id="abgKl" placeholder="z. B. 8b" autocomplete="off" maxlength="10" aria-required="true" aria-describedby="whoHint whoNote"></div>
         </div>
-        <p class="hint" id="whoHint">Ohne Vor- und Nachname und Klasse kannst du nichts speichern. Beides steht dann in deiner Datei und in deinem Sicherungscode.</p>
+        <p class="hint" id="whoHint">Ohne Vor- und Nachname und Klasse kannst du nichts speichern. Beides steht dann in deiner Ergebnis-PDF.</p>
         <p class="hint who-err" id="whoNote" hidden role="alert"></p>
         <div class="lock" id="lock"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Dein Badge kannst du jederzeit ansehen. Für ein Level brauchst du alle fünf Stationen und die Prüfung. Die Punkte auf den Kacheln zeigen, in welchen Level du einen Bereich schon geschafft hast.</span></div>
         <div class="lic-wrap">
           <img class="lic-img" id="licImg" alt="Vorschau deines AI Badge">
         </div>
-        <div class="row"><button class="btn accent" id="licPng" type="button"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>Als Bild speichern (PNG)</button><button class="btn soft" id="licPdf" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Als PDF speichern</button></div>
-        <p class="hint" id="licNote" hidden aria-live="polite"></p>
         <div class="todo" id="licTodo"></div>
-        <div class="ipad"><b>So kommt dein Badge in Notability</b><span>Speichere es als Bild oder PDF in der Dateien-App. Füge das Bild dann in eine Notiz ein oder importiere die PDF in Notability. Schaffst du ein neues Level, speicherst du es einfach noch einmal.</span></div>
+        <div class="ipad"><b>So kommt dein Badge in Notability</b><span>Speichere unten deine Ergebnis-PDF in der Dateien-App und importiere sie in Notability. Dein Badge steht auf der ersten Seite. Schaffst du ein neues Level, speicherst du die PDF einfach noch einmal.</span></div>
       </article>
 
       <article class="task">
@@ -2021,31 +2018,14 @@ table.tg{border-collapse:collapse;width:100%;font-size:14px}
       </article>
 
       <article class="task">
-        <header><span class="num">↗</span><h3>Ergebnisse speichern und abgeben</h3></header>
-        <p class="hint">Speichere alle Antworten, Prüfergebnisse und dein fobizz-Feedback als PDF, oder kopiere sie als Text, z. B. für IServ.</p>
-        <div class="row"><button class="btn accent" id="pdfBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Ergebnisse als PDF</button><button class="btn soft" id="txtBtn" type="button">Als Text kopieren</button></div>
+        <header><span class="num">↗</span><h3>Speichern und exportieren</h3></header>
+        <p class="hint">In deiner Ergebnis-PDF steht alles: dein Badge, deine Antworten, deine Prüfungsergebnisse, dein KI-Feedback und dein Arbeitsstand. Mit ihr arbeitest du später oder auf einem anderen Gerät weiter. Heb die Original-PDF auf.</p>
+        <div class="row"><button class="btn accent" id="pdfBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Ergebnis-PDF speichern</button><label class="btn soft filebtn" for="loadFile6">PDF laden<input type="file" id="loadFile6" accept=".pdf,application/pdf,.png,image/png"></label><button class="btn soft" id="loadOk6" type="button" hidden>Ja, Stand laden</button></div>
         <p class="hint" id="pdfNote" hidden aria-live="polite"></p>
+        <p class="hint" id="loadNote6" hidden aria-live="polite"></p>
+        <div class="row"><button class="btn soft" id="txtBtn" type="button">Antworten als Text kopieren</button><button class="btn soft" id="reset" type="button">Alles löschen und neu beginnen</button></div>
         <label class="sr" for="txtOut">Deine Ergebnisse als Text</label>
         <textarea id="txtOut" class="code" readonly hidden></textarea>
-        <div class="split">
-          <div class="half">
-            <h4>Sicherungscode erstellen</h4>
-            <p class="hint">Im Code steckt dein ganzer Stand. Schick ihn über IServ an deine Lehrkraft (Abgabe) oder an dich selbst, um später oder auf einem anderen Gerät weiterzuarbeiten.</p>
-            <div class="row"><button class="btn accent" id="mkCode" type="button">Code erstellen</button><button class="btn soft" id="cpCode" type="button" hidden>Code kopieren</button></div>
-            <label class="sr" for="codeOut">Sicherungscode</label>
-            <textarea id="codeOut" class="code" readonly hidden></textarea>
-            <p class="hint" id="codeNote" hidden aria-live="polite"></p>
-          </div>
-          <div class="half">
-            <h4>Mit Code weiterarbeiten</h4>
-            <p class="hint">Füge einen Sicherungscode ein oder lade dein gespeichertes Badge oder Ergebnis-PDF hoch. Dein aktueller Stand auf diesem Gerät wird dabei ersetzt.</p>
-            <label class="sr" for="loadBox6">Sicherungscode einfügen</label>
-            <textarea id="loadBox6" class="code" placeholder="KIL…"></textarea>
-            <div class="row"><button class="btn soft" id="loadBtn6" type="button">Code laden</button><label class="btn soft filebtn" for="loadFile6">PNG oder PDF laden<input type="file" id="loadFile6" accept=".png,.pdf,image/png,application/pdf"></label></div>
-            <p class="hint" id="loadNote6" hidden aria-live="polite"></p>
-          </div>
-        </div>
-        <div class="row"><button class="btn soft" id="reset" type="button">Alles löschen und neu beginnen</button></div>
       </article>
     </div>
   </main>
@@ -3193,19 +3173,7 @@ function renderLic(){
   $('#lock').hidden=reachedLevel()===3;renderTodo();
   clearTimeout(licT);licT=setTimeout(async()=>{try{const c=await drawLic();$('#licImg').src=c.toDataURL('image/png');}catch(e){}},200);
 }
-async function saveLic(kind){
-  const note=$('#licNote');if(!whoCheck()){note.hidden=true;return;}note.hidden=false;
-  if(kind==='pdf'&&!window.jspdf){note.textContent='Das PDF-Werkzeug konnte nicht geladen werden. Speichere das Badge als Bild.';return;}
-  if(!dl){note.textContent='Speichern ist in dieser Ansicht nicht verfügbar. Öffne die Lernplattform über den Link deiner Lehrkraft.';return;}
-  const btns=[$('#licPng'),$('#licPdf')];btns.forEach(b=>b.disabled=true);note.textContent='Dein Badge wird erstellt …';
-  try{
-    const c=await drawLic(),lvR=reachedLevel();let blob,fn='AI-Badge_'+(lvR?'Level'+lvR+'_':'')+(norm(S.name)||'Name');
-    if(kind==='png'){blob=await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png'));blob=await pngWithCode(blob,await makeSaveCode());fn+='.png';}
-    else{const { jsPDF }=window.jspdf;const doc=new jsPDF({unit:'mm',format:[160,100],orientation:'landscape'});doc.addImage(c.toDataURL('image/png'),'PNG',0,0,160,100,undefined,'FAST');pdfCode(doc,await makeSaveCode());blob=doc.output('blob');fn+='.pdf';}
-    note.textContent='Bestätige das Speichern im Fenster.';await dl.save({filename:fn,data:blob});note.textContent=lvR?`Gespeichert! Level ${lvR} (${LV[lvR].name}) steht auf deinem Badge.`:'Gespeichert. Auf deinem Badge steht noch „In Arbeit“. Wenn du Level 1 geschafft hast, speicherst du es einfach noch einmal.';note.textContent+=' Dein Sicherungscode steckt mit in der Datei.';
-  }catch(e){const cd=e&&e.code;note.textContent=cd==='declined'?'Speichern abgebrochen.':cd==='rate_limited'?'Es ist schon ein Speichern-Fenster offen. Schließ es und versuch es noch einmal.':'Das Badge konnte nicht gespeichert werden. Versuch es noch einmal.';}
-  finally{btns.forEach(b=>b.disabled=false);}
-}
+/* Seit 16.12.2026 gibt es keine eigene Badge-Datei mehr: Das Badge steht auf Seite 1 der Ergebnis-PDF (savePdf). */
 
 /* ---------- Überblick ---------- */
 const answered=id=>(S.ans[id]||'').trim().length>=15;
@@ -3273,7 +3241,7 @@ function reportText(){
   if(window.LP)out.push(...LP.textLines());
   return out.join('\n');
 }
-function makePdfBlob(code){
+function makePdfBlob(code,lic){
   const { jsPDF } = window.jspdf; const doc=new jsPDF({unit:'mm',format:'a4'});
   const W=210,M=16,CW=W-2*M,BOTTOM=282;let y=16;const INK=[23,32,26],MUTED=[85,98,90],GREEN=[23,107,10];
   const ensure=h=>{if(y+h>BOTTOM){doc.addPage();y=18;}};
@@ -3283,8 +3251,9 @@ function makePdfBlob(code){
   doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(...INK);doc.text(pdfClean('AI Badge'),M,y+6);
   doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...MUTED);doc.text(pdfClean('Meine Ergebnisse · AI Badge'),M,y+11.5);y+=18;
   const name=$('#abgName').value.trim();
-  doc.setFillColor(231,237,230);doc.roundedRect(M,y,CW,10,2,2,'F');doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(...INK);doc.text(pdfClean(`Name: ${name||'–'}${TEACHER?'':'   ·   Klasse: '+(S.kl||'–')}`),M+4,y+6.5);
-  doc.setFont('helvetica','normal');doc.text(pdfClean(`Stand: ${nowDE()}   ·   Höchstes Level: ${lvTxt()}`),M+CW-4,y+6.5,{align:'right'});y+=16;
+  doc.setFillColor(231,237,230);doc.roundedRect(M,y,CW,15,2,2,'F');doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(...INK);doc.text(pdfClean(`Name: ${name||'–'}${TEACHER?'':'   ·   Klasse: '+(S.kl||'–')}`),M+4,y+6.2);
+  doc.setFont('helvetica','normal');doc.text(pdfClean(`Stand: ${nowDE()}   ·   Höchstes Level: ${lvTxt()}`),M+4,y+11.6);y+=21;
+  if(lic){const lh=CW*LIC_H/LIC_W;try{doc.addImage(lic,'PNG',M,y,CW,lh,undefined,'FAST');y+=lh+8;}catch(e){}}
   buildReport().forEach(sec=>{ensure(24);doc.setFillColor(...sec.rgb);doc.roundedRect(M,y,CW,9,2,2,'F');doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(255,255,255);doc.text(pdfClean(sec.title),M+4,y+6.2);y+=13;
     sec.items.forEach(it=>{ensure(14);
       if(it.t==='q'){write(it.q,{size:9.5,style:'bold',color:MUTED,after:0.8});write(it.a||'(keine Antwort)',{style:it.a?'normal':'italic',color:it.a?INK:MUTED,after:it.ki?1:3});}
@@ -3300,7 +3269,7 @@ async function savePdf(){
   if(!window.jspdf){note.textContent='Das PDF-Werkzeug konnte nicht geladen werden. Nutze „Als Text kopieren“.';return;}
   if(!dl){note.textContent='PDF-Speichern ist in dieser Ansicht nicht verfügbar. Nutze „Als Text kopieren“.';return;}
   btn.disabled=true;note.textContent='PDF wird erstellt …';
-  try{const blob=makePdfBlob(await makeSaveCode());note.textContent='Bestätige das Speichern im Fenster.';await dl.save({filename:'AI-Badge_Ergebnisse_'+(norm(S.name)||'Name')+'.pdf',data:blob});note.textContent='PDF gespeichert. Dein Sicherungscode steckt mit in der Datei: Damit kannst du später über „PNG oder PDF laden“ weiterarbeiten.';}
+  try{let lic=null;try{lic=(await drawLic()).toDataURL('image/png');}catch(e){}const blob=makePdfBlob(await makeSaveCode(),lic);note.textContent='Bestätige das Speichern im Fenster.';await dl.save({filename:'AI-Badge_Ergebnisse_'+(norm(S.name)||'Name')+'.pdf',data:blob});note.textContent='Gespeichert. In der PDF steht alles, auch dein Arbeitsstand. Über „PDF laden“ arbeitest du später damit weiter. Heb die Original-PDF auf.';}
   catch(e){const c=e&&e.code;note.textContent=c==='declined'?'Speichern abgebrochen.':c==='rate_limited'?'Es ist schon ein Speichern-Fenster offen. Schließ es und versuch es noch einmal.':'Das PDF konnte nicht gespeichert werden. Nutze „Als Text kopieren“.';}
   finally{btn.disabled=false;}
 }
@@ -3312,18 +3281,8 @@ async function copyText(){
 
 
 
-/* ---------- Sicherungscode in PNG/PDF ---------- */
-const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
-function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRCT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
-async function pngWithCode(blob,code){
-  try{const b=new Uint8Array(await blob.arrayBuffer()),e=b.length-12;
-    if(String.fromCharCode(b[e+4],b[e+5],b[e+6],b[e+7])!=='IEND')return blob;
-    const enc=new TextEncoder(),typ=enc.encode('tEXt'),dat=enc.encode('AI-Badge-Sicherungscode\0'+code+' '),ch=new Uint8Array(12+dat.length),dv=new DataView(ch.buffer);
-    dv.setUint32(0,dat.length);ch.set(typ,4);ch.set(dat,8);const ci=new Uint8Array(4+dat.length);ci.set(typ,0);ci.set(dat,4);dv.setUint32(8+dat.length,crc32(ci));
-    const out=new Uint8Array(b.length+ch.length);out.set(b.subarray(0,e),0);out.set(ch,e);out.set(b.subarray(e),e+ch.length);return new Blob([out],{type:'image/png'});
-  }catch(err){return blob;}
-}
-function pdfCode(doc,code){try{if(code)doc.setProperties({title:'AI Badge',subject:'AI Badge – mit Sicherungscode zum Weiterarbeiten',keywords:code,creator:'deinTechniklehrer'});}catch(e){}}
+/* ---------- Arbeitsstand in der Ergebnis-PDF ---------- */
+function pdfCode(doc,code){try{if(code)doc.setProperties({title:'AI Badge',subject:'AI Badge – Ergebnis-PDF mit Arbeitsstand',keywords:code,creator:'deinTechniklehrer'});}catch(e){}}
 async function codeFromFile(file){
   const buf=new Uint8Array(await file.arrayBuffer());const txt=new TextDecoder('latin1').decode(buf);
   const all=(txt.match(/KI[LF][12]\.[A-Za-z0-9_-]{20,}/g)||[]).sort((a,b)=>b.length-a.length);
@@ -3331,19 +3290,20 @@ async function codeFromFile(file){
   return all[0]||'';
 }
 async function onLoadFile(n,inp){
-  const f=inp.files&&inp.files[0],note=$('#loadNote'+n),box=$('#loadBox'+n);if(!f)return;note.hidden=false;note.textContent='Datei wird gelesen …';
+  const f=inp.files&&inp.files[0],note=$('#loadNote'+n);if(!f)return;note.hidden=false;note.textContent='Datei wird gelesen …';$('#loadOk'+n).hidden=true;
   let code='';try{code=await codeFromFile(f);}catch(e){}
   inp.value='';
-  if(!code){note.textContent='In dieser Datei steckt kein Sicherungscode. Das klappt nur mit PNG- oder PDF-Dateien, die du hier mit „Speichern“ erstellt hast. Ein Bildschirmfoto oder eine Datei, die du aus Notability neu exportiert hast, enthält den Code meist nicht. Nimm dann den Sicherungscode.';return;}
-  box.value=code;loadArmed[n]=false;onLoad(n);
+  if(!code){note.textContent='In dieser Datei steckt kein Arbeitsstand. Das klappt nur mit der Original-PDF, die du hier gespeichert hast. Eine aus Notability neu exportierte PDF oder ein Bildschirmfoto enthält ihn meist nicht.';return;}
+  loadShow(n,code);
 }
 
 /* ---------- Sicherungscode ---------- */
 function b64urlFromBytes(bytes){let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function bytesFromB64url(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const bin=atob(t);const b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return b;}
 /* ---------- Name und Klasse: Pflicht vor dem Speichern (seit 16.12.2026) ----------
-   Im Sicherungscode stehen beide im Stand (o.s.name, o.s.kl, wie P.name und P.kl im Badge-Pass)
-   und noch einmal in der Auswertung (o.a). Alte Codes ohne kl und ohne a laden weiter. */
+   Im Arbeitsstand der Ergebnis-PDF (Code KIL1./KIL2. in den PDF-Eigenschaften) stehen beide im Stand
+   (o.s.name, o.s.kl, wie P.name und P.kl im Badge-Pass) und noch einmal in der Auswertung (o.a).
+   Einen Sicherungscode zum Kopieren gibt es seit 16.12.2026 nicht mehr, geladen wird nur über die Datei. Ältere Badge-Bilder und PDFs laden weiter. */
 const cleanWho=v=>String(v||'').trim().replace(/\s+/g,' ');
 function nameOk(v){return cleanWho(v).split(' ').filter(w=>w.replace(/[^\p{L}]/gu,'').length>=2).length>=2;}
 function klOk(v){v=cleanWho(v);return v.length>0&&v.length<=10&&/\d/.test(v);}
@@ -3389,16 +3349,16 @@ async function readSaveCode(text){
   if(!o||o.v!==1||o.p!=='level'||!o.s)throw new Error('bad');
   return o;
 }
-async function onMakeCode(){
-  const note=$('#codeNote'),ta=$('#codeOut');if(TEACHER)whoRead();else if(!whoCheck(note)){ta.hidden=true;$('#cpCode').hidden=true;return;}note.hidden=false;note.textContent='Code wird erstellt …';
-  try{const c=await makeSaveCode();ta.value=c;ta.hidden=false;$('#cpCode').hidden=false;note.textContent=S.name?`Code für ${S.name}${S.kl?', Klasse '+S.kl:''} erstellt. Kopiere ihn vollständig.`:'Code erstellt. Tipp: Trag oben deinen Namen ein, dann weiß deine Lehrkraft, von wem der Code ist.';}
-  catch(e){note.textContent='Der Code konnte nicht erstellt werden. Nutze „Als Text kopieren“.';}
+/* Stand laden: nur noch aus einer Datei (Ergebnis-PDF, ältere Badge-PNG und -PDF, onLoadFile). Erst zeigen, dann bestätigen. */
+const loadFound={};
+async function loadShow(n,text){
+  const note=$('#loadNote'+n),ok=$('#loadOk'+n);note.hidden=false;ok.hidden=true;loadFound[n]=null;
+  let o;try{o=await readSaveCode(text);}catch(e){note.textContent=e.message==='nocode'?'In dieser Datei steckt kein Arbeitsstand.':e.message==='other'?'Diese Datei stammt aus dem früheren KI-Führerschein. Sie passt nicht zum AI Badge.':e.message==='nodecomp'?'Dieser Browser kann den Arbeitsstand nicht entpacken. Öffne die Seite in einem aktuellen Browser.':'Der Arbeitsstand ist unvollständig oder beschädigt.';return;}
+  loadFound[n]=o;ok.hidden=false;
+  note.textContent=`Gefunden: Stand von ${o.s.name||'ohne Namen'}${o.s.kl?', Klasse '+o.s.kl:''} vom ${new Date(o.d).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} Uhr. Dein aktueller Stand auf diesem Gerät wird ersetzt. Tippe auf „Ja, Stand laden“.`;
 }
-const loadArmed={};
-async function onLoad(n){
-  const box=$('#loadBox'+n),note=$('#loadNote'+n),btn=$('#loadBtn'+n);note.hidden=false;
-  let o;try{o=await readSaveCode(box.value);}catch(e){note.textContent=e.message==='nocode'?'Kein Sicherungscode gefunden. Er beginnt mit „KIL“.':e.message==='other'?'Das ist ein Code aus dem früheren KI-Führerschein. Er passt nicht zum AI Badge.':e.message==='nodecomp'?'Dieser Browser kann den Code nicht entpacken. Öffne die Seite in einem aktuellen Browser.':'Der Code ist unvollständig oder beschädigt. Kopiere ihn noch einmal ganz.';return;}
-  if(!loadArmed[n]){loadArmed[n]=true;btn.textContent='Ja, Stand ersetzen';note.textContent=`Gefunden: Stand von ${o.s.name||'ohne Namen'}${o.s.kl?', Klasse '+o.s.kl:''} vom ${new Date(o.d).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} Uhr. Dein aktueller Stand auf diesem Gerät wird ersetzt. Tippe noch einmal zum Bestätigen.`;setTimeout(()=>{loadArmed[n]=false;if(btn.isConnected)btn.textContent='Code laden';},8000);return;}
+function onLoadOk(n){
+  const o=loadFound[n],note=$('#loadNote'+n);if(!o)return;
   try{localStorage.setItem(KEY,JSON.stringify(Object.assign(blank(),o.s)));}catch(e){note.textContent='Speichern auf diesem Gerät ist nicht möglich (z. B. privates Fenster).';return;}
   location.reload();
 }
@@ -3563,10 +3523,8 @@ $('#abgName').value=S.name||'';$('#abgName').addEventListener('input',()=>{whoLi
 $('#abgName').addEventListener('change',()=>{$('#abgName').value=cleanWho($('#abgName').value);});
 if(TEACHER){$('#klWrap').remove();$('#who').classList.add('one');$('#whoHint').hidden=true;$('label[for="abgName"]').innerHTML='<b>Dein Name</b>';}
 else{$('#abgKl').value=S.kl||'';$('#abgKl').addEventListener('input',whoLive);$('#abgKl').addEventListener('change',()=>{$('#abgKl').value=cleanWho($('#abgKl').value);});}
-$('#licPng').onclick=()=>saveLic('png');$('#licPdf').onclick=()=>saveLic('pdf');$('#pdfBtn').onclick=savePdf;$('#txtBtn').onclick=copyText;
-$('#mkCode').onclick=onMakeCode;$('#cpCode').onclick=()=>copyTo2($('#codeOut').value,$('#codeNote'),$('#codeOut'),'Kopiert! Füge den Code in deine IServ-Nachricht ein.');
-$('#loadBtn1').onclick=()=>onLoad(1);$('#loadBtn6').onclick=()=>onLoad(6);
-[1,6].forEach(n=>{const f=$('#loadFile'+n);if(f)f.onchange=()=>onLoadFile(n,f);});
+$('#pdfBtn').onclick=savePdf;$('#txtBtn').onclick=copyText;
+[1,6].forEach(n=>{const f=$('#loadFile'+n);f.onchange=()=>onLoadFile(n,f);$('#loadOk'+n).onclick=()=>onLoadOk(n);});
 let resetArmed=false;
 $('#reset').onclick=()=>{const b=$('#reset');if(!resetArmed){resetArmed=true;b.textContent='Wirklich alles löschen? Nochmal tippen';b.style.background='var(--rot)';b.style.color='var(--on-accent)';setTimeout(()=>{resetArmed=false;b.textContent='Alles löschen und neu beginnen';b.style.background='';b.style.color='';},4000);return;}try{localStorage.removeItem(KEY);}catch(e){}location.reload();};
 $('#prev').onclick=()=>go(S.st-1);$('#next').onclick=()=>go(S.st+1);
