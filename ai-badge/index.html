@@ -801,6 +801,25 @@ table.tg{border-collapse:collapse;width:100%;font-size:14px}
 @media(max-width:430px){.who{grid-template-columns:minmax(0,1fr)}}
 
 
+/* Vier Stufen vom Chat zum Koordinator (Station 3.4, seit 16.12.2026) */
+.ags-fig{margin:14px 0}
+.ags{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.ags-c{border:2px solid var(--c);border-radius:14px;background:var(--surface);padding:12px;display:grid;gap:6px;align-content:start;min-height:calc(230px + var(--n)*26px)}
+.ags-c:nth-child(n+3){background:var(--c-soft)}
+.ags-e{font-size:26px;line-height:1}
+.ags-t{font-size:16px;line-height:1.25;color:var(--ink)}
+.ags-m{display:flex;gap:4px}.ags-m i{width:12px;height:12px;border-radius:50%;border:2px solid var(--c)}.ags-m i.on{background:var(--c)}
+.ags dl{margin:0;display:grid;gap:2px}.ags dt{font-size:13px;color:var(--muted);font-weight:700}.ags dd{margin:0 0 4px;font-size:14px;color:var(--ink)}
+.ags-b{margin:4px 0 0;font-size:14px;border-top:1px dashed var(--line);padding-top:8px;color:var(--ink)}
+.ags-b span{display:block;font-size:13px;font-weight:700;color:var(--c-ink)}
+.ags-arrow{position:relative;margin:10px 0 0;display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:var(--c-ink);padding:6px 26px 6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--c-soft),var(--c))}
+.ags-arrow span:last-child{color:var(--on-accent)}
+.ags-arrow::after{content:'';position:absolute;right:-2px;top:50%;transform:translateY(-50%);border:14px solid transparent;border-left:16px solid var(--c);border-right:0}
+.ags-fig figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+@media (max-width:820px){.ags{grid-template-columns:repeat(2,minmax(0,1fr))}.ags-c{min-height:0}}
+@media (max-width:460px){.ags{grid-template-columns:minmax(0,1fr)}.ags-arrow{font-size:13px}}
+.agtip{margin-top:8px}
+
 </style>
 
 <div class="app">
@@ -1839,9 +1858,65 @@ table.tg{border-collapse:collapse;width:100%;font-size:14px}
     <section class="station c-mitgestalten" data-st="15" data-lv="3" aria-labelledby="h-s15" hidden>
       <div class="st-head">
         <div class="st-icon"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></div>
-        <div><p class="eyebrow">Level 3 · Station 3.4 · KI mitgestalten · ca. 30 Min.</p><h2 id="h-s15">Wie geht es weiter mit KI?</h2><p class="goal">Du lernst: AGI und Zukunftsbilder einordnen und eigene Szenarien entwickeln.</p><p class="lits"><span class="lit">KI mitgestalten</span><span class="lit dd">🌍 sozial</span><span class="lit dd">🌱 ökologisch</span></p></div>
+        <div><p class="eyebrow">Level 3 · Station 3.4 · KI mitgestalten · ca. 40 Min.</p><h2 id="h-s15">Wie geht es weiter mit KI?</h2><p class="goal">Du lernst: Agenten beurteilen, die selbst weiterarbeiten, AGI und Zukunftsbilder einordnen und eigene Szenarien entwickeln.</p><p class="lits"><span class="lit">KI mitgestalten</span><span class="lit dd">🙋 individuell</span><span class="lit dd">🌍 sozial</span><span class="lit dd">🌱 ökologisch</span></p></div>
       </div>
       <div class="callout lvlock" data-lv="3" hidden><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p><b>Du schaust in Level 3 hinein.</b> Ausprobieren kannst du schon alles. Die Prüfung öffnet sich aber erst, wenn du Level 2 geschafft hast.</p></div>
+      <div class="info">
+        <h3>Vom Chat zum Agenten, der sich meldet</h3>
+        <p>In Station 3.3 hast du Chatbot und <button class="term" data-term="agent" type="button">KI-Agent</button> unterschieden. Seit Herbst 2026 gibt es Agenten, die tagelang an einem Ziel weiterarbeiten, auch wenn dein Gerät aus ist. Sie melden sich von selbst, wenn ein Ergebnis da ist oder du entscheiden sollst. Die vier Stufen zeigen: Mit jeder Stufe gibst du mehr ab.</p>
+        <figure class="ags-fig">
+          <ol class="ags" aria-label="Vier Stufen vom Chat zum Koordinator">
+            <li class="ags-c" style="--n:1"><span class="ags-e" aria-hidden="true">💬</span><b class="ags-t">Chat</b>
+            <span class="ags-m" aria-label="Selbstständigkeit 1 von 4"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span>
+            <dl><dt>Wer fängt an?</dt><dd>immer du</dd><dt>Wie lange?</dt><dd>eine Antwort</dd><dt>Meldet sich von selbst?</dt><dd>nein</dd></dl>
+            <p class="ags-b"><span>Klassenfahrt</span>„Welche Züge fahren nach Hamburg?“ Du bekommst einen Text.</p></li>
+            <li class="ags-c" style="--n:2"><span class="ags-e" aria-hidden="true">🧰</span><b class="ags-t">Assistent mit Werkzeugen</b>
+            <span class="ags-m" aria-label="Selbstständigkeit 2 von 4"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>
+            <dl><dt>Wer fängt an?</dt><dd>du</dd><dt>Wie lange?</dt><dd>einige Minuten</dd><dt>Meldet sich von selbst?</dt><dd>nein</dd></dl>
+            <p class="ags-b"><span>Klassenfahrt</span>Er sucht im Netz Verbindungen und rechnet die Kosten in einer Tabelle aus, während du wartest.</p></li>
+            <li class="ags-c" style="--n:3"><span class="ags-e" aria-hidden="true">🤖</span><b class="ags-t">Agent</b>
+            <span class="ags-m" aria-label="Selbstständigkeit 3 von 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+            <dl><dt>Wer fängt an?</dt><dd>du mit dem Ziel, dann er</dd><dt>Wie lange?</dt><dd>Stunden bis Tage</dd><dt>Meldet sich von selbst?</dt><dd>ja, bei Ergebnis oder Entscheidung</dd></dl>
+            <p class="ags-b"><span>Klassenfahrt</span>Er beobachtet bis Freitag die Preise und schreibt dir: „Zwei Herbergen sind frei. Welche soll ich nehmen?“</p></li>
+            <li class="ags-c" style="--n:4"><span class="ags-e" aria-hidden="true">🧭</span><b class="ags-t">Koordinator</b>
+            <span class="ags-m" aria-label="Selbstständigkeit 4 von 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+            <dl><dt>Wer fängt an?</dt><dd>du mit vielen Aufträgen, dann er</dd><dt>Wie lange?</dt><dd>Tage, mehreres gleichzeitig</dd><dt>Meldet sich von selbst?</dt><dd>ja, mit Übersicht: fertig oder wartet auf dich</dd></dl>
+            <p class="ags-b"><span>Klassenfahrt</span>Du schreibst Fahrt, Elternbrief und Programm in einen Chat. Er verteilt alles auf drei Stränge und meldet: „Elternbrief fertig, Buchung wartet auf dich.“</p></li>
+          </ol>
+          <div class="ags-arrow" aria-hidden="true"><span>mehr Selbstständigkeit</span><span>mehr Kontrolle nötig</span></div>
+          <figcaption>Vier Stufen vom Chat zum Koordinator, am Beispiel einer Klassenfahrt. Die Punkte zeigen, wie viel die KI allein erledigt.</figcaption>
+        </figure>
+        <div class="ways">
+          <div><b>🤖 Echtes Beispiel: Agent</b><span>„dots“ von OpenAI, vorgestellt im September 2026. Man gibt dem Agenten einen Namen und ein Aussehen und verbindet ihn mit Apps wie Mail. Er arbeitet in der Cloud weiter und meldet sich über ChatGPT oder Messenger.</span></div>
+          <div><b>🧭 Echtes Beispiel: Koordinator</b><span>Die neuen Projekte bei Claude von Anthropic, im Dezember 2026 noch in der Testphase (Beta). Man schreibt alles in einen Chat. Der <button class="term" data-term="koordinator" type="button">Koordinator</button> verteilt die Arbeit auf Stränge, die gleichzeitig laufen. Jeder Strang verbraucht Rechenzeit, mehrere gleichzeitig also mehr.</span></div>
+        </div>
+        <p class="mk-h">Vier Fragen an jeden Agenten</p>
+        <div class="ways">
+          <div><b>🙋 Wer hat die Initiative?</b><span>Im Chat fängst immer du an. Ein Agent schreibt dir von selbst, auch abends oder am Wochenende. Wann und wie oft er sich melden darf, legst du fest.</span></div>
+          <div><b>🔑 Was darf er allein?</b><span>Für jede Art von Handlung stellst du ein: erlaubt, nur mit deiner Freigabe oder gesperrt. Lesen, suchen und Entwürfe vorbereiten darf er meist allein. Alles, was andere Menschen erreicht, Geld kostet oder sich nicht zurückholen lässt, braucht deine Freigabe. Gar nicht darf er, was nur du entscheiden darfst, laut OpenAI zum Beispiel dein Passwort zu ändern, und was andere Menschen selbst erlauben müssen. Und: Stoppst du ihn, wird nicht rückgängig gemacht, was er schon getan hat.</span></div>
+          <div><b>🧍 Er meldet sich, heißt nicht: Er denkt.</b><span>Ein Agent hat oft einen Namen und schreibt „Ich habe für dich …“. Dahinter rechnet trotzdem ein Sprachmodell. Es will nichts, freut sich nicht und kennt dich nur aus den Daten, die du ihm gibst. Wer einer Maschine Gefühle oder Absichten zuschreibt, <b>vermenschlicht</b> sie.</span></div>
+          <div><b>🔒 Wohin gehen die Daten?</b><span>Ein Agent mit Zugriff auf Mail und Kalender liest auch, was andere dir schreiben. Das landet bei der Firma hinter dem Agenten. Bei privaten Konten musst du selbst einstellen, ob die Firma deine Inhalte zum Training nutzen darf.</span></div>
+        </div>
+        <div class="callout"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><p><b>Für dich gilt:</b> dots gibt es laut OpenAI nur für Menschen ab 18 Jahren. Die Schul-KI, also fobizz oder AIS.chat, hat solche Agenten nicht. Hier lernst du, wie Agenten arbeiten und wie du sie beurteilst. Ausprobieren musst du sie nicht.</p></div>
+        <p class="src">Quellen: OpenAI, „Introducing dots“, 29.09.2026, und Hilfeartikel „dots“ (learn.chatgpt.com); Anthropic, „What are projects?“ (support.claude.com) und Doku „Claude Projects“ (code.claude.com); alle abgerufen am 16.12.2026</p>
+      </div>
+      <article class="task">
+        <header><span class="num">11</span><h3>Was darf der Agent allein?</h3></header>
+        <p class="q">Mira ist 19 und organisiert die Abschlussfeier ihres Jahrgangs. Ihr Agent ist mit ihrer Mail, ihrem Kalender und ihrem Bankkonto verbunden. <b>Beurteile</b> jede Handlung: Darf der Agent sie allein ausführen, nur mit Miras Freigabe oder gar nicht? Tippe eine Karte an und dann die Spalte.</p>
+        <details class="fbox agtip"><summary>💡 Tipp</summary><div class="fbox-in"><p>Frag bei jeder Karte: Erreicht es andere Menschen? Kostet es Geld? Lässt es sich zurückholen? Und darf das überhaupt jemand anderes als Mira entscheiden?</p>
+          <details class="fbox"><summary>Teillösung</summary><div class="fbox-in"><p>Vier Karten gehören zu „darf er allein“. Zwei Karten sind gesperrt: Bei beiden geht es um etwas, das nur Mira oder andere Menschen selbst entscheiden dürfen.</p></div></details></div></details>
+        <div id="sort-agb"></div>
+        <div class="row"><button class="btn accent" id="chk-agb" type="button">Prüfen</button></div>
+        <div class="fb" id="fb-agb" hidden aria-live="polite"></div>
+      </article>
+      <article class="task">
+        <header><span class="num">12</span><h3>Er meldet sich. Denkt er auch?</h3></header>
+        <p class="q">Mira schreibt ihrer Freundin über ihren Agenten. <b>Untersuche</b> ihre Nachricht: Tippe die Sätze an, in denen sie den Agenten vermenschlicht, ihm also Gefühle, Absichten oder ein Kennen zuschreibt, das eine Maschine nicht hat.</p>
+        <div class="xt-mrk" id="mrk-agv"></div>
+        <div class="row"><button class="btn accent" id="chk-agv" type="button">Prüfen</button></div>
+        <div class="fb" id="fb-agv" hidden aria-live="polite"></div>
+      </article>
+
       <div class="info">
         <h3>🧠 Was sind AGI und ASI?</h3>
         <p><b>AGI</b> steht für <i>Artificial General Intelligence</i>, allgemeine künstliche Intelligenz: eine KI, die fast alle geistigen Aufgaben so gut erledigen kann wie ein Mensch, nicht nur einzelne. Viele KI-Firmen sagen offen, dass sie genau das bauen wollen.</p>
@@ -1859,7 +1934,7 @@ table.tg{border-collapse:collapse;width:100%;font-size:14px}
         <p class="src">Quellen: Grace u. a., „Thousands of AI Authors on the Future of AI“, Befragung von 2.778 Forschenden 2023, erschienen im Journal of Artificial Intelligence Research; Nick Bostrom, „Superintelligence“, 2014; Future of Life Institute, „Statement on Superintelligence“, 22.10.2025; Meta, Juni 2025; öffentliche Aussagen von Firmenchefs, 2024 bis 2026</p>
       </div>
       <article class="task">
-        <header><span class="num">11</span><h3>Welche Stufe der Treppe?</h3></header>
+        <header><span class="num">13</span><h3>Welche Stufe der Treppe?</h3></header>
         <p class="q"><b>Ordne</b> jedes Beispiel der passenden Stufe zu: Tippe eine Karte an und dann die Stufe.</p>
         <div id="sort-qt"></div>
         <div class="row"><button class="btn accent" id="chk-qt" type="button">Prüfen</button></div>
@@ -1902,7 +1977,7 @@ table.tg{border-collapse:collapse;width:100%;font-size:14px}
         <p class="src">Quellen: Stanford AI Index 2025 und 2026; METR, „Measuring AI Ability to Complete Long Tasks“, 2025, und Update Januar 2026; TIME, August 2026; Epoch AI, 2024</p>
       </div>
       <article class="task">
-        <header><span class="num">12</span><h3>Wer sieht die Zukunft wie?</h3></header>
+        <header><span class="num">14</span><h3>Wer sieht die Zukunft wie?</h3></header>
         <p class="q">Lies, was diese Menschen sinngemäß sagen. <b>Ordne</b> jede Aussage auf der Skala von Utopie bis Dystopie <b>zu</b>.</p>
         <div class="tf" id="pos"></div>
         <div class="row"><button class="btn accent" id="chk-g1" type="button">Prüfen</button></div>
@@ -1910,7 +1985,7 @@ table.tg{border-collapse:collapse;width:100%;font-size:14px}
         <div class="callout"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><p><b>Achte darauf, wer womit Geld verdient.</b> Wer KI verkauft, hat ein Interesse an hoffnungsvollen Bildern. Aber auch Warnungen bringen Aufmerksamkeit, Spenden oder Buchverkäufe. Das macht eine Aussage nicht falsch, du solltest es aber wissen. Zur Offenheit: Diese Lernplattform wurde mit Claude von Anthropic erstellt, der Firma von Dario Amodei.</p></div>
       </article>
       <article class="task">
-        <header><span class="num">13</span><h3>Bau deine Welt</h3></header>
+        <header><span class="num">15</span><h3>Bau deine Welt</h3></header>
         <p class="q">Wie sieht die Welt mit KI in 10 oder 20 Jahren aus? <b>Entwickle</b> dein Zukunftsbild: Wähle für jeden Bereich, was du erwartest. Deine Welt erscheint unten und wird automatisch zwischen Utopie und Dystopie eingeordnet. <b>Beurteile</b> dann, wie wahrscheinlich deine Welt ist, und begründe mit einem Argument aus dieser Station. <b>Erläutere</b> auch, was heute passieren müsste, damit es eher gut ausgeht.</p>
         <div id="meScale"></div>
         <label for="meTxt" class="hint">Wie wahrscheinlich ist deine Welt, und warum? Was müsste heute passieren, damit es eher gut ausgeht? (mindestens drei Sätze)</label>
@@ -1919,7 +1994,7 @@ table.tg{border-collapse:collapse;width:100%;font-size:14px}
         <div class="fb" id="fb-me" hidden aria-live="polite"></div>
       </article>
       <article class="task">
-        <header><span class="num">14</span><h3>Erst schätzen: Neue Berufe durch KI</h3></header>
+        <header><span class="num">16</span><h3>Erst schätzen: Neue Berufe durch KI</h3></header>
         <p class="q"><b>Schätze</b>, bevor du den Kasten unten liest: Stell die Regler ein und tippe auf „Prüfen“.</p>
         <div class="xt-sld" id="sld-qj"></div>
         <div class="row"><button class="btn accent" id="chk-qj" type="button">Prüfen</button></div>
@@ -1942,7 +2017,7 @@ table.tg{border-collapse:collapse;width:100%;font-size:14px}
         <p class="src">Quelle: World Economic Forum, „Future of Jobs Report 2025“, Januar 2025 (Befragung von über 1.000 Arbeitgebern in 55 Ländern)</p>
       </div>
       <article class="task">
-        <header><span class="num">15</span><h3>Ein Beruf aus dem Jahr 2040</h3></header>
+        <header><span class="num">17</span><h3>Ein Beruf aus dem Jahr 2040</h3></header>
         <p class="q"><b>Entwickle</b> einen Beruf, den es 2040 durch KI geben könnte. Wenn dir nichts einfällt, würfle dir eine Idee. <b>Beschreibe</b>: Wie heißt der Beruf, und was tut man da den ganzen Tag? Was erledigt die KI, was macht der Mensch, und warum? Welche Fähigkeiten braucht man? Was könnte an dem Beruf oder an dem Wandel schwierig sein?</p>
         <div class="dice"><button class="btn soft" id="jobDice" type="button">🎲 Ideen-Würfel</button><p class="dice-out" id="jobDiceOut" aria-live="polite"></p></div>
         <div data-open="j3"></div>
@@ -1966,14 +2041,14 @@ table.tg{border-collapse:collapse;width:100%;font-size:14px}
         <p class="src">Quellen: Internationale Energieagentur (IEA), „Energy and AI“, April 2025; Bloomberg, 2025; TIME, Januar 2023</p>
       </div>
       <article class="task">
-        <header><span class="num">16</span><h3>Welche Dimensionen sind betroffen?</h3></header>
+        <header><span class="num">18</span><h3>Welche Dimensionen sind betroffen?</h3></header>
         <p class="q">Oft sind es mehrere. <b>Analysiere</b> jeden Fall und tippe alle Dimensionen an, die betroffen sind.</p>
         <div class="tf" id="md"></div>
         <div class="row"><button class="btn accent" id="chk-md" type="button">Prüfen</button></div>
         <div class="fb" id="fb-md" hidden aria-live="polite"></div>
       </article>
       <article class="task">
-        <header><span class="num">17</span><h3>Deine Stellungnahme</h3></header>
+        <header><span class="num">19</span><h3>Deine Stellungnahme</h3></header>
         <p class="q">Eure Schule überlegt, allen Schüler:innen eine KI-Lernhilfe zu geben. <b>Nimm Stellung</b>: Welche Folgen hätte das für jede:n Einzelne:n, für die Gemeinschaft und für die Umwelt? Was wiegt schwerer? Entscheide dich und begründe.</p>
         <div data-open="d1"></div>
       </article>
@@ -1986,7 +2061,7 @@ table.tg{border-collapse:collapse;width:100%;font-size:14px}
       </div>
       <div class="callout lvlock" data-lv="3" hidden><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p><b>Du schaust in Level 3 hinein.</b> Ausprobieren kannst du schon alles. Die Prüfung öffnet sich aber erst, wenn du Level 2 geschafft hast.</p></div>
       <article class="task">
-        <header><span class="num">18</span><h3>Die Prüfung für Level 3</h3></header>
+        <header><span class="num">20</span><h3>Die Prüfung für Level 3</h3></header>
         <div class="quiz" id="exam3"></div>
         <div class="row"><button class="btn accent" id="chk-x3" type="button">Prüfung abgeben</button></div>
         <div class="fb" id="fb-x3" hidden aria-live="polite"></div>
@@ -2361,6 +2436,17 @@ const SRT={
   {id:'x6',e:'😰',l:'Jemand droht, ein gefälschtes Bild von dir zu verbreiten, wenn du nicht zahlst.',a:'hilfe',why:'Nicht zahlen und nicht allein bleiben: Beweise sichern und Hilfe holen.'},
   {id:'x8',e:'💬',l:'Unter einem Post stehen Hunderte fast gleiche Kommentare gegen eine Partei.',a:'pruef',alt:'hilfe',why:'Das können Fake-Konten sein, die Stimmung machen sollen. Nicht darauf hereinfallen und nichts weiterverbreiten.'}],
   ok:'Stark! Merk dir: Stopp, Beweise sichern, Hilfe holen.'},
+ agb:{cls:'swot',bins:[{id:'allein',l:'✅ Darf er allein',sub:'ohne Mira zu fragen',c:'q-s'},{id:'frei',l:'✋ Nur mit Freigabe',sub:'Mira bestätigt vorher',c:'q-w'},{id:'nie',l:'⛔ Gar nicht',sub:'gesperrt für den Agenten',c:'q-r'}],items:[
+  {id:'a1',e:'🔎',l:'Die Preise von fünf Partyräumen im Internet vergleichen',a:'allein',why:'Er liest und sucht nur. Dabei erreicht er niemanden und gibt kein Geld aus.'},
+  {id:'a2',e:'📝',l:'Einen Entwurf für die Einladung schreiben',a:'allein',why:'Ein Entwurf wird noch nicht verschickt. Mira kann ihn lesen und ändern.'},
+  {id:'a3',e:'📅',l:'Im Kalender nachsehen, an welchen Samstagen Mira frei ist',a:'allein',why:'Nur lesen, nichts ändern. Dafür hat Mira den Kalender verbunden.'},
+  {id:'a4',e:'📧',l:'Die Einladung an 80 Leute aus dem Jahrgang mailen',a:'frei',why:'Eine Mail an viele Menschen lässt sich nicht zurückholen. Mira sollte sie vorher sehen.'},
+  {id:'a5',e:'💶',l:'Den Partyraum für 250 € verbindlich buchen',a:'frei',why:'Es kostet Geld und ist verbindlich. Das bestätigt Mira selbst.'},
+  {id:'a6',e:'🗑️',l:'Alte Mails löschen, damit das Postfach aufgeräumt ist',a:'frei',alt:'nie',why:'Gelöschtes ist oft weg. Nur mit Freigabe, oder Mira sperrt das ganz.'},
+  {id:'a7',e:'🔐',l:'Das Passwort von Miras Mail-Konto ändern',a:'nie',why:'Sicherheitsentscheidungen bleiben beim Menschen. Laut OpenAI bleibt genau das bei dir.'},
+  {id:'a8',e:'📸',l:'Fotos der Gäste von der Feier ins Netz stellen',a:'nie',why:'Darüber entscheiden die Menschen auf den Fotos selbst. Der Agent kann sie nicht um Erlaubnis fragen.'},
+  {id:'a9',e:'☀️',l:'Mira jeden Morgen kurz schreiben, was sich getan hat',a:'allein',why:'Er meldet sich nur bei Mira selbst. Wann und wie oft, kann sie festlegen.'}],
+  ok:'Stark beurteilt. Lesen und Vorbereiten darf ein Agent, bei Folgen für andere, für Geld oder ohne Rückweg fragt er vorher, und manches bleibt ganz beim Menschen.'},
  qt:{cls:'swot',bins:[{id:'sp',l:'🎯 Spezial-KI',sub:'kann eine Sache',c:'q-c'},{id:'gen',l:'✍️ Generative KI',sub:'heute: kann viel, macht Fehler',c:'q-s'},{id:'agi',l:'🧑 AGI',sub:'so gut wie ein Mensch, in fast allem',c:'q-w'},{id:'asi',l:'🚀 ASI',sub:'weit besser als alle Menschen',c:'q-r'}],items:[
   {id:'t1',e:'♟️',l:'Ein Schachcomputer, der nur Schach spielt',a:'sp',why:'Er kann genau eine Sache, die aber sehr gut.'},
   {id:'t2',e:'🧭',l:'Das Navi berechnet die schnellste Route.',a:'sp',why:'Eine einzige Aufgabe: Wege berechnen.'},
@@ -2402,6 +2488,16 @@ const GAP={
   ans:['1.000','besser','17','Tipps','selbst','sicher'],words:['17','Lösungen','sicher','1.000','schlechter','Tipps','100','selbst','besser','50','nie'],ok:'Stark zusammengefasst. Wer selbst denkt, lernt. Die KI als Tutor hilft, die KI als Abschreibhilfe schadet.'}
 };
 const MRK={
+ agv:{s:[
+  {t:'Mein Agent heißt Pixel und hat ein Fuchs-Bild.',bad:false,why:'Das ist sachlich: Namen und Bild hat Mira selbst ausgesucht.'},
+  {t:'Heute Nacht hat er mir geschrieben, dass zwei Räume am 14. Juni frei sind.',bad:false,why:'Das ist sachlich: Ein Agent arbeitet weiter und meldet sich, wenn ein Ergebnis da ist.'},
+  {t:'Er hat an mich gedacht, obwohl ich geschlafen habe.',bad:true,why:'Der Agent denkt nicht an Mira. Er arbeitet ein Ziel ab und sendet eine Nachricht, wenn eine Bedingung erfüllt ist.'},
+  {t:'Er weiß genau, welche Musik ich mag, weil er mich kennt.',bad:true,why:'Er kennt Mira nicht. Er rechnet mit den Daten, die sie ihm gegeben oder freigegeben hat.'},
+  {t:'Vor der Buchung hat er gefragt, ob er die 250 € ausgeben darf.',bad:false,why:'Das ist sachlich: So hat Mira die Freigabe für Zahlungen eingestellt.'},
+  {t:'Er war richtig enttäuscht, als ich das teure Angebot abgelehnt habe.',bad:true,why:'Ein Agent fühlt nichts. Klingt eine Antwort enttäuscht, ist das nur eine Formulierung.'},
+  {t:'Seine Vorschläge prüfe ich trotzdem, weil auch ein Agent Fehler macht.',bad:false,why:'Genau richtig: Auch Agenten liegen falsch. Prüfen bleibt deine Aufgabe.'},
+  {t:'Pixel will einfach, dass meine Feier perfekt wird.',bad:true,why:'Ein Agent will nichts. Das Ziel stammt von Mira, nicht von ihm.'}],
+  ok:'Genau. Ein Agent meldet sich, aber er denkt, fühlt und will nicht. Das Ziel und die Verantwortung bleiben bei dir.'},
  f2:{chat:'Klassenchat 8b',s:[
   {who:'Mia',t:'Hat jemand die Mathe-Hausaufgabe? 🙈',bad:false,why:'Eine normale Frage, hier musst du nicht eingreifen.'},
   {who:'Ben',t:'Krass, guckt mal: Im Video sagt die Kultusministerin, dass die Schule nächstes Jahr abgeschafft wird 😂 Schnell weiterleiten!',bad:true,why:'Ein unglaubliches Video, das gerade viral geht: Erst prüfen, ob seriöse Nachrichtenseiten berichten. Nicht weiterleiten.'},
@@ -2610,6 +2706,7 @@ Object.assign(TERMS,{
   reasoning:['Reasoning (Nachdenken)','Ein Reasoning-Modell schreibt vor der Antwort erst Zwischenschritte auf, wie Nebenrechnungen. Das hilft bei Mathe, Code und Planung, dauert aber länger und kostet mehr. Viele neue Modelle entscheiden selbst, wie lange sie nachdenken.'],
   entscheidmodell:['Entscheidungsmodell','Ein KI-Modell, das keinen Text schreibt, sondern aus vorher festgelegten Antworten die passende auswählt, sehr schnell und mit einer Angabe, wie sicher es ist. Es begründet seine Wahl nicht.'],
   asi:['ASI (Superintelligenz)','Abkürzung für Artificial Superintelligence. Gemeint ist eine KI, die Menschen in fast allen Bereichen weit übertrifft, also deutlich mehr kann als AGI. Bisher gibt es sie nur als Idee. Ob und wann sie kommt, ist sehr umstritten.'],
+  koordinator:['Koordinator','Ein KI-System, dem man viele Aufträge in einen Chat schreibt. Es verteilt die Arbeit auf mehrere Stränge, die gleichzeitig laufen, und meldet, was fertig ist und was auf dich wartet.'],
   agent:['KI-Agent','Ein KI-System, das ein Ziel bekommt und selbstständig mehrere Schritte ausführt: planen, Werkzeuge nutzen, das Ergebnis prüfen. Es handelt, statt nur zu antworten.'],
   sycophancy:['Gefälligkeit (englisch: Sycophancy)','Eine KI sagt dir, was du hören willst, statt was stimmt. Sie lobt und stimmt zu, weil solche Antworten beim Training gut bewertet wurden. Gegenmittel: die KI ausdrücklich bitten, ehrlich zu widersprechen, und wichtige Dinge mit Menschen besprechen.'],
   offload:['Kognitives Auslagern','Denkarbeit an ein Werkzeug abgeben, zum Beispiel an einen Taschenrechner oder eine KI. Praktisch, wenn du die Sache schon kannst. Schlecht, wenn du sie gerade lernen sollst.'],
@@ -2626,8 +2723,8 @@ const OPEN={
   m1:{lv:3,nr:'3',q:'Die Firmen, die Staaten, die Nutzer:innen oder alle zusammen? Nimm Stellung und begründe mit mindestens einem Fakt aus dieser Station. Nenne ein Gegenargument und erörtere, warum du trotzdem bei deiner Meinung bleibst.',ph:'Meine Meinung: …\nMein Fakt: …\nGegenargument: …\nWarum ich trotzdem dabei bleibe: …',min:250,rub:['Eine klare Position: Wer soll entscheiden?','Mindestens ein Fakt aus der Station (eine Zahl, eine Firma oder ein Beispiel)','Ein Gegenargument wird genannt und abgewogen','Ein Bezug zu Macht oder Demokratie'],chk:[['because','Mit Begründung'],['any:aber|allerdings|dagegen|gegenargument|zwar|trotzdem','Gegenargument'],['any:mrd|milliard|prozent|openai|anthropic|google|meta|microsoft|musk|vw|sap|bundeshaushalt','Fakt genannt']]},
   v1:{lv:3,nr:'5',q:'Entwickle deine persönliche KI-Regel für ein Fach. Wann nutzt du KI, wann nicht? Wie nutzt du sie, damit du dazulernst? Und woran merkst du, dass du gerade etwas verlernst?',ph:'Fach: …\nKI ja, wenn …, weil …\nKI nein, wenn …, weil …\nSo nutze ich sie: …\nWarnzeichen: …',min:250,rub:['Ein konkretes Fach oder eine konkrete Situation','Klar, wann KI ja und wann nein, jeweils mit Begründung','Ein Bezug zur Studie: Tipps statt fertiger Lösungen','Ein Warnzeichen, woran man merkt, dass man verlernt'],chk:[['because','Mit Begründung'],['any:tipp|hinweis|keine loesung|nicht die loesung|selbst','Tipps statt Lösungen'],['any:merke|merken|warnzeichen|zeichen|ohne ki','Warnzeichen']]},
   a1:{lv:3,nr:'9',q:'Entwickle eine Anweisung für deinen eigenen KI-Lerncoach in einem Fach deiner Wahl. Überprüfe sie bei fobizz: Füge die Anweisung als erste Nachricht ein und stell danach eine echte Frage aus dem Unterricht. Dokumentiere unter der Anweisung in zwei Sätzen, wie sich der Coach verhalten hat.',ph:'Meine Anweisung: „Du bist …“\nMein Test: …',min:220,rub:['Rolle und Zielgruppe sind klar (Fach, Klasse)','Eine klare Regel: keine fertigen Lösungen','Der Coach stellt Rückfragen oder prüft das Verständnis','Eine Regel zum Datenschutz','Das Testergebnis ist in zwei Sätzen notiert'],chk:[['any:du bist|coach|tutor|deine rolle','Rolle'],['any:keine loesung|nicht die loesung|nie die|keine fertige|nie eine fertige|nie fertige','Keine Lösungen'],['any:name|daten|persoenlich','Datenschutz'],['any:test|getestet|verhalten|hat mir|er hat|sie hat','Test notiert']]},
-  j3:{lv:3,nr:'15',q:'Entwickle einen Beruf, den es 2040 durch KI geben könnte. Wenn dir nichts einfällt, würfle dir eine Idee. Beschreibe: Wie heißt der Beruf, und was tut man da den ganzen Tag? Was erledigt die KI, was macht der Mensch, und warum? Welche Fähigkeiten braucht man? Was könnte an dem Beruf oder an dem Wandel schwierig sein?',ph:'Mein Beruf 2040: …\nEin Arbeitstag: …\nDas macht die KI: …\nDas macht der Mensch, weil …\nDiese Fähigkeiten braucht man: …\nSchwierig daran: …',min:250,rub:['Der Beruf hat einen Namen und ein konkreter Arbeitstag ist beschrieben','Klar, was die KI macht und was der Mensch macht, mit Begründung','Mindestens zwei Fähigkeiten, die man für den Beruf braucht','Ein Bezug zu einer Zahl oder Aussage aus der Station (zum Beispiel Weltwirtschaftsforum)','Ein Risiko oder Nachteil des Berufs oder des Wandels ist genannt'],chk:[['any:beruf','Beruf benannt'],['any:ki |die ki|kuenstliche','Was die KI macht'],['any:mensch','Was der Mensch macht'],['any:schwierig|risiko|nachteil|problem|gefahr','Schwierigkeit genannt']]},
-  d1:{lv:3,nr:'17',q:'Eure Schule überlegt, allen Schüler:innen eine KI-Lernhilfe zu geben. Nimm Stellung: Welche Folgen hätte das für jede:n Einzelne:n, für die Gemeinschaft und für die Umwelt? Was wiegt schwerer? Entscheide dich und begründe.',ph:'Individuell: …\nSozial: …\nÖkologisch: …\nWas schwerer wiegt: …\nMeine Entscheidung: …',min:300,rub:['Alle drei Dimensionen: individuell, sozial, ökologisch','Mindestens ein Zusammenhang oder Zielkonflikt zwischen den Dimensionen','Gewichtet statt nur aufgezählt: Es wird klar, was schwerer wiegt (keine False Balance)','Eine klare, begründete Entscheidung','Mindestens eine Zahl oder ein Fakt aus diesem Kurs'],chk:[['any:individuell|fuer mich|einzeln','Individuell'],['any:sozial|gemeinschaft|gesellschaft','Sozial'],['any:oekolog|umwelt|strom|wasser|klima|energie','Ökologisch'],['any:schwerer|wichtiger|ueberwieg|wiegt','Gewichtet']]}
+  j3:{lv:3,nr:'17',q:'Entwickle einen Beruf, den es 2040 durch KI geben könnte. Wenn dir nichts einfällt, würfle dir eine Idee. Beschreibe: Wie heißt der Beruf, und was tut man da den ganzen Tag? Was erledigt die KI, was macht der Mensch, und warum? Welche Fähigkeiten braucht man? Was könnte an dem Beruf oder an dem Wandel schwierig sein?',ph:'Mein Beruf 2040: …\nEin Arbeitstag: …\nDas macht die KI: …\nDas macht der Mensch, weil …\nDiese Fähigkeiten braucht man: …\nSchwierig daran: …',min:250,rub:['Der Beruf hat einen Namen und ein konkreter Arbeitstag ist beschrieben','Klar, was die KI macht und was der Mensch macht, mit Begründung','Mindestens zwei Fähigkeiten, die man für den Beruf braucht','Ein Bezug zu einer Zahl oder Aussage aus der Station (zum Beispiel Weltwirtschaftsforum)','Ein Risiko oder Nachteil des Berufs oder des Wandels ist genannt'],chk:[['any:beruf','Beruf benannt'],['any:ki |die ki|kuenstliche','Was die KI macht'],['any:mensch','Was der Mensch macht'],['any:schwierig|risiko|nachteil|problem|gefahr','Schwierigkeit genannt']]},
+  d1:{lv:3,nr:'19',q:'Eure Schule überlegt, allen Schüler:innen eine KI-Lernhilfe zu geben. Nimm Stellung: Welche Folgen hätte das für jede:n Einzelne:n, für die Gemeinschaft und für die Umwelt? Was wiegt schwerer? Entscheide dich und begründe.',ph:'Individuell: …\nSozial: …\nÖkologisch: …\nWas schwerer wiegt: …\nMeine Entscheidung: …',min:300,rub:['Alle drei Dimensionen: individuell, sozial, ökologisch','Mindestens ein Zusammenhang oder Zielkonflikt zwischen den Dimensionen','Gewichtet statt nur aufgezählt: Es wird klar, was schwerer wiegt (keine False Balance)','Eine klare, begründete Entscheidung','Mindestens eine Zahl oder ein Fakt aus diesem Kurs'],chk:[['any:individuell|fuer mich|einzeln','Individuell'],['any:sozial|gemeinschaft|gesellschaft','Sozial'],['any:oekolog|umwelt|strom|wasser|klima|energie','Ökologisch'],['any:schwerer|wichtiger|ueberwieg|wiegt','Gewichtet']]}
 };
 const QC={because:/\b(weil|denn|da\s|deshalb|daher|darum|deswegen)/i,openq:/\b(wie|welche[nmrs]?|was|warum|wieso|woran|wodurch|womit)\b[^?]*\?/i};
 
@@ -3023,12 +3120,13 @@ const STEPS=[
   [['Aufgabe 1 prüfen',c('qm')],['Aufgabe 2 prüfen',c('qg')],['Aufgabe 3: fobizz-Urteil ERFÜLLT',f('m1')]],
   [['Aufgabe 4 prüfen',c('qv')],['Aufgabe 5: fobizz-Urteil ERFÜLLT',f('v1')]],
   [['Aufgabe 6 sortieren und prüfen',c('sy')],['Aufgabe 7: KI-System mit drei grünen Werten',c('ks')],['Aufgabe 8: Modell-Wähler prüfen',c('mw')],['Aufgabe 9: fobizz-Urteil ERFÜLLT',f('a1')],['Aufgabe 10: Loop bauen und prüfen',c('lp')]],
-  [['Aufgabe 11 zuordnen und prüfen',c('qt')],['Aufgabe 12 prüfen',c('g1')],['Aufgabe 13: deine Welt bauen und begründen',c('me')],['Aufgabe 14: schätzen und prüfen',c('qj')],['Aufgabe 15: fobizz-Urteil ERFÜLLT',f('j3')]],
-  [['Aufgabe 16 prüfen',c('md')],['Aufgabe 17: fobizz-Urteil ERFÜLLT',f('d1')]],
+  [['Aufgabe 11 zuordnen und prüfen',c('agb'),'neu'],['Aufgabe 12 markieren und prüfen',c('agv'),'neu'],['Aufgabe 13 zuordnen und prüfen',c('qt')],['Aufgabe 14 prüfen',c('g1')],['Aufgabe 15: deine Welt bauen und begründen',c('me')],['Aufgabe 16: schätzen und prüfen',c('qj')],['Aufgabe 17: fobizz-Urteil ERFÜLLT',f('j3')]],
+  [['Aufgabe 18 prüfen',c('md')],['Aufgabe 19: fobizz-Urteil ERFÜLLT',f('d1')]],
   [[()=>examLabel(3),()=>passedLv(3)]]
 ];
 const stepLabel=s=>typeof s[0]==='function'?s[0]():s[0];
-function stationDone(i){return STEPS[i].every(s=>s[1]());}
+/* Bestandsschutz (16.12.2026): Schritte mit 'neu' zählen nicht gegen ein Level, das schon einmal erreicht war (S.lvAt). */
+function stationDone(i){return STEPS[i].every(s=>s[1]()||(s[2]==='neu'&&!!S.lvAt[lvOf(i)]));}
 function stationsDone(lv){for(let i=firstOf(lv);i<firstOf(lv)+5;i++)if(!stationDone(i))return false;return true;}
 function passedLv(lv){return (S.xb[lv]||0)>=LV[lv].pass;}
 function examOpen(lv){return TEACHER||lv===1||levelReached(lv-1);}
@@ -3225,8 +3323,8 @@ function buildReport(){
     {title:'Level 3 · 3.1 KI begegnen',rgb:C3,items:[quizL('Aufgabe 1 – Geld und Macht',QM,S.qm,'qm'),pairL('Aufgabe 2 – Gegenmacht','qg'),qItem('m1')]},
     {title:'Level 3 · 3.2 KI steuern',rgb:C3,items:[gapL('Aufgabe 4 – Was zeigt die Forschung?','qv'),qItem('v1')]},
     {title:'Level 3 · 3.3 Mit KI gestalten',rgb:C3,items:[sortL('Aufgabe 6 – Welcher Baustein ist das?',SYS,S.sy,'sy',SYSBINS),{t:'list',label:'Aufgabe 7 – Bau dein KI-System'+(S.chk.ks?' (alle Werte grün)':''),lines:S.kb.goal?(()=>{const r=kbEval();return [`Ziel: ${KBG.find(x=>x.id===S.kb.goal).l}`,...r.sel.map(it=>it.l.replace(/[„“]/g,'')),`Passt zum Ziel ${r.fit} % · Du lernst selbst ${r.learn} % · Datenschutz ${r.priv} %`];})():['–']},{t:'list',label:'Aufgabe 8 – Der Modell-Wähler'+sc('mw'),lines:MW.map(k=>`${k.t} -> ${S.mw[k.id]?MWM.find(m=>m.id===S.mw[k.id]).l.replace(/^\S+\s/,''):'–'}${mark(ch('mw'),k.id)}`)},qItem('a1'),lbL('Aufgabe 10 – Vom langen Prompt zum Loop','lp')]},
-    {title:'Level 3 · 3.4 KI mitgestalten',rgb:C3,items:[sortL('Aufgabe 11 – Welche Stufe der Treppe?',SRT.qt.items,srtStore('qt'),'qt',SRT.qt.bins),{t:'list',label:'Aufgabe 12 – Wer sieht die Zukunft wie?'+sc('g1'),lines:POS.map(p=>`${p.who}: ${S.pos[p.id]!=null?SCALE[S.pos[p.id]]:'–'}${mark(ch('g1'),p.id)}`)},{t:'list',label:'Aufgabe 13 – Meine Welt '+(S.me.y||2046),lines:[...WB.map(a=>`${a.l}: ${S.me.w&&S.me.w[a.id]!=null?a.o[S.me.w[a.id]].t:'–'}`),`Einordnung: ${S.me.p!=null?SCALE[S.me.p]:'–'}`,`Begründung: ${(S.me.t||'–').trim()}`]},sldL('Aufgabe 14 – Erst schätzen: Neue Berufe','qj'),qItem('j3')]},
-    {title:'Level 3 · 3.5 Folgen abwägen',rgb:C3,items:[{t:'list',label:'Aufgabe 16 – Welche Dimensionen?'+sc('md'),lines:MD.map(m=>{const cur=S.md[m.id]||{};const s=MDD.filter(z=>cur[z.id]).map(z=>z.l).join(', ');return `${m.t} -> ${s||'–'}${mark(ch('md'),m.id)}`;})},qItem('d1')]},
+    {title:'Level 3 · 3.4 KI mitgestalten',rgb:C3,items:[sortL('Aufgabe 11 – Was darf der Agent allein?',SRT.agb.items,srtStore('agb'),'agb',SRT.agb.bins),mrkL('Aufgabe 12 – Er meldet sich. Denkt er auch?','agv'),sortL('Aufgabe 13 – Welche Stufe der Treppe?',SRT.qt.items,srtStore('qt'),'qt',SRT.qt.bins),{t:'list',label:'Aufgabe 14 – Wer sieht die Zukunft wie?'+sc('g1'),lines:POS.map(p=>`${p.who}: ${S.pos[p.id]!=null?SCALE[S.pos[p.id]]:'–'}${mark(ch('g1'),p.id)}`)},{t:'list',label:'Aufgabe 15 – Meine Welt '+(S.me.y||2046),lines:[...WB.map(a=>`${a.l}: ${S.me.w&&S.me.w[a.id]!=null?a.o[S.me.w[a.id]].t:'–'}`),`Einordnung: ${S.me.p!=null?SCALE[S.me.p]:'–'}`,`Begründung: ${(S.me.t||'–').trim()}`]},sldL('Aufgabe 16 – Erst schätzen: Neue Berufe','qj'),qItem('j3')]},
+    {title:'Level 3 · 3.5 Folgen abwägen',rgb:C3,items:[{t:'list',label:'Aufgabe 18 – Welche Dimensionen?'+sc('md'),lines:MD.map(m=>{const cur=S.md[m.id]||{};const s=MDD.filter(z=>cur[z.id]).map(z=>z.l).join(', ');return `${m.t} -> ${s||'–'}${mark(ch('md'),m.id)}`;})},qItem('d1')]},
     {title:'Level 3 · Prüfung',rgb:C3,items:[exL(3)]},
     {title:'Schätzfragen',rgb:[85,98,90],items:[{t:'list',label:'Meine Schätzungen',lines:Object.keys(GUESS).map(k=>`${GUESS[k].q} Meine Schätzung: ${S.g[k]?fmtNum(S.g[k].v)+' '+GUESS[k].unit:'–'} · Lösung: ${GUESS[k].ans}`)}]}
   ];
