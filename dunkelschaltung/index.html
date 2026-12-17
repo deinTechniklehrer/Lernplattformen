@@ -722,12 +722,17 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
 .bauchk input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:var(--accent)}
 .meta2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 
-/* Bestückungsplan übertragen (Folienstift) */
-.lg-mark{fill:none;stroke:#7b3fa0;stroke-width:3}
-.lg-mkt{font-family:var(--body);font-size:20px;font-weight:700;fill:#7b3fa0;paint-order:stroke;stroke:var(--lg-pcb);stroke-width:5px}
-:root[data-theme="dark"] .lg-mark{stroke:#c99be6}:root[data-theme="dark"] .lg-mkt{fill:#c99be6}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lg-mark{stroke:#c99be6}:root:not([data-theme="light"]) .lg-mkt{fill:#c99be6}}
-.lg-boardfig .lg-mkt{font-size:26px}
+/* Bestückungsplan mit Folienstift auf die Platine zeichnen: .lg-penfig zeigt die echte Platine (in beiden Modi hell), .lg-penm die Markierungen in den Bauschritten */
+.lg-penb{fill:#e6d3a3;stroke:#b79f64;stroke-width:2}
+.lg-penh{fill:#8a7848}
+.lg-pen{fill:none;stroke:#17181a;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.lg-penl{fill:none;stroke:#17181a;stroke-linecap:round;stroke-linejoin:round}
+.lg-penf{fill:#17181a}
+.lg-penm .lg-pen,.lg-penm .lg-penl{stroke:#7b3fa0}
+:root[data-theme="dark"] .lg-penm :is(.lg-pen,.lg-penl){stroke:#c99be6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lg-penm :is(.lg-pen,.lg-penl){stroke:#c99be6}}
+.lg-penscroll{overflow-x:auto}.lg-penscroll:has(.wide){max-width:860px}
+.lg-penscroll .wide{min-width:640px;max-width:860px;margin:0 auto}
 
 /* Sicherheitszeichen */
 .szl{list-style:none;padding:0;margin:8px 0;display:grid;gap:10px}
@@ -1165,6 +1170,20 @@ path.lg-ledg,path.lg-ledo,path.lg-ledy{stroke:var(--lg-ink);stroke-width:3}
 
 <section class="station c-sichern" data-ch="5" hidden>
   <div class="info">
+    <h3>Erst anzeichnen, dann löten</h3>
+    <p>So sieht deine Platine aus, wenn du den Bestückungsplan mit einem feinen, wasserfesten <b>Folienstift</b> übertragen hast. Du zeichnest auf die <b>Bauteilseite</b>, also auf die Seite ohne Kupfer.</p>
+    <div class="lg-boardfig lg-penscroll" data-lg="pen"></div>
+    <p class="cap"><b>Mit Folienstift angezeichnete Platine</b> von der Bauteilseite. B1, B2 … und L1, L2 … stehen hier nur zum Abzählen am Rand.</p>
+    <ol>
+      <li><b>Platine hinlegen:</b> Dreh die Platine kurz um. Die Kupferbahnen müssen waagerecht laufen. Dreh sie dann so zurück, dass das Kupfer unten liegt.</li>
+      <li><b>Ecke und freier Bereich:</b> Male die Ecke unten rechts (B12/L23) schwarz aus, das ist der <b>0&#8209;Punkt</b>. Zeichne links neben Loch 19 eine Linie und mache ein Kreuz über den Bereich bis zum rechten Rand. Dort kommt kein Bauteil hin, nur das Batteriekabel in Loch 19.</li>
+      <li><b>Löcher einkreisen:</b> Zähl Bahn und Loch ab und kreise jedes Loch ein, in das ein Bein oder ein Kabel kommt.</li>
+      <li><b>Striche ziehen:</b> Verbinde die Löcher, die zum selben Bauteil gehören. Ein liegender Widerstand bekommt ein Kästchen. Beim Transistor zeichnest du den Umriss: Die gerade Linie links ist seine <b>flache Seite</b>.</li>
+      <li><b>Namen und Pole:</b> Schreib den Namen neben jedes Bauteil, bei den LEDs die <b>Farbe</b>. An das Loch für das lange Bein jeder LED kommt ein <b>+</b>, an die Löcher für das Batteriekabel ein <b>+</b> und ein <b>−</b>.</li>
+      <li><b>Kontrollieren:</b> Vergleiche Loch für Loch mit der Zeichnung. Leg danach die <b>Schablone</b> auf. Erst dann lötest du.</li>
+    </ol>
+  </div>
+  <div class="info">
     <h3>Bestückung Schritt für Schritt</h3>
     <p>Die Grafik zeigt die Platine von der <b>Bauteilseite</b>. Geh mit „Weiter“ Bauteil für Bauteil durch. Das neue Bauteil ist gelb umrandet.</p>
     <div data-lg="steps"></div>
@@ -1556,6 +1575,7 @@ var EG = (function () {
    LG.bcFig()      BC547 mit nummerierten Beinen (Beschriftungsaufgabe), LG.BC_POS
    LG.board(v, n)  Streifenraster von der Bauteilseite, Bauteile bis Schritt n
    LG.steps(box,v) Bestückung Schritt für Schritt
+   LG.pen(v)       Folienstift-Zeichnung: Bauteilseite, wie sie nach dem Anzeichnen aussieht
    LG.boardFig(v)  fertige Platine für die Beschriftungsaufgabe, LG.BOARD_POS[v]
    LG.bruecke()    Lötbrücke zwischen zwei Bahnen
    LG.picto(v)     Bildschaltplan: gleiche Anordnung wie LG.plan(v), aber mit Bildern der Bauteile statt Schaltzeichen (Planungsmappe) */
@@ -1794,15 +1814,44 @@ var LG = (function () {
     if (hl) { var bx = bbox(p); s = '<rect class="lg-hl" x="' + bx[0] + '" y="' + bx[1] + '" width="' + bx[2] + '" height="' + bx[3] + '" rx="10"/>' + s; }
     return p.k === 'sum' || p.k === 'sumw' || p.k === 'led' || (p.k === 'ldr' && r[r.length - 1] - r[0] > 1) ? s + sol : sol + s;  /* Lötpunkte sichtbar, wo der Bauteilkörper sie sonst verdeckt */
   }
-  /* Bestückungsplan übertragen: Folienstift-Markierung der Löcher und Name des Bauteils */
-  function legsOf(p) { var r = p.r; return p.k === 'bat' || p.k === 'batsw' || p.k === 'ldrw' ? [[p.c, r[0]], [p.c, r[1]]] : p.k === 'tr' ? r.map(function (q) { return [p.c, q]; }) : [[p.c, r[0]], [p.c, r[r.length - 1]]]; }
-  function markSvg(p) {
-    var lg = legsOf(p), m = lg.map(function (q) { return '<circle class="lg-mark" cx="' + cx(q[0]) + '" cy="' + cy(q[1]) + '" r="11"/>'; }).join('');
-    var lab = p.k === 'bat' || p.k === 'batsw' ? '' : p.k === 'tr' ? 'T1' : p.k === 'ledc' ? '+' : (p.lab || '');
-    if (p.k === 'bat' || p.k === 'batsw') m += txt(cx(p.c) + 15, cy(lg[0][1]) - 10, '+', 'lg-mkt') + txt(cx(p.c) + 15, cy(lg[1][1]) - 10, '−', 'lg-mkt');
-    else if (lab) m += txt(cx(lg[0][0]) + 14, cy(lg[0][1]) - 12, lab, 'lg-mkt');
-    if (p.k === 'sumw') lg.forEach(function (q) { [1, 2].forEach(function (d) { m += '<circle class="lg-mark lg-markz" cx="' + cx(q[0] - d) + '" cy="' + cy(q[1]) + '" r="9"/>'; }); });
-    return m;
+    function legsOf(p) { var r = p.r; return p.k === 'bat' || p.k === 'batsw' || p.k === 'ldrw' ? [[p.c, r[0]], [p.c, r[1]]] : p.k === 'tr' ? r.map(function (q) { return [p.c, q]; }) : [[p.c, r[0]], [p.c, r[r.length - 1]]]; }
+  /* Folienstift-Zeichnung (seit 17.12.2026): So zeichnet man den Bestückungsplan von Hand auf die Bauteilseite.
+     Eine Regel für alle drei Projekte: Loch einkreisen, Löcher eines Bauteils mit einem Strich verbinden, Namen daneben, + und − dazu.
+     Schrift als Striche (kein Font), damit sie auch in der PDF wie von Hand geschrieben aussieht. */
+  var GLY = { R: [8, 'M0 0V-14H4A3.7 3.7 0 0 1 4 -6.6H0M3.5 -6.6L8 0'], L: [6.5, 'M0 -14V0H6.5'], E: [6.5, 'M6.5 -14H0V0H6.5M0 -7H5.5'], D: [8.5, 'M0 0V-14H1.5A7 7 0 0 1 1.5 0Z'], T: [8.5, 'M0 -14H8.5M4.2 -14V0'],
+    S: [8, 'M7.6 -12C6 -14.8 .4 -14.6 .4 -10.6C.4 -6.6 8 -7.8 8 -3.6C8 .9 1.5 .9 0 -2'], u: [6.5, 'M0 -9V-3.5C0 1 6 1 6.5 -3M6.5 -9V0'], 'ü': [6.5, 'M0 -9V-3.5C0 1 6 1 6.5 -3M6.5 -9V0M1.4 -12.9V-12.8M5 -12.9V-12.8'],
+    m: [9.6, 'M0 0V-9M0 -6C1 -9.6 4.8 -9.8 4.8 -6V0M4.8 -6C5.8 -9.6 9.6 -9.8 9.6 -6V0'], n: [6, 'M0 0V-9M0 -6C1 -9.8 6 -9.8 6 -5.5V0'], e: [6.6, 'M.3 -4.8H6.6C6.6 -10.6 0 -10.4 0 -4.5C0 .9 5 .9 6.4 -1.6'], r: [4.4, 'M0 0V-9M0 -5.5C.8 -8.6 2.6 -9.4 4.4 -8.8'],
+    g: [6.4, 'M6.4 -7C5 -10.2 0 -9.8 0 -4.6C0 .6 5 .6 6.4 -2.6M6.4 -9V1C6.4 5 1.5 5 .5 2.8'], o: [6.8, 'M3.4 -9C-1.1 -9 -1.1 0 3.4 0C7.9 0 7.9 -9 3.4 -9Z'], a: [6.2, 'M6.2 -7.2C5 -10 0 -9.8 0 -4.4C0 .8 5 .6 6.2 -2.6M6.2 -9V0'], l: [.6, 'M0 -14V0'], b: [6.6, 'M0 -14V0M0 -5.5C1 -10 6.6 -9.8 6.6 -4.4C6.6 .8 1 .8 0 -3'],
+    1: [4, 'M0 -10.5L4 -14V0'], 2: [7.4, 'M.4 -11C.8 -15 7.4 -15 7.2 -10.4C7 -7 2 -4 0 0H7.4'], 3: [7.4, 'M.4 -12.4C2 -15 7 -14.6 6.8 -10.8C6.7 -8 4 -7.5 2.6 -7.5C5 -7.5 7.6 -6.6 7.4 -3.6C7.2 .8 1.4 .8 0 -2'], 4: [8, 'M5.6 0V-14L0 -4.4H8'], 5: [7.4, 'M7 -14H1.2L.6 -8C3 -9.6 7.6 -8.6 7.4 -4.2C7.2 .6 1.6 .8 0 -1.6'],
+    '+': [9, 'M0 -7H9M4.5 -11.5V-2.5'], '−': [9, 'M0 -7H9'] };
+  function hand(s, x, y, k) { /* x, y: Mitte des Wortes (Höhe der Großbuchstaben) */
+    var gap = 2.8, w = -gap, o = ''; s.split('').forEach(function (c) { w += GLY[c][0] + gap; });
+    var q = -w / 2; s.split('').forEach(function (c) { o += '<path class="lg-penl" transform="translate(' + f(q * k + x) + ' ' + f(y + 7 * k) + ') scale(' + k + ')" stroke-width="' + f(4.5 / k * 10) / 10 + '" d="' + GLY[c][1] + '"/>'; q += GLY[c][0] + gap; });
+    return o;
+  }
+  /* Schriftzüge je Bauteil: [Text, Loch, Bahn] – Lage so gewählt, dass nichts auf einem Loch oder Strich eines anderen Bauteils liegt */
+  var PEN = { N: { r2: [['R2', 2.1, 3]], r1: [['R1', 7.1, 4]], t1: [['T1', 4.9, 7.4]], led: [['+', 4, 4], ['LED', 5.3, 4.95]], ldr: [['LDR', 9.25, 6]], bat: [['+', 1, 2], ['−', 1, 7.4]] },
+    A: { r3: [['R3', 9, 2.6]], r1: [['R1', 7.08, 4]], t1: [['T1', 4.9, 5.4]], ldr: [['LDR', 8.7, 4]], sum: [['Summer', 2.15, 2.5], ['+', 3.55, 1.5], ['−', 3.55, 4.5]], bat: [['+', 11, 2], ['−', 11, 5.4]] },
+    D: { r3: [['R3', 4.1, 5]], r4: [['R4', 11.1, 5.5]], r5: [['R5', 15.9, 5.5]], r1: [['R1', 7.1, 4.4]], r2: [['R2', 5.9, 8.5]], t1: [['T1', 13.5, 11]], led1: [['+', 2, 6], ['grün', 3.6, 11]], led2: [['+', 8.05, 8], ['orange', 9.5, 11]], led3: [['+', 15, 9], ['gelb', 15.9, 11.1]], ldr: [['LDR', 1.45, 5]], bat: [['+', 18, 3], ['−', 18, 11.5]] } };
+  function penSvg(v, p) {
+    var lg = legsOf(p), c = cx(p.c), ya = cy(lg[0][1]), yb = cy(lg[lg.length - 1][1]), R = 12, o = '', ring = function (x, y) { o += '<circle class="lg-pen" cx="' + x + '" cy="' + y + '" r="' + R + '"/>'; };
+    var line = function (x1, y1, x2, y2) { var bx = y1 === y2 ? 0 : 1.6, by = y1 === y2 ? 1.6 : 0; o += '<path class="lg-pen" d="M' + x1 + ' ' + y1 + 'Q' + ((x1 + x2) / 2 + bx) + ' ' + ((y1 + y2) / 2 + by) + ' ' + x2 + ' ' + y2 + '"/>'; };
+    if (p.k === 'tr') o += '<path class="lg-pen" d="M' + (c - 17) + ' ' + (ya - 17) + 'V' + (yb + 17) + 'H' + (c - 2) + 'C' + (c + 30) + ' ' + (yb + 14) + ' ' + (c + 30) + ' ' + (ya - 14) + ' ' + (c - 2) + ' ' + (ya - 17) + 'Z"/>';
+    else if (p.k === 'res') { var m = (ya + yb) / 2; line(c, ya + R, c, m - 30); line(c, m + 30, c, yb - R); o += '<rect class="lg-pen" x="' + (c - 11) + '" y="' + (m - 30) + '" width="22" height="60" rx="2"/>'; }
+    else if (p.k === 'sumw') lg.forEach(function (q) { var y = cy(q[1]); [2, 1].forEach(function (d) { ring(cx(q[0] - d), y); line(cx(q[0] - d) + R, y, cx(q[0] - d + 1) - R, y); }); });
+    else if (p.k !== 'bat' && p.k !== 'batsw') line(c, ya + R, c, yb - R);
+    lg.forEach(function (q) { ring(cx(q[0]), cy(q[1])); });
+    (PEN[v][p.id] || []).forEach(function (t) { o += hand(t[0], cx(t[1]), cy(t[2]), v === 'D' ? 2.4 : 2); });
+    return '<g data-p="' + p.id + '">' + o + '</g>';
+  }
+  function pen(v) {
+    var L = LAY[v], W = L.cols * P, H = L.rows * P, b = '<rect class="lg-penb" x="' + (X0 - 8) + '" y="' + (Y0 - 8) + '" width="' + (W + 16) + '" height="' + (H + 16) + '" rx="6"/>', r, c;
+    for (r = 1; r <= L.rows; r++) { b += txt(X0 - 16, cy(r) + 8, 'B' + r, 'lg-ts', 'end'); for (c = 1; c <= L.cols; c++) b += '<circle class="lg-penh" cx="' + cx(c) + '" cy="' + cy(r) + '" r="5"/>'; }
+    for (c = 1; c <= L.cols; c += 2) b += txt(cx(c), Y0 - 18, 'L' + c, 'lg-ts', 'middle');
+    if (L.free) { var xf = X0 + (L.free - 1) * P - 6, xe = X0 + W + 4, y0 = Y0 - 4, ye = Y0 + H + 4; b += '<path class="lg-pen" d="M' + xf + ' ' + y0 + 'V' + ye + 'M' + xf + ' ' + y0 + 'L' + xe + ' ' + ye + 'M' + xe + ' ' + y0 + 'L' + xf + ' ' + ye + '"/>'; }
+    if (L.mark0) b += '<rect class="lg-penf" x="' + (cx(L.mark0[0]) - 18) + '" y="' + (cy(L.mark0[1]) - 18) + '" width="40" height="40" rx="3"/><circle class="lg-penb" cx="' + cx(L.mark0[0]) + '" cy="' + cy(L.mark0[1]) + '" r="6"/>';
+    L.parts.forEach(function (p) { b += penSvg(v, p); });
+    return svg('14 24 ' + (X0 + W + 4) + ' ' + (Y0 + H - 4), b, 'Bauteilseite der Platine mit Folienstift beschriftet: Die Löcher für die Beine sind eingekreist, die Löcher eines Bauteils mit einem Strich verbunden, daneben steht der Name. ' + L.parts.filter(function (p) { return p.k !== 'bat' && p.k !== 'batsw'; }).map(function (p) { var q = legsOf(p); return p.lab + ' in Loch ' + p.c + ', Bahn ' + q.map(function (z) { return z[1]; }).join(' und '); }).join('; ') + '. Batteriekabel Plus und Minus in Loch ' + L.parts[L.parts.length - 1].c + ', Bahn ' + L.parts[L.parts.length - 1].r.join(' und ') + '.', 'lg-board lg-penfig');
   }
   var LAYW = 0, NOLAB = false;
   function bbox(p) {
@@ -1826,7 +1875,7 @@ var LG = (function () {
     for (c = 1; c <= L.cols; c += (L.step || 1)) b += txt(cx(c), Y0 - 18, 'L' + c, 'lg-ts', 'middle');
     if (L.free) { var xf = X0 + (L.free - 1) * P - 6; b += '<rect class="lg-freea" x="' + xf + '" y="' + (Y0 - 6) + '" width="' + (X0 + W + 6 - xf) + '" height="' + (H + 12) + '"/><path class="lg-freex" d="M' + xf + ' ' + (Y0 - 6) + 'L' + (X0 + W + 6) + ' ' + (Y0 + H + 6) + 'M' + (X0 + W + 6) + ' ' + (Y0 - 6) + 'L' + xf + ' ' + (Y0 + H + 6) + '"/>'; }
     if (L.mark0) b += '<rect class="lg-mark0" x="' + (cx(L.mark0[0]) - 17) + '" y="' + (cy(L.mark0[1]) - 17) + '" width="34" height="34" rx="3"/><circle class="lg-hole0" cx="' + cx(L.mark0[0]) + '" cy="' + cy(L.mark0[1]) + '" r="6"/>';
-    if (marks) L.parts.slice(n).forEach(function (p) { b += markSvg(p); });  /* Markierungen nur für noch nicht eingesetzte Bauteile */
+    if (marks) L.parts.slice(n).forEach(function (p) { b += '<g class="lg-penm">' + penSvg(v, p) + '</g>'; });  /* Markierungen nur für noch nicht eingesetzte Bauteile */
     L.parts.slice(0, n).forEach(function (p, i) { b += partSvg(p, hlLast && i === n - 1); });
     if (L.labR) return { vb: '0 -30 ' + (X0 + W + 260) + ' ' + (Y0 + H + 150), body: b, vbBoard: '20 20 ' + (X0 + W + 50) + ' ' + (Y0 + H - 4) };
     return { vb: (-(L.left || 0)) + ' 0 ' + (X0 + W + (L.right || 56) + (L.left || 0)) + ' ' + (Y0 + H + 24 + (L.below || 0)), body: b };
@@ -1927,7 +1976,7 @@ var LG = (function () {
       fig.innerHTML = svg(g.vb, g.body, 'Bestückungsplan, Schritt ' + n + ' von ' + (N - 1), 'lg-board');
       nav.querySelector('.lg-cnt').textContent = n === 0 ? 'Start' : n < N ? 'Schritt ' + n + ' von ' + (N - 1) : 'Fertig';
       tx.innerHTML = n === 0 ? 'Die leere Platine von der <b>Bauteilseite</b>: Die Kupferbahnen liegen unten, hier sind sie durchscheinend gezeichnet. Bahnen von oben gezählt (B1, B2 …), Löcher von links (L1, L2 …). Leg die Platine so vor dich, wie du sie hier siehst.'
-        : n === 1 ? '<b>Schritt 1: Bestückungsplan übertragen.</b> Bevor du lötest, überträgst du den Plan auf die Platine: Markiere mit einem feinen Folienstift auf der Bauteilseite die Löcher, in die die Beine der Bauteile kommen, und schreib den Namen daneben (zum Beispiel R1). Für das Batteriekabel markierst du + und −. Vergleiche danach jede Markierung noch einmal mit dem Plan.' + (L.free ? ' Den Bereich mit dem Kreuz lässt du frei, und die Ecke mit dem 0-Punkt markierst du schwarz. Kontrolliere deine Zeichnung danach mit der Schablone.' : '')
+        : n === 1 ? '<b>Schritt 1: Bestückungsplan übertragen.</b> Bevor du lötest, überträgst du den Plan auf die Platine: Kreise mit einem feinen Folienstift auf der Bauteilseite die Löcher ein, in die die Beine der Bauteile kommen. Verbinde die Löcher eines Bauteils mit einem Strich und schreib den Namen daneben (zum Beispiel R1). Für das Batteriekabel zeichnest du + und −. Vergleiche danach jede Markierung noch einmal mit dem Plan.' + (L.free ? ' Den Bereich mit dem Kreuz lässt du frei, und die Ecke mit dem 0-Punkt markierst du schwarz. Kontrolliere deine Zeichnung danach mit der Schablone.' : '')
         : n < N ? '<b>Schritt ' + n + ':</b> ' + esc(L.parts[n - 2].t) + (L.parts[n - 2].test ? '<br><b>Teststation ' + L.parts[n - 2].test + ':</b> Prüfe deine Platine jetzt an Teststation ' + L.parts[n - 2].test + '. Klappt der Test, hakst du ihn in der Checkliste ab. Klappt er nicht, nimm dir die Hilfekarte „Teststation meldet Fehler“.' : '')
         : '<b>Sichtprüfung:</b> Schau mit der Lupe auf die Unterseite. Jede Lötstelle glänzt und hat die Form eines kleinen Kegels. Zwischen zwei Bahnen darf kein Lot hängen. Erst dann schließt du die Batterie an und testest.';
       var cur = n >= 2 && n < N ? L.parts[n - 2] : null; if (cur && cur.k === 'rst') tx.insertAdjacentHTML('beforeend', '<span class="lg-rsthint"><b>So baust du ' + cur.lab + ' hochkant ein (Seitenansicht):</b>' + rstFig(cur) + '</span>');
@@ -1958,7 +2007,7 @@ var LG = (function () {
     b += '<path class="lg-warnl" d="M184 65H326"/>' + txt(334, 72, 'Lötbrücke', 'lg-tb');
     return svg('0 0 460 130', b, 'Lötbrücke: Lot verbindet zwei benachbarte Kupferbahnen auf der Unterseite', 'lg-small');
   }
-  return { plan: plan, picto: picto, planBody: planBody, sim: sim, calc: calc, parts: parts, bcFig: bcFig, BC_POS: BC_POS, board: board, copper: copper, boardDims: boardDims, mm: mm, boardFig: boardFig, BOARD_POS: BOARD_POS, steps: steps, bruecke: bruecke, rstFig: rstFig, bridgeFig: bridgeFig, LAY: LAY };
+  return { plan: plan, picto: picto, planBody: planBody, sim: sim, calc: calc, parts: parts, bcFig: bcFig, BC_POS: BC_POS, board: board, copper: copper, boardDims: boardDims, mm: mm, boardFig: boardFig, BOARD_POS: BOARD_POS, steps: steps, pen: pen, bruecke: bruecke, rstFig: rstFig, bridgeFig: bridgeFig, LAY: LAY };
 })();
 
 /* Arbeitsablauf in Bildern (Nachtlicht, Schubladen-Alarm, Dunkelschaltung) – seit 28.11.2026.
@@ -2910,7 +2959,7 @@ paintBew();paintMess();
 /* Grafiken */
 /* Sicherheitszeichen (ISO 7010 aus dem Tech-Board) */
 $$('.szi[data-sz]').forEach(e=>{e.innerHTML=e.dataset.sz.split(' ').map(k=>SZ[k]||'').join('');});
-$$('[data-lg]').forEach(b=>{const k=b.dataset.lg;if(k==='emptyboard')b.innerHTML=LG.boardDims(VER);else if(k==='parts')b.innerHTML=LG.parts(VER);else if(k==='sim')LG.sim(b,VER);else if(k==='steps')LG.steps(b,VER);else if(k==='bruecke')b.innerHTML=LG.bruecke();else if(k==='ablauf')LA.player(b,BAU.map((t,i)=>[t].concat(BAU_LA[i])));});
+$$('[data-lg]').forEach(b=>{const k=b.dataset.lg;if(k==='emptyboard')b.innerHTML=LG.boardDims(VER);else if(k==='pen')b.innerHTML='<div'+(VER==='D'?' class="wide"':'')+'>'+LG.pen(VER)+'</div>';else if(k==='parts')b.innerHTML=LG.parts(VER);else if(k==='sim')LG.sim(b,VER);else if(k==='steps')LG.steps(b,VER);else if(k==='bruecke')b.innerHTML=LG.bruecke();else if(k==='ablauf')LA.player(b,BAU.map((t,i)=>[t].concat(BAU_LA[i])));});
 
 /* Checkliste beim Bauen */
 $('#bau').append(...BAU.map((it,i)=>{const c=el('input',{type:'checkbox'});c.checked=!!S.bau[i];c.onchange=()=>{S.bau[i]=c.checked;save();};return el('label',{},c,el('span',{},it));}));
@@ -3006,7 +3055,7 @@ async function buildMappe(){
   const L=LG.LAY[VER],gk=Object.keys(T).find(k=>T[k].type==='gfb'),gt=gk?T[gk]:null;if(gt)gfbNorm(gt);
   const keys=new Set();SAFE.forEach(s=>s[0].forEach(k=>keys.add(k)));if(gt)gt.haz.forEach(h=>{if(h.ok){keys.add(h.sz);h.m.forEach(m=>keys.add(m.ic));}});
   const ICO={};
-  const [PIC,PLN,BRD]=await Promise.all([rast(LG.picto(VER),1500).catch(()=>null),rast(LG.plan(VER),1500).catch(()=>null),rast('<div class="lg-pdfboard">'+LG.board(VER)+'</div>',1500).catch(()=>null)]);
+  const [PIC,PLN,BRD,PEN]=await Promise.all([rast(LG.picto(VER),1500).catch(()=>null),rast(LG.plan(VER),1500).catch(()=>null),rast('<div class="lg-pdfboard">'+LG.board(VER)+'</div>',1500).catch(()=>null),rast('<div class="lg-pdfboard">'+LG.pen(VER)+'</div>',1500).catch(()=>null)]);
   const RST=L.parts.find(p=>p.k==='rst'),RSF=RST?await rast(LG.rstFig(RST),800).catch(()=>null):null;if(RSF)RSF.a='rstfig';
   await Promise.all([...keys].filter(Boolean).map(k=>rast(gfbIcon(k),120,'png').then(o=>{o.a='ic-'+k;ICO[k]=o;}).catch(()=>{})));
   /* Seite 1: Kopf, Anforderungskatalog, Stückliste */
@@ -3038,10 +3087,15 @@ async function buildMappe(){
   note('Eigene Zeichnungen, CC BY-NC-SA 4.0. Die Bauteile im Bildschaltplan sind vereinfacht gezeichnet.',y+4.5);
   /* Seite 3: Bestückungsplan */
   y=newPage();y=title('Bestückungsplan',y);
-  y=note('Bauteilseite der Platine: Bahnen B von oben, Löcher L von links. Übertrage den Plan zuerst mit Folienstift auf die Platine: Löcher markieren, Namen daneben schreiben.',y+1,INK);
+  y=note('Bauteilseite der Platine: Bahnen B von oben, Löcher L von links. Übertrage den Plan vor dem Löten mit Folienstift auf die Platine, wie es die zweite Zeichnung zeigt.',y+1,INK);
   {const br=BRD?BRD.r:0.8,bw=Math.min(CW-12,120/br),bh=bw*br;d.setDrawColor(...INK);d.setLineWidth(0.5);d.rect(M,y+1,CW,bh+8);d.setLineWidth(0.3);img(BRD,M+(CW-bw)/2,y+5,bw,bh);y+=bh+14;}
+  if(PEN){const full=PEN.r<0.65,pw=full?CW-12:84,ph=pw*PEN.r,pt=['Löcher einkreisen, in die ein Bein oder Kabel kommt.','Löcher eines Bauteils mit einem Strich verbinden. Gerade Linie am Transistor = flache Seite.',L.mark0?'Namen daneben schreiben, bei den LEDs die Farbe, + und - dazu. Ecke B12/L23 schwarz ausmalen (0-Punkt), den Bereich ab Loch 19 ankreuzen.':'Namen daneben schreiben, + und - dazu.','Loch für Loch mit dem Plan vergleichen, dann erst löten.'];
+    font(0,10);const tl=pt.map((t,i)=>split((i+1)+'. '+t,full?CW-8:CW-pw-14)),th=tl.reduce((a,l)=>a+l.length*4.4+1.4,0),h=8+(full?ph+th+9:Math.max(ph+8,th+10));if(y+h>282)y=newPage();
+    d.setDrawColor(...INK);d.setLineWidth(0.5);d.rect(M,y,CW,h);d.setFillColor(...HD);d.rect(M+0.25,y+0.25,CW-0.5,7,'F');d.setLineWidth(0.3);d.line(M,y+7.5,M+CW,y+7.5);font(1,10);d.text('Mit Folienstift auf die Platine gezeichnet (Bauteilseite)',M+2.5,y+5.2);
+    img(PEN,full?M+6:M+4,y+12,pw,ph);let q=full?y+12+ph+6:y+16;const qx=full?M+4:M+pw+10;font(0,10);tl.forEach(l=>{d.text(l,qx,q);q+=l.length*4.4+1.4;});y+=h+6;}
   if(RSF){const iw2=56,ih2=iw2*RSF.r;if(y+ih2+10>280)y=newPage();d.setDrawColor(...INK);d.setLineWidth(0.5);d.rect(M,y,CW,ih2+8);d.setLineWidth(0.3);img(RSF,M+4,y+4,iw2,ih2);
     font(1,10.5);d.text(clean(RST.lab+' hochkant einbauen (Seitenansicht)'),M+iw2+10,y+11);font(0,10);d.text(split(RST.t,CW-iw2-16),M+iw2+10,y+18);y+=ih2+14;}
+  if(y>235)y=newPage();
   y=cellRow(y,[{w:11,t:'Nr.',center:1},{w:167,t:'Bauteil und Lage auf der Platine'}],8,{fill:1,bold:1,fs:9.5});
   L.parts.forEach((p,n)=>{const h=rowH(p.t,167,10,8);if(y+h>280){y=newPage();y=cellRow(y,[{w:11,t:'Nr.',center:1},{w:167,t:'Bauteil und Lage auf der Platine'}],8,{fill:1,bold:1,fs:9.5});}y=cellRow(y,[{w:11,t:String(n+1),center:1},{w:167,t:p.t}],h);});
   /* Seite 4: Arbeitsablaufplan und Checkliste */
