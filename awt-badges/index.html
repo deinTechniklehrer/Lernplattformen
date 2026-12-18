@@ -494,6 +494,16 @@ button.bd.bt{position:relative;background:var(--surface-2);border-radius:14px;pa
 .access{border:0!important;padding:0!important;background:none!important}
 .accs2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media (max-width:640px){.accs2{grid-template-columns:1fr 1fr}}
+/* Access-Ausweis (18.12.2026) */
+.awrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 0 2px}
+.awrow .small{margin:0}
+.awdlg{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(10,15,20,.55)}
+.awdlg>div{width:min(560px,100%);max-height:calc(100vh - 28px);overflow:auto;background:var(--surface);color:var(--ink);border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.awdlg h3{margin:0 0 6px}
+.awprev{margin:10px 0;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18);background:#fff;line-height:0}
+.awprev svg{width:100%;height:auto;display:block}
+.awdlg .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.awdlg .small{margin:6px 0 0}
 .ac2{display:flex;align-items:center;gap:10px;text-align:left;min-height:86px;padding:10px;border-radius:16px;border:2px dashed var(--line);background:var(--surface-2);color:var(--ink);font:inherit;cursor:pointer;min-width:0}
 .ac2 .rl{width:48px;height:48px;flex:none;opacity:.55;filter:grayscale(1)}  /* noch nicht erreicht: grau (Daniel, 15.12.2026) */
 .ac2 .at{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -1082,6 +1092,106 @@ var BICON = (function () {
   };
 })();
 
+/* Access-Ausweis (seit 18.12.2026, Übergabe vom 18.12.2026, Entscheidungen Daniel: nur Gravur ohne Schnittkontur, Access-Symbole aus dem Pass,
+   kein Ablauf, Datum und Schuljahr nur als Angabe, kein QR-Code).
+   Visitenkarte 85 × 55 mm mit Name, Klasse und den Räumen mit Access. Alles im Browser, nichts wird gesendet oder im Pass gespeichert.
+   Ausgabe 1: PDF A4 mit Karte in Farbe und Schnittmarken. Ausgabe 2: SVG 85 × 55 mm, einfarbig, Text und Symbole als Flächen (Gravur).
+   Glyphen und Symbolflächen: ../assets/access-ausweis-data.js (AWD, erzeugt mit tools/make_ausweis_data.py), wird erst beim Erstellen geladen. */
+(function () {
+  var W = 85, H = 55, X = 4, INK = '#1B2430', ORD = ['MS', 'PF', 'DH', 'TL'];
+  function load() {
+    if (window.AWD) return Promise.resolve();
+    return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = '../assets/access-ausweis-data.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  }
+  var num = function (v) { return String(Math.round(v * 1000) / 1000); };
+  /* Pfad (absolute Befehle M L H V Q C Z, auch implizit wiederholt) verschieben und skalieren */
+  function tf(d, s, tx, ty) {
+    var t = d.match(/[MLHVQCZ]|-?\d*\.?\d+(?:e[-+]?\d+)?/g) || [], o = [], c = '', i = 0, n = { M: 2, L: 2, H: 1, V: 1, Q: 4, C: 6, Z: 0 };
+    while (i < t.length) {
+      if (/[A-Z]/.test(t[i])) { c = t[i++]; o.push(c); if (c === 'Z') continue; }
+      for (var k = 0; k < n[c]; k++) { var v = +t[i++], y = (c === 'V') || (c !== 'H' && k % 2 === 1); o.push(num(y ? v * s + ty : v * s + tx)); }
+      if (c === 'M') c = 'L';
+    }
+    return o.join(' ').replace(/ ([MLHVQCZ])/g, '$1').replace(/([MLHVQCZ]) /g, '$1');
+  }
+  function clean(str, f) {
+    return Array.from(String(str || '')).map(function (ch) { if (f[ch]) return ch; var b = ch.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return f[b] ? b : (/\s/.test(ch) ? ' ' : ''); }).join('');
+  }
+  function width(str, font, size) { var f = AWD[font], w = 0; Array.from(clean(str, f)).forEach(function (ch) { w += f[ch][0]; }); return w * size / AWD.upm; }
+  /* Text als Pfad: size = Schriftgröße in mm, a = 'start' | 'middle' */
+  function text(str, font, x, y, size, a) {
+    var f = AWD[font], s = size / AWD.upm, d = '', cx = a === 'middle' ? x - width(str, font, size) / 2 : x;
+    Array.from(clean(str, f)).forEach(function (ch) { if (f[ch][1]) d += tf(f[ch][1], s, cx, y); cx += f[ch][0] * s; });
+    return d;
+  }
+  function rr(x, y, w, h, r) { return 'M' + num(x + r) + ' ' + num(y) + 'H' + num(x + w - r) + 'Q' + num(x + w) + ' ' + num(y) + ' ' + num(x + w) + ' ' + num(y + r) + 'V' + num(y + h - r) + 'Q' + num(x + w) + ' ' + num(y + h) + ' ' + num(x + w - r) + ' ' + num(y + h) + 'H' + num(x + r) + 'Q' + num(x) + ' ' + num(y + h) + ' ' + num(x) + ' ' + num(y + h - r) + 'V' + num(y + r) + 'Q' + num(x) + ' ' + num(y) + ' ' + num(x + r) + ' ' + num(y) + 'Z'; }
+  function schuljahr(d) { var y = d.getFullYear(), a = d.getMonth() >= 7 ? y : y - 1; return a + '/' + String(a + 1).slice(2); }
+  /* Name in höchstens zwei Zeilen, so groß wie möglich (7,5 mm), mindestens 3,6 mm */
+  function nameLines(n) {
+    var max = W - 2 * X, s1 = Math.min(7.5, max / Math.max(width(n, 'b', 1), .01));
+    if (s1 >= 4.6) return { l: [n], s: s1 };
+    var p = n.split(' '), best = null;
+    for (var i = 1; i < p.length; i++) { var a = p.slice(0, i).join(' '), b = p.slice(i).join(' '), s = Math.min(4.6, max / Math.max(width(a, 'b', 1), width(b, 'b', 1))); if (!best || s > best.s) best = { l: [a, b], s: s }; }
+    return best && best.s > s1 ? best : { l: [n], s: Math.max(s1, 3.6), sx: s1 < 3.6 ? s1 / 3.6 : 1 };
+  }
+  /* mode 'farbe' (Druck) oder 'laser' (einfarbig, nur Flächen) */
+  function card(o, mode) {
+    var L = mode === 'laser', k = L ? '#000000' : INK, g = [], put = function (d, fill, eo) { if (d) g.push('<path d="' + d + '" fill="' + (L ? '#000000' : fill) + '"' + (eo ? ' fill-rule="evenodd"' : '') + '/>'); };
+    if (!L) g.push('<rect width="' + W + '" height="' + H + '" fill="#ffffff"/>');
+    put(text('Access-Ausweis', 'b', X, 8.4, 4.2) + text('Maker Campus', 'm', X + width('Access-Ausweis', 'b', 4.2) + 1.4, 8.4, 4.2), k);
+    put(rr(X, 10.3, W - 2 * X, .35, .1), L ? k : '#9aa3ad');
+    var nl = nameLines(o.name), ny = nl.l.length === 1 ? 18.9 : 15.6;
+    nl.l.forEach(function (l, i) {
+      var d = text(l, 'b', X, ny + i * nl.s * 1.02, nl.s);
+      g.push(nl.sx && nl.sx < 1 ? '<path transform="matrix(' + num(nl.sx) + ' 0 0 1 ' + num(X * (1 - nl.sx)) + ' 0)" d="' + d + '" fill="' + k + '"/>' : '<path d="' + d + '" fill="' + k + '"/>');
+    });
+    put(text(o.kl ? 'Klasse ' + o.kl : '', 'm', X, 24.6, 3.4), k);
+    var tw = 17.75, gap = 2, ty = 27, th = 20.5;
+    o.rooms.forEach(function (r, i) {
+      var x = X + i * (tw + gap), ink = L ? k : r.ink, s = 11.5 / 48;
+      if (L) put(rr(x, ty, tw, th, 2.2) + ' ' + rr(x + .45, ty + .45, tw - .9, th - .9, 1.8), k, 1);
+      else put(rr(x, ty, tw, th, 2.2), r.c);
+      var ico = AWD.ico[r.k]; if (ico) g.push('<path d="' + tf(ico, s, x + (tw - 11.5) / 2, ty + 1.6) + '" fill="' + ink + '"/>');
+      var ls = Math.min(2.9, (tw - 1.6) / Math.max(width(r.t, 'b', 1), .01));
+      put(text(r.t, 'b', x + tw / 2, ty + 18.4, ls, 'middle'), ink);
+    });
+    put(text('Erstellt am ' + o.datum + ' · Schuljahr ' + o.sj, 'm', X, 52.4, 2.6), L ? k : '#4a5560');
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + 'mm" height="' + H + 'mm" viewBox="0 0 ' + W + ' ' + H + '"><title>Access-Ausweis Maker Campus</title>' + g.join('') + '</svg>';
+  }
+  function fname(o, ext) { return ('Access-Ausweis_' + o.name + '_' + o.datum).replace(/[^0-9A-Za-zÀ-ɏ ._-]+/g, '').replace(/\s+/g, '_') + '.' + ext; }
+  function dl(blob, name) { var a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 1500); }
+  function png(svg, px) {
+    return new Promise(function (ok, no) {
+      var img = new Image(); img.onload = function () { var c = document.createElement('canvas'); c.width = px; c.height = Math.round(px * H / W); var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); ok(c.toDataURL('image/png')); };
+      img.onerror = no; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    });
+  }
+  function pdf(o) {
+    if (!(window.jspdf && window.jspdf.jsPDF)) return Promise.reject(new Error('jsPDF fehlt'));
+    return png(card(o, 'farbe'), 2008).then(function (im) {   /* 600 dpi */
+      var d = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }), x = (210 - W) / 2, y = 60;
+      d.setFont('helvetica', 'bold'); d.setFontSize(14); d.text('Access-Ausweis Maker Campus', 20, 24);
+      d.setFont('helvetica', 'normal'); d.setFontSize(10);
+      d.text(d.splitTextToSize('In Farbe auf Karton drucken, Größe 100 % (tatsächliche Größe). An den Schnittmarken ausschneiden. Die Karte ist 85 × 55 mm groß wie eine Visitenkarte.', 170), 20, 31);
+      d.addImage(im, 'PNG', x, y, W, H, 'aw', 'FAST');
+      d.setDrawColor(0); d.setLineWidth(.2);
+      [[x, y], [x + W, y], [x, y + H], [x + W, y + H]].forEach(function (p) {
+        var sx = p[0] === x ? -1 : 1, sy = p[1] === y ? -1 : 1;
+        d.line(p[0] + sx * 2, p[1], p[0] + sx * 7, p[1]); d.line(p[0], p[1] + sy * 2, p[0], p[1] + sy * 7);
+      });
+      d.setFontSize(8); d.setTextColor(110); d.text('Erstellt im Badge-Pass · dein Technik Lehrer · CC BY-NC-SA 4.0 · Schrift Barlow Condensed (SIL OFL 1.1)', 20, 285);
+      d.__lpSkip = true; d.save(fname(o, 'pdf'));
+    });
+  }
+  function data(P, ACC, got, RAUM, today) {
+    var rooms = ORD.map(function (k) { var b = ACC.filter(function (a) { return a.k === k; })[0]; if (!b || !got(k)) return null; var r = RAUM[(b.raeume || [])[0]] || {}; return { k: k, t: r.t || b.t, c: r.c || '#1F7A4C', ink: r.ink || '#FFFFFF' }; }).filter(Boolean);
+    var d = today || new Date(), p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+    return { name: String(P.name || '').trim(), kl: String(P.kl || '').trim(), rooms: rooms, datum: p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear(), sj: schuljahr(d) };
+  }
+  window.AW = { load: load, card: card, pdf: pdf, data: data, fname: fname, dl: dl,
+    svg: function (o) { var s = card(o, 'laser'); dl(new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + s], { type: 'image/svg+xml' }), fname(o, 'svg')); return s; } };
+})();
+
 /* Level-Kacheln der Technik-Badges (seit 28.11.2026). Eine Kachel je Reihe gestufter Badges: oben das erreichte Level
    (Name und Farbe), darunter die erreichten Level-Badges; die Kachel wächst mit jedem Level.
    pt: Name der Lernplattform, o: Reihenfolge im Block „Lernplattformen mit Challenges“ (Pass seit 14.12.2026), ex: Plattform-Badge, kommt seit 15.12.2026 automatisch mit Level 3.
@@ -1389,7 +1499,22 @@ function themHtml(){
 function accHtml(){const vA=ACC.filter(visB);if(!vA.length)return '';
   return '<h3 id="h-acc">Access <span>Das darfst du in den Räumen</span></h3><div class="accs2">'+vA.map(b=>{const d=got(b.k),r=RAUM[(b.raeume||[])[0]]||{c:'#1F7A4C',ink:'#FFFFFF'},miss=b.all.filter(k=>!has(k)),z=b.all.length-miss.length;
     return '<button type="button" class="ac2'+(d?' got':'')+'" style="--rc:'+r.c+';--ri:'+r.ink+'" data-info="'+b.k+'" aria-label="'+esc(b.t+': '+(d?'freigeschaltet am '+dStr(d):z+' von '+b.all.length+', es fehlt '+miss.map(missT).join(', '))+'. Was du damit darfst')+'">'
-      +(RAUMLOGO[(b.raeume||[])[0]]?'<img class="rl" src="'+RAUMLOGO[(b.raeume||[])[0]]+'" alt="">':'')+'<span class="at"><b>'+esc(b.t)+'</b><span class="st">'+(d?'frei seit '+dStr(d):z+' von '+b.all.length)+'</span><span class="nd">'+(d?'alles da':'fehlt: '+esc(miss.map(missT).join(', ')))+'</span></span></button>';}).join('')+'</div>';}
+      +(RAUMLOGO[(b.raeume||[])[0]]?'<img class="rl" src="'+RAUMLOGO[(b.raeume||[])[0]]+'" alt="">':'')+'<span class="at"><b>'+esc(b.t)+'</b><span class="st">'+(d?'frei seit '+dStr(d):z+' von '+b.all.length)+'</span><span class="nd">'+(d?'alles da':'fehlt: '+esc(miss.map(missT).join(', ')))+'</span></span></button>';}).join('')+'</div>'+(ACC.some(b=>got(b.k))?'<div class="awrow"><button type="button" class="btn soft" id="awGo">Access-Ausweis erstellen</button><span class="small muted">Karte für die Maker-Pause, zum Drucken oder Lasern</span></div>':'');}
+/* Access-Ausweis (seit 18.12.2026): Vorschau mit Druck-PDF und Laserdatei, nichts wird gespeichert */
+function awOpen(){if(!P||!window.AW)return;const box=document.createElement('div');box.className='awdlg';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-labelledby','aw-h');
+  box.innerHTML='<div><h3 id="aw-h">Access-Ausweis</h3><p class="small">Wird geladen …</p></div>';document.body.appendChild(box);
+  const close=()=>{box.remove();const b=$('#awGo');if(b)b.focus();};box.addEventListener('click',e=>{if(e.target===box)close();});box.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  AW.load().then(()=>{const o=AW.data(P,ACC,got,RAUM);
+    box.firstChild.innerHTML='<h3 id="aw-h">Access-Ausweis</h3><p class="small">Name, Klasse und deine Räume mit Access stehen automatisch darauf. Ändert sich etwas, erstellst du einfach einen neuen.</p>'
+      +'<div class="awprev" aria-label="Vorschau des Ausweises: '+esc(o.name)+(o.kl?', Klasse '+esc(o.kl):'')+', Access für '+esc(o.rooms.map(r=>r.t).join(', '))+'">'+AW.card(o,'farbe')+'</div>'
+      +'<div class="row"><button type="button" class="btn accent c-verstehen" id="awPdf">Zum Drucken (PDF)</button><button type="button" class="btn soft" id="awSvg">Für den Laser (SVG)</button><button type="button" class="btn soft" id="awX">Schließen</button></div>'
+      +'<p class="small muted">Drucken: auf Karton in Farbe, Größe 100 %, an den Schnittmarken ausschneiden. Laser: SVG in 85 × 55 mm, Schrift und Symbole als Flächen zum Gravieren auf eine zugeschnittene Visitenkarte.</p><p class="small" id="awMsg" aria-live="polite"></p>';
+    box.querySelector('#awX').onclick=close;
+    box.querySelector('#awPdf').onclick=()=>AW.pdf(o).then(()=>{box.querySelector('#awMsg').textContent='PDF erstellt.';}).catch(()=>{box.querySelector('#awMsg').textContent='Das PDF konnte nicht erstellt werden.';});
+    box.querySelector('#awSvg').onclick=()=>{AW.svg(o);box.querySelector('#awMsg').textContent='Laserdatei erstellt.';};
+    box.querySelector('#awPdf').focus();
+  }).catch(()=>{box.firstChild.innerHTML='<h3 id="aw-h">Access-Ausweis</h3><p class="small">Die Daten für den Ausweis konnten nicht geladen werden. Prüfe die Verbindung und versuche es noch einmal.</p><div class="row"><button type="button" class="btn soft" id="awX">Schließen</button></div>';box.querySelector('#awX').onclick=close;});}
+document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('#awGo'))awOpen();});
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-raum]');if(!t||!P)return;RF=t.dataset.raum;try{localStorage.setItem(RKEY,RF);}catch(e){}render();const n=document.querySelector('[data-raum="'+RF+'"]');if(n)n.focus();});
 function render(){
   const on=!!P;
