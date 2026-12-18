@@ -356,7 +356,7 @@
       (p && diff ? '<p class="lpb lp-znext">In deinem Badge-Pass steht: <b>' + esc(p.n) + ', Klasse ' + esc(p.k) + '</b>. <button type="button" class="lp-no" data-z="pass">So übernehmen</button></p>' : '<p class="lpb lp-askm">Schreib beides so wie in deinem Badge-Pass, sonst nimmt der Pass die Datei nicht an.</p>') +
       '<label class="lp-zin"><span>Vor- und Nachname</span><input type="text" id="lpWn" maxlength="40" autocomplete="name" required value="' + esc(n0) + '" placeholder="z. B. Mia Schulz"></label>' +
       '<label class="lp-zin"><span>Klasse</span><input type="text" id="lpWk" maxlength="10" autocomplete="off" required value="' + esc(k0) + '" placeholder="z. B. 8b"></label>' +
-      '<p class="lp-znote" aria-live="polite"></p><div class="lp-askb"><button type="button" class="lp-ok" data-z="ok">Weiter zum Speichern</button><button type="button" class="lp-no" data-z="skip">Abbrechen</button></div>');
+      '<div class="lp-pdfwarn">' + warnHtml() + '</div><p class="lp-znote" aria-live="polite"></p><div class="lp-askb"><button type="button" class="lp-ok" data-z="ok">Weiter zum Speichern</button><button type="button" class="lp-no" data-z="skip">Abbrechen</button></div>');
     var q = function (s) { return box.querySelector(s); }, n = q('#lpWn'), k = q('#lpWk'), note = q('.lp-znote'), eins = null;
     if (q('[data-z="pass"]')) q('[data-z="pass"]').onclick = function () { n.value = p.n; k.value = p.k; };
     q('[data-z="skip"]').onclick = function () { box.remove(); };
@@ -381,6 +381,23 @@
     n.parentNode.insertBefore(l, n.nextSibling); l.parentNode.insertBefore(i, l.nextSibling);
   }
   function isSave(b) { var t = txt(b.textContent); return /PDF|Lernnachweis|Planungsmappe/i.test(t) && /speicher|erstell|herunter|sichern/i.test(t) && !/laden|^weiter|ohne Namen/i.test(t); }
+  /* Warnhinweis an jedem Speicherknopf (Daniel, 18.12.2026): nicht in Notability speichern, sondern als Datei.
+     Eine aus Notability wieder exportierte PDF verliert den Arbeitsstand (LPS0 in den PDF-Eigenschaften) und der Badge-Pass nimmt sie nicht an. */
+  var WARN_SVG = '<svg viewBox="0 0 48 43" aria-hidden="true"><path d="M24 2.5 46 40.5H2Z" fill="#f9c80e" stroke="#111" stroke-width="3.2" stroke-linejoin="round"/><path d="M24 14v15" stroke="#111" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="35" r="2.9" fill="#111"/></svg>';
+  function warnHtml() {
+    return WARN_SVG + '<p><b>Achtung: Nicht in Notability speichern!</b> Speichere die PDF direkt als Datei, zum Beispiel in der App „Dateien“. ' +
+      'Eine PDF, die du in Notability ablegst und wieder exportierst, verliert deinen Arbeitsstand' + (WON ? ' und lässt sich im Badge-Pass nicht eintragen.' : ' und lässt sich hier nicht mehr laden.') + '</p>';
+  }
+  function mountWarn() {
+    if (C.pdfWarn === false) return;
+    [].forEach.call(document.querySelectorAll('button'), function (b) {
+      if (b.dataset.lpWarn || b.id === 'nwGo' || b.id === 'bpBtn' || b.closest('.lp-ask, .lp-up, .lps, .lps-side, .lp-panel, .lp-pdfwarn') || !(isSave(b) || /^(Lernstand als PDF|Weiterarbeiten: PDF speichern)/.test(txt(b.textContent)))) return;
+      b.dataset.lpWarn = '1';
+      var t = b; while (t.parentNode && t.parentNode !== document.body && /flex|grid|inline/.test(getComputedStyle(t.parentNode).display) && t.parentNode.children.length < 5) t = t.parentNode;
+      var nx = t.nextElementSibling; if (nx && nx.classList.contains('lp-pdfwarn')) return;
+      var w = mk('div', 'lp-pdfwarn'); w.setAttribute('role', 'note'); w.innerHTML = warnHtml(); t.parentNode.insertBefore(w, t.nextSibling);
+    });
+  }
   if (WON) document.addEventListener('click', function (ev) {
     var b = ev.target && ev.target.closest && ev.target.closest('button'); if (!b || b.closest('.lp-ask, .lp-up, .lps, .lps-side, .lp-panel') || !isSave(b) || !whoOpen()) return;
     ev.preventDefault(); ev.stopImmediatePropagation();
@@ -544,7 +561,7 @@
       note.hidden = false; note.textContent = 'Datei wird gelesen …';
       f.arrayBuffer().then(function (buf) {
         var o = codeFrom(new TextDecoder('latin1').decode(new Uint8Array(buf)));
-        if (!o) { note.textContent = C.noCodeText || 'In dieser Datei steckt kein Arbeitsstand. Das klappt nur mit Dateien, die du hier in der Lernplattform gespeichert hast. Bildschirmfotos oder Dateien, die du aus Notability neu exportiert hast, enthalten ihn meist nicht.'; return; }
+        if (!o) { note.textContent = C.noCodeText || 'In dieser Datei steckt kein Arbeitsstand. Das klappt nur mit Dateien, die du hier in der Lernplattform gespeichert hast. Bildschirmfotos oder Dateien, die du aus Notability wieder exportiert hast, enthalten ihn nicht. Speichere die PDF deshalb direkt als Datei, nicht in Notability.'; return; }
         if (o.s !== SLUG) { note.textContent = 'Diese Datei gehört zu einer anderen Lernplattform.'; return; }
         pending = o;
         var dt = new Date(o.d), when = isNaN(dt) ? '' : ' vom ' + dt.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' Uhr';
@@ -571,7 +588,8 @@
   }
   var mt = null;
   function boot() {
-    wrapPdf(); mountAnchors(); whoField(); paint(false); zBoot();
+    wrapPdf(); mountAnchors(); mountWarn(); whoField(); paint(false); zBoot();
+    var wt = null; new MutationObserver(function () { clearTimeout(wt); wt = setTimeout(mountWarn, 150); }).observe(document.body, { childList: true, subtree: true });
     /* nach „PDF laden“: Name und Klasse wieder in die Felder, falls der Stand der Plattform sie (noch) nicht enthielt */
     if (WON) { var neu = 0; try { neu = sessionStorage.getItem('lp-geladen') === SLUG; sessionStorage.removeItem('lp-geladen'); } catch (e) { } if (neu && W.n && !wVal(0)) whoSet(W.n, W.k || ''); else whoSync(); }
     if (C.anchors && C.anchors.length) new MutationObserver(function () { clearTimeout(mt); mt = setTimeout(mountAnchors, 120); }).observe(document.body, { childList: true, subtree: true });

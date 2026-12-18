@@ -879,7 +879,7 @@ td.c{text-align:center;font-weight:700}
         <div class="row"><label class="btn soft fileb">Pass-PDF laden<input type="file" accept=".pdf,application/pdf" data-up="1"></label></div>
       </div>
     </div>
-    <div class="note"><p><b>Gut zu wissen:</b> Eine PDF, die aus Notability neu exportiert wurde, oder ein Bildschirmfoto enthält den Code meist nicht. Die Schüler:innen heben deshalb die Original-PDF auf.</p></div>
+    <div class="note"><p><b>Gut zu wissen:</b> Eine PDF, die in Notability abgelegt und wieder exportiert wurde, oder ein Bildschirmfoto enthält den Code nicht und der Badge-Pass nimmt sie nicht an. Die Schüler:innen speichern ihre PDFs deshalb direkt als Datei (zum Beispiel in der App „Dateien“), nicht in Notability. Die Lernplattformen zeigen dazu an jedem Speicherknopf einen Warnhinweis.</p></div>
     <div id="msgSave" aria-live="polite"></div>
     <details class="box" style="background:var(--surface-2)"><summary style="cursor:pointer;font-weight:700">Probier-Pass auf diesem Gerät löschen</summary>
       <p style="margin-top:8px">Löscht den Probier-Pass in diesem Browser, damit du noch einmal von vorn beginnen kannst.</p>
@@ -1502,7 +1502,7 @@ $('#pdfGo').onclick=()=>{
   let y=PY+32;txt('So steckt der Pass in dieser PDF',M,y,{b:1,size:12});y+=6;
   d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(24,34,30);
   ['Die Badge-Seite schreibt den ganzen Pass als Code in die Eigenschaften dieser PDF (Feld „Stichwörter“). Über „Pass-PDF laden“ liest sie ihn wieder aus.',
-   'Eine aus Notability neu exportierte PDF oder ein Bildschirmfoto enthält den Code meist nicht. Die Schüler:innen heben deshalb die Original-PDF auf.',
+   'Eine aus Notability wieder exportierte PDF oder ein Bildschirmfoto enthält den Code nicht. Die Schüler:innen speichern ihre PDFs deshalb direkt als Datei, nicht in Notability.',
    'Verbindlich ist im echten System die Liste im Fachraum. Ein Badge ersetzt nicht die Regeln der RiSU und die Aufsicht der Lehrkraft.']
    .forEach(p=>{d.splitTextToSize(clean(p),W-2*M).forEach(l=>{d.text(l,M,y);y+=4.6;});y+=2;});
   txt(FTITLE+' · deintechniklehrer.github.io/Lernplattformen/'+SLUG+'/ · CC BY-NC-SA 4.0 · Daniel Beyrodt',W/2,289,{size:7.5,c:[86,100,93],al:'center'});

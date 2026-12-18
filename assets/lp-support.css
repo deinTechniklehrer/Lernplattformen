@@ -40,7 +40,13 @@
 [data-theme="dark"] .lp-hint,.dark .lp-hint{background:#3a3110;color:#fff3c4}
 [data-theme="light"] .lp-pill,[data-theme="light"] .lp-panel{--lp-bg:#ffffff;--lp-ink:#14232f;--lp-mut:#56676b;--lp-line:#c9d3db}
 [data-theme="light"] .lp-hint{background:#fff8dd;color:#3d3200}
-@media print{.lp-pill,.lp-panel,.lp-hint,.lp-up{display:none!important}}
+/* Warnhinweis „Nicht in Notability speichern“ (18.12.2026) */
+.lp-pdfwarn{display:flex;gap:12px;align-items:flex-start;margin:10px 0;padding:10px 14px;border-radius:12px;border:2px solid #d9a400;background:#fff8d6;color:#2a2100;font-size:.95rem;line-height:1.4;text-align:left}
+.lp-pdfwarn svg{flex:0 0 40px;width:40px;height:36px;margin-top:2px}
+.lp-pdfwarn p{margin:0}
+:root[data-theme="dark"] .lp-pdfwarn{background:#3a3000;border-color:#f9c80e;color:#fff3c2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lp-pdfwarn{background:#3a3000;border-color:#f9c80e;color:#fff3c2}}
+@media print{.lp-pill,.lp-panel,.lp-hint,.lp-up,.lp-pdfwarn{display:none!important}}
 .lp-kiopt{margin:10px 0 0;border:1.5px dashed #8a7ad6;border-radius:12px;padding:8px 12px}
 .lp-kiopt summary{cursor:pointer;font-weight:700;color:#5b4bb5}
 .lp-kiopt .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}

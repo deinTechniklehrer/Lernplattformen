@@ -3,7 +3,7 @@
 var dl={save:function(o){return new Promise(function(res,rej){try{var n=(o&&o.filename)||'datei',x=(n.split('.').pop()||'').toLowerCase(),d=o.data,b=d instanceof Blob?d:new Blob([d],{type:T[x]||'application/octet-stream'});var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u);},4000);res();}catch(e){rej({code:'failed',message:String(e)});}});}};
 window.claude={use:function(n){return Promise.resolve(n==='downloads'?dl:null);}};})();</script><meta property="og:type" content="website"><meta property="og:title" content="LED-Werkstatt"><meta property="og:description" content="Die LED kennenlernen und die Planungsmappe für die LED-Figur erstellen: Kriterien wählen, Stückliste aus dem Schaltplan, Arbeitsablauf sortieren. Ergebnis als PDF für Notability."><meta property="og:url" content="https://deintechniklehrer.github.io/Lernplattformen/led-werkstatt/"><meta property="og:image" content="https://deintechniklehrer.github.io/Lernplattformen/vorschau/Vorschau_LED-Werkstatt.jpg?v=afab245e"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Die LED kennenlernen und die Planungsmappe für die LED-Figur erstellen: Kriterien wählen, Stückliste aus dem Schaltplan, Arbeitsablauf sortieren. Ergebnis als PDF für Notability."><script>try{var t=localStorage.getItem('lp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LED-Werkstatt</title>
-<meta name="description" content="Die LED kennenlernen und die Planungsmappe für die LED-Figur erstellen: Kriterien wählen, Stückliste aus dem Schaltplan, Arbeitsablauf sortieren, PDF für Notability.">
+<meta name="description" content="Die LED kennenlernen und die Planungsmappe für die LED-Figur erstellen: Kriterien wählen, Stückliste aus dem Schaltplan, Arbeitsablauf sortieren, Ergebnis als PDF.">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["led-werkstatt-v1"], "uploadTitle": "Schon angefangen?", "uploadText": "Lade deine Planungsmappe (PDF) hoch, die du hier gespeichert hast. Dann machst du dort weiter, wo du aufgehört hast.", "anchors": [{"sel": "#lpUp1", "mode": "append"}, {"sel": "#lpUp2", "mode": "append"}], "who": {"n": ["#pName"], "k": ["#pKlasse"], "f": ["name", "klasse"]}, "slug": "led-werkstatt", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script>
 <style>
@@ -320,7 +320,7 @@ table.list td.qty{width:150px;white-space:nowrap}
     </div>
     <div class="task" id="t-rate" hidden>
       <div class="task-h"><span class="op">Bewerte</span><h3>Nach dem Bau: Bewertung</h3></div>
-      <p>Wenn deine Figur fertig ist, bewertest du sie selbst. Drei Mitschüler:innen bewerten sie ebenfalls. Das kannst du hier eintragen oder später in Notability auf der PDF.</p>
+      <p>Wenn deine Figur fertig ist, bewertest du sie selbst. Drei Mitschüler:innen bewerten sie ebenfalls. Das kannst du hier eintragen oder später auf einer Kopie der PDF.</p>
       <div class="legend"><span><b>+</b> Kriterium in vollem Umfang eingehalten</span><span><b>o</b> Kriterium eingehalten</span><span><b>−</b> Kriterium nicht eingehalten</span></div>
       <div class="ratewrap"><table class="rate" id="rateTbl"></table></div>
     </div>
@@ -387,7 +387,7 @@ table.list td.qty{width:150px;white-space:nowrap}
   <!-- 5 Planungsmappe -->
   <section class="panel" data-st="4" hidden>
     <h2>5 · Deine Planungsmappe</h2>
-    <p class="lead">Hier fasst du alles zu deiner Planungsmappe zusammen. Die PDF legst du in Notability ab.</p>
+    <p class="lead">Hier fasst du alles zu deiner Planungsmappe zusammen. Speichere die PDF direkt als Datei, zum Beispiel in der App „Dateien“.</p>
     <div class="form">
       <label class="field"><span style="font-weight:700;font-size:15px">Vor- und Nachname</span><input type="text" id="pName" maxlength="40" autocomplete="name" placeholder="z. B. Mia Schulz"></label>
       <label class="field"><span style="font-weight:700;font-size:15px">Klasse</span><input type="text" id="pKlasse" maxlength="10" autocomplete="off" placeholder="z. B. 8b"></label>
@@ -398,7 +398,7 @@ table.list td.qty{width:150px;white-space:nowrap}
     <ul class="checklist" id="checklist"></ul>
     <div class="savebox" id="saveBox">
       <h3>Planungsmappe als PDF</h3>
-      <p>Die PDF enthält Anforderungskatalog, Stückliste, Arbeitsablaufplan, Schaltplan und deine Lösungen zur LED. Öffne sie in Notability. Dort kannst du weiter schreiben, zum Beispiel die Bewertung deiner Mitschüler:innen.</p>
+      <p>Die PDF enthält Anforderungskatalog, Stückliste, Arbeitsablaufplan, Schaltplan und deine Lösungen zur LED. Willst du darauf schreiben, zum Beispiel die Bewertung deiner Mitschüler:innen, öffne eine Kopie in Notability. Zum Weiterarbeiten hier nimmst du immer die gespeicherte Datei.</p>
       <div class="row" style="margin-top:6px"><button class="btn" type="button" id="pdfBtn">Planungsmappe als PDF speichern</button></div>
       <p class="note" id="pdfNote" hidden aria-live="polite"></p>
       <div id="lpUp2"></div>
@@ -828,7 +828,7 @@ table.list td.qty{width:150px;white-space:nowrap}
     Promise.resolve(window.claude && window.claude.use ? window.claude.use('downloads') : null).then(function (dl) {
       if (dl) return dl.save({ filename: fn, data: blob });
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click(); a.remove();
-    }).then(function () { note.textContent = 'Gespeichert. Öffne die PDF in Notability. Über „PDF laden“ kannst du mit dieser Datei später hier weiterarbeiten.'; })
+    }).then(function () { note.textContent = 'Gespeichert. Über „PDF laden“ kannst du mit dieser Datei später hier weiterarbeiten. Nimm dafür die gespeicherte Datei, nicht eine aus Notability.'; })
       .catch(function (e) { note.textContent = e && e.code === 'declined' ? 'Speichern abgebrochen.' : 'Speichern hat nicht geklappt.'; });
   };
   function buildPdf() {

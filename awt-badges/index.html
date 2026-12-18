@@ -932,7 +932,7 @@ html:not(.awt-on) .va{display:none!important}html.awt-on .vt{display:none!import
           <p><span class="vt">Für <b>AR</b> Arduino, <b>MT</b> Motorentechnik, <b>RT</b> Robotcademy und <b>K1</b>–<b>K3</b> AI Badge: Lade die Ergebnis-PDF der Lernplattform. Bei Arduino heißt sie Lernnachweis.</span><span class="va">Technik: <b>AR</b> Arduino, <b>MT</b> Motorentechnik, <b>RT</b> Robotcademy, <b>K1</b>–<b>K3</b> AI Badge. Textil: <b>NT</b> Nähmaschine, <b>KL</b> Kleidungs-Check. Hauswirtschaft: <b>KS</b> Küchen-Start, <b>LR</b> Lebensmittel retten, <b>HC</b> Haushalts-Check. Wirtschaft: <b>BD</b>, <b>EK</b>, <b>AB</b>, <b>UN</b>, <b>BE</b> und <b>MK</b> aus den Werkstätten. Lade die Ergebnis-PDF der Lernplattform. Bei Arduino heißt sie Lernnachweis.</span></p>
           <div class="row"><label class="btn soft fileb">Ergebnis-PDF laden<input type="file" accept=".pdf,application/pdf,.html,text/html,.png,image/png" data-up="any"></label></div>
           <p class="small"><b>Name und Klasse</b> in der Datei müssen zu deinem Pass passen.</p>
-          <p class="small muted">Es zählt nur die Original-Datei, die die Lernplattform gespeichert hat. Eine aus Notability neu exportierte PDF oder ein Bildschirmfoto enthält den Arbeitsstand meist nicht.</p>
+          <p class="small muted">Es zählt nur die Original-Datei, die die Lernplattform gespeichert hat. Eine PDF, die in Notability abgelegt und wieder exportiert wurde, oder ein Bildschirmfoto enthält den Arbeitsstand nicht. Speichere Ergebnis-PDFs deshalb direkt als Datei, nicht in Notability.</p>
         </div>
       </div>
       <div id="msgAdd" aria-live="polite"></div>
@@ -1858,7 +1858,7 @@ function makePdf(){
   y+=3;if(y>262){foot();d.addPage();y=22;}
   d.setFont('helvetica','normal');d.setFontSize(8.6);d.setTextColor(86,100,93);
   ['Verbindlich ist die Liste im Fachraum. Ein Badge ersetzt nicht die Regeln der RiSU und die Aufsicht der Lehrkraft. Es gilt immer, was deine Lehrkraft sagt.',
-   'In dieser PDF steckt dein Badge-Pass. Über „Pass-PDF laden“ auf der Seite '+ttl()+' holst du ihn zurück. Heb die Original-PDF auf: Eine aus Notability neu exportierte PDF oder ein Bildschirmfoto enthält den Pass meist nicht.']
+   'In dieser PDF steckt dein Badge-Pass. Über „Pass-PDF laden“ auf der Seite '+ttl()+' holst du ihn zurück. Speichere sie direkt als Datei, nicht in Notability: Eine aus Notability wieder exportierte PDF oder ein Bildschirmfoto enthält den Pass nicht.']
     .forEach(p=>{d.splitTextToSize(clean(p),W-2*M).forEach(l=>{d.text(l,M,y);y+=3.8;});y+=1.5;});
   foot();
   const zs=Object.keys(P.z||{}).map(k=>P.z[k]).sort((a,b)=>String(b.sd).localeCompare(String(a.sd)));
