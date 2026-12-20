@@ -135,3 +135,6 @@ html.lps-open .lps-tab{display:none}
 .lps-st.lps-locked .lps-n{opacity:.6}
 .lps-st.lps-locked[aria-current]{color:var(--lps-on);border-style:solid}
 .lps-li .lps-cnt .lps-lk{display:inline-block;width:13px;height:13px;vertical-align:-2px}
+
+/* Design-Schalter (20.12.2026): Name des Designs ab 700 px neben dem Symbol */
+@media(min-width:700px){.lps-tools .lps-dbtn .lps-lbl{display:inline}}

@@ -103,6 +103,21 @@
   function schedule() { clearTimeout(timer); timer = setTimeout(function () { render(false); }, 250); }
   function themeBtn() { var b = el('button', { class: 'lps-btn', type: 'button', onclick: function () { var t = isDark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', t); ls(TK, t); render(true); } }); themeBtns.push(b); return b; }
 
+  /* Design-Schalter (seit 20.12.2026): Ruhig (Standard), Pastell, Fachfarbe, Papier, Farbband; Wert in localStorage 'lp-design', data-design auf <html>.
+     Die Farben je Design setzt das Bauskript als <style id="lp-design"> in die Seite (lp_design.shell_css). Derselbe Wert gilt auf den Übersichten. */
+  var DK = 'lp-design', DES = [['c', 'Ruhig'], ['a', 'Pastell'], ['b', 'Fachfarbe'], ['d', 'Papier'], ['f', 'Farbband']], designBtns = [];
+  var PAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H17a4 4 0 0 0 4-4c0-4.5-4-8.2-9-8.2Z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>';
+  function dCur() { var d = document.documentElement.getAttribute('data-design'); for (var i = 0; i < DES.length; i++) if (DES[i][0] === d) return i; return 0; }
+  function dPaint() { designBtns.forEach(function (b) { var n = DES[dCur()][1]; b.innerHTML = PAL + '<span class="lps-lbl">' + n + '</span>'; b.setAttribute('aria-label', 'Design wechseln. Jetzt: ' + n); b.title = 'Design: ' + n; }); }
+  function designBtn() {
+    var b = el('button', { class: 'lps-btn lps-dbtn', type: 'button', onclick: function () {
+      var n = DES[(dCur() + 1) % DES.length][0];
+      if (n === 'c') document.documentElement.removeAttribute('data-design'); else document.documentElement.setAttribute('data-design', n);
+      ls(DK, n); dPaint(); render(true);
+    } });
+    designBtns.push(b); dPaint(); return b;
+  }
+
   window.LPShell = {
     chapters: function () { try { return A && A.chapters ? A.chapters() || [] : []; } catch (e) { return []; } },
     init: function (adapter) {
@@ -119,14 +134,14 @@
       side = el('aside', { class: 'lps-side', id: 'lps-side', 'aria-label': 'Dein Fortschritt' }, [
         el('div', { class: 'lps-side-h' }, [el('b', null, ['Dein Fortschritt']), el('button', { class: 'lps-x', type: 'button', 'aria-label': 'Fortschritt ausblenden', onclick: function () { setOpen(false, true); } }, ['«'])]),
         sumBox, listBox,
-        el('div', { class: 'lps-side-f' }, [themeBtn(), el('p', null, ['Dein Fortschritt bleibt nur in diesem Browser gespeichert. Sichern kannst du ihn mit der Ergebnis-Datei.'])])]);
+        el('div', { class: 'lps-side-f' }, [themeBtn(), designBtn(), el('p', null, ['Dein Fortschritt bleibt nur in diesem Browser gespeichert. Sichern kannst du ihn mit der Ergebnis-Datei.'])])]);
       tab = el('button', { class: 'lps-tab', type: 'button', 'aria-controls': 'lps-side', onclick: function () { setOpen(true, true); } });
       back = el('div', { class: 'lps-back', onclick: function () { setOpen(false); } });
       document.body.append(side, tab, back);
       (A.mountBar || function (b) { document.body.prepend(b); })(bar);
       /* Handy (bis 560 px): statt der Lasche am Rand ein Knopf „Fortschritt“ neben Hell/Dunkel, damit der Inhalt die volle Breite behält */
       pbtn = el('button', { class: 'lps-btn lps-pbtn', type: 'button', 'aria-controls': 'lps-side', onclick: function () { setOpen(true, true); } });
-      var tools = el('div', { class: 'lps-tools' }, [pbtn, themeBtn()]);
+      var tools = el('div', { class: 'lps-tools' }, [pbtn, themeBtn(), designBtn()]);
       (A.mountTools || function (t) { bar.firstChild.prepend(t); })(tools);
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen() && !window.matchMedia('(min-width:1100px)').matches) setOpen(false, true); });
       ['hashchange', 'click', 'input', 'change', 'keyup'].forEach(function (ev) { window.addEventListener(ev, schedule, true); });
