@@ -1390,7 +1390,7 @@ CH.forEach((c,ci)=>{const s=page('c'+c.n),L=CHILI[c.lv],cp=cpOf(c.n);
   nm.oninput=()=>{S.name=nm.value;$('#fName').value=S.name;save();paintProf();};kl.oninput=()=>{S.kl=kl.value;$('#fKl').value=S.kl;save();};
   s.append(card(el('h2',{},'Speichern'),el('div',{class:'two'},el('label',{class:'field'},'Vor- und Nachname',nm),el('label',{class:'field'},'Klasse',kl)),
     el('div',{class:'row'},el('button',{class:'btn primary',type:'button',id:'pdfBtn'},'Ergebnis-PDF speichern')),el('p',{class:'hint',id:'pdfNote',hidden:true}),
-    el('div',{class:'note warn'},'Heb die Original-PDF auf. Darin steckt dein Arbeitsstand. Eine aus Notability neu exportierte PDF oder ein Bildschirmfoto enthält ihn meist nicht.')));
+    el('div',{class:'note warn'},'In der PDF steckt dein Arbeitsstand. Eine PDF, die in Notability gespeichert war, kann hier nicht mehr geladen werden.')));
   s.append(card(el('div',{id:'lpUp2'})));
   s.append(card(licenseBlock()));
   s.append(pager(['c11','#11 Rettungsroboter'],null));
@@ -1514,6 +1514,7 @@ setMode(S.mode);refresh();go(S.pg,{keep:true});
       chapters: function () { return H.chapters(); },
       current: function () { return String(H.current()); },
       go: function (id) { H.go(id); },
+      beforeSave: function () { return H.beforeSave ? H.beforeSave() : null; },
       mountBar: function (b) { var a = q(H.bar) || nav; if (a) a.after(b); else document.body.prepend(b); },
       mountTools: function (t) { var w = q(H.tools || '.top .brand'); if (!w) return document.querySelector('.lps-in').prepend(t); if (/spacer/.test(w.className)) w.after(t); else w.appendChild(t); }
     });

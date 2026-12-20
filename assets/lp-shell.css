@@ -140,3 +140,21 @@ html.lps-open .lps-tab{display:none}
 @media(min-width:700px){.lps-tools .lps-dbtn .lps-lbl{display:inline}}
 /* Am Handy (bis 560 px) steht der Design-Knopf nur in der Fortschrittsspalte: In der Kopfzeile verdeckte er bei den Arduino-Seiten den Titel und schob „Blöcke/Text“ aus dem Bild */
 @media(max-width:560px){.lps-tools .lps-dbtn{display:none}}
+
+/* Speichern-Knopf oben (20.12.2026): gefüllt in der Farbe der Plattform, damit man ihn findet; Beschriftung ab 700 px, darunter nur das Symbol */
+.lps-btn.lps-sbtn{background:var(--lps-c1);border-color:var(--lps-c1);color:var(--lps-on)}
+.lps-btn.lps-sbtn:hover{filter:brightness(1.08)}
+.lps-btn.lps-sbtn[hidden]{display:none}
+@media(max-width:699.98px){.lps-tools .lps-sbtn .lps-lbl{display:none}}
+/* Arduino-Bauart am Handy (bis 560 px): mit dem Speichern-Knopf passt der Titel nicht mehr neben Logo, Knöpfe und „Blöcke/Text“.
+   Der Titel fällt dort weg (wie bei den Calliope-Challenges), „Blöcke“ zeigt nur sein Farbfeld; nichts verdeckt sich, nichts wird abgeschnitten. */
+@media(max-width:560px){.lps-ardu .topbar .brand-t{display:none}.lps-ardu .topbar .brand{flex:none}.lps-ardu .topbar .lps-tools,.lps-ardu .topbar .modeswitch{flex:none}
+  .lps-ardu .topbar .modeswitch button[data-m="block"]{font-size:0;gap:0}}
+/* Kopf mit drei Knöpfen (seit 20.12.2026): Reicht der Platz nicht für Logo, Titel und Knöpfe, rutschen die Knöpfe in eine zweite Zeile, statt den Titel
+   auf wenige Pixel zusammenzudrücken (iPad hochkant, oder Fortschrittsspalte offen). Bis 560 px gilt die Anordnung oben (Knöpfe neben dem Logo, Titel darunter). */
+@media(min-width:560.02px){.lps-lph:not(.lps-ardu) .top .brand{flex-wrap:wrap;row-gap:8px}.lps-lph:not(.lps-ardu) .top .brand>div:not(.lps-tools){flex:1 1 11rem}
+  .lps-modul .lps-mhead{flex-wrap:wrap;row-gap:8px}.lps-modul .lps-mhead .lps-mt{flex:1 1 11rem}}
+.lps-ardu .topbar .brand>div{min-width:0;overflow:hidden}
+.lps-ardu .topbar .modeswitch,.lps-ardu .topbar .lps-tools{flex:none}.lps-ardu .topbar .modeswitch .mono{white-space:nowrap}
+@media(max-width:700px){.lps-ardu .topbar .brand>div{display:none}}
+@media(min-width:1100px) and (max-width:1399.98px){html.lps-open .lps-ardu .savestate{display:none}}

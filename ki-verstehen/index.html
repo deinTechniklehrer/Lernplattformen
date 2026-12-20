@@ -1687,6 +1687,7 @@ window.claude={use:function(n){return Promise.resolve(n==='downloads'?dl:null);}
       chapters: function () { return H.chapters(); },
       current: function () { return String(H.current()); },
       go: function (id) { H.go(id); },
+      beforeSave: function () { return H.beforeSave ? H.beforeSave() : null; },
       mountBar: function (b) { var a = q(H.bar) || nav; if (a) a.after(b); else document.body.prepend(b); },
       mountTools: function (t) { var w = q(H.tools || '.top .brand'); if (!w) return document.querySelector('.lps-in').prepend(t); if (/spacer/.test(w.className)) w.after(t); else w.appendChild(t); }
     });

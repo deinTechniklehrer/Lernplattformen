@@ -381,12 +381,12 @@
     n.parentNode.insertBefore(l, n.nextSibling); l.parentNode.insertBefore(i, l.nextSibling);
   }
   function isSave(b) { var t = txt(b.textContent); return /PDF|Lernnachweis|Planungsmappe/i.test(t) && /speicher|erstell|herunter|sichern/i.test(t) && !/laden|^weiter|ohne Namen/i.test(t); }
-  /* Warnhinweis an jedem Speicherknopf (Daniel, 18.12.2026): nicht in Notability speichern, sondern als Datei.
-     Eine aus Notability wieder exportierte PDF verliert den Arbeitsstand (LPS0 in den PDF-Eigenschaften) und der Badge-Pass nimmt sie nicht an. */
+  /* Warnhinweis an jedem Speicherknopf (Daniel, 18.12.2026): nicht in Notability speichern.
+     Eine aus Notability wieder exportierte PDF verliert den Arbeitsstand (LPS0 in den PDF-Eigenschaften) und der Badge-Pass nimmt sie nicht an.
+     Wortlaut seit 20.12.2026 (Daniel): nur noch der eine Grund, dass die PDF dann nicht mehr geladen werden kann. */
   var WARN_SVG = '<svg viewBox="0 0 48 43" aria-hidden="true"><path d="M24 2.5 46 40.5H2Z" fill="#f9c80e" stroke="#111" stroke-width="3.2" stroke-linejoin="round"/><path d="M24 14v15" stroke="#111" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="35" r="2.9" fill="#111"/></svg>';
   function warnHtml() {
-    return WARN_SVG + '<p><b>Achtung: Nicht in Notability speichern!</b> Speichere die PDF direkt als Datei, zum Beispiel in der App „Dateien“. ' +
-      'Eine PDF, die du in Notability ablegst und wieder exportierst, verliert deinen Arbeitsstand' + (WON ? ' und lässt sich im Badge-Pass nicht eintragen.' : ' und lässt sich hier nicht mehr laden.') + '</p>';
+    return WARN_SVG + '<p><b>Achtung: Nicht in Notability speichern!</b> Die PDF kann dann ' + (/-badges$/.test(SLUG) ? 'im Badge-Pass' : 'in der Lernplattform') + ' nicht mehr geladen werden.</p>';
   }
   function mountWarn() {
     if (C.pdfWarn === false) return;
@@ -561,7 +561,7 @@
       note.hidden = false; note.textContent = 'Datei wird gelesen …';
       f.arrayBuffer().then(function (buf) {
         var o = codeFrom(new TextDecoder('latin1').decode(new Uint8Array(buf)));
-        if (!o) { note.textContent = C.noCodeText || 'In dieser Datei steckt kein Arbeitsstand. Das klappt nur mit Dateien, die du hier in der Lernplattform gespeichert hast. Bildschirmfotos oder Dateien, die du aus Notability wieder exportiert hast, enthalten ihn nicht. Speichere die PDF deshalb direkt als Datei, nicht in Notability.'; return; }
+        if (!o) { note.textContent = C.noCodeText || 'In dieser Datei steckt kein Arbeitsstand. Das klappt nur mit der PDF, die du hier in der Lernplattform gespeichert hast. Eine PDF, die in Notability gespeichert war, kann hier nicht mehr geladen werden.'; return; }
         if (o.s !== SLUG) { note.textContent = 'Diese Datei gehört zu einer anderen Lernplattform.'; return; }
         pending = o;
         var dt = new Date(o.d), when = isNaN(dt) ? '' : ' vom ' + dt.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' Uhr';

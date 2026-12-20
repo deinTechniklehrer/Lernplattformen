@@ -65,6 +65,7 @@
     var sig = JSON.stringify([S.cur, selGroup, S.ch.map(function (c) { return [c.id, c.done, c.total, !!c.lock, !!c.passed]; }), isDark()]);
     if (!force && sig === lastSig) return; lastSig = sig;
     try { paint(); } catch (e) {}
+    try { savePaint(); } catch (e) {}
     var curC = S.ch.filter(function (c) { return c.id === S.cur; })[0];
     if (multi && (!selGroup || groups.indexOf(selGroup) < 0 || force === 'nav')) selGroup = (curC && curC.group) || selGroup || groups[0];
     // Gruppen
@@ -118,6 +119,28 @@
     designBtns.push(b); dPaint(); return b;
   }
 
+  /* Speichern-Knopf oben (Daniel, 20.12.2026): löst den Speicherknopf der Plattform aus, ohne dass man erst zur Abgabe blättern muss.
+     Steht der Speicherknopf schon in der Seite (auch in einem ausgeblendeten Kapitel), wird er angeklickt; Name, Stundenziel und Warnhinweis laufen wie sonst.
+     Gibt es ihn erst auf der Seite „Export“ oder „Abgabe“ (Arduino, Modul-Bauart), geht der Rahmen dorthin und klickt dann.
+     Adapter: beforeSave() (optional, darf ein Promise liefern) bereitet vor. Abschalten je Plattform: LP_CFG.topSave = false. Ohne Speicherknopf bleibt der Knopf aus. */
+  var SAVE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"/></svg>', saveBtns = [];
+  function isSaveB(b) { var t = (b.textContent || '').replace(/\s+/g, ' ').trim(); return /PDF|Lernnachweis|Planungsmappe/i.test(t) && /speicher|erstell|herunter|sichern/i.test(t) && !/laden|^weiter|ohne Namen/i.test(t) && b.id !== 'nwGo' && b.id !== 'bpBtn' && !b.closest('.lps, .lps-side, .lps-tools, .lp-ask, .lp-up, .lp-panel, .lp-pdfwarn'); }
+  function findSave() { return Array.prototype.filter.call(document.querySelectorAll('button'), isSaveB)[0] || null; }
+  function saveChapter() { var ch = []; try { ch = A.chapters() || []; } catch (e) {} return ch.filter(function (c) { return /^(export|abgabe)$/.test(c.id) && !c.lock; })[0] || null; }
+  function canSave() { return !(window.LP_CFG && window.LP_CFG.topSave === false) && !!(findSave() || saveChapter()); }
+  function doSave() {
+    var pre = null; try { pre = A.beforeSave ? A.beforeSave() : null; } catch (e) {}
+    var run = function () {
+      var b = findSave(); if (b) { b.click(); return; }
+      var c = saveChapter(); if (!c) return;
+      A.go(c.id); setTimeout(function () { render('nav'); }, 80);
+      var n = 0, iv = setInterval(function () { var x = findSave(); if (x || ++n > 30) { clearInterval(iv); if (x) { try { x.scrollIntoView({ block: 'center' }); } catch (e) {} x.click(); } } }, 100);
+    };
+    if (pre && pre.then) pre.then(run, run); else run();
+  }
+  function saveBtn() { var b = el('button', { class: 'lps-btn lps-sbtn', type: 'button', hidden: true, 'aria-label': 'Ergebnis als PDF speichern', title: 'Ergebnis als PDF speichern', html: SAVE + '<span class="lps-lbl">Speichern</span>', onclick: doSave }); saveBtns.push(b); return b; }
+  function savePaint() { var on = canSave(); saveBtns.forEach(function (b) { b.hidden = !on; }); }
+
   window.LPShell = {
     chapters: function () { try { return A && A.chapters ? A.chapters() || [] : []; } catch (e) { return []; } },
     init: function (adapter) {
@@ -141,7 +164,7 @@
       (A.mountBar || function (b) { document.body.prepend(b); })(bar);
       /* Handy (bis 560 px): statt der Lasche am Rand ein Knopf „Fortschritt“ neben Hell/Dunkel, damit der Inhalt die volle Breite behält */
       pbtn = el('button', { class: 'lps-btn lps-pbtn', type: 'button', 'aria-controls': 'lps-side', onclick: function () { setOpen(true, true); } });
-      var tools = el('div', { class: 'lps-tools' }, [pbtn, themeBtn(), designBtn()]);
+      var tools = el('div', { class: 'lps-tools' }, [pbtn, saveBtn(), themeBtn(), designBtn()]);
       (A.mountTools || function (t) { bar.firstChild.prepend(t); })(tools);
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen() && !window.matchMedia('(min-width:1100px)').matches) setOpen(false, true); });
       ['hashchange', 'click', 'input', 'change', 'keyup'].forEach(function (ev) { window.addEventListener(ev, schedule, true); });
@@ -149,6 +172,7 @@
       if (window.matchMedia) try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { render(true); }); } catch (e) {}
       var saved = ls(OK_KEY); setOpen(saved === null ? window.matchMedia('(min-width:1100px)').matches : saved === '1');
       render('nav');
+      [300, 1200, 3000].forEach(function (ms) { setTimeout(savePaint, ms); });
     },
     refresh: function () { if (A) render(true); }
   };

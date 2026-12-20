@@ -828,7 +828,7 @@ table.list td.qty{width:150px;white-space:nowrap}
     Promise.resolve(window.claude && window.claude.use ? window.claude.use('downloads') : null).then(function (dl) {
       if (dl) return dl.save({ filename: fn, data: blob });
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click(); a.remove();
-    }).then(function () { note.textContent = 'Gespeichert. Über „PDF laden“ kannst du mit dieser Datei später hier weiterarbeiten. Nimm dafür die gespeicherte Datei, nicht eine aus Notability.'; })
+    }).then(function () { note.textContent = 'Gespeichert. Über „PDF laden“ kannst du mit dieser Datei später hier weiterarbeiten.'; })
       .catch(function (e) { note.textContent = e && e.code === 'declined' ? 'Speichern abgebrochen.' : 'Speichern hat nicht geklappt.'; });
   };
   function buildPdf() {
@@ -957,6 +957,7 @@ table.list td.qty{width:150px;white-space:nowrap}
       chapters: function () { return H.chapters(); },
       current: function () { return String(H.current()); },
       go: function (id) { H.go(id); },
+      beforeSave: function () { return H.beforeSave ? H.beforeSave() : null; },
       mountBar: function (b) { var a = q(H.bar) || nav; if (a) a.after(b); else document.body.prepend(b); },
       mountTools: function (t) { var w = q(H.tools || '.top .brand'); if (!w) return document.querySelector('.lps-in').prepend(t); if (/spacer/.test(w.className)) w.after(t); else w.appendChild(t); }
     });

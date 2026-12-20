@@ -316,7 +316,7 @@ function deck(root, items, big) {
   function draw() {
     const [g, t, p, extra] = items[i];
     const acts = el('div', {class: 'dk-acts'});
-    if (extra === 'badge') acts.append(el('button', {class: 'btn', type: 'button', onclick: clip}, '▶ Film: Das Badge-System (1 Min.)'), el('a', {class: 'btn soft', href: '../technik-badges-fortbildung/', target: '_blank', rel: 'noopener'}, 'Zur Fortbildung'));
+    if (extra === 'badge') acts.append(el('button', {class: 'btn', type: 'button', onclick: clip}, '▶ Film: Das Badge-System (1 Min., mit Musik)'), el('a', {class: 'btn soft', href: '../technik-badges-fortbildung/', target: '_blank', rel: 'noopener'}, 'Zur Fortbildung'));
     if (extra === 'board') acts.append(el('a', {class: 'btn soft', href: 'https://t1p.de/werkstattboard', target: '_blank', rel: 'noopener'}, 'Werkstatt-Board öffnen'));
     stage.replaceChildren(el('div', {class: 'dk-card'}, el('div', {class: 'im'}, gimg(g, {loading: 'eager'})),
       el('div', {class: 'tx'}, el('span', {class: 'num'}, (i + 1) + ' / ' + items.length), el('h3', {}, t), p ? el('p', {}, p) : null, acts.childNodes.length ? acts : null)));
@@ -341,7 +341,8 @@ function closeOv() { const v = $('video', ovb); if (v) v.pause(); ov.hidden = tr
 $('#ovx').onclick = closeOv; ov.addEventListener('click', e => { if (e.target === ov) closeOv(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ov.hidden) closeOv(); });
 document.addEventListener('click', e => { const im = e.target.closest('img[data-zoom]'), st = e.target.closest('.dk-stage'); if (im && !(st && st.dataset.sw)) openOv(el('img', {src: im.src, alt: im.alt})); });
-function clip() { openOv(el('video', {controls: true, playsinline: true, autoplay: true, muted: true, poster: '../technik-badges-fortbildung/clip/badge-system.jpg'}, el('source', {src: '../technik-badges-fortbildung/clip/badge-system.mp4', type: 'video/mp4'}))); }
+/* Film mit Hintergrundmusik (seit 20.12.2026): startet erst auf Tippen, kein Autoplay mit Ton */
+function clip() { openOv(el('video', {controls: true, playsinline: true, preload: 'metadata', poster: '../technik-badges-fortbildung/clip/badge-system.jpg'}, el('source', {src: '../technik-badges-fortbildung/clip/badge-system.mp4', type: 'video/mp4'}))); }
 
 go(cur, true);
 
@@ -765,6 +766,7 @@ go(cur, true);
       chapters: function () { return H.chapters(); },
       current: function () { return String(H.current()); },
       go: function (id) { H.go(id); },
+      beforeSave: function () { return H.beforeSave ? H.beforeSave() : null; },
       mountBar: function (b) { var a = q(H.bar) || nav; if (a) a.after(b); else document.body.prepend(b); },
       mountTools: function (t) { var w = q(H.tools || '.top .brand'); if (!w) return document.querySelector('.lps-in').prepend(t); if (/spacer/.test(w.className)) w.after(t); else w.appendChild(t); }
     });

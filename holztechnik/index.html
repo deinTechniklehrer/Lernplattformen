@@ -998,7 +998,7 @@ var HTG = (function () {
   <details class="fbox resume" id="lpUp1">
     <summary>Schon angefangen? Mit Ergebnis-PDF weiterarbeiten</summary>
     <div class="fbox-in">
-      <p class="hint">Heb die Original-PDF auf. Eine in Notability neu exportierte PDF oder ein Bildschirmfoto enthält deinen Arbeitsstand meist nicht.</p>
+      <p class="hint">Eine PDF, die in Notability gespeichert war, kann hier nicht mehr geladen werden.</p>
     </div>
   </details>
 </section>
@@ -1320,7 +1320,7 @@ var HTG = (function () {
     <input type="text" id="abgName" maxlength="40" autocomplete="name" placeholder="z. B. Mia Schulz">
     <div class="row"><button class="btn accent" id="pdfBtn" type="button">Ergebnis als PDF speichern</button></div>
     <p class="hint" id="pdfNote" hidden aria-live="polite"></p>
-    <p class="hint">Speichere die Ergebnis-PDF direkt als Datei, zum Beispiel in der App „Dateien“, nicht in Notability. Darin steckt auch dein Arbeitsstand.</p>
+    <p class="hint">In der Ergebnis-PDF steckt auch dein Arbeitsstand.</p>
   </article>
   <details class="fbox" id="lpUp2">
     <summary>Mit Ergebnis-PDF weiterarbeiten</summary>
@@ -2154,6 +2154,7 @@ go(S.st,false);
       chapters: function () { return H.chapters(); },
       current: function () { return String(H.current()); },
       go: function (id) { H.go(id); },
+      beforeSave: function () { return H.beforeSave ? H.beforeSave() : null; },
       mountBar: function (b) { var a = q(H.bar) || nav; if (a) a.after(b); else document.body.prepend(b); },
       mountTools: function (t) { var w = q(H.tools || '.top .brand'); if (!w) return document.querySelector('.lps-in').prepend(t); if (/spacer/.test(w.className)) w.after(t); else w.appendChild(t); }
     });

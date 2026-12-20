@@ -1704,7 +1704,7 @@ function viewExport() {
     h('div', { class: 'card no-print' }, h('div', { class: 'btnrow', style: 'margin:0;align-items:flex-end' },
       h('div', { class: 'field' }, h('label', { for: 'ex-name' }, 'Vor- und Nachname'), nameIn), h('div', { class: 'field' }, h('label', { for: 'ex-kl' }, 'Klasse'), klIn))),
     h('div', { class: 'card no-print' }, h('h3', null, 'Ergebnisblatt'),
-      h('p', null, 'Speichere das Ergebnisblatt als PDF und heb die Original-Datei auf. Eine aus Notability neu exportierte PDF oder ein Bildschirmfoto enthält deinen Arbeitsstand meist nicht.'),
+      h('p', null, 'Speichere das Ergebnisblatt als PDF.'),
       !dlReady ? h('p', { class: 'hintline' }, 'Speicherfunktion wird geladen …') : null,
       h('div', { class: 'btnrow' },
         (pdfOk && canSave) ? h('button', { class: 'btn yellow', type: 'button', onclick: async () => { const blob = makePDF(buildReport()); if (!blob) return toast('PDF konnte nicht erstellt werden. Lade die Seite neu und versuche es noch einmal.'); await saveFile(`Ergebnis_Elektroinstallation_${safe}.pdf`, blob); } }, 'Als PDF speichern') : null,

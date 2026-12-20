@@ -1464,7 +1464,7 @@ return {P:P,N:N,emptyMaze:emptyMaze,solve:solve,genMaze:genMaze,goodMaze:goodMaz
   <details class="fbox resume" id="lpUp1">
     <summary>Schon angefangen? Mit Ergebnis-PDF weiterarbeiten</summary>
     <div class="fbox-in">
-      <p class="hint">Heb die Original-PDF auf. Eine in Notability neu exportierte PDF oder ein Bildschirmfoto enthält deinen Arbeitsstand meist nicht.</p>
+      <p class="hint">Eine PDF, die in Notability gespeichert war, kann hier nicht mehr geladen werden.</p>
     </div>
   </details>
 </section>
@@ -1664,7 +1664,7 @@ return {P:P,N:N,emptyMaze:emptyMaze,solve:solve,genMaze:genMaze,goodMaze:goodMaz
     <input type="text" id="abgName" maxlength="40" autocomplete="name" placeholder="z. B. Mia Schulz">
     <div class="row"><button class="btn accent" id="pdfBtn" type="button">Ergebnis als PDF speichern</button></div>
     <p class="hint" id="pdfNote" hidden aria-live="polite"></p>
-    <p class="hint">Speichere die Ergebnis-PDF direkt als Datei, zum Beispiel in der App „Dateien“, nicht in Notability. Darin steckt auch dein Arbeitsstand.</p>
+    <p class="hint">In der Ergebnis-PDF steckt auch dein Arbeitsstand.</p>
   </article>
   <details class="fbox" id="lpUp2">
     <summary>Mit Ergebnis-PDF weiterarbeiten</summary>
@@ -2212,12 +2212,14 @@ function haMappe(){const box=$('#haSheet');if(!box)return;
 
 /* Zeichnungen als Bild für die PDF vorbereiten (das Speichern läuft ohne Wartezeit, deshalb vorher) */
 const HA_IMG={};
-function haRaster(){if(!PK)return;
+function haRaster(){if(!PK)return Promise.resolve();
   const jobs=[['draw',HAG.DRAW[PK]()]].concat(HP.schalt?[['schalt',HAG.drawSchalt()],['plat',HAG.drawPlatine()]]:[]);
-  jobs.forEach(j=>{const m=/viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(j[1]);if(!m)return;const w=+m[1],h=+m[2],k=1500/w;
+  return Promise.all(jobs.map(j=>new Promise(done=>{const m=/viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(j[1]);if(!m)return done();const w=+m[1],h=+m[2],k=1500/w;setTimeout(done,1500);
     const src=HAG.standalone(j[1]).replace('<svg ','<svg width="'+w+'" height="'+h+'" ');const img=new Image();
-    img.onload=()=>{try{const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);HA_IMG[j[0]]={url:c.toDataURL('image/jpeg',0.9),w:w,h:h,src:j[1]};}catch(e){}};
-    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src);});}
+    img.onload=()=>{try{const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);HA_IMG[j[0]]={url:c.toDataURL('image/jpeg',0.9),w:w,h:h,src:j[1]};}catch(e){}done();};img.onerror=done;
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src);})));}
+/* Speichern-Knopf oben im Rahmen: Zeichnungen vorher vorbereiten, auch wenn Kapitel 8 und 9 nie offen waren */
+(function hook(n){if(window.LPH)window.LPH.beforeSave=haRaster;else if(n<100)setTimeout(()=>hook(n+1),50);})(0);
 
 /* ---------- Eigene Bausteine ---------- */
 function haLockBox(){return el('div',{class:'ha-lock'},el('p',{},'Diese Aufgabe gehört zu deinem Projekt. Wähle zuerst in Kapitel 1 ein Projekt aus.'),el('button',{class:'btn accent',type:'button',onclick:()=>haGoCh(1)},'Zu Kapitel 1'));}
@@ -2621,6 +2623,7 @@ go(S.st,false);
       chapters: function () { return H.chapters(); },
       current: function () { return String(H.current()); },
       go: function (id) { H.go(id); },
+      beforeSave: function () { return H.beforeSave ? H.beforeSave() : null; },
       mountBar: function (b) { var a = q(H.bar) || nav; if (a) a.after(b); else document.body.prepend(b); },
       mountTools: function (t) { var w = q(H.tools || '.top .brand'); if (!w) return document.querySelector('.lps-in').prepend(t); if (/spacer/.test(w.className)) w.after(t); else w.appendChild(t); }
     });
