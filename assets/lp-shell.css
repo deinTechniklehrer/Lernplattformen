@@ -138,3 +138,5 @@ html.lps-open .lps-tab{display:none}
 
 /* Design-Schalter (20.12.2026): Name des Designs ab 700 px neben dem Symbol */
 @media(min-width:700px){.lps-tools .lps-dbtn .lps-lbl{display:inline}}
+/* Am Handy (bis 560 px) steht der Design-Knopf nur in der Fortschrittsspalte: In der Kopfzeile verdeckte er bei den Arduino-Seiten den Titel und schob „Blöcke/Text“ aus dem Bild */
+@media(max-width:560px){.lps-tools .lps-dbtn{display:none}}
