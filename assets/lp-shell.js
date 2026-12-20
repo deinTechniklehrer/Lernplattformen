@@ -103,9 +103,9 @@
   function schedule() { clearTimeout(timer); timer = setTimeout(function () { render(false); }, 250); }
   function themeBtn() { var b = el('button', { class: 'lps-btn', type: 'button', onclick: function () { var t = isDark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', t); ls(TK, t); render(true); } }); themeBtns.push(b); return b; }
 
-  /* Design-Schalter (seit 20.12.2026): Ruhig (Standard), Pastell, Fachfarbe, Papier, Farbband; Wert in localStorage 'lp-design', data-design auf <html>.
+  /* Design-Schalter (seit 20.12.2026): Ruhig (Standard), Pastell, Kräftig, Papier, Farbband, Futuristisch; Wert in localStorage 'lp-design', data-design auf <html>.
      Die Farben je Design setzt das Bauskript als <style id="lp-design"> in die Seite (lp_design.shell_css). Derselbe Wert gilt auf den Übersichten. */
-  var DK = 'lp-design', DES = [['c', 'Ruhig'], ['a', 'Pastell'], ['b', 'Fachfarbe'], ['d', 'Papier'], ['f', 'Farbband'], ['z', 'Futuristisch']], designBtns = [];
+  var DK = 'lp-design', DES = [['c', 'Ruhig'], ['a', 'Pastell'], ['b', 'Kräftig'], ['d', 'Papier'], ['f', 'Farbband'], ['z', 'Futuristisch']], designBtns = [];
   var PAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H17a4 4 0 0 0 4-4c0-4.5-4-8.2-9-8.2Z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>';
   function dCur() { var d = document.documentElement.getAttribute('data-design'); for (var i = 0; i < DES.length; i++) if (DES[i][0] === d) return i; return 0; }
   function dPaint() { designBtns.forEach(function (b) { var n = DES[dCur()][1]; b.innerHTML = PAL + '<span class="lps-lbl">' + n + '</span>'; b.setAttribute('aria-label', 'Design wechseln. Jetzt: ' + n); b.title = 'Design: ' + n; }); }
