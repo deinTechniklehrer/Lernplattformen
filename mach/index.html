@@ -853,6 +853,8 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
 
 .mx-img .fileb{position:relative;overflow:hidden;cursor:pointer}.mx-img .fileb input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .mx-img figure{margin:0 0 8px}.mx-img img{max-width:100%;border-radius:8px;border:1px solid var(--line,#ccd)}
+
+.mx-sonst{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin:10px 0 0;padding:12px;border-radius:14px;border:2px solid var(--c,var(--accent));background:var(--c-soft,var(--surface-2))}.mx-sonst[hidden]{display:none}.mx-sonst label{display:grid;gap:4px;min-width:0}.mx-sonst input,.mx-sonst select{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}@media (max-width:560px){.mx-sonst{grid-template-columns:minmax(0,1fr)}}
 .szl{list-style:none;padding:0;margin:8px 0;display:grid;gap:10px}.szl li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}.szi{display:inline-flex;gap:6px;min-width:44px}.szl .szi{flex-direction:column;width:44px}.szi svg,.szi .gfb-ico{width:44px;height:44px;flex:none}
 </style>
 <script>/* Sicherheitszeichen aus dem Tech-Board (Repo Unterrichtsboard, tech-board/index.html, TB_RULES/TB_HAZ).
@@ -971,7 +973,7 @@ function hwKey(u, ks) { if (u <= ks[0][0]) return ks[0][1]; for (var i = 0; i < 
       <li><b>Schaltplan:</b> wenn ihr Bauteile anschließt, zum Beispiel einen Sensor, einen Motor oder LEDs an den Arduino.</li>
       <li><b>Arbeitsablaufplan:</b> wenn ihr etwas in mehreren Arbeitsschritten herstellt, zum Beispiel ein gedrucktes oder gelasertes Teil mit Nacharbeit.</li>
     </ul>
-    <p>Das Programm schreibt ihr in <b>C++</b> (Arduino) oder in <b>Python</b> (Roboterarm, Calliope mini, mBot2). Für jedes gewählte Teil gibt es hier ein eigenes Kapitel.</p>
+    <p>Programmieren dürft ihr auch mit <b>Blöcken</b>. Abgegeben wird das Programm aber als Text in <b>C++</b> (Arduino) oder in <b>Python</b> (Roboterarm, Calliope mini, mBot2), damit eure Lehrkraft es prüfen kann. Für jedes gewählte Teil gibt es hier ein eigenes Kapitel.</p>
   </div>
   <article class="task">
     <header><span class="num"></span><h3>Eure Projektmappe</h3><button class="op" data-op="zusammenstellen" type="button">zusammenstellen</button></header>
@@ -1061,7 +1063,8 @@ function hwKey(u, ks) { if (u <= ks[0][0]) return ks[0][1]; for (var i = 0; i < 
 <section class="station c-kultur" data-ch="8" data-key="code" hidden>
   <div class="info">
     <h3>Das Programm</h3>
-    <p>Euer Programm schreibt und testet ihr im Programm, das zu eurer Technik gehört: Arduino in Tinkercad oder der Arduino-Software, den Roboterarm in seiner Python-Umgebung, Calliope mini und mBot2 in ihrem Editor im Python-Modus. Kopiert den Code nach jedem Test hierher, dann steckt er in eurer PDF.</p>
+    <p>Euer Programm schreibt und testet ihr im Editor, der zu eurer Technik gehört. Dort dürft ihr auch mit <b>Blöcken</b> programmieren.</p>
+    <p><b>Abgabe als Text:</b> Hier fügt ihr das Programm als C++ oder Python ein, nicht als Blöcke oder Bildschirmfoto. Viele Block-Editoren zeigen dasselbe Programm auch als Text, oft über eine Ansicht wie „Python“, „Text“ oder „Code“. Kopiert es von dort. Findet ihr nur eine andere Sprache, fragt eure Lehrkraft. Kopiert den Code nach jedem Test hierher, dann steckt er in eurer PDF.</p>
     <p><b>Kommentare</b> erklären in eigenen Worten, was ein Abschnitt macht. In C++ beginnen sie mit <code>//</code>, in Python mit <code>#</code>. Wer euer Programm liest, versteht es damit, auch ihr selbst in der nächsten Stunde.</p>
   </div>
   <article class="task">
@@ -1513,7 +1516,11 @@ const MX_TECH=[
  ['smarthome','Smart Home','Tech Lab','Geräte koppeln und automatisieren',''],
  ['laser','Lasercutter','Design Hub','Teile aus Holz oder Acryl schneiden und gravieren',''],
  ['plotter','Schneideplotter','Design Hub','Folie schneiden: Aufkleber, Beschriftung',''],
- ['naeh','Nähmaschine','Design Hub','Hüllen, Taschen, Stoffteile nähen','']];
+ ['naeh','Nähmaschine','Design Hub','Hüllen, Taschen, Stoffteile nähen',''],
+ ['sonst','Sonstiges','selbst eintragen','eine andere Technik, die ihr nutzen wollt','']];
+function mxSonst(){if(!S.sonst||typeof S.sonst!=='object')S.sonst={t:'',l:''};return S.sonst;}
+function mxProg(k){return k==='sonst'?mxSonst().l:((MX_TECH.find(x=>x[0]===k)||[])[4]||'');}
+function mxTName(k,ort){if(k==='sonst'){const t=mxSonst().t.trim();return 'Sonstiges'+(t?': '+t:'');}const x=MX_TECH.find(y=>y[0]===k);return x?x[1]+(ort?' ('+x[2]+')':''):k;}
 const MX_ICO={
  druck:'<path d="M5 20h14M7 20V8h10v12M5 4h14v4H5z"/><path d="M12 8v4M10 14h4v3h-4z"/>',
  dobot:'<path d="M4 20h9M8 20v-4"/><circle cx="8" cy="14" r="2"/><path d="M9.5 12.5l5-5"/><circle cx="15.5" cy="6.5" r="1.6"/><path d="M17 7.5l2.5 3M17.2 5l3-.5"/>',
@@ -1523,7 +1530,8 @@ const MX_ICO={
  smarthome:'<path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 15a3 3 0 0 1 4 0M8.5 13a5 5 0 0 1 7 0"/>',
  laser:'<path d="M12 3v8"/><path d="M9 3h6"/><path d="M4 18h16"/><path d="M12 11l-2 7M12 11l2 7" stroke-dasharray="2 2"/><path d="M6 21h12"/>',
  plotter:'<rect x="3" y="5" width="18" height="6" rx="1.5"/><path d="M12 11v4l-1.5 2h3L12 15"/><path d="M5 20c3-2 5 1 8-1s4 0 6-1"/>',
- naeh:'<path d="M4 18h16M6 18V8h12v4"/><path d="M15 12v6M13 8V5h6"/><path d="M15 18l-.5 2"/>'};
+ naeh:'<path d="M4 18h16M6 18V8h12v4"/><path d="M15 12v6M13 8V5h6"/><path d="M15 18l-.5 2"/>',
+ sonst:'<path d="M14.5 4.5a4 4 0 0 0-5 5L4 15v5h5l5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/>'};
 const mxIco=(k,c)=>'<svg class="'+(c||'mx-ico')+'" viewBox="0 0 24 24" aria-hidden="true">'+(MX_ICO[k]||'')+'</svg>';
 
 const CFG_W={key:MX_KEY,title:'Mach-Projekt',fach:'Technik · Projekt im Tech Lab',pdfCol:[95,107,15],
@@ -1673,14 +1681,20 @@ function wTech(id,t,w,art){
   function draw(){mxSet(grid,...MX_TECH.map(x=>{const on=v.includes(x[0]);const b=el('button',{type:'button',class:'mx-tc','aria-pressed':String(on)},
       el('span',{class:'mx-ti',html:mxIco(x[0])}),el('span',{class:'mx-tt'},el('b',{},x[1]),el('small',{},x[2]+(x[4]?' · programmierbar':'')),el('span',{},x[3])),el('span',{class:'mx-tk',html:CHECK}));
       b.onclick=()=>{const k=v.indexOf(x[0]);if(k<0)v.push(x[0]);else v.splice(k,1);save();mxReset(id);draw();};return b;}));
-    cnt.textContent=v.length+(v.length===1?' Technik gewählt':' Techniken gewählt');}
-  mxAdd(w,grid,cnt);draw();
-  mkCheck(id,art,fb=>{const prog=v.filter(k=>(MX_TECH.find(x=>x[0]===k)||[])[4]);
+    cnt.textContent=v.length+(v.length===1?' Technik gewählt':' Techniken gewählt');sbox.hidden=!v.includes('sonst');}
+  const so=mxSonst(),sIn=el('input',{type:'text',maxlength:'80',placeholder:'z. B. Raspberry Pi, Folienschweißgerät, Heißdrahtschneider',value:so.t});
+  sIn.oninput=()=>{so.t=sIn.value;save();mxReset(id);};
+  const sSel=el('select',{},...[['','nein'],['cpp','ja, in C++'],['py','ja, in Python']].map(o=>{const op=el('option',{value:o[0]},o[1]);if(o[0]===so.l)op.selected=true;return op;}));
+  sSel.onchange=()=>{so.l=sSel.value;save();mxReset(id);};
+  const sbox=el('div',{class:'mx-sonst',hidden:true},el('label',{},el('b',{},'Welche Technik?'),sIn),el('label',{},el('b',{},'Programmiert ihr sie?'),sSel));
+  mxAdd(w,grid,sbox,cnt);draw();
+  mkCheck(id,art,fb=>{const prog=v.filter(k=>mxProg(k));
+    if(v.includes('sonst')&&mxLen(so.t)<3){showFb(fb,'err','Noch nicht fertig','Tragt bei „Sonstiges“ ein, welche Technik ihr nutzt.');report(id,false,art,fb);return;}
     if(v.length<2){showFb(fb,'err','Noch nicht fertig','Wählt mindestens zwei Techniken, die ihr in eurem Projekt verbindet.');report(id,false,art,fb);return;}
-    if(!prog.length){showFb(fb,'mid','Es fehlt eine programmierbare Technik','Zu jedem Projekt gehört ein Programm. Nehmt Roboterarm, Arduino, Calliope mini oder mBot2 dazu.');report(id,false,art,fb);return;}
+    if(!prog.length){showFb(fb,'mid','Es fehlt eine programmierbare Technik','Zu jedem Projekt gehört ein Programm. Nehmt Roboterarm, Arduino, Calliope mini oder mBot2 dazu oder gebt bei „Sonstiges“ an, dass ihr die Technik programmiert.');report(id,false,art,fb);return;}
     showFb(fb,'ok','Passt!',v.length+' Techniken, davon '+prog.length+' programmierbar. Denkt an die Badges und Access, die ihr für die Maschinen braucht.');report(id,true,art,fb);mxRefresh();});}
 
-function mxLangHint(){const tv=S.a.m2||[];const ls=[...new Set(tv.map(k=>(MX_TECH.find(x=>x[0]===k)||[])[4]).filter(Boolean))];return ls;}
+function mxLangHint(){const tv=S.a.m2||[];const ls=[...new Set(tv.map(mxProg).filter(Boolean))];return ls;}
 function wTeile(id,t,w,art){
   const P=S.parts=Object.assign({schalt:false,ablauf:false},S.parts||{});if(!S.lang){const h=mxLangHint();S.lang=h.length===1?h[0]:'';}
   const tv=S.a.m2||[],has=k=>tv.includes(k);
@@ -1696,7 +1710,7 @@ function wTeile(id,t,w,art){
   const note=el('p',{class:'mx-fh','aria-live':'polite'});
   const apply=el('button',{class:'btn soft',type:'button',hidden:true},'Kapitel jetzt anpassen');apply.onclick=()=>{save();location.reload();};
   function upd(){const ch=P.schalt!==MX_PARTS.schalt||P.ablauf!==MX_PARTS.ablauf;apply.hidden=!ch;note.textContent=ch?'Nach dem Prüfen passt die Plattform die Kapitel an. Euer Stand bleibt erhalten.':'';}
-  mxAdd(w,list,el('div',{class:'mx-f'},el('span',{class:'mx-fl'},'Programmiersprache'),lrow),note,el('div',{class:'row'},apply));lk();upd();
+  mxAdd(w,list,el('div',{class:'mx-f'},el('span',{class:'mx-fl'},'Programmiersprache der Abgabe'),lrow,el('p',{class:'mx-fh'},'Programmieren dürft ihr auch mit Blöcken. Abgegeben wird der Code als Text in dieser Sprache.')),note,el('div',{class:'row'},apply));lk();upd();
   if(!tv.length)w.prepend(el('p',{class:'mx-warn'},'Tipp: Wählt zuerst eure Techniken. Dann seht ihr hier, was dazu passt.'));
   mkCheck(id,art,fb=>{if(!S.lang){showFb(fb,'err','Noch nicht fertig','Wählt die Programmiersprache.');report(id,false,art,fb);return;}
     const tips=[];if(recS&&!P.schalt)tips.push('Ihr schließt Bauteile an. Ein Schaltplan hilft beim Aufbau und bei der Fehlersuche.');if(S.lang==='py'&&has('arduino')&&!has('dobot')&&!has('calliope')&&!has('mbot'))tips.push('Den Arduino programmiert ihr in C++.');
@@ -1886,7 +1900,7 @@ function platformPdf(ci,A){
   const o=S.a;
   if(key==='start'){const a=o.m1||{};A.H2('Projektbeschreibung');kv('Projekt',a.name);kv('Team',mxTxt(a.team).split('\n').map(x=>x.trim()).filter(Boolean).join(', '));kv('Dauer',a.mach?'Mach'+a.mach+(S.now?' · Stand: M'+mxNow():''):'');
     kv('Was baut ihr?',a.was);kv('Für wen, welches Problem?',a.wer);kv('Woran erkennt ihr den Erfolg?',a.ziel);st('m1');return true;}
-  if(key==='technik'){A.H2('Techniken');const v=o.m2||[];A.txt(v.length?v.map(k=>{const x=MX_TECH.find(y=>y[0]===k);return x?x[1]+' ('+x[2]+')':k;}).join(' · '):'noch keine gewählt');A.y+=1;st('m2');return true;}
+  if(key==='technik'){A.H2('Techniken');const v=o.m2||[];A.txt(v.length?v.map(k=>mxTName(k,true)).join(' · '):'noch keine gewählt');A.y+=1;st('m2');return true;}
   if(key==='planung'){A.txt('Teile der Projektmappe: Anforderungen · Zeichnung'+(S.parts&&S.parts.schalt?' · Schaltplan':'')+(S.parts&&S.parts.ablauf?' · Arbeitsablaufplan':'')+' · Kanban-Board · Programm in '+(S.lang==='cpp'?'C++':S.lang==='py'?'Python':'–'),{size:9.5,col:grey});A.y+=2;return true;}
   if(key==='anf'){A.H2('Anforderungskatalog');A.txt('Art: Muss · Soll · Kann. Bewertung: + erfüllt · o teilweise · - nicht erfüllt · M = Mitschüler:in',{size:9,col:grey});A.y+=1.5;
     const rows=(o.m4||[]).filter(r=>mxLen(r.t)),bw=(o.m11||{}).r||{};
