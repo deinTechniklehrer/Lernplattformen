@@ -302,7 +302,7 @@ table.list td.qty{width:150px;white-space:nowrap}
   <!-- 2 Anforderungskatalog -->
   <section class="panel" data-st="1" hidden>
     <h2>2 · Anforderungskatalog</h2>
-    <p class="lead">Woran erkennt man eine gut gebaute LED-Figur? Im Anforderungskatalog legst du vorher fest, worauf es ankommt. Nach dem Bau bewerten du und drei Mitschüler:innen die Figur damit.</p>
+    <p class="lead">Woran erkennt man eine gut gebaute LED-Figur? Im Anforderungskatalog legst du vorher fest, worauf es ankommt. Nach dem Bau bewertest du die Figur damit selbst, und eine Person aus deinem Kurs bewertet sie auch.</p>
     <div class="info-box" id="info-krit">
       <h3>Info: Was ist ein gutes Kriterium?</h3>
       <ul>
@@ -320,7 +320,7 @@ table.list td.qty{width:150px;white-space:nowrap}
     </div>
     <div class="task" id="t-rate" hidden>
       <div class="task-h"><span class="op">Bewerte</span><h3>Nach dem Bau: Bewertung</h3></div>
-      <p>Wenn deine Figur fertig ist, bewertest du sie selbst. Drei Mitschüler:innen bewerten sie ebenfalls. Das kannst du hier eintragen oder später auf einer Kopie der PDF.</p>
+      <p>Wenn deine Figur fertig ist, bewertest du sie selbst (<b>Eigenbewertung</b>). Die <b>Fremdbewertung</b> holst du dir von einer Person aus deinem Kurs. Beides kannst du hier eintragen oder später auf einer Kopie der PDF.</p>
       <div class="legend"><span><b>+</b> Kriterium in vollem Umfang eingehalten</span><span><b>o</b> Kriterium eingehalten</span><span><b>−</b> Kriterium nicht eingehalten</span></div>
       <div class="ratewrap"><table class="rate" id="rateTbl"></table></div>
     </div>
@@ -398,7 +398,7 @@ table.list td.qty{width:150px;white-space:nowrap}
     <ul class="checklist" id="checklist"></ul>
     <div class="savebox" id="saveBox">
       <h3>Planungsmappe als PDF</h3>
-      <p>Die PDF enthält Anforderungskatalog, Stückliste, Arbeitsablaufplan, Schaltplan und deine Lösungen zur LED. Willst du darauf schreiben, zum Beispiel die Bewertung deiner Mitschüler:innen, öffne eine Kopie in Notability. Zum Weiterarbeiten hier nimmst du immer die gespeicherte Datei.</p>
+      <p>Die PDF enthält Anforderungskatalog, Stückliste, Arbeitsablaufplan, Schaltplan und deine Lösungen zur LED. Willst du darauf schreiben, zum Beispiel die Fremdbewertung, öffne eine Kopie in Notability. Zum Weiterarbeiten hier nimmst du immer die gespeicherte Datei.</p>
       <div class="row" style="margin-top:6px"><button class="btn" type="button" id="pdfBtn">Planungsmappe als PDF speichern</button></div>
       <p class="note" id="pdfNote" hidden aria-live="polite"></p>
       <div id="lpUp2"></div>
@@ -644,7 +644,8 @@ table.list td.qty{width:150px;white-space:nowrap}
   function chosenKrit() { return S.krit.map(function (id) { return KRIT.filter(function (k) { return k.id === id; })[0]; }).filter(Boolean); }
   function renderRate() {
     var wrap = $('#t-rate'); wrap.hidden = !S.okK; if (!S.okK) return;
-    var cols = [['s1', 'Schüler:in 1'], ['s2', 'Schüler:in 2'], ['s3', 'Schüler:in 3'], ['e', 'Eigene Bewertung']];
+    /* seit 21.12.2026 nur Eigen- und Fremdbewertung; s2 und s3 aus älteren Ständen bleiben gespeichert, werden aber nicht mehr gezeigt */
+    var cols = [['e', 'Eigenbewertung'], ['s1', 'Fremdbewertung']];
     var h = '<thead><tr><th>Kriterium</th>' + cols.map(function (c) { return '<th>' + c[1] + '</th>'; }).join('') + '</tr></thead><tbody>';
     chosenKrit().forEach(function (k) {
       var r = S.rate[k.id] || {};
@@ -859,14 +860,14 @@ table.list td.qty{width:150px;white-space:nowrap}
     d.setFont('helvetica', 'normal'); d.setFontSize(10); color(INK);
     d.text(cl('Name: ' + (S.name || '')), M, 37); d.text(cl('Klasse: ' + (S.klasse || '')), M + 92, 37); d.text(cl('Datum: ' + fmtDate(S.datum)), M + 130, 37);
     d.setDrawColor(GR[0], GR[1], GR[2]); d.line(M, 39.5, W - M, 39.5);
-    d.setFontSize(9); color(MUT); d.text(cl('+ = Kriterium in vollem Umfang eingehalten     o = Kriterium eingehalten     - = Kriterium nicht eingehalten'), M, 46);
+    d.setFontSize(9); color(MUT); d.text(cl('+ = in vollem Umfang eingehalten   o = eingehalten   - = nicht eingehalten   Fremdbewertung: Person aus deinem Kurs'), M, 46);
     var y = head('Anforderungskatalog', 50);
-    var kc = [{ w: 82 }, { w: 25 }, { w: 25 }, { w: 25 }, { w: 21 }];
-    y = cellRow(y, [{ w: 82, t: 'Kriterium' }, { w: 25, t: 'Bewertung Schüler:in 1' }, { w: 25, t: 'Bewertung Schüler:in 2' }, { w: 25, t: 'Bewertung Schüler:in 3' }, { w: 21, t: 'Eigene Bewertung' }], 11, { fill: 1, fs: 8.5, bold: 1 });
+    var kc = [{ w: 122 }, { w: 28 }, { w: 28 }];
+    y = cellRow(y, [{ w: 122, t: 'Kriterium' }, { w: 28, t: 'Eigenbewertung' }, { w: 28, t: 'Fremdbewertung' }], 11, { fill: 1, fs: 8.5, bold: 1 });
     var ks = chosenKrit(); d.setFont('helvetica', 'normal'); d.setFontSize(10); for (var i = 0; i < 6; i++) {
-      var k = ks[i], r = (k && S.rate[k.id]) || {}, ln = k ? d.splitTextToSize(cl(k.t), 79) : [''];
+      var k = ks[i], r = (k && S.rate[k.id]) || {}, ln = k ? d.splitTextToSize(cl(k.t), 119) : [''];
       var h = Math.max(10, ln.length * 4.6 + 3);
-      y = cellRow(y, [{ w: kc[0].w, lines: ln }, { w: 25, t: sym(r.s1), center: 1 }, { w: 25, t: sym(r.s2), center: 1 }, { w: 25, t: sym(r.s3), center: 1 }, { w: 21, t: sym(r.e), center: 1 }], h, { fs: 10 });
+      y = cellRow(y, [{ w: kc[0].w, lines: ln }, { w: 28, t: sym(r.e), center: 1 }, { w: 28, t: sym(r.s1), center: 1 }], h, { fs: 10 });
     }
     y += 8; d.setFont('helvetica', 'normal'); d.setFontSize(10); color(INK); d.text(cl('Alle elektronischen Bauteile meiner LED-Figur:'), M, y); y += 3;
     y = head('Stückliste', y);

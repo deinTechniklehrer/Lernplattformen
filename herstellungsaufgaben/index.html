@@ -1504,7 +1504,7 @@ return {P:P,N:N,emptyMaze:emptyMaze,solve:solve,genMaze:genMaze,goodMaze:goodMaz
 <section class="station c-entdecken" data-ch="3" hidden>
   <div class="info">
     <h3>Was muss dein Werkstück können?</h3>
-    <p>Im <b>Anforderungskatalog</b> steht, was dein Werkstück am Ende können muss. Eine Anforderung gehört nur hinein, wenn du sie <b>überprüfen</b> kannst: durch <b>Messen</b>, <b>Zählen</b> oder <b>Ausprobieren</b>. Mit dem Katalog bewertest du später dein Werkstück, erst selbst, dann bewerten es drei Mitschüler:innen.</p>
+    <p>Im <b>Anforderungskatalog</b> steht, was dein Werkstück am Ende können muss. Eine Anforderung gehört nur hinein, wenn du sie <b>überprüfen</b> kannst: durch <b>Messen</b>, <b>Zählen</b> oder <b>Ausprobieren</b>. Mit dem Katalog bewertest du später dein Werkstück: erst selbst (Eigenbewertung), dann bewertet es eine Person aus deinem Kurs (Fremdbewertung).</p>
     <div class="ha-pair"><div class="no"><small>Nicht überprüfbar</small>Das Vogelhaus ist schön geworden.</div><div class="yes"><small>Überprüfbar</small>Das Einflugloch hat 32 mm Durchmesser.</div></div>
     <p class="ha-cap">Beispiel an einem anderen Werkstück: Nur die rechte Anforderung kannst du nachmessen.</p>
     <div class="tipbox"><h4>So prüfst du</h4><ul>
@@ -1642,7 +1642,7 @@ return {P:P,N:N,emptyMaze:emptyMaze,solve:solve,genMaze:genMaze,goodMaze:goodMaz
 <section class="station c-luxus" data-ch="8" hidden>
   <div class="info">
     <h3>Hier läuft alles zusammen</h3>
-    <p>Die Vorschau zeigt, was in deiner Planungsmappe steht. Offene Teile bearbeitest du in den Kapiteln davor. Im nächsten Kapitel speicherst du die Mappe als PDF. Im Anforderungskatalog der PDF trägst du nach dem Bau deine Bewertung ein.</p>
+    <p>Die Vorschau zeigt, was in deiner Planungsmappe steht. Offene Teile bearbeitest du in den Kapiteln davor. Im nächsten Kapitel speicherst du die Mappe als PDF. Im Anforderungskatalog der PDF tragen du und eine Person aus deinem Kurs nach dem Bau eure Bewertung ein.</p>
   </div>
   <div id="haSheet"></div>
 </section>
@@ -2189,13 +2189,13 @@ function haRedraw(){if(!PK)return;const f=$('[data-ha="fig"]');if(f)f.innerHTML=
 function haSheet(){
   const p=HP,e=HAG.esc,st=id=>'<p class="st'+(haSolved(id)?' ok':'')+'">'+(haSolved(id)?'Geprüft: richtig.':'Noch nicht richtig geprüft.')+'</p>';
   const sel=(Array.isArray(S.a.t4)?S.a.t4:[]).slice().sort((a,b)=>a-b),stv=S.a.t7||{},ord=Array.isArray(S.a.t9)&&S.a.t9.length===p.start.length?S.a.t9:p.start;
-  const reqRows=sel.length?sel.map(i=>'<tr><td>'+p.req[i][0]+'</td><td></td><td></td><td></td><td></td></tr>').join(''):'<tr><td colspan="5">Noch keine Anforderungen gewählt.</td></tr>';
+  const reqRows=sel.length?sel.map(i=>'<tr><td>'+p.req[i][0]+'</td><td></td><td></td></tr>').join(''):'<tr><td colspan="3">Noch keine Anforderungen gewählt.</td></tr>';
   const rows=p.stk.filter(r=>(stv[r[0]]||0)>0);
   const stkRows=rows.length?rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+stv[r[0]]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+HAG.stkDim(PK,r[3])+'</td></tr>').join(''):'<tr><td colspan="5">Noch keine Teile eingetragen.</td></tr>';
   const sm=T.t11.type==='gfb'?gfbSummary(T.t11,S.a.t11):null;
   return '<div class="ha-sheet"><div class="sk"><div><small>Planungsmappe</small><h4>'+p.name+'</h4></div><img src="'+$('.brand img').src+'" alt=""></div>'
     +'<div class="meta"><span><b>Name:</b> '+(e(S.name)||'________________')+'</span><span><b>Datum:</b> '+new Date().toLocaleDateString('de-DE')+'</span></div>'
-    +'<p class="sh">1 Anforderungskatalog</p><p class="st">Bewertung: + erfüllt · o teilweise erfüllt · − nicht erfüllt · M = Mitschüler:in</p><table><thead><tr><th>Anforderung</th><th>Ich</th><th>M 1</th><th>M 2</th><th>M 3</th></tr></thead><tbody>'+reqRows+'</tbody></table>'+st('t4')
+    +'<p class="sh">1 Anforderungskatalog</p><p class="st">Bewertung: + erfüllt · o teilweise erfüllt · − nicht erfüllt · Die Fremdbewertung holst du dir von einer Person aus deinem Kurs.</p><table><thead><tr><th>Anforderung</th><th>Eigenbewertung</th><th>Fremdbewertung</th></tr></thead><tbody>'+reqRows+'</tbody></table>'+st('t4')
     +'<p class="sh">2 Zeichnung</p><div><div class="zd">'+HAG.DRAW[PK]()+(p.maze?HAG.cutList(true):'')+'</div>'
     +'<div class="sf"><div><small>Benennung</small>'+p.schrift[0]+'</div><div><small>Werkstoff</small>'+p.schrift[1]+'</div><div><small>Maßstab</small>'+p.schrift[2]+'</div><div><small>Maße</small>in mm</div></div></div>'
     +(p.schalt?'<div class="zd">'+HAG.drawSchalt()+'</div><div class="zd">'+HAG.drawPlatine()+'</div>':'')+(p.maze?st('tm'):'')+st('t6')
@@ -2357,9 +2357,9 @@ function platformPdf(ci,A){
     let w=W,h=w*im.h/im.w;if(h>maxH){h=maxH;w=h*im.w/im.h;}A.need(h+4);d.setDrawColor(20,35,47);d.setLineWidth(0.3);d.addImage(im.url,'JPEG',M,A.y-3,w,h);d.rect(M,A.y-3,w,h);A.y+=h+3;};
   if(nr===1){A.txt('Projekt: '+HP.name,{b:1,size:12});A.txt(HP.kurz);A.txt(HP.facts.map(f=>f[0]+': '+f[1]).join(' · '),{size:9,col:grey});A.y+=2;return true;}
   if(nr===2){A.H2('1 Funktion');A.txt(HP.open.q,{b:1});const a=(S.a.t2||'').trim();A.txt(a||'(noch keine Antwort)',{ind:4,col:a?ink:[120,130,135]});A.y+=3;return true;}
-  if(nr===3){A.H2('2 Anforderungskatalog');A.txt('Bewertung: + erfüllt · o teilweise erfüllt · − nicht erfüllt · M = Mitschüler:in',{size:9,col:grey});A.y+=1.5;
+  if(nr===3){A.H2('2 Anforderungskatalog');A.txt('Bewertung: + erfüllt · o teilweise erfüllt · − nicht erfüllt · Fremdbewertung: von einer Person aus deinem Kurs',{size:9,col:grey});A.y+=1.5;
     const sel=(Array.isArray(S.a.t4)?S.a.t4:[]).slice().sort((a,b)=>a-b);
-    table([['Anforderung',W-56],['Ich',14],['M 1',14],['M 2',14],['M 3',14]],sel.length?sel.map(i=>[HP.req[i][0],'','','','']):[['Noch keine Anforderungen gewählt.','','','','']]);stat(['t3','t4']);return true;}
+    table([['Anforderung',W-64],['Eigenbewertung',32],['Fremdbewertung',32]],sel.length?sel.map(i=>[HP.req[i][0],'','']):[['Noch keine Anforderungen gewählt.','','']]);stat(['t3','t4']);return true;}
   if(nr===4){A.need(HA_IMG.draw?Math.min(118,(210-2*A.M)*HA_IMG.draw.h/HA_IMG.draw.w)+22:30);A.H2('3 Zeichnung');image('draw',118);A.txt('Benennung: '+HP.schrift[0]+' · Werkstoff: '+HP.schrift[1]+' · Maßstab der Zeichnung: '+HP.schrift[2]+' · Maße in mm',{size:9,col:grey});
     if(HP.maze){const st=HAG.strips(haMaze());A.txt('Zuschnittliste der Wandleisten (mm): '+(st.length?st.map(s=>s.n+' '+s.len).join(' · '):'noch keine Wand')+(haSolved('t6')?' · zusammen '+st.reduce((a,s)=>a+s.len,0):''),{size:9.5});}
     if(HP.schalt){A.y+=2;A.txt('Schaltplan',{b:1});image('schalt',58);A.txt('Bestückungsplan der Streifenrasterplatine',{b:1});image('plat',62);}

@@ -988,7 +988,7 @@ function hwKey(u, ks) { if (u <= ks[0][0]) return ks[0][1]; for (var i = 0; i < 
 <section class="station c-verstehen" data-ch="3" data-key="anf" hidden>
   <div class="info">
     <h3>Der Anforderungskatalog</h3>
-    <p>Im Anforderungskatalog steht, was euer Produkt am Ende können muss. Ihr legt ihn zu Beginn fest. In der letzten Stunde bewertet ihr euer Produkt damit, zusammen mit Mitschüler:innen.</p>
+    <p>Im Anforderungskatalog steht, was euer Produkt am Ende können muss. Ihr legt ihn zu Beginn fest. In der letzten Stunde bewertet ihr euer Produkt damit selbst (Eigenbewertung), und eine Person aus eurem Kurs bewertet es auch (Fremdbewertung).</p>
     <div class="mx-req" data-mx="muss"></div>
     <p>Jede Anforderung muss sich <b>überprüfen</b> lassen. „Die Schaufel ist stabil“ kann jede:r anders sehen. „Die Schaufel trägt 10 Murmeln, ohne sich zu verbiegen“ prüft ihr mit einem Versuch. Schreibt deshalb zu jeder Anforderung dazu, wie ihr sie prüft: messen, zählen, ausprobieren, Stoppuhr.</p>
   </div>
@@ -1103,7 +1103,7 @@ function hwKey(u, ks) { if (u <= ks[0][0]) return ks[0][1]; for (var i = 0; i < 
   </article>
   <article class="task">
     <header><span class="num"></span><h3>Bewertung mit dem Anforderungskatalog</h3><button class="op" data-op="bewerten" type="button">bewerten</button></header>
-    <p class="q">Bewertet euer Produkt mit eurem Anforderungskatalog. Lasst eine Mitschülerin oder einen Mitschüler aus einem anderen Team ebenfalls bewerten.</p>
+    <p class="q">Bewertet euer Produkt mit eurem Anforderungskatalog. Holt euch die Fremdbewertung von einer Person aus eurem Kurs, die nicht in eurem Team ist.</p>
     <div class="w" data-t="m11"></div>
   </article>
   <article class="task">
@@ -1872,8 +1872,8 @@ function wBew(id,t,w,art){
   function draw(){const rows=(S.a.m4||[]).filter(r=>mxLen(r.t)>=8);
     if(!rows.length){mxSet(box,el('p',{class:'mx-warn'},'Erstellt zuerst euren Anforderungskatalog.'),el('button',{class:'btn soft',type:'button',onclick:()=>mxGoKey('anf')},'Zu den Anforderungen'));return;}
     const opt=[['+','+ erfüllt'],['o','o teilweise'],['-','− nicht erfüllt']];
-    mxSet(box,el('div',{class:'mx-rh mx-r3b'},el('span',{},'Anforderung'),el('span',{},'Wir'),el('span',{},'Mitschüler:in')),...rows.map(r=>{const k=mxTxt(r.t).trim().slice(0,80),v=o.r[k]=Object.assign({i:'',m:''},o.r[k]||{});
-      return el('div',{class:'mx-row mx-r3b'},el('span',{class:'mx-rt'},el('b',{},{m:'Muss',s:'Soll',k:'Kann'}[r.a]||''),' ',r.t),mxSel(v,'i',opt,'Bewertung durch euch: '+k,()=>mxReset(id)),mxSel(v,'m',opt,'Bewertung durch Mitschüler:in: '+k,()=>mxReset(id)));}));}
+    mxSet(box,el('div',{class:'mx-rh mx-r3b'},el('span',{},'Anforderung'),el('span',{},'Eigenbewertung'),el('span',{},'Fremdbewertung')),...rows.map(r=>{const k=mxTxt(r.t).trim().slice(0,80),v=o.r[k]=Object.assign({i:'',m:''},o.r[k]||{});
+      return el('div',{class:'mx-row mx-r3b'},el('span',{class:'mx-rt'},el('b',{},{m:'Muss',s:'Soll',k:'Kann'}[r.a]||''),' ',r.t),mxSel(v,'i',opt,'Bewertung durch euch: '+k,()=>mxReset(id)),mxSel(v,'m',opt,'Fremdbewertung: '+k,()=>mxReset(id)));}));}
   mxAdd(w,box,mxField('Das würden wir verbessern',mxInp(o,'verb',{rows:3,maxlength:600},()=>mxReset(id))));draw();w._redraw=draw;
   mkCheck(id,art,fb=>{const rows=(S.a.m4||[]).filter(r=>mxLen(r.t)>=8),miss=[];if(!rows.length){showFb(fb,'err','Noch nicht möglich','Erst den Anforderungskatalog erstellen.');report(id,false,art,fb);return;}
     const open=rows.filter(r=>{const v=o.r[mxTxt(r.t).trim().slice(0,80)]||{};return !v.i||!v.m;}).length;if(open)miss.push('Bei '+open+' Anforderung'+(open===1?'':'en')+' fehlt eine Bewertung.');if(mxLen(o.verb)<20)miss.push('Schreibt auf, was ihr verbessern würdet.');
@@ -1908,9 +1908,9 @@ function platformPdf(ci,A){
     kv('Was baut ihr?',a.was);kv('Für wen, welches Problem?',a.wer);kv('Woran erkennt ihr den Erfolg?',a.ziel);st('m1');return true;}
   if(key==='technik'){A.H2('Techniken');const v=o.m2||[];A.txt(v.length?v.map(k=>mxTName(k,true)).join(' · '):'noch keine gewählt');A.y+=1;st('m2');return true;}
   if(key==='planung'){A.txt('Teile der Projektmappe: Anforderungen · Zeichnung'+(S.parts&&S.parts.schalt?' · Schaltplan':'')+(S.parts&&S.parts.ablauf?' · Arbeitsablaufplan':'')+(mxKanOn()?' · Kanban-Board':'')+' · Programm in '+(S.lang==='cpp'?'C++':S.lang==='py'?'Python':'–'),{size:9.5,col:grey});A.y+=2;return true;}
-  if(key==='anf'){A.H2('Anforderungskatalog');A.txt('Art: Muss · Soll · Kann. Bewertung: + erfüllt · o teilweise · - nicht erfüllt · M = Mitschüler:in',{size:9,col:grey});A.y+=1.5;
+  if(key==='anf'){A.H2('Anforderungskatalog');A.txt('Art: Muss · Soll · Kann. Bewertung: + erfüllt · o teilweise · - nicht erfüllt · E = Eigenbewertung · F = Fremdbewertung (Person aus dem Kurs)',{size:9,col:grey});A.y+=1.5;
     const rows=(o.m4||[]).filter(r=>mxLen(r.t)),bw=(o.m11||{}).r||{};
-    table([['Anforderung',W-80],['Art',14],['So prüfen wir',38],['Wir',14],['M',14]],rows.length?rows.map(r=>{const b=bw[mxTxt(r.t).trim().slice(0,80)]||{};return [r.t,{m:'Muss',s:'Soll',k:'Kann'}[r.a]||'',r.p,b.i||'',b.m||''];}):[['Noch keine Anforderungen.','','','','']]);
+    table([['Anforderung',W-80],['Art',14],['So prüfen wir',38],['E',14],['F',14]],rows.length?rows.map(r=>{const b=bw[mxTxt(r.t).trim().slice(0,80)]||{};return [r.t,{m:'Muss',s:'Soll',k:'Kann'}[r.a]||'',r.p,b.i||'',b.m||''];}):[['Noch keine Anforderungen.','','','','']]);
     if(mxLen((o.m11||{}).verb))kv('Das würden wir verbessern',o.m11.verb);st('m4');if(label.m11)st('m11');return true;}
   if(key==='zeich'||key==='schalt'){const z=key==='zeich',v=o[z?'m5':'m6']||{};A.need(Array.isArray(v.d)&&v.d.length?Math.min(W*MXH/MXW,120)+16:20);A.H2(z?'Zeichnung':'Schaltplan und Pinbelegung');
     if(Array.isArray(v.d)&&v.d.length)image(mxRender(v.d),MXW,MXH,120);else A.txt('(keine Skizze)',{size:9,col:grey});

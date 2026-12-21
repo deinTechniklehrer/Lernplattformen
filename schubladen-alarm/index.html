@@ -1213,7 +1213,7 @@ path.lg-ledg,path.lg-ledo,path.lg-ledy{stroke:var(--lg-ink);stroke-width:3}
 <section class="station c-sichern" data-ch="8" hidden>
   <article class="task">
     <header><span class="num">✓</span><h3>Dein Produkt überprüfen</h3></header>
-    <p class="q">Teste dein fertiges Produkt mit deinem Anforderungskatalog aus Kapitel 3. Bewerte selbst und lass drei Mitschüler:innen testen. Die Tabelle kommt in deine Planungsmappe.</p>
+    <p class="q">Teste dein fertiges Produkt mit deinem Anforderungskatalog aus Kapitel 3. Bewerte es selbst (Eigenbewertung) und lass eine Person aus deinem Kurs bewerten (Fremdbewertung). Die Tabelle kommt in deine Planungsmappe.</p>
     <div class="bew" id="bew"></div>
   </article>
   <article class="task">
@@ -2829,12 +2829,13 @@ function addHelp(id,t,art){if(!t.help)return;const tb=el('div',{class:'hbox',hid
   const fb=[...art.children].find(c=>c.classList.contains('fb'))||(t.type==='fehler'?$('.w',art):null);art.insertBefore(el('div',{class:'help2'},el('div',{class:'row'},b1,b2),tb,pb),fb);}
 
 /* Bewertung des Produkts mit dem eigenen Anforderungskatalog */
-const BEW_COLS=['Ich','M1','M2','M3'],BEW_V=[['',  '–'],['+','+'],['o','o'],['-','−']];
+/* Spalte 0 = Eigenbewertung, 1 = Fremdbewertung (bis 21.12.2026 M1; M2 und M3 aus älteren Ständen bleiben gespeichert, werden aber nicht mehr gezeigt) */
+const BEW_COLS=['Eigenbewertung','Fremdbewertung'],BEW_V=[['',  '–'],['+','+'],['o','o'],['-','−']];
 function crits(){return (S.a.t5||[]).filter(i=>T.t5.opts[i]).map(i=>[i,T.t5.opts[i][0]]);}
 function paintBew(){const box=$('#bew');if(!box)return;const cs=crits();
   if(!cs.length){box.replaceChildren(el('p',{class:'hint'},'Wähle zuerst in Kapitel 3 deine sechs Anforderungen aus. Dann erscheinen sie hier.'));return;}
   const tb=el('tbody');cs.forEach(([i,txt])=>{const tr=el('tr',{},el('td',{},txt));BEW_COLS.forEach((c,ci)=>{const k=i+'.'+ci;const s=el('select',{'aria-label':c+': '+txt},...BEW_V.map(x=>el('option',{value:x[0]},x[1])));s.value=S.bew[k]||'';s.onchange=()=>{S.bew[k]=s.value;save();};tr.append(el('td',{},s));});tb.append(tr);});
-  box.replaceChildren(el('table',{},el('thead',{},el('tr',{},el('th',{},'Anforderung'),...BEW_COLS.map(c=>el('th',{},c)))),tb),el('p',{class:'hint'},'+ erfüllt · o teilweise erfüllt · − nicht erfüllt. M1 bis M3: drei Mitschüler:innen testen dein Produkt.'));}
+  box.replaceChildren(el('table',{},el('thead',{},el('tr',{},el('th',{},'Anforderung'),...BEW_COLS.map(c=>el('th',{},c)))),tb),el('p',{class:'hint'},'+ erfüllt · o teilweise erfüllt · − nicht erfüllt. Die Fremdbewertung holst du dir von einer Person aus deinem Kurs.'));}
 
 $$('.w[data-t]').forEach(w=>{const id=w.dataset.t,t=T[id],art=w.closest('.task');({seg:wSeg,quiz:wQuiz,multi:wMulti,order:wOrder,open:wOpen,gap:wGap,pair:wPair,mark:wMark,num:wNum,label:wLabel,grid:wGrid,est:wEst,drill:wDrill,crit:wCrit,bom:wBom,gfb:wGfb,rv:wRv,bridge:wBridge,fehler:wFehler})[t.type](id,t,w,art);addHelp(id,t,art);});
 paintBew();paintMess();
@@ -2946,10 +2947,10 @@ async function buildMappe(){
   font(0,10,MUT);d.text('Planungsmappe',M,16);font(1,24);d.text(clean(TITLE),M,27);font(0,10,MUT);d.text(clean('Technik · Löten auf Streifenraster'),M,32.5);
   font(0,10);d.text(clean('Name: '+(S.name||'')),M,40);d.text(clean('Klasse: '+(S.kl||'')),M+92,40);d.text(clean('Datum: '+new Date().toLocaleDateString('de-DE')),M+130,40);
   d.setDrawColor(...GR);d.line(M,42.5,PW-M,42.5);
-  y=note('+ = Kriterium in vollem Umfang eingehalten     o = Kriterium eingehalten     - = Kriterium nicht eingehalten',49);
+  y=note('+ = in vollem Umfang eingehalten   o = eingehalten   - = nicht eingehalten   Fremdbewertung: Person aus deinem Kurs',49);
   y=head('Anforderungskatalog',y+1);
-  y=cellRow(y,[{w:82,t:'Kriterium'},{w:24,t:'Eigene Bewertung',center:1},{w:24,t:'Bewertung Mitschüler:in 1',center:1},{w:24,t:'Bewertung Mitschüler:in 2',center:1},{w:24,t:'Bewertung Mitschüler:in 3',center:1}],11.5,{fill:1,fs:8.5,bold:1});
-  const cs=crits();for(let i=0;i<6;i++){const c=cs[i],t=c?c[1]:'',h=rowH(t,82,10,10);y=cellRow(y,[{w:82,t:t}].concat(BEW_COLS.map((x,ci)=>({w:24,t:c?(S.bew[c[0]+'.'+ci]||''):'',center:1,mid:1,b:1,fs:12}))),h);}
+  y=cellRow(y,[{w:122,t:'Kriterium'},{w:28,t:'Eigenbewertung',center:1},{w:28,t:'Fremdbewertung',center:1}],11.5,{fill:1,fs:8.5,bold:1});
+  const cs=crits();for(let i=0;i<6;i++){const c=cs[i],t=c?c[1]:'',h=rowH(t,122,10,10);y=cellRow(y,[{w:122,t:t}].concat(BEW_COLS.map((x,ci)=>({w:28,t:c?(S.bew[c[0]+'.'+ci]||''):'',center:1,mid:1,b:1,fs:12}))),h);}
   y=okNote(T.t5?'t5':'',y);
   y+=4;font(0,10);d.text(clean('Alle Bauteile für mein Projekt „'+TITLE+'“:'),M,y);y+=3;
   y=head('Stückliste',y);y=cellRow(y,[{w:30,t:'Stückzahl',center:1},{w:148,t:'Bezeichnung'}],8,{fill:1,bold:1,fs:9.5});

@@ -808,6 +808,8 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
 .np-eisen{fill:var(--n-aussenl);stroke:var(--n-line);stroke-width:2;stroke-linejoin:round}
 .np-ringO{fill:none;stroke:var(--n-line);stroke-width:12;stroke-linecap:round}
 .np-ring{fill:none;stroke-width:8;stroke-linecap:round}.np-ring.a{stroke:var(--n-aussen)}.np-ring.b{stroke:var(--n-futter)}
+
+.bew .bewg{display:grid;gap:2px}.bew .bewl{font-weight:700;font-size:14px;color:var(--muted)}
 .szl{list-style:none;padding:0;margin:8px 0;display:grid;gap:10px}.szl li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}.szi{display:inline-flex;gap:6px;min-width:44px}.szl .szi{flex-direction:column;width:44px}.szi svg,.szi .gfb-ico{width:44px;height:44px;flex:none}
 </style>
 <script>/* Sicherheitszeichen aus dem Tech-Board (Repo Unterrichtsboard, tech-board/index.html, TB_RULES/TB_HAZ).
@@ -1256,7 +1258,7 @@ var NP = (function () {
   </div>
   <article class="task">
     <header><span class="num"></span><h3>Anforderung für Anforderung</h3><button class="op" data-op="bewerten" type="button">bewerten</button></header>
-    <p class="q">Bewerte dein fertiges Utensilo mit deinem Anforderungskatalog: Wähle zu jeder Anforderung aus, ob sie erfüllt ist.</p>
+    <p class="q">Bewerte dein fertiges Utensilo mit deinem Anforderungskatalog: Wähle zu jeder Anforderung aus, ob sie erfüllt ist. Hol dir dazu eine Fremdbewertung von einer Person aus deinem Kurs.</p>
     <div class="w" data-t="t17"></div>
   </article>
   <article class="task">
@@ -1820,19 +1822,24 @@ function wListe(id,t,w,art){
     report(id,all,art,fb);});
 }
 function wBewert(id,t,w,art){
-  let a=S.a[id];if(!a||typeof a!=='object'||Array.isArray(a))a=S.a[id]={r:{},n:{}};a.r=a.r&&typeof a.r==='object'?a.r:{};a.n=a.n&&typeof a.n==='object'?a.n:{};
+  let a=S.a[id];if(!a||typeof a!=='object'||Array.isArray(a))a=S.a[id]={r:{},n:{}};a.r=a.r&&typeof a.r==='object'?a.r:{};a.n=a.n&&typeof a.n==='object'?a.n:{};a.f=a.f&&typeof a.f==='object'?a.f:{};
   const box=el('div',{class:'bew'});w.append(box);
   function draw(){const ks=reqList();
     if(!ks.length){box.replaceChildren(el('p',{class:'hint'},'Erstelle zuerst in Kapitel 2 deinen Anforderungskatalog. Deine Anforderungen erscheinen dann hier.'));return;}
-    box.replaceChildren(...ks.map((kv,i)=>{const k=kv[0],f=el('fieldset',{},el('legend',{},(i+1)+'. '+kv[1])),o=el('div',{class:'opts',role:'radiogroup','aria-label':'Bewertung'});
-      BEW_L.forEach((l,li)=>{const r=el('input',{type:'radio',name:id+'-'+k,value:String(li)});if(a.r[k]===li)r.checked=true;r.onchange=()=>{a.r[k]=li;save();};o.append(el('label',{},r,l));});
+    /* Eigenbewertung in a.r, Fremdbewertung (Person aus dem Kurs, seit 21.12.2026) in a.f */
+    const grp=(st,key,nm,k,lab)=>{const o=el('div',{class:'opts',role:'radiogroup','aria-label':lab});
+      BEW_L.forEach((l,li)=>{const r=el('input',{type:'radio',name:id+'-'+nm+'-'+k,value:String(li)});if(st[k]===li)r.checked=true;r.onchange=()=>{st[k]=li;save();};o.append(el('label',{},r,l));});
+      return el('div',{class:'bewg'},el('span',{class:'bewl'},lab),o);};
+    box.replaceChildren(el('p',{class:'hint'},'Die Fremdbewertung holst du dir von einer Person aus deinem Kurs: Sie prüft dein Utensilo mit deinem Anforderungskatalog und sagt dir ihr Ergebnis.'),...ks.map((kv,i)=>{const k=kv[0],f=el('fieldset',{},el('legend',{},(i+1)+'. '+kv[1]));
       const nt=el('input',{type:'text',maxlength:'80',placeholder:'zum Beispiel: 2 mm Abweichung'});nt.value=a.n[k]||'';nt.oninput=()=>{a.n[k]=nt.value.slice(0,80);save();};
-      f.append(o,el('label',{class:'tx'},'Das habe ich gemessen oder gesehen',nt));return f;}));}
+      f.append(grp(a.r,'r','e',k,'Eigenbewertung'),grp(a.f,'f','f',k,'Fremdbewertung'),el('label',{class:'tx'},'Das habe ich gemessen oder gesehen',nt));return f;}));}
   BEW_REFRESH=draw;draw();
   mkCheck(id,art,fb=>{const ks=reqList();
     if(ks.length<T[t.from].need){showFb(fb,'mid','Noch nicht fertig','Zuerst brauchst du deinen Anforderungskatalog aus Kapitel 2.');return;}
     const open=ks.filter(kv=>a.r[kv[0]]==null).length;
     if(open){showFb(fb,'mid','Noch nicht fertig','Bewerte jede Anforderung. Es fehl'+(open===1?'t noch eine.':'en noch '+open+'.'));return;}
+    const openF=ks.filter(kv=>a.f[kv[0]]==null).length;
+    if(openF){showFb(fb,'mid','Es fehlt die Fremdbewertung','Hol dir die Fremdbewertung von einer Person aus deinem Kurs. Bei '+(openF===1?'einer Anforderung':openF+' Anforderungen')+' fehlt sie noch.');return;}
     const c=[0,0,0];ks.forEach(kv=>c[a.r[kv[0]]]++);
     showFb(fb,'ok','Bewertung fertig.',c[0]+' erfüllt, '+c[1]+' teilweise erfüllt, '+c[2]+' nicht erfüllt. Die Bewertung steht in deiner Planungsmappe.');report(id,true,art,fb);});
 }
@@ -1856,7 +1863,7 @@ function platformPdfTask(id,t,P){
   if(t.type==='katalog'){const a=S.a[id]||{};P.txt('Gedacht für: '+((a.z||'').trim()||'–'),{ind:16,size:9.5});reqList().forEach((kv,i)=>P.txt((i+1)+'. '+kv[1],{ind:16,size:9.5}));}
   else if(t.type==='nzg'){const a=S.a[id]||{k:[],m:[]};P.txt(t.kanten.map((r,ri)=>r[0]+': '+(a.k&&a.k[ri]>=0?t.opts[a.k[ri]]:'–')).join(' · '),{ind:16,size:9.5});P.txt(t.masse.map((r,ri)=>r[0]+': '+((a.m&&String(a.m[ri]||'').trim())||'–')+' cm').join(' · '),{ind:16,size:9.5});}
   else if(t.type==='liste'){const v=S.a[id]||[];t.rows.forEach((r,ri)=>P.txt(r[0]+': '+(v[ri]>=0?r[1][v[ri]]:'–'),{ind:16,size:9.5}));}
-  else if(t.type==='bewert'){const a=S.a[id]||{r:{},n:{}};reqList().forEach((kv,i)=>{const r=(a.r||{})[kv[0]],n=((a.n||{})[kv[0]]||'').trim();P.txt((i+1)+'. '+kv[1],{ind:16,size:9.5,b:1});P.txt((r==null?'noch nicht bewertet':BEW_L[r])+(n?' · '+n:''),{ind:20,size:9.5});});}
+  else if(t.type==='bewert'){const a=S.a[id]||{r:{},n:{}};reqList().forEach((kv,i)=>{const r=(a.r||{})[kv[0]],n=((a.n||{})[kv[0]]||'').trim();P.txt((i+1)+'. '+kv[1],{ind:16,size:9.5,b:1});const fr=(a.f||{})[kv[0]];P.txt('Eigenbewertung: '+(r==null?'noch nicht bewertet':BEW_L[r])+' · Fremdbewertung: '+(fr==null?'noch nicht bewertet':BEW_L[fr])+(n?' · '+n:''),{ind:20,size:9.5});});}
 }
 function platformPdfAfter(ci,P){const nr=CFG_W.ch[ci][0];
   if(nr===3){const p=pmNow(),m=NP.masse(p.B,p.H,p.q);P.txt('Mein Utensilo',{b:1});P.txt('Muster: Körper '+NP.cm(p.B)+' × '+NP.cm(p.H)+', Eckquadrate '+NP.cm(p.q)+', Lasche '+NP.cm(p.B-2*p.q)+' breit. Nahtzugabe 1 cm, im Muster enthalten.',{ind:4,size:10});
