@@ -779,7 +779,7 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
 .mx-row,.mx-rh{display:grid;gap:6px;align-items:center}
 .mx-rh{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .mx-r4{grid-template-columns:minmax(0,2.4fr) minmax(5.5rem,.8fr) minmax(0,1.4fr) 40px}
-.mx-r6{grid-template-columns:2rem minmax(0,2.4fr) minmax(0,1fr) minmax(5rem,.7fr) minmax(0,1.3fr) 84px}
+.mx-r6{grid-template-columns:2rem minmax(0,2.4fr) minmax(0,1fr) minmax(5rem,.7fr) minmax(0,1.3fr) 134px}
 .mx-r3b{grid-template-columns:minmax(0,2.6fr) minmax(7rem,1fr) minmax(7rem,1fr)}
 .mx-nr{font-weight:800;text-align:center}.mx-rt{font-size:14.5px}.mx-rt b{font-size:12px;color:var(--muted);text-transform:uppercase}
 .mx-ud{display:flex;gap:4px}
@@ -855,6 +855,8 @@ code.cd{display:block;word-break:break-all;font-size:12px;max-height:90px;overfl
 .mx-img figure{margin:0 0 8px}.mx-img img{max-width:100%;border-radius:8px;border:1px solid var(--line,#ccd)}
 
 .mx-sonst{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin:10px 0 0;padding:12px;border-radius:14px;border:2px solid var(--c,var(--accent));background:var(--c-soft,var(--surface-2))}.mx-sonst[hidden]{display:none}.mx-sonst label{display:grid;gap:4px;min-width:0}.mx-sonst input,.mx-sonst select{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}@media (max-width:560px){.mx-sonst{grid-template-columns:minmax(0,1fr)}}
+
+.mx-ud{align-items:center}.mx-okl{display:flex;align-items:center;gap:6px;margin:0 6px;cursor:pointer}.mx-okl>span{display:none;font-size:14px}.mx-row .mx-ok{width:26px;height:26px;min-height:0;padding:0;flex:none;accent-color:var(--c,var(--accent));cursor:pointer}@media (max-width:760px){.mx-okl{margin:0 auto 0 0}.mx-okl>span{display:inline}}.mx-row.done input[type=text],.mx-row.done textarea{text-decoration:line-through;opacity:.7}
 .szl{list-style:none;padding:0;margin:8px 0;display:grid;gap:10px}.szl li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}.szi{display:inline-flex;gap:6px;min-width:44px}.szl .szi{flex-direction:column;width:44px}.szi svg,.szi .gfb-ico{width:44px;height:44px;flex:none}
 </style>
 <script>/* Sicherheitszeichen aus dem Tech-Board (Repo Unterrichtsboard, tech-board/index.html, TB_RULES/TB_HAZ).
@@ -968,7 +970,7 @@ function hwKey(u, ks) { if (u <= ks[0][0]) return ks[0][1]; for (var i = 0; i < 
 <section class="station c-luxus" data-ch="2" data-key="planung" hidden>
   <div class="info">
     <h3>Was in eure Projektmappe kommt</h3>
-    <p>Technikerinnen und Techniker planen, bevor sie bauen. Eure Projektmappe hat immer vier Teile: <b>Anforderungen</b>, <b>Zeichnung</b>, <b>Kanban-Board</b> und <b>Programm</b>. Zwei Teile wählt ihr dazu, wenn sie zu eurem Projekt passen:</p>
+    <p>Technikerinnen und Techniker planen, bevor sie bauen. Eure Projektmappe hat immer <b>Anforderungen</b>, <b>Zeichnung</b> und <b>Programm</b>, bei Mach7 dazu das <b>Kanban-Board</b>. Zwei Teile wählt ihr dazu, wenn sie zu eurem Projekt passen, bei Mach3 genauso wie bei Mach7:</p>
     <ul class="mx-list">
       <li><b>Schaltplan:</b> wenn ihr Bauteile anschließt, zum Beispiel einen Sensor, einen Motor oder LEDs an den Arduino.</li>
       <li><b>Arbeitsablaufplan:</b> wenn ihr etwas in mehreren Arbeitsschritten herstellt, zum Beispiel ein gedrucktes oder gelasertes Teil mit Nacharbeit.</li>
@@ -1032,7 +1034,7 @@ function hwKey(u, ks) { if (u <= ks[0][0]) return ks[0][1]; for (var i = 0; i < 
   <div class="info">
     <h3>Der Arbeitsablaufplan</h3>
     <p>Im Arbeitsablaufplan stehen die Arbeitsschritte in der richtigen Reihenfolge, mit Werkzeug oder Maschine und der Doppelstunde, in der ihr sie erledigt. So seht ihr früh, ob eure Zeit reicht: Ein 3D-Druck braucht oft länger als eine Doppelstunde und läuft dann bis zur nächsten.</p>
-    <p>Aus dem Arbeitsablaufplan entstehen die Karten für euer Kanban-Board. Ein Knopf übernimmt sie für euch.</p>
+    <p>Bei Mach7 entstehen aus dem Arbeitsablaufplan die Karten für euer Kanban-Board, ein Knopf übernimmt sie für euch. Bei Mach3 gibt es kein Kanban-Board: Dort hakt ihr die Schritte direkt im Plan ab.</p>
   </div>
   <article class="task">
     <header><span class="num"></span><h3>Arbeitsablaufplan</h3><button class="op" data-op="erstellen" type="button">erstellen</button></header>
@@ -1042,7 +1044,7 @@ function hwKey(u, ks) { if (u <= ks[0][0]) return ks[0][1]; for (var i = 0; i < 
 </section>
 
 <!-- ================= KANBAN ================= -->
-<section class="station c-verstehen" data-ch="7" data-key="kanban" hidden>
+<section class="station c-verstehen" data-ch="7" data-key="kanban" data-part="kanban" hidden>
   <div class="info">
     <h3>Das Kanban-Board</h3>
     <p>Auf dem Kanban-Board seht ihr in jeder Stunde, was noch zu tun ist, was gerade läuft und was fertig ist. Jede Aufgabe ist eine Karte mit Namen. Fängt jemand an, wandert die Karte nach „In Arbeit“, ist sie fertig, nach „Erledigt“.</p>
@@ -1499,6 +1501,9 @@ const OPS_AWT={'benennen':'(be)nennen: Fakten, Daten, Begriffe, Regeln ohne Erl�
 const MX_KEY='mach-v1',MX_IMGKEY='mach-v1-img';
 let MX0={};try{MX0=JSON.parse(localStorage.getItem(MX_KEY)||'{}')||{};}catch(e){MX0={};}
 const MX_PARTS=Object.assign({schalt:false,ablauf:false},MX0.parts||{});
+/* Kanban-Board nur bei Mach7 (Daniel, 21.12.2026); solange keine Dauer gewählt ist, bleibt das Kapitel da */
+MX_PARTS.kanban=!(MX0.a&&MX0.a.m1&&MX0.a.m1.mach==='3');
+const mxKanOn=()=>!(S.a.m1&&S.a.m1.mach==='3');
 /* Kapitel, die das Team nicht gewählt hat, vor dem Kern entfernen, dann alle Kapitel in der Reihenfolge der Seite durchnummerieren */
 document.querySelectorAll('.station[data-part]').forEach(n=>{if(!MX_PARTS[n.dataset.part])n.remove();});
 const MX_NAMES={start:['Start','Euer Projekt'],technik:['Technik','Eure Techniken'],planung:['Mappe','Eure Projektmappe'],anf:['Anforderungen','Der Anforderungskatalog'],
@@ -1661,18 +1666,19 @@ function wBesch(id,t,w,art){
   const o=S.a[id]=Object.assign({name:'',team:'',mach:'',was:'',wer:'',ziel:''},S.a[id]||{});
   const mrow=el('div',{class:'mx-mach',role:'radiogroup','aria-label':'Dauer des Projekts'});
   const mk=()=>{mxSet(mrow,...[['3','Mach3','3 Doppelstunden und Pitch'],['7','Mach7','7 Doppelstunden, Pitch-Vorbereitung und Pitch']].map(m=>{const b=el('button',{type:'button',class:'mx-mb',role:'radio','aria-checked':String(o.mach===m[0])},el('b',{},m[1]),el('span',{},m[2]));
-    b.onclick=()=>{o.mach=m[0];if(+S.now>+m[0])S.now=+m[0];save();mk();mxReset(id);mxRefresh();};return b;}));};
+    b.onclick=()=>{o.mach=m[0];if(+S.now>+m[0])S.now=+m[0];save();mk();mxReset(id);mxRefresh();mnote();};return b;}));};
+  const mn=el('p',{class:'mx-fh','aria-live':'polite'}),mnote=()=>{mn.textContent=o.mach==='3'?'Bei Mach3 habt ihr kein Kanban-Board. Alles andere bleibt: Anforderungen, Zeichnung, Programm und, wenn es passt, Schaltplan und Arbeitsablaufplan.':o.mach==='7'?'Bei Mach7 plant ihr zusätzlich mit dem Kanban-Board.':'';};
   w.classList.add('mx-besch');
   mxAdd(w,mxField('Name des Projekts',mxInp(o,'name',{maxlength:60,placeholder:'z. B. Murmel-Schaufel'},()=>mxReset(id))),
     mxField('Team',mxInp(o,'team',{rows:3,maxlength:300},()=>mxReset(id)),'Eine Person je Zeile, Vorname reicht.'),
-    el('div',{class:'mx-f'},el('span',{class:'mx-fl'},'Dauer'),mrow),
+    el('div',{class:'mx-f'},el('span',{class:'mx-fl'},'Dauer'),mrow,mn),
     mxField('Was baut ihr?',mxInp(o,'was',{rows:3,maxlength:600},()=>mxReset(id))),
     mxField('Für wen ist es, welches Problem löst es?',mxInp(o,'wer',{rows:3,maxlength:600},()=>mxReset(id))),
     mxField('Woran erkennt ihr am Ende, dass es geklappt hat?',mxInp(o,'ziel',{rows:2,maxlength:400},()=>mxReset(id))));
-  mk();
+  mk();mnote();
   mkCheck(id,art,fb=>{const miss=[];if(mxLen(o.name)<3)miss.push('Name des Projekts');if(!mxTxt(o.team).split('\n').some(x=>x.trim()))miss.push('Team');if(!o.mach)miss.push('Dauer: Mach3 oder Mach7');
     if(mxLen(o.was)<60)miss.push('Was baut ihr? (mindestens zwei Sätze)');if(mxLen(o.wer)<30)miss.push('Für wen, welches Problem?');if(mxLen(o.ziel)<20)miss.push('Woran erkennt ihr den Erfolg?');
-    const ok=!miss.length;if(ok){showFb(fb,'ok','Gut beschrieben!','Eure Projektbeschreibung steht vorn in der Projektmappe. Weiter geht es mit den Techniken.');mxRefresh();}
+    const ok=!miss.length;if(ok){showFb(fb,'ok','Gut beschrieben!','Eure Projektbeschreibung steht vorn in der Projektmappe. Weiter geht es mit den Techniken.'+((o.mach==='3')===MX_PARTS.kanban?' Die Plattform passt jetzt die Kapitel an (Kanban-Board '+(o.mach==='3'?'nur bei Mach7':'bei Mach7')+'). Euer Stand bleibt erhalten.':''));mxRefresh();if((o.mach==='3')===MX_PARTS.kanban){save();setTimeout(()=>location.reload(),1800);}}
     else showFb(fb,miss.length<=2?'mid':'err','Noch nicht fertig','Ergänzt noch:',miss);report(id,ok,art,fb);});}
 
 function wTech(id,t,w,art){
@@ -1698,12 +1704,12 @@ function mxLangHint(){const tv=S.a.m2||[];const ls=[...new Set(tv.map(mxProg).fi
 function wTeile(id,t,w,art){
   const P=S.parts=Object.assign({schalt:false,ablauf:false},S.parts||{});if(!S.lang){const h=mxLangHint();S.lang=h.length===1?h[0]:'';}
   const tv=S.a.m2||[],has=k=>tv.includes(k);
-  const recS=has('arduino')||has('calliope')||has('mbot')||has('smarthome'),recA=has('druck')||has('laser')||has('plotter')||has('naeh');
-  const fix=[['Anforderungen','Was euer Produkt können muss, mit Bewertung am Ende'],['Zeichnung','bemaßte Skizze, dazu ein Screenshot aus Tinkercad'],['Kanban-Board','Aufgaben mit Namen, Stand jeder Stunde'],['Programm','Code mit Kommentaren']];
-  const list=el('ul',{class:'mx-parts'},...fix.map(f=>el('li',{class:'fix'},el('span',{class:'mx-pk',html:CHECK}),el('span',{},el('b',{},f[0]),el('small',{},f[1])),el('em',{},'immer'))));
+  const kan=mxKanOn(),recS=has('arduino')||has('calliope')||has('mbot')||has('smarthome'),recA=!kan||has('druck')||has('laser')||has('plotter')||has('naeh');
+  const fix=[['Anforderungen','Was euer Produkt können muss, mit Bewertung am Ende','immer'],['Zeichnung','bemaßte Skizze, dazu ein Screenshot aus Tinkercad','immer']].concat(kan?[['Kanban-Board','Aufgaben mit Namen, Stand jeder Stunde','Mach7']]:[],[['Programm','Code mit Kommentaren','immer']]);
+  const list=el('ul',{class:'mx-parts'},...fix.map(f=>el('li',{class:'fix'},el('span',{class:'mx-pk',html:CHECK}),el('span',{},el('b',{},f[0]),el('small',{},f[1])),el('em',{},f[2]))));
   const opt=(k,nm,info,rec)=>{const inp=el('input',{type:'checkbox'});inp.checked=!!P[k];inp.onchange=()=>{P[k]=inp.checked;save();mxReset(id);upd();};
-    return el('li',{},el('label',{},inp,el('span',{},el('b',{},nm),el('small',{},info))),rec?el('em',{class:'rec'},'passt zu euren Techniken'):el('em',{},'wahlweise'));};
-  list.append(opt('schalt','Schaltplan','Schaltzeichen und Pinbelegung',recS),opt('ablauf','Arbeitsablaufplan','Arbeitsschritte mit Doppelstunde, daraus die Kanban-Karten',recA));
+    return el('li',{},el('label',{},inp,el('span',{},el('b',{},nm),el('small',{},info))),rec?el('em',{class:'rec'},k==='ablauf'&&!kan?'empfohlen bei Mach3':'passt zu euren Techniken'):el('em',{},'wahlweise'));};
+  list.append(opt('schalt','Schaltplan','Schaltzeichen und Pinbelegung',recS),opt('ablauf','Arbeitsablaufplan',kan?'Arbeitsschritte mit Doppelstunde, daraus die Kanban-Karten':'Arbeitsschritte mit Doppelstunde, zum Abhaken statt Kanban-Board',recA));
   const lrow=el('div',{class:'mx-lang',role:'radiogroup','aria-label':'Programmiersprache'});
   const lk=()=>{const h=mxLangHint();mxSet(lrow,...[['cpp','C++','Arduino'],['py','Python','Roboterarm, Calliope mini, mBot2']].map(l=>{const b=el('button',{type:'button',class:'mx-mb',role:'radio','aria-checked':String(S.lang===l[0])},el('b',{},l[1]),el('span',{},l[2]+(h.includes(l[0])?' · passt zu euren Techniken':'')));
     b.onclick=()=>{S.lang=l[0];save();mxReset(id);lk();};return b;}));};
@@ -1715,7 +1721,7 @@ function wTeile(id,t,w,art){
   mkCheck(id,art,fb=>{if(!S.lang){showFb(fb,'err','Noch nicht fertig','Wählt die Programmiersprache.');report(id,false,art,fb);return;}
     const tips=[];if(recS&&!P.schalt)tips.push('Ihr schließt Bauteile an. Ein Schaltplan hilft beim Aufbau und bei der Fehlersuche.');if(S.lang==='py'&&has('arduino')&&!has('dobot')&&!has('calliope')&&!has('mbot'))tips.push('Den Arduino programmiert ihr in C++.');
     if(S.lang==='cpp'&&!has('arduino'))tips.push('C++ nutzt ihr für den Arduino. Eure Techniken programmiert ihr in Python.');
-    showFb(fb,'ok','Eure Projektmappe steht',['Anforderungen','Zeichnung'].concat(P.schalt?['Schaltplan']:[],P.ablauf?['Arbeitsablaufplan']:[],['Kanban-Board','Programm in '+(S.lang==='cpp'?'C++':'Python')]).join(' · '),tips);
+    showFb(fb,'ok','Eure Projektmappe steht',['Anforderungen','Zeichnung'].concat(P.schalt?['Schaltplan']:[],P.ablauf?['Arbeitsablaufplan']:[],kan?['Kanban-Board']:[],['Programm in '+(S.lang==='cpp'?'C++':'Python')]).join(' · '),tips);
     report(id,true,art,fb);
     if(P.schalt!==MX_PARTS.schalt||P.ablauf!==MX_PARTS.ablauf){save();setTimeout(()=>location.reload(),1400);}});}
 
@@ -1762,20 +1768,20 @@ function wSchalt(id,t,w,art){
 function wAblauf(id,t,w,art){
   let v=S.a[id];if(!Array.isArray(v)||!v.length)v=S.a[id]=[0,1,2].map(()=>({s:'',wer:'',m:'',wz:''}));
   const body=el('div',{class:'mx-rows'}),msg=el('p',{class:'mx-fh','aria-live':'polite'});
-  function draw(){mxSet(body,el('div',{class:'mx-rh mx-r6'},el('span',{},'Nr.'),el('span',{},'Arbeitsschritt'),el('span',{},'Wer'),el('span',{},'Stunde'),el('span',{},'Werkzeug oder Maschine'),el('span',{})),...v.map((r,i)=>el('div',{class:'mx-row mx-r6'},
+  function draw(){mxSet(body,el('div',{class:'mx-rh mx-r6'},el('span',{},'Nr.'),el('span',{},'Arbeitsschritt'),el('span',{},'Wer'),el('span',{},'Stunde'),el('span',{},'Werkzeug oder Maschine'),el('span',{},'erledigt')),...v.map((r,i)=>el('div',{class:'mx-row mx-r6'+(r.ok?' done':'')},
       el('span',{class:'mx-nr'},String(i+1)),mxInp(r,'s',{maxlength:120,placeholder:'z. B. Schaufel in Tinkercad konstruieren','aria-label':'Arbeitsschritt '+(i+1)},()=>mxReset(id)),
       mxInp(r,'wer',{maxlength:30,placeholder:'Name','aria-label':'Wer, Schritt '+(i+1)},()=>mxReset(id)),mxSel(r,'m',mxMopts(),'Doppelstunde, Schritt '+(i+1),()=>mxReset(id)),
       mxInp(r,'wz',{maxlength:60,placeholder:'z. B. Tinkercad, 3D-Drucker','aria-label':'Werkzeug, Schritt '+(i+1)},()=>mxReset(id)),
-      el('span',{class:'mx-ud'},el('button',{type:'button',class:'mx-x','aria-label':'Schritt '+(i+1)+' nach oben',disabled:i===0,onclick:()=>{[v[i-1],v[i]]=[v[i],v[i-1]];save();mxReset(id);draw();}},'↑'),
+      el('span',{class:'mx-ud'},(()=>{const c=el('input',{type:'checkbox',class:'mx-ok','aria-label':'Schritt '+(i+1)+' erledigt'});c.checked=!!r.ok;c.onchange=()=>{r.ok=c.checked?'M'+mxNow():'';save();draw();};return el('label',{class:'mx-okl'},c,el('span',{},r.ok?'erledigt in '+r.ok:'erledigt'));})(),el('button',{type:'button',class:'mx-x','aria-label':'Schritt '+(i+1)+' nach oben',disabled:i===0,onclick:()=>{[v[i-1],v[i]]=[v[i],v[i-1]];save();mxReset(id);draw();}},'↑'),
         el('button',{type:'button',class:'mx-x','aria-label':'Schritt '+(i+1)+' löschen',onclick:()=>{v.splice(i,1);if(!v.length)v.push({s:'',wer:'',m:'',wz:''});save();mxReset(id);draw();}},'×')))));}
-  const toK=el('button',{class:'btn soft',type:'button'},'Schritte als Karten ins Kanban-Board');
+  const toK=el('button',{class:'btn soft',type:'button',hidden:!MX_PARTS.kanban},'Schritte als Karten ins Kanban-Board');
   toK.onclick=()=>{const k=mxKan();let n=0;v.filter(r=>mxLen(r.s)>=3).forEach(r=>{if(!k.c.some(c=>c.t.trim()===r.s.trim())){k.c.push({t:r.s.trim(),wer:mxTxt(r.wer).trim(),m:r.m||'',col:0});n++;}});save();msg.textContent=n?n+' Karte'+(n===1?'':'n')+' ins Kanban-Board übernommen.':'Alle Schritte stehen schon im Kanban-Board.';};
   mxAdd(w,body,el('div',{class:'row'},el('button',{class:'btn soft',type:'button',onclick:()=>{if(v.length<20){v.push({s:'',wer:'',m:'',wz:''});save();draw();}}},'+ Schritt'),toK),msg);draw();
   mkCheck(id,art,fb=>{const rows=v.filter(r=>mxLen(r.s)>=5),miss=[];const noM=rows.filter(r=>!r.m).length;
     if(rows.length<5)miss.push('Es sind erst '+rows.length+' von mindestens 5 Arbeitsschritten.');if(noM)miss.push('Bei '+noM+' Schritt'+(noM===1?'':'en')+' fehlt die Doppelstunde.');
     const ms=rows.map(r=>+String(r.m).slice(1)||0).filter(Boolean);if(ms.some((m,i)=>i&&m<ms[i-1]))miss.push('Die Doppelstunden passen nicht zur Reihenfolge: Ein späterer Schritt liegt in einer früheren Stunde.');
     if(rows.length&&!rows.some(r=>/test|prüf|ausprobier/i.test(r.s)))miss.push('Plant einen Schritt zum Testen ein.');
-    const ok=!miss.length;if(ok)showFb(fb,'ok','Der Plan steht!','Übernehmt die Schritte jetzt als Karten ins Kanban-Board.');else showFb(fb,miss.length<=1?'mid':'err','Noch nicht fertig','',miss);report(id,ok,art,fb);});}
+    const ok=!miss.length;if(ok)showFb(fb,'ok','Der Plan steht!',MX_PARTS.kanban?'Übernehmt die Schritte jetzt als Karten ins Kanban-Board.':'Hakt die Schritte ab, sobald sie erledigt sind, und speichert am Ende jeder Stunde die PDF.');else showFb(fb,miss.length<=1?'mid':'err','Noch nicht fertig','',miss);report(id,ok,art,fb);});}
 
 function mxKan(){const k=S.a.m8=Object.assign({c:[],log:{}},S.a.m8||{});if(!Array.isArray(k.c))k.c=[];if(!k.log||typeof k.log!=='object')k.log={};return k;}
 const MX_COLS=['Zu tun','In Arbeit','Erledigt'];
@@ -1901,7 +1907,7 @@ function platformPdf(ci,A){
   if(key==='start'){const a=o.m1||{};A.H2('Projektbeschreibung');kv('Projekt',a.name);kv('Team',mxTxt(a.team).split('\n').map(x=>x.trim()).filter(Boolean).join(', '));kv('Dauer',a.mach?'Mach'+a.mach+(S.now?' · Stand: M'+mxNow():''):'');
     kv('Was baut ihr?',a.was);kv('Für wen, welches Problem?',a.wer);kv('Woran erkennt ihr den Erfolg?',a.ziel);st('m1');return true;}
   if(key==='technik'){A.H2('Techniken');const v=o.m2||[];A.txt(v.length?v.map(k=>mxTName(k,true)).join(' · '):'noch keine gewählt');A.y+=1;st('m2');return true;}
-  if(key==='planung'){A.txt('Teile der Projektmappe: Anforderungen · Zeichnung'+(S.parts&&S.parts.schalt?' · Schaltplan':'')+(S.parts&&S.parts.ablauf?' · Arbeitsablaufplan':'')+' · Kanban-Board · Programm in '+(S.lang==='cpp'?'C++':S.lang==='py'?'Python':'–'),{size:9.5,col:grey});A.y+=2;return true;}
+  if(key==='planung'){A.txt('Teile der Projektmappe: Anforderungen · Zeichnung'+(S.parts&&S.parts.schalt?' · Schaltplan':'')+(S.parts&&S.parts.ablauf?' · Arbeitsablaufplan':'')+(mxKanOn()?' · Kanban-Board':'')+' · Programm in '+(S.lang==='cpp'?'C++':S.lang==='py'?'Python':'–'),{size:9.5,col:grey});A.y+=2;return true;}
   if(key==='anf'){A.H2('Anforderungskatalog');A.txt('Art: Muss · Soll · Kann. Bewertung: + erfüllt · o teilweise · - nicht erfüllt · M = Mitschüler:in',{size:9,col:grey});A.y+=1.5;
     const rows=(o.m4||[]).filter(r=>mxLen(r.t)),bw=(o.m11||{}).r||{};
     table([['Anforderung',W-80],['Art',14],['So prüfen wir',38],['Wir',14],['M',14]],rows.length?rows.map(r=>{const b=bw[mxTxt(r.t).trim().slice(0,80)]||{};return [r.t,{m:'Muss',s:'Soll',k:'Kann'}[r.a]||'',r.p,b.i||'',b.m||''];}):[['Noch keine Anforderungen.','','','','']]);
@@ -1913,7 +1919,7 @@ function platformPdf(ci,A){
     else{const rows=(v.pins||[]).filter(r=>mxLen(r.b));table([['Bauteil',W-80],['Anschluss',40],['Richtung',40]],rows.length?rows.map(r=>[r.b,r.p,{e:'Eingang',a:'Ausgang',v:'Versorgung'}[r.r]||'']):[['–','','']]);}
     st(z?'m5':'m6');return true;}
   if(key==='ablauf'){A.need(30);A.H2('Arbeitsablaufplan');const rows=(o.m7||[]).filter(r=>mxLen(r.s));
-    table([['Nr.',10],['Arbeitsschritt',W-104],['Wer',30],['Stunde',18],['Werkzeug, Maschine',46]],rows.length?rows.map((r,i)=>[i+1,r.s,r.wer,r.m,r.wz]):[['','–','','','']]);st('m7');return true;}
+    table([['Nr.',10],['Arbeitsschritt',W-124],['Wer',30],['Stunde',18],['Werkzeug, Maschine',46],['erledigt',20]],rows.length?rows.map((r,i)=>[i+1,r.s,r.wer,r.m,r.wz,r.ok||'']):[['','–','','','','']]);st('m7');return true;}
   if(key==='kanban'){const k=mxKan();A.need(30);A.H2('Kanban-Board');A.txt('Stand: '+(S.a.m1&&S.a.m1.mach?'Mach'+mxN()+' · M'+mxNow():'–')+' · '+new Date().toLocaleDateString('de-DE'),{size:9.5,col:grey});A.y+=1;
     const rows=[0,1,2].flatMap(c=>k.c.filter(x=>(x.col|0)===c).map(x=>[MX_COLS[c],x.t,x.wer||'',x.m||'',x.done||'']));
     table([['Spalte',24],['Karte',W-96],['Wer',30],['geplant',20],['erledigt',22]],rows.length?rows:[['','Noch keine Karten.','','','']]);
