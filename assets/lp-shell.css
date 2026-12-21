@@ -51,12 +51,12 @@
 @media (max-width:560px){.lps-tools .lps-btn .lps-lbl{display:none}.lps-tools .lps-btn{padding:6px 9px}}
 
 /* ---------- Fortschritt links (3D-Druck-Design) ---------- */
-.lps-side{position:fixed;left:0;top:0;bottom:0;width:var(--lps-w);max-width:88vw;z-index:60;background:var(--lps-panel);color:var(--lps-panel-ink);font-family:var(--lps-font);display:flex;flex-direction:column;transform:translateX(-102%);transition:transform .2s ease;box-shadow:4px 0 18px rgba(0,0,0,.18)}
+.lps-side{position:fixed;left:0;top:0;bottom:0;width:var(--lps-w);max-width:88vw;z-index:60;background:var(--lps-side-bg,var(--lps-panel));color:var(--lps-panel-ink);font-family:var(--lps-font);display:flex;flex-direction:column;transform:translateX(-102%);transition:transform .2s ease;box-shadow:4px 0 18px rgba(0,0,0,.18)}
 html.lps-open .lps-side{transform:none}
 .lps-side-h{display:flex;align-items:center;gap:8px;padding:14px 14px 4px 18px}
 .lps-side-h b{flex:1;font:700 1.3rem/1.1 var(--lps-head);letter-spacing:.01em}
-.lps-x{border:0;background:rgba(255,255,255,.12);color:inherit;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:20px;line-height:1}
-.lps-x:hover{background:rgba(255,255,255,.22)}
+.lps-x{border:0;background:var(--lps-wash,rgba(255,255,255,.12));color:inherit;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:20px;line-height:1}
+.lps-x:hover{background:var(--lps-wash2,rgba(255,255,255,.22))}
 .lps-sum{display:flex;gap:14px;align-items:flex-end;padding:10px 18px 14px}
 .lps-layers{display:flex;flex-direction:column-reverse;gap:3px;width:120px;flex:none}
 .lps-layers i{height:6px;background:var(--lps-layer);border-radius:1px}
@@ -66,20 +66,20 @@ html.lps-open .lps-side{transform:none}
 .lps-list{flex:1;overflow:auto;padding:0 10px 10px;overscroll-behavior:contain}
 .lps-lg{font:700 12px/1.2 var(--lps-font);text-transform:uppercase;letter-spacing:.07em;opacity:.65;margin:12px 8px 4px}
 .lps-li{display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:center;width:100%;text-align:left;padding:7px 8px;border-radius:8px;border:0;background:transparent;color:inherit;font:15px/1.25 var(--lps-font);cursor:pointer}
-.lps-li:hover{background:rgba(255,255,255,.1)}
-.lps-li[aria-current]{background:rgba(255,255,255,.16);font-weight:700;box-shadow:inset 3px 0 0 var(--lps-layer-top)}
+.lps-li:hover{background:var(--lps-wash,rgba(255,255,255,.1))}
+.lps-li[aria-current]{background:var(--lps-wash2,rgba(255,255,255,.16));font-weight:700;box-shadow:inset 3px 0 0 var(--lps-layer-top)}
 .lps-li .lps-cnt{font-size:13px;opacity:.8;font-variant-numeric:tabular-nums}
 .lps-li .lps-b{grid-column:1/-1;height:4px;border-radius:2px;background:var(--lps-layer);overflow:hidden}
 .lps-li .lps-b i{display:block;height:100%;background:var(--lps-layer-on)}
 .lps-li.lps-done .lps-b i{background:#4cc27d}
-.lps-side-f{padding:12px 18px 16px;border-top:1px solid rgba(255,255,255,.12);font-size:13px}
-.lps-side-f .lps-btn{background:transparent;color:inherit;border-color:rgba(255,255,255,.35);margin-bottom:8px}
+.lps-side-f{padding:12px 18px 16px;border-top:1px solid var(--lps-sep,rgba(255,255,255,.12));font-size:13px}
+.lps-side-f .lps-btn{background:transparent;color:inherit;border-color:currentColor;margin-bottom:8px}
 .lps-side-f p{margin:0;opacity:.8}
 /* eingeklappt: Lasche am linken Rand */
-.lps-tab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 7px;border:0;border-radius:0 12px 12px 0;background:var(--lps-panel);color:var(--lps-panel-ink);font:700 13px/1 var(--lps-font);cursor:pointer;box-shadow:2px 2px 10px rgba(0,0,0,.2)}
+.lps-tab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 7px;border:0;border-radius:0 12px 12px 0;background:var(--lps-side-bg,var(--lps-panel));color:var(--lps-panel-ink);font:700 13px/1 var(--lps-font);cursor:pointer;box-shadow:2px 2px 10px rgba(0,0,0,.2)}
 .lps-tab .lps-vt{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.04em}
 .lps-mini{display:flex;flex-direction:column-reverse;gap:2px;width:18px}
-.lps-mini i{height:3px;border-radius:1px;background:rgba(255,255,255,.25)}.lps-mini i.on{background:var(--lps-layer-on)}.lps-mini i.top{background:var(--lps-layer-top)}
+.lps-mini i{height:3px;border-radius:1px;background:var(--lps-mini,rgba(255,255,255,.25))}.lps-mini i.on{background:var(--lps-layer-on)}.lps-mini i.top{background:var(--lps-layer-top)}
 html.lps-open .lps-tab{display:none}
 .lps-back{position:fixed;inset:0;z-index:58;background:rgba(0,0,0,.35);display:none}
 /* breite Bildschirme: Inhalt rückt nach rechts wie bei der 3D-Druck-Plattform */
@@ -158,3 +158,10 @@ html.lps-open .lps-tab{display:none}
 .lps-ardu .topbar .modeswitch,.lps-ardu .topbar .lps-tools{flex:none}.lps-ardu .topbar .modeswitch .mono{white-space:nowrap}
 @media(max-width:700px){.lps-ardu .topbar .brand>div{display:none}}
 @media(min-width:1100px) and (max-width:1399.98px){html.lps-open .lps-ardu .savestate{display:none}}
+
+/* Fortschrittsspalte wie der Kopf der Übersicht im gewählten Design (21.12.2026): Untergrund, Kante und Muster des Fachs (Maske --lps-pat-img aus lp_design.side_svg) */
+.lps-side{box-shadow:var(--lps-side-edge,none),4px 0 18px rgba(0,0,0,.18)}
+.lps-side::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--lps-pat,transparent);opacity:var(--lps-pat-op,0);
+  -webkit-mask:var(--lps-pat-img) center bottom/100% auto no-repeat;mask:var(--lps-pat-img) center bottom/100% auto no-repeat}
+.lps-side>*{position:relative}
+.lps-tab{box-shadow:var(--lps-side-edge,none),2px 2px 10px rgba(0,0,0,.2)}

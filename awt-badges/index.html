@@ -389,7 +389,10 @@ a.btn{text-decoration:none}
   --ok:#6CCB97;--ok-soft:#173326;--warn:#F0C065;--warn-soft:#3A2D13;}
 .top{grid-template-columns:minmax(0,1fr) auto!important;align-items:start}
 .thbtn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 10px;border-radius:99px;border:1.5px solid var(--muted);background:var(--surface);color:var(--ink);font:700 14px var(--body);cursor:pointer;justify-self:end}
-.thbtn:hover{border-color:var(--ink)}.thbtn:focus-visible{outline:3px solid var(--g-tech);outline-offset:2px}
+.thbtn:hover{border-color:var(--ink)}
+/* Speichern-Knopf oben (Daniel, 21.12.2026): neben Hell/Dunkel, erst sichtbar, wenn ein Pass angelegt ist; klickt „Badge-Pass als PDF speichern“ */
+.topbtns{display:flex;gap:8px;align-items:center;justify-self:end}.thbtn.savebtn{background:var(--g-tech);border-color:var(--g-tech);color:#fff}.thbtn.savebtn .i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.thbtn.savebtn[hidden]{display:none}
+@media (max-width:480px){.top{position:relative}.top .brand{flex-wrap:wrap;grid-column:1/-1}.top .brand>div{flex:1 1 100%}.topbtns{position:absolute;top:0;right:0}}.thbtn:focus-visible{outline:3px solid var(--g-tech);outline-offset:2px}
 .thi svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:480px){.thl{display:none}.thbtn{padding:0;width:44px;justify-content:center}.top{gap:10px!important}.brand{gap:10px}.brand .tlogo{height:36px!important}}
 .brand .tlogo{height:46px;width:auto;flex:none;background:#fff;border-radius:10px;padding:4px 6px}
@@ -888,7 +891,7 @@ html:not(.awt-on) .va{display:none!important}html.awt-on .vt{display:none!import
         <p><span class="vt">Technik · Dein Badge-Pass für Maschinen, MakerSpace und Lernplattformen</span><span class="va">AWT · Deine Badges aus Technik, Textil, Hauswirtschaft und Wirtschaft, mit Roadmap</span></p>
       </div>
     </div>
-    <button type="button" class="thbtn" id="thBtn" aria-label="Darstellung: Automatisch"><span class="thi" aria-hidden="true"></span><span class="thl">Automatisch</span></button>
+    <div class="topbtns"><button type="button" class="thbtn savebtn" id="saveTop" hidden aria-label="Badge-Pass als PDF speichern" title="Badge-Pass als PDF speichern"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="thl">Speichern</span></button><button type="button" class="thbtn" id="thBtn" aria-label="Darstellung: Automatisch"><span class="thi" aria-hidden="true"></span><span class="thl">Automatisch</span></button></div>
   </header>
   <div class="topup" id="topUp"><span><b>Schon einen Badge-Pass?</b> Neues Gerät oder Pass gelöscht: Lade deine Pass-PDF.</span><label class="btn soft fileb">Pass-PDF laden<input type="file" accept=".pdf,application/pdf" data-up="top"></label></div>
   <div id="msgTop" aria-live="polite" style="margin-top:10px"></div>
@@ -1518,7 +1521,7 @@ document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-raum]');if(!t||!P)return;RF=t.dataset.raum;try{localStorage.setItem(RKEY,RF);}catch(e){}render();const n=document.querySelector('[data-raum="'+RF+'"]');if(n)n.focus();});
 function render(){
   const on=!!P;
-  document.body.classList.toggle('has-pass',on);$('#sNew').hidden=on;['#sPass','#sAdd','#sSave'].forEach(s=>$(s).hidden=!on);
+  document.body.classList.toggle('has-pass',on);$('#sNew').hidden=on;['#sPass','#sAdd','#sSave'].forEach(s=>$(s).hidden=!on);if($('#saveTop'))$('#saveTop').hidden=!on;
   if(!on)return;
   autoR();
   $('#pAv').textContent=(P.name||'?').trim().charAt(0).toUpperCase()||'?';
@@ -2120,6 +2123,7 @@ function thPaint(){const b=$('#thBtn');if(!b)return;const nx=TH[(TH.indexOf(thCu
 function thSet(t){thCur=t;if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);
   try{if(t==='auto')localStorage.removeItem('lp-theme');else localStorage.setItem('lp-theme',t);}catch(e){}thPaint();}
 if($('#thBtn')){$('#thBtn').onclick=()=>thSet(TH[(TH.indexOf(thCur)+1)%3]);thPaint();}
+if($('#saveTop'))$('#saveTop').onclick=()=>{const b=$('#pdfGo');if(b)b.click();};
 window.__TB={BADGES,RULES,evalRule,normCode,schoolYear};
 /* ---------- Roadmap für beide Pässe (seit 05.12.2026, im Technik-Pass ebenfalls seit 05.12.2026 spät): Roadmap, Meilensteine, Rückschau;
    nur im Badge-Pass AWT (ART = 'awt') zusätzlich Fächer und „Technik-Pass übernehmen“ ----------
