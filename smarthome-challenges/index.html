@@ -561,7 +561,9 @@ const strip = s => String(s).replace(/<[^>]+>/g, '');
 /* ---------- Speicher (nur im Browser, mit Absicherung) ---------- */
 const KEY = 'smarthome-challenges-v1';
 let S = { name: '', klasse: '', tasks: {}, ch: {}, dry: {} };
-function load() { try { const r = localStorage.getItem(KEY); if (r) { const o = JSON.parse(r); S = Object.assign(S, o); S.tasks = S.tasks || {}; S.ch = S.ch || {}; S.dry = S.dry || {}; } } catch (e) { } }
+function load() { try { const r = localStorage.getItem(KEY); if (r) { const o = JSON.parse(r); S = Object.assign(S, o); S.tasks = S.tasks || {}; S.ch = S.ch || {}; S.dry = S.dry || {}; } } catch (e) { }
+  /* 22.12.2026: umgebaute Aufgaben (Lernplattform-Check vom 20.12.2026) beginnen neu */
+  if (!S.u261222) { ['h3b', 'h3c', 'h3e', 'h4c', 'h4d', 'h4e'].forEach(id => { delete S.tasks[id]; }); S.u261222 = 1; } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
 function tst(id) { return S.tasks[id] || (S.tasks[id] = { done: false, assisted: false, attempts: 0 }); }
 
@@ -1091,7 +1093,7 @@ SG.schwelle = () => {
   return sgFig(
     `${tx(6, 20, 'Luftfeuchtigkeit in %', { w: 700 })}
     ${[50, 60, 70, 80].map(v => `<line x1="${X0}" y1="${y(v)}" x2="${X0 + W}" y2="${y(v)}" class="grid"/>${tx(X0 - 8, y(v) + 5, v, { a: 'end', c: 't-m' })}`).join('')}
-    <line x1="${X0}" y1="${y(65)}" x2="${X0 + W}" y2="${y(65)}" class="thr"/>${tx(X0 + 4, y(65) - 8, 'Grenzwert 65', { w: 700 })}
+    <line x1="${X0}" y1="${y(65)}" x2="${X0 + W}" y2="${y(65)}" class="thr"/><line x1="222" y1="15" x2="246" y2="15" class="thr"/>${tx(252, 20, 'Grenzwert 65', { w: 700 })}
     <polyline points="${pts.map(p => `${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ')}" class="hum"/>
     ${dot(2, 65)}${dot(7.8, 65)}
     ${tx(x(2), y(50) + 24, '▲ löst aus', { a: 'middle', w: 700 })}${tx(x(4.6), y(50) + 24, 'bleibt still', { a: 'middle', c: 't-m' })}${tx(x(7.8), y(50) + 24, '▲ löst aus', { a: 'middle', w: 700 })}
@@ -1184,23 +1186,26 @@ const LV3 = {
       explain: 'Die Kachel bedient eine Entität, die Analoganzeige bewertet einen Messwert mit Farben, das Verlaufsdiagramm zeigt die Veränderung über die Zeit, die Karte „Entitäten“ ist eine Liste.'
     },
     h3b: {
-      id: 'h3b', type: 'order', title: 'Vom leeren Dashboard zur ersten Karte', kc: KC.eva,
-      q: 'Bringe die Schritte in die richtige Reihenfolge.',
-      tipp: 'Erst muss es das Dashboard geben, dann kommst du in den Bearbeiten-Modus, dann zur Karte. „Fertig“ steht ganz am Ende.',
-      items: ['Einstellungen → Dashboards öffnen', '„Dashboard hinzufügen“ und „Neues Dashboard von Grund auf“ wählen', 'Titel mit Gruppen-Kürzel eintragen und „Erstellen“ antippen', 'Das neue Dashboard öffnen und „Dashboard bearbeiten“ antippen', '„Karte hinzufügen“ antippen und die Karte auswählen', 'Die Entität der Karte wählen und speichern', 'Mit „Fertig“ den Bearbeiten-Modus verlassen'],
-      explain: 'Karten kannst du nur im Bearbeiten-Modus hinzufügen. Erst „Fertig“ beendet ihn.'
+      id: 'h3b', type: 'mark', title: 'Lauras Notiz zum Dashboard', kc: KC.eva,
+      q: 'Überprüfe Lauras Notiz zum eigenen Dashboard: Tippe die zwei Sätze an, die nicht stimmen.',
+      tipp: 'Vergleiche jeden Satz mit Challenge 1 und mit dem Infotext zu den Karten. Achte darauf, welches Dashboard Laura bearbeitet und was eine Karte kann.',
+      parts: [['Ich öffne Einstellungen → Dashboards und tippe auf „Dashboard hinzufügen“. ', false], ['Ich wähle „Neues Dashboard von Grund auf“ und trage einen Titel mit unserem Gruppen-Kürzel ein. ', false],
+        ['Danach tippe ich in der Übersicht auf „Dashboard bearbeiten“ und füge dort meine Karten ein. ', true], ['Im Bearbeiten-Modus tippe ich auf „Karte hinzufügen“ und wähle die Karte aus. ', false],
+        ['Für die Luftfeuchtigkeit nehme ich eine Kachel, damit ich sie mit einem Tipp ein- und ausschalten kann. ', true], ['Zum Schluss tippe ich auf „Fertig“, dann ist der Bearbeiten-Modus beendet.', false]],
+      explain: 'Die Karten gehören in euer eigenes Dashboard, die Übersicht von Home Assistant bleibt, wie sie ist. Eine Luftfeuchtigkeit lässt sich nicht schalten: Für einen Messwert mit Skala passt die Analoganzeige.'
     },
+
     h3c: {
       id: 'h3c', type: 'gaps', title: 'Leistung und Energie unterscheiden', kc: KC.energie,
       lesen: L.wattkwh,
-      q: 'Vergleiche Leistung und Energie. Wähle in jeder Lücke die passende Angabe.',
-      text: 'Die Leistung gibt an, {0}. Ihre Einheit ist {1}. Die Energie gibt an, {2}. Im Energie-Dashboard steht sie in {3}. Ein Gerät mit 10 W braucht in 2 Stunden {4}.',
-      gaps: [{ opts: ['wie viel ein Gerät in diesem Moment umsetzt', 'wie viel ein Gerät im ganzen Jahr umsetzt', 'wie lange ein Gerät eingeschaltet war'], ans: 'wie viel ein Gerät in diesem Moment umsetzt' },
-        { opts: ['Watt (W)', 'Kilowattstunde (kWh)', 'Volt (V)'], ans: 'Watt (W)' },
-        { opts: ['wie viel über eine Zeit zusammenkommt', 'wie viel in diesem Moment fließt', 'wie hoch die Spannung gerade ist'], ans: 'wie viel über eine Zeit zusammenkommt' },
-        { opts: ['Kilowattstunden (kWh)', 'Watt (W)', 'Prozent (%)'], ans: 'Kilowattstunden (kWh)' },
-        { opts: ['20 Wh', '5 Wh', '12 Wh'], ans: '20 Wh' }],
-      explain: 'Leistung ist ein Wert für den Moment, Energie die Summe über die Zeit: 10 W · 2 h = 20 Wh.'
+      q: 'Vergleiche Leistung und Energie an zwei Anzeigen. Wähle in jeder Lücke die passende Angabe.',
+      text: 'Das Ladegerät zeigt gerade 9 {0} an. Im Energie-Dashboard kamen im Monat 3,2 {1} zusammen. Der Wert 9 beschreibt {2}, der Wert 3,2 beschreibt {3}. Eine Lampe mit 5 W braucht in 4 Stunden {4}.',
+      gaps: [{ opts: ['W', 'kWh', 'V'], ans: 'W' },
+        { opts: ['W', 'kWh', 'h'], ans: 'kWh' },
+        { opts: ['die Leistung in diesem Moment', 'die Energie über die Zeit', 'die Spannung der Steckdose'], ans: 'die Leistung in diesem Moment' },
+        { opts: ['die Energie über die Zeit', 'die Leistung in diesem Moment', 'die Zeit, die das Gerät lief'], ans: 'die Energie über die Zeit' },
+        { opts: ['20 Wh', '9 Wh', '1,25 Wh'], ans: '20 Wh' }],
+      explain: 'Ein Messwert für den Moment ist Leistung in Watt. Was im Monat zusammenkommt, ist Energie in kWh. 5 W · 4 h = 20 Wh.'
     },
     h3d: {
       id: 'h3d', type: 'num', title: 'Was Standby im Jahr ausmacht', kc: KC.energie,
@@ -1210,17 +1215,17 @@ const LV3 = {
       explain: '24 h · 365 = 8760 h. 0,5 W · 8760 h = 4380 Wh = 4,38 kWh. 4 W · 8760 h = 35 040 Wh = 35,04 kWh.'
     },
     h3e: {
-      id: 'h3e', type: 'table', title: 'Den passenden Auslöser einstellen', kc: KC.plan,
+      id: 'h3e', type: 'sort', title: 'Den passenden Auslöser wählen', kc: KC.plan,
       lesen: L.schwelle,
-      q: 'Lege für jeden Alarm fest, welchen Auslöser du brauchst und was du dort einstellst.',
-      corner: 'Der Alarm soll kommen, wenn …',
-      cols: [{ name: 'Auslöser', opts: ['Zustand', 'Numerischer Zustand', 'Zeitpunkt'] }, { name: 'Einstellung', opts: ['Zu „Geöffnet“, Dauer 5 Minuten', 'Über 26', 'Unter 2', 'Um 13:10, Montag bis Freitag'] }],
-      rows: [{ label: 'die Tür länger als 5 Minuten offen steht.', ans: ['Zustand', 'Zu „Geöffnet“, Dauer 5 Minuten'] }, { label: 'die Temperatur über 26 °C steigt.', ans: ['Numerischer Zustand', 'Über 26'] },
-        { label: 'der Zwischenstecker weniger als 2 W misst.', ans: ['Numerischer Zustand', 'Unter 2'] }, { label: 'an jedem Schultag um 13:10 Uhr der Unterricht endet.', ans: ['Zeitpunkt', 'Um 13:10, Montag bis Freitag'] }],
-      explain: 'Zwei feste Zustände wie „Geöffnet“ brauchen den Auslöser „Zustand“, Messwerte mit Grenze den numerischen Zustand, ein fester Moment am Tag den Zeitpunkt.'
+      q: 'Ordne jeden Alarm dem Auslöser zu, den er braucht.',
+      cats: ['Zustand', 'Numerischer Zustand', 'Zeitpunkt'],
+      items: [{ text: 'Die Tür steht länger als 5 Minuten offen.', cat: 0 }, { text: 'Die Temperatur steigt über 26 °C.', cat: 1 }, { text: 'Der Zwischenstecker misst weniger als 2 W.', cat: 1 },
+        { text: 'An jedem Schultag endet um 13:10 Uhr der Unterricht.', cat: 2 }, { text: 'Der Bewegungsmelder meldet 10 Minuten lang „Frei“.', cat: 0 }, { text: 'Die Luftfeuchtigkeit fällt unter 40 %.', cat: 1 }, { text: 'Jeden Morgen um 7:30 Uhr soll das Licht angehen.', cat: 2 }],
+      explain: 'Feste Zustände wie „Geöffnet“ oder „Frei“ brauchen den Auslöser „Zustand“, auch mit Dauer. Messwerte mit Grenze brauchen den numerischen Zustand, ein fester Moment am Tag den Zeitpunkt.'
     },
+
     h3f: {
-      id: 'h3f', type: 'mc', title: 'Wann löst der Grenzwert aus?', kc: KC.steu,
+      id: 'h3f', type: 'mc', title: 'Der Grenzwert beim Speichern', kc: KC.steu,
       q: 'Ermittle, was passiert: Die Automation „Lüften“ hat den Auslöser „Luftfeuchtigkeit über 65“. Du speicherst sie, während der Sensor schon 70 % anzeigt. Die Automation …',
       tipp: 'Schau dir die Grafik im Infotext der Aufgabe davor an: Wo liegen die Punkte, an denen der Alarm auslöst?',
       opts: ['startet erst, wenn die Feuchte unter 65 % fällt und danach wieder darüber steigt.', 'startet sofort beim Speichern, weil 70 % schon über dem Grenzwert liegen.', 'startet jede Minute neu, solange der Wert über dem Grenzwert von 65 % bleibt.', 'startet nie mehr, weil der Grenzwert vor dem Speichern überschritten wurde.'],
@@ -1426,27 +1431,34 @@ const LV4 = {
       explain: 'Segmente teilen den Streifen, Effekte und Paletten bestimmen, was darauf läuft, ein Preset speichert alles zusammen.'
     },
     h4c: {
-      id: 'h4c', type: 'order', title: 'Ein Preset anlegen und abrufen', kc: KC.plan,
+      id: 'h4c', type: 'mark', title: 'Mias Anleitung zum Preset', kc: KC.plan,
       lesen: L.preset,
-      q: 'Bringe die Schritte in die richtige Reihenfolge: vom Einstellen am Controller bis zum Abruf durch eine Automation.',
-      items: ['Farben und Effekt am Controller einstellen', 'Im Bereich „Presets“ ein neues Preset anlegen', 'Namen eintragen und mit „Save“ speichern', 'In Home Assistant prüfen, ob die Entität „Voreinstellung“ das Preset anbietet', 'In der Automation die Aktion „Auswählen“ hinzufügen', 'Als Option den Namen des Presets wählen und speichern'],
-      explain: 'Ein Preset speichert den Zustand, den der Streifen gerade hat. Erst wenn es im Controller liegt, kann Home Assistant es auswählen.'
+      q: 'Überprüfe Mias Anleitung, mit der eine Automation ein Preset abruft: Tippe die zwei Sätze an, die nicht stimmen.',
+      tipp: 'Vergleiche jeden Satz mit dem Infotext. Achte darauf, wo das Preset entsteht und mit welcher Aktion Home Assistant es auswählt.',
+      parts: [['Ich stelle zuerst Farben und Effekt am Controller ein. ', false], ['Dann lege ich das Preset in Home Assistant unter „Szenen“ an. ', true],
+        ['Im Controller trage ich unter „Presets“ einen Namen ein und speichere mit „Save“. ', false], ['In Home Assistant bietet die Entität „Voreinstellung“ das neue Preset an. ', false],
+        ['In der Automation wähle ich die Aktion „Einschalten“ und als Option den Namen des Presets. ', true], ['Zum Schluss teste ich die Automation mit „Aktionen ausführen“.', false]],
+      explain: 'Das Preset entsteht im Controller, nicht als Szene in Home Assistant. Abgerufen wird es mit der Aktion „Auswählen“ an der Entität „Voreinstellung“.'
     },
+
     h4d: {
-      id: 'h4d', type: 'mc', title: 'Wo liegt das Preset?', kc: KC.zus,
-      q: 'Erkläre, warum Home Assistant das Preset „Alarm“ abrufen kann, obwohl du es nicht in Home Assistant gebaut hast. Das Preset …',
-      opts: ['liegt im Controller, Home Assistant wählt es nur über die Entität „Voreinstellung“ aus.', 'wird beim Speichern als Szene nach Home Assistant kopiert und dort aktiviert.', 'liegt im Funk-Stick und wird von dort über Zigbee an den Streifen gesendet.', 'liegt auf dem Tablet und wird bei jedem Abruf neu an den Controller geschickt.'],
-      ans: [0],
+      id: 'h4d', type: 'gaps', title: 'Der Speicherort des Presets', kc: KC.zus,
+      q: 'Erkläre, warum Home Assistant das Preset „Alarm“ abrufen kann, obwohl du es nicht in Home Assistant gebaut hast. Wähle in jeder Lücke die passende Angabe.',
+      text: 'Das Preset „Alarm“ liegt {0}. Home Assistant wählt es über die Entität {1} aus. Mit dem LED-Controller ist Home Assistant über {2} verbunden. Ändere ich das Preset später, ändere ich es {3}.',
+      gaps: [{ opts: ['im LED-Controller', 'in Home Assistant als Szene', 'im Funk-Stick'], ans: 'im LED-Controller' }, { opts: ['„Voreinstellung“', '„Leistung“', '„Lernlicht“'], ans: '„Voreinstellung“' },
+        { opts: ['WLAN', 'Zigbee', 'das Tablet'], ans: 'WLAN' }, { opts: ['am Controller', 'im Energie-Dashboard', 'im Trace'], ans: 'am Controller' }],
       explain: 'Home Assistant sagt dem Controller nur, welches Preset er zeigen soll. Der Controller ist über WLAN verbunden, nicht über Zigbee, und das Tablet ist nur der Bildschirm.'
     },
+
     h4e: {
-      id: 'h4e', type: 'mc', title: 'Den Grenzwert wählen', kc: KC.unt,
+      id: 'h4e', type: 'num', title: 'Den Grenzwert wählen', kc: KC.unt,
       lesen: L.standby,
-      q: 'Begründe die Wahl: Mia misst an ihrem Ladegerät 0 W (ausgeschaltet), 0,4 W (eingesteckt ohne Tablet) und 9 W (Tablet lädt). Als Grenzwert für „Unter“ eignet sich …',
-      opts: ['2 W, weil der Wert klar zwischen Standby und Laden liegt.', '0,4 W, weil das genau der gemessene Standby-Wert ist.', '9 W, weil das Ladegerät dann auf jeden Fall ausgeht.', '0 W, weil erst dann wirklich kein Strom mehr fließt.'],
-      ans: [0],
-      explain: 'Unter 0,4 W oder 0 W fällt die Leistung im Standby nie, der Auslöser würde nicht feuern. Bei „Unter 9“ ginge das Ladegerät schon aus, wenn das Tablet fast voll ist und weniger Leistung braucht.'
+      q: 'Ermittle einen Grenzwert für „Unter“: Mia misst an ihrem Ladegerät 0 W (ausgeschaltet), 0,4 W (eingesteckt ohne Tablet) und 9 W (Tablet lädt). Der Standby-Killer soll im Standby sicher auslösen, beim Laden aber nie.',
+      tipp: 'Lies im zweiten Absatz des Infotexts nach, wo der Grenzwert liegen muss. Er braucht Abstand zu beiden Messwerten, auch wenn das Tablet fast voll ist und weniger Leistung braucht.',
+      items: [{ q: 'Grenzwert:', min: 1, max: 3, show: 2, unit: 'W' }],
+      explain: 'Ein Wert zwischen 1 und 3 W liegt klar zwischen Standby und Laden. Unter 0,4 W oder 0 W fällt die Leistung im Standby nie, der Auslöser würde nicht feuern. Bei „Unter 9“ ginge das Ladegerät schon aus, wenn das Tablet fast voll ist und weniger Leistung braucht.'
     },
+
     h4f: {
       id: 'h4f', type: 'mark', title: 'Jonas’ Protokoll überprüfen', kc: KC.zus,
       q: 'Überprüfe Jonas’ Protokoll zum Standby-Killer: Tippe alle Sätze an, die nicht stimmen.',
@@ -1470,7 +1482,7 @@ const LV4 = {
     }
   },
   dry: [
-    { id: 'd401', type: 'num', q: 'Ein Streifen hat 30 LEDs. Segment 0 hat Start 0 und Stop 12. Wie viele LEDs gehören zu Segment 0?', items: [{ q: 'Anzahl:', ans: 12, tol: 0 }], explain: 'Die LEDs 0 bis 11, das sind 12 Stück. Der Stop-Wert gehört nicht dazu.' },
+    { id: 'd401', type: 'num', q: 'Ermittle: Ein Streifen hat 30 LEDs. Segment 0 hat Start 0 und Stop 12. Die Zahl der LEDs in Segment 0 ist …', items: [{ q: 'Anzahl:', ans: 12, tol: 0 }], explain: 'Die LEDs 0 bis 11, das sind 12 Stück. Der Stop-Wert gehört nicht dazu.' },
     { id: 'd402', type: 'mc', q: 'Segment 1 hat Start 12 und Stop 30. Seine erste und seine letzte LED haben die Nummern …', opts: ['12 und 29.', '12 und 30.', '13 und 30.', '11 und 29.'], ans: [0], explain: 'Start gehört dazu, Stop nicht mehr.' },
     { id: 'd403', type: 'mc', q: 'Ein Preset des LED-Controllers speichert …', opts: ['Segmente, Farben und Effekt unter einem Namen.', 'eine Automation mit Auslöser und Aktion.', 'das WLAN-Passwort der ganzen Station.', 'den Verlauf der letzten Stunde.'], ans: [0], explain: 'Ein Preset ist ein gespeicherter Zustand des Streifens.' },
     { id: 'd404', type: 'mc', q: 'In Home Assistant rufst du ein Preset ab über …', opts: ['die Entität „Voreinstellung“ mit der Aktion „Auswählen“.', 'die Entität „Leistung“ mit der Aktion „Einschalten“.', 'den Türsensor mit dem Zustand „Geöffnet“.', 'das Energie-Dashboard unter „Einzelgeräte“.'], ans: [0], explain: 'Die Entität „Voreinstellung“ gehört zur Domäne select. Du wählst den Namen des Presets als Option.' },
@@ -1561,7 +1573,7 @@ const LV5 = {
     },
     h5b: {
       id: 'h5b', type: 'gaps', code: true, title: 'Lücken im Code füllen', kc: KC.plan,
-      q: 'Vervollständige den Code für den Alarm „Tür zu lange offen“: Steht die Tür 30 Sekunden offen, soll die Stationslampe angehen. Wähle in jeder Lücke den passenden Eintrag.',
+      q: 'Wende an, was du über YAML weißt: Vervollständige den Code für den Alarm „Tür zu lange offen“. Steht die Tür 30 Sekunden offen, soll die Stationslampe angehen. Wähle in jeder Lücke den passenden Eintrag.',
       text: 'alias: G3 – Tür zu lange offen\ntriggers:\n  - trigger: state\n    entity_id: {0}\n    to: {1}\n    for:\n      {2}\nactions:\n  - action: {3}\n    target:\n      entity_id: light.stationslampe',
       gaps: [{ opts: ['binary_sensor.tursensor_tur', 'sensor.tursensor_batterie', 'light.stationslampe'], ans: 'binary_sensor.tursensor_tur' }, { opts: ['"on"', '"off"', '"Geöffnet"'], ans: '"on"' },
         { opts: ['seconds: 30', 'minutes: 30', 'above: 30'], ans: 'seconds: 30' }, { opts: ['light.turn_on', 'light.turn_off', 'switch.turn_on'], ans: 'light.turn_on' }],
@@ -1578,13 +1590,14 @@ const LV5 = {
     h5d: {
       id: 'h5d', type: 'mc', title: 'Mit KI-Code arbeiten', kc: KC.plan,
       q: 'Beurteile die Aussagen zum Arbeiten mit KI-Code. Wähle alle aus, die stimmen.',
+      tipp: 'Lies noch einmal den Infotext zur Aufgabe davor: Was weiß die KI über deine Station, und was prüft Home Assistant beim Speichern wirklich?',
       opts: ['Ich gebe der KI die Entitäts-IDs meiner Station, damit sie keine erfindet.', 'Ich prüfe die Zustände im Code: Für „Geöffnet“ muss dort "on" stehen.', 'Ich teste die Automation und schaue in den Trace, bevor ich ihr vertraue.', 'Speichert Home Assistant den Code ohne Fehlermeldung, ist er auch richtig.', 'Ich nenne der KI meinen Namen und meine Klasse, dann hilft sie mir besser.'],
       ans: [0, 1, 2],
       explain: 'Home Assistant prüft beim Speichern nur die Form des Codes. Ob die Entität existiert und der Zustand passt, zeigt erst der Test. Namen und persönliche Daten gehören nicht in eine KI.'
     },
     h5e: {
       id: 'h5e', type: 'open', title: 'Projektplan', kc: KC.plan, min: 200,
-      q: 'Entwickle den Plan für euer Projekt: Beschreibe das Problem und eure Lösung nach dem EVA-Prinzip.',
+      q: 'Entwickle den Plan für euer Projekt nach dem EVA-Prinzip: Problem, Eingabe, Verarbeitung, Ausgabe.',
       denk: ['Welches Problem im Technikraum löst ihr?', 'Eingabe: Welcher Sensor bemerkt es?', 'Verarbeitung: Welche Regel gilt, mit welcher Bedingung?', 'Ausgabe: Welcher Aktor reagiert, und wie merken es Menschen?', 'Was kann schiefgehen?'],
       checks: [['den Sensor (Eingabe)', 'sensor|melder|stecker|leistung|feuchte|temperatur|tür'], ['die Regel oder Bedingung (Verarbeitung)', 'bedingung|nur wenn|und wenn|zwischen|uhr|dauer|grenzwert|über|unter'], ['den Aktor (Ausgabe)', 'lampe|led|streifen|ausschalt|einschalt|benachricht|preset|szene']],
       muster: '<p><b>Beispiel „Feierabend-Check“:</b> Im Technikraum bleiben nach der letzten Stunde oft die Lötstationen an. Eingabe: Der Bewegungsmelder meldet, ob noch jemand im Raum ist, der Zwischenstecker misst die Leistung der Lötstationen. Verarbeitung: Meldet der Bewegungsmelder 10 Minuten lang „Frei“ und ist es nach 16:00 Uhr, startet die Automation. Ausgabe: Der Zwischenstecker schaltet aus, der LED-Streifen zeigt das Preset „Okay“, und es gibt eine Benachrichtigung. Grenze: Sitzt jemand lange still, hält der Melder den Raum für leer. Darum warten wir 10 Minuten und schalten nur nach 16:00 Uhr.</p>'
@@ -1600,6 +1613,7 @@ const LV5 = {
     h5g: {
       id: 'h5g', type: 'mark', title: 'Gut anleiten',
       q: 'Beurteile, wie Timo eine Gruppe angeleitet hat: Tippe alle Sätze an, bei denen die Gruppe wenig lernt.',
+      tipp: 'Denk an die Schritte von Challenge 4: Wer hält das Tablet, wer stellt Fragen, und wer erklärt am Ende?',
       parts: [['Zuerst habe ich mir zeigen lassen, was die Gruppe schon gebaut hat. ', false], ['Dann habe ich das Tablet genommen und den Auslöser schnell selbst eingestellt. ', true],
         ['Ich habe gefragt, was unter „Sobald“ steht und was eigentlich passieren soll. ', false], ['Als es nicht lief, habe ich die Lösung diktiert, damit es schneller geht. ', true],
         ['Wir haben zusammen in den Trace geschaut, und die Gruppe hat den Fehler selbst gefunden. ', false], ['Am Ende habe ich erklärt, was die Automation macht, und die Gruppe hat zugehört.', true]],
@@ -2070,7 +2084,7 @@ function solHtml(t) {
   if (t.type === 'gaps') return `<p${t.code ? ' class="gaptext code"' : ''}>` + t.text.replace(/\{(\d+)\}/g, (m, k) => `<b>${esc(t.gaps[+k].ans)}</b>`) + '</p>';
   if (t.type === 'mark') return li(t.parts.filter(x => typeof x !== 'string').map(x => (x[1] ? '<b>antippen:</b> ' : 'nicht antippen: ') + x[0]));
   if (t.type === 'match') return li(t.pairs.map(x => `${x[0]} → <b>${x[1]}</b>`));
-  if (t.type === 'num') return li(t.items.map(x => `${x.q} <b>${String(x.ans).replace('.', ',')} ${x.unit || ''}</b>` + (x.tol ? ` (±${x.tol})` : '')));
+  if (t.type === 'num') return li(t.items.map(x => x.min != null ? `${x.q} <b>${String(x.min).replace('.', ',')} bis ${String(x.max).replace('.', ',')} ${x.unit || ''}</b>` : `${x.q} <b>${String(x.ans).replace('.', ',')} ${x.unit || ''}</b>` + (x.tol ? ` (±${x.tol})` : '')));
   if (t.type === 'order') return '<ol>' + t.items.map(x => `<li>${x}</li>`).join('') + '</ol>';
   if (t.type === 'table') return li(t.rows.map(r => `${r.label} → <b>${r.ans.join(' · ')}</b>`));
   if (t.type === 'open') return `<p>Offene Aufgabe, mindestens ${t.min} Zeichen. Erwartet werden: ${(t.checks || []).map(c => c[0]).join(', ')}.</p>${t.muster || ''}`;
