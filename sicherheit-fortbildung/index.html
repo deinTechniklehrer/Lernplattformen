@@ -855,14 +855,16 @@ const G = Object.fromEntries(GRAF.map(g => [g.datei, g]));
 function el(tag, attrs, ...kids) {
   const e = document.createElement(tag);
   for (const k in attrs || {}) { const v = attrs[k]; if (v == null || v === false) continue; if (k.startsWith('on')) e[k] = v; else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v === true ? '' : v); }
-  kids.flat().forEach(c => c != null && e.append(c.nodeType ? c : document.createTextNode(c)));
+  kids.flat(Infinity).forEach(c => c != null && c !== false && e.append(c.nodeType ? c : document.createTextNode(c)));
   return e;
 }
+/* Inhalt ersetzen: verschachtelte Listen auflösen, null und false auslassen */
+function put(node, ...kids) { node.replaceChildren(...kids.flat(Infinity).filter(c => c != null && c !== false).map(c => c.nodeType ? c : document.createTextNode(c))); }
 function gimg(id, extra) {
   const g = G[id]; if (!g) return el('span', {}, '');
   return el('img', Object.assign({src: 'grafiken/' + id + '.webp', width: g.w, height: g.h, alt: g.bildunterschrift, loading: 'lazy', 'data-zoom': '1'}, extra || {}));
 }
-function gfig(fig, id) { fig.replaceChildren(gimg(id), el('figcaption', {}, G[id] ? G[id].bildunterschrift : '')); }
+function gfig(fig, id) { put(fig, gimg(id), el('figcaption', {}, G[id] ? G[id].bildunterschrift : '')); }
 
 /* Kapitel */
 const SCR = $$('.scr');
@@ -918,7 +920,7 @@ function deck(root, items) {
   const prev = el('button', {class: 'btn soft', type: 'button', 'aria-label': 'Vorige Karte'}, '‹'), next = el('button', {class: 'btn soft', type: 'button', 'aria-label': 'Nächste Karte'}, '›');
   function draw() {
     const [g, t, p] = items[i];
-    stage.replaceChildren(el('div', {class: 'dk-card'}, el('div', {class: 'im'}, gimg(g, {loading: 'eager'})),
+    put(stage, el('div', {class: 'dk-card'}, el('div', {class: 'im'}, gimg(g, {loading: 'eager'})),
       el('div', {class: 'tx'}, el('span', {class: 'num'}, (i + 1) + ' / ' + items.length), el('h3', {}, t), p ? el('p', {html: p}) : null,
         G[g] ? el('p', {class: 'dk-cap'}, G[g].bildunterschrift) : null)));
     $$('button', dots).forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
@@ -966,7 +968,7 @@ $$('[data-chkreset]').forEach(b => b.onclick = () => { S.chk = {}; save(); $$('.
 
 /* Großansicht */
 const ov = $('#ov'), ovb = $('#ovb'); let ovBack = null;
-function openOv(node) { ovBack = document.activeElement; ovb.replaceChildren(node); ov.hidden = false; $('#ovx').focus(); }
+function openOv(node) { ovBack = document.activeElement; put(ovb, node); ov.hidden = false; $('#ovx').focus(); }
 function closeOv() { ov.hidden = true; ovb.replaceChildren(); if (ovBack && ovBack.focus) ovBack.focus(); }
 $('#ovx').onclick = closeOv; ov.addEventListener('click', e => { if (e.target === ov) closeOv(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ov.hidden) closeOv(); });
@@ -999,7 +1001,7 @@ TOOLS.abstand = root => {
       dim(x1 + tw + 14, top + 0.8 * s, y1, 'l'), dim(x1 + tw + 14, y1 + th, y2, 'h'), dim(x2 + tw + 14, y3 + th, y4, 'r'),
       sv('line', {x1: gx + 3, y1: 48, x2: gx + A.g * s - 3, y2: 48, stroke: C('g'), 'stroke-width': 3}), sv('text', {x: gx + A.g * s / 2, y: 38, 'text-anchor': 'middle', class: 'ab-d', fill: C('g')}, de(A.g) + ' m'),
       sv('text', {x: gx + A.g * s / 2, y: 72, 'text-anchor': 'middle', class: 'ab-gt'}, 'Gang'), sv('rect', {x: gx + A.g * s / 2 - 22, y: Hh - 30, width: 44, height: 22, rx: 3, class: 'ab-door'}), sv('text', {x: gx + A.g * s / 2, y: Hh - 14, 'text-anchor': 'middle', class: 'ab-tt'}, 'Tür'));
-    fig.replaceChildren(svg);
+    put(fig, svg);
     const n = Object.keys(MIN).filter(ok).length; sum.textContent = n === 4 ? 'Alle vier Abstände passen.' : n + ' von 4 Abständen passen. Rot heißt: zu eng.'; sum.className = 'ab-sum ' + (n === 4 ? 'ok' : 'bad');
     $$('.ab-row', ctl).forEach(r => { const k = r.dataset.k; r.classList.toggle('bad', !ok(k)); $('output', r).textContent = de(A[k]) + ' m'; $('input', r).value = A[k]; });
   }
@@ -1026,12 +1028,12 @@ TOOLS.maschinen = root => {
     return el('button', {type: 'button', class: 'ma-k' + (pick === k[0] ? ' pick' : '') + (done && M.p[k[0]] ? (right ? ' ok' : ' bad') : ''), 'aria-pressed': String(pick === k[0]), onclick: () => { if (M.chk) { M.chk = false; } pick = pick === k[0] ? null : k[0]; info.textContent = pick ? '„' + k[1] + '“ gewählt. Tipp jetzt auf ein Feld.' : ''; draw(); }}, k[1]); }
   function draw() {
     const free = K.filter(k => !M.p[k[0]]);
-    pool.replaceChildren.apply(pool, free.length ? free.map(card) : [el('span', {class: 'tl-mute'}, 'Alle Karten liegen. Tipp auf „Prüfen“.')]);
-    fields.replaceChildren.apply(fields, F.map(f => el('div', {class: 'ma-f f' + f[0], role: 'group', 'aria-label': f[1]},
+    put(pool, free.length ? free.map(card) : [el('span', {class: 'tl-mute'}, 'Alle Karten liegen. Tipp auf „Prüfen“.')]);
+    put(fields, F.map(f => el('div', {class: 'ma-f f' + f[0], role: 'group', 'aria-label': f[1]},
       el('button', {type: 'button', class: 'ma-fh', onclick: () => { if (!pick) { info.textContent = 'Tipp zuerst auf eine Karte.'; return; } M.p[pick] = f[0]; pick = null; M.chk = false; info.textContent = ''; save(); draw(); }}, el('b', {}, f[1]), el('span', {}, f[2])),
       el('div', {class: 'ma-in'}, K.filter(k => M.p[k[0]] === f[0]).map(k => { const c = card(k); c.onclick = () => { delete M.p[k[0]]; M.chk = false; pick = k[0]; save(); draw(); info.textContent = '„' + k[1] + '“ wieder in der Hand. Tipp auf ein Feld.'; }; return c; })))));
     if (M.chk) { const wrong = K.filter(k => M.p[k[0]] !== k[2]);
-      fb.replaceChildren(el('p', {class: 'chk-fb ' + (wrong.length ? 'bad' : 'ok')}, el('span', {class: 'chk-msg'}, wrong.length ? (K.length - wrong.length) + ' von ' + K.length + ' Karten liegen richtig. Die rot markierten prüfst du noch einmal:' : 'Alle Karten liegen richtig.')),
+      put(fb, el('p', {class: 'chk-fb ' + (wrong.length ? 'bad' : 'ok')}, el('span', {class: 'chk-msg'}, wrong.length ? (K.length - wrong.length) + ' von ' + K.length + ' Karten liegen richtig. Die rot markierten prüfst du noch einmal:' : 'Alle Karten liegen richtig.')),
         el('ul', {class: 'ma-why'}, (wrong.length ? wrong : K).map(k => el('li', {}, el('b', {}, k[1] + ': '), k[3]))), el('p', {class: 'tl-mute'}, 'Quelle: RiSU I – 4.3.2 (S. 47) und I – 4.3.3, Tabelle 4 (S. 48). An jeder Maschine ist vorher eine Einweisung nötig.')); }
     else fb.replaceChildren();
   }
@@ -1041,7 +1043,7 @@ TOOLS.maschinen = root => {
   const list = el('div', {class: 'ma-list'}), q = el('input', {type: 'search', placeholder: 'Maschine suchen', 'aria-label': 'Maschine suchen', class: 'tl-in'});
   const jg = segBtns(TUWD.JG.map((t, i) => [i, t]), () => M.jg, v => { M.jg = v; save(); look(); }, 'Jahrgang');
   function look() { const t = q.value.trim().toLowerCase(), rows = TUWD.MASCH.filter(m => !t || m[0].toLowerCase().includes(t)), verb = !t ? TUWD.VERBOTEN : TUWD.VERBOTEN.filter(v => v.toLowerCase().includes(t));
-    list.replaceChildren.apply(list, rows.map(m => { const s = m[1 + M.jg]; return el('div', {class: 'ma-r'}, el('span', {class: 'ma-b s' + (s === '-' ? 'N' : s), title: TUWD.STUFE[s][1]}, TUWD.STUFE[s][0]), el('span', {}, m[0])); })
+    put(list, rows.map(m => { const s = m[1 + M.jg]; return el('div', {class: 'ma-r'}, el('span', {class: 'ma-b s' + (s === '-' ? 'N' : s), title: TUWD.STUFE[s][1]}, TUWD.STUFE[s][0]), el('span', {}, m[0])); })
       .concat(verb.map(v => el('div', {class: 'ma-r'}, el('span', {class: 'ma-b sL'}, 'verboten'), el('span', {}, v))))
       .concat(rows.length || verb.length || !t ? [] : [el('p', {class: 'tl-mute'}, 'Nicht in Tabelle 4. Elektrische Säge-, Hobel- und Fräsmaschinen sind für Schüler*innen grundsätzlich verboten.')])); }
   q.oninput = look;
@@ -1062,9 +1064,9 @@ TOOLS.gbu = root => {
     STEPS.forEach((s, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 7; kids.push(el('button', {type: 'button', class: 'gb-n' + (i === g.step ? ' cur' : '') + (stepDone(i) ? ' done' : ''), style: 'left:' + (50 + 37 * Math.cos(a)) + '%;top:' + (50 + 37 * Math.sin(a)) + '%',
       'aria-label': 'Schritt ' + (i + 1) + ': ' + s[0] + (stepDone(i) ? ', bearbeitet' : ''), 'aria-current': i === g.step ? 'step' : null, onclick: () => { g.step = i; save(); draw(); }}, String(i + 1))); });
     kids.push(el('div', {class: 'gb-mid'}, el('small', {}, 'Schritt ' + (g.step + 1) + ' von 7'), el('b', {}, STEPS[g.step][0]), el('span', {}, STEPS[g.step][1])));
-    ring.replaceChildren.apply(ring, kids);
+    put(ring, kids);
     const rc = TUWD.RC.filter(r => g.rc[r[0]]).length, A = TUWD.AMPEL[g.lg.erg];
-    ebenen.replaceChildren(el('b', {}, 'Drei Ebenen'), el('span', {class: rc ? 'on' : ''}, '1 Raum: ' + rc + ' von 6 Punkten'), el('span', {class: g.gef.length ? 'on' : ''}, '2 Tätigkeit: ' + g.gef.length + (g.gef.length === 1 ? ' Gefährdung' : ' Gefährdungen')),
+    put(ebenen, el('b', {}, 'Drei Ebenen'), el('span', {class: rc ? 'on' : ''}, '1 Raum: ' + rc + ' von 6 Punkten'), el('span', {class: g.gef.length ? 'on' : ''}, '2 Tätigkeit: ' + g.gef.length + (g.gef.length === 1 ? ' Gefährdung' : ' Gefährdungen')),
       el('span', {class: A ? 'on' : ''}, '3 Lerngruppe: ' + (A ? A[0] : 'offen')));
   }
   const P = [];
@@ -1090,7 +1092,7 @@ TOOLS.gbu = root => {
   /* 2 Ermitteln */
   P[1] = () => {
     const box = el('div', {class: 'gb-list'});
-    const drawL = () => box.replaceChildren.apply(box, g.gef.length ? g.gef.map((x, i) => { const K = TUWD.GK.find(k => k[0] === x.k);
+    const drawL = () => put(box, g.gef.length ? g.gef.map((x, i) => { const K = TUWD.GK.find(k => k[0] === x.k);
       return el('div', {class: 'gb-it'}, el('b', {}, K[1]), txt(x, 'txt', K[2], 300, 1), el('button', {class: 'btn soft ic', type: 'button', 'aria-label': 'Gefährdung ' + (i + 1) + ' entfernen', onclick: () => { g.gef.splice(i, 1); save(); drawL(); drawRing(); }}, '×')); })
       : [el('p', {class: 'tl-mute'}, 'Noch keine Gefährdung. Wähl unten eine Art und beschreib, was passieren kann.')]);
     drawL();
@@ -1118,7 +1120,7 @@ TOOLS.gbu = root => {
     const warn = el('p', {class: 'tl-warn', role: 'status'}), rows = el('div', {class: 'gb-stop'});
     const QUICK = [['Betriebsanweisung beachten', 'O'], ['Auf Gefahren hinweisen, unterweisen', 'O'], ['Teilgruppen bilden', 'O'], ['Schutzbrille', 'P'], ['Gehörschutz', 'P'], ['Schutzhandschuhe (nie an rotierenden Werkzeugen)', 'P'], ['Haare zusammenbinden, kein Schmuck', 'P'], ['Absaugung nutzen', 'T'], ['Schloss am Netzstecker', 'T']];
     const chk = () => { const ms = g.mas.filter(m => m.x.trim()); warn.textContent = ms.length && ms.every(m => m.k === 'P') && g.subst.j !== 'j' ? 'Bisher nur persönliche Schutzmaßnahmen. Erst wirksamer, dann schwächer: Prüf zuerst Substitution, Technik und Organisation (RiSU I – 0.3).' : ''; warn.hidden = !warn.textContent; };
-    const drawS = () => { rows.replaceChildren.apply(rows, ['S', 'T', 'O', 'P'].map(k => { const D = TUWD.STOP[k], body = el('div', {class: 'gb-sb'});
+    const drawS = () => { put(rows, ['S', 'T', 'O', 'P'].map(k => { const D = TUWD.STOP[k], body = el('div', {class: 'gb-sb'});
       if (k === 'S') body.append(segBtns([['j', 'geprüft: ja'], ['n', 'geprüft: nein, nicht möglich']], () => g.subst.j, v => { g.subst.j = v; save(); chk(); drawRing(); }, 'Substitution'), txt(g.subst, 'txt', 'z. B. Kiefer statt Buche, Akku statt Netz', 200));
       else { g.mas.forEach((m, i) => { if (m.k !== k) return; body.append(el('div', {class: 'gb-m'}, txt(m, 'x', 'Maßnahme', 240, 1, chk), el('button', {class: 'btn soft ic', type: 'button', 'aria-label': 'Maßnahme entfernen', onclick: () => { g.mas.splice(i, 1); save(); drawS(); drawRing(); }}, '×'))); });
         body.append(el('button', {class: 'btn soft', type: 'button', onclick: () => { if (g.mas.length >= 30) return; g.mas.push({x: '', k, wer: '', bis: ''}); save(); drawS(); const t = $$('.gb-s' + k + ' input', rows); t[t.length - 1].focus(); }}, '+ Maßnahme')); }
@@ -1151,7 +1153,7 @@ TOOLS.gbu = root => {
     const kids = [el('h3', {}, (g.step + 1) + ' · ' + STEPS[g.step][0])].concat(P[g.step](), [el('div', {class: 'gb-nav'},
       el('button', {class: 'btn soft', type: 'button', disabled: g.step === 0, onclick: () => { g.step--; save(); draw(); panel.scrollIntoView({block: 'nearest'}); }}, '‹ Zurück'),
       g.step < 6 ? el('button', {class: 'btn', type: 'button', onclick: () => { g.step++; save(); draw(); panel.scrollIntoView({block: 'nearest'}); }}, 'Weiter: ' + STEPS[g.step + 1][0] + ' ›') : null)]);
-    panel.replaceChildren.apply(panel, kids); if (g.step === 5) wI();
+    put(panel, kids); if (g.step === 5) wI();
   }
   const two = (b, label, fn) => { b.onclick = () => { if (!TUWD.gbuEmpty(g) && !b.dataset.ok) { b.dataset.ok = '1'; b.textContent = 'Eingaben ersetzen? Noch einmal tippen'; setTimeout(() => { delete b.dataset.ok; b.textContent = label; }, 4000); return; } delete b.dataset.ok; b.textContent = label; fn(); }; return b; };
   const exB = two(el('button', {class: 'btn soft', type: 'button'}, 'Beispiel laden: Tischbohrmaschine in Jahrgang 7'), 'Beispiel laden: Tischbohrmaschine in Jahrgang 7', () => { const rc = g.rc; g = S.t.gbu = TUWD.gbuFix(Object.assign(clone(TUWD.gbuEx), {rc, datum: TUWD.datum()})); g.step = 0; save(); draw(); info.textContent = 'Beispiel aus dem Leitfaden geladen (Teil 3, S. 6). Es ist verkürzt, pass es an deine Schule an.'; });
@@ -1167,18 +1169,18 @@ TOOLS.fristen = root => {
   const txt = (o, k, ph, max, cb) => { const n = el('input', {type: 'text', maxlength: max || 40, placeholder: ph || ''}); n.value = o[k] || ''; n.oninput = () => { o[k] = n.value; save(); if (cb) cb(); }; return n; };
   function drawStrip() {
     const marks = TUWD.MON.map(() => []); TUWD.FR.forEach(r => { if (r[0] === 'monat') return; TUWD.frMon(r[0], f.rows[r[0]].m).forEach(m => marks[m].push(TUWD.FRK[r[0]])); });
-    strip.replaceChildren.apply(strip, TUWD.MON.map((m, i) => el('div', {class: 'fr-m' + (marks[i].length ? ' on' : '')}, el('b', {}, m), marks[i].map(t => el('span', {}, t)))));
+    put(strip, TUWD.MON.map((m, i) => el('div', {class: 'fr-m' + (marks[i].length ? ' on' : '')}, el('b', {}, m), marks[i].map(t => el('span', {}, t)))));
   }
   function drawList() {
-    list.replaceChildren.apply(list, TUWD.FR.map(r => { const o = f.rows[r[0]], kids = [field('Wer bei uns?', txt(o, 'wer', 'Kürzel oder Rolle'), 'grow')];
+    put(list, TUWD.FR.map(r => { const o = f.rows[r[0]], kids = [field('Wer bei uns?', txt(o, 'wer', 'Kürzel oder Rolle'), 'grow')];
       if (MSEL[r[0]]) { const s = el('select', {}, el('option', {value: -1}, '—'), TUWD.MON.map((m, i) => el('option', {value: i}, m))); s.value = String(o.m); s.onchange = () => { o.m = +s.value; save(); drawStrip(); }; kids.push(field(MSEL[r[0]], s)); }
       kids.push(field(r[0] === 'anlage' ? 'Nächste Prüfung (Jahr)' : 'Termin oder Notiz', txt(o, 'wann', r[0] === 'nutz' ? 'z. B. steht auf der Checkliste am Gerät' : ''), 'grow'));
       return el('div', {class: 'fr-r'}, el('div', {class: 'fr-h'}, el('b', {}, r[1]), el('span', {}, r[2]), el('small', {}, r[3])), el('div', {class: 'tl-row'}, kids)); }));
-    own.replaceChildren.apply(own, f.own.map((x, i) => el('div', {class: 'fr-r'}, el('div', {class: 'tl-row'}, field('Was?', txt(x, 'was', 'eigener Eintrag', 160), 'grow'), field('Wie oft?', txt(x, 'frist', 'z. B. jährlich')), field('Wer bei uns?', txt(x, 'wer', 'Kürzel')), field('Termin', txt(x, 'wann', '')),
+    put(own, f.own.map((x, i) => el('div', {class: 'fr-r'}, el('div', {class: 'tl-row'}, field('Was?', txt(x, 'was', 'eigener Eintrag', 160), 'grow'), field('Wie oft?', txt(x, 'frist', 'z. B. jährlich')), field('Wer bei uns?', txt(x, 'wer', 'Kürzel')), field('Termin', txt(x, 'wann', '')),
       el('button', {class: 'btn soft ic', type: 'button', 'aria-label': 'Eintrag entfernen', onclick: () => { f.own.splice(i, 1); save(); drawList(); }}, '×'))))
       .concat(f.own.length < 10 ? [el('button', {class: 'btn soft', type: 'button', onclick: () => { f.own.push({was: '', frist: '', wer: '', wann: ''}); save(); drawList(); const t = $$('input', own); t[t.length - 4].focus(); }}, '+ Eigener Eintrag')] : []));
   }
-  function drawChk() { chk.replaceChildren.apply(chk, TUWD.FC.map((q, i) => el('div', {class: 'gb-q'}, el('span', {}, q), segBtns([['j', 'ja'], ['n', 'nein'], ['o', 'offen']], () => f.chk[i], v => { f.chk[i] = v; save(); cs(); }, q)))); cs(); }
+  function drawChk() { put(chk, TUWD.FC.map((q, i) => el('div', {class: 'gb-q'}, el('span', {}, q), segBtns([['j', 'ja'], ['n', 'nein'], ['o', 'offen']], () => f.chk[i], v => { f.chk[i] = v; save(); cs(); }, q)))); cs(); }
   const cs = () => { const v = Object.values(f.chk), n = v.filter(x => x === 'n').length; sum.textContent = v.length ? v.filter(x => x === 'j').length + ' von ' + TUWD.FC.length + ' Punkten erfüllt' + (n ? ', ' + n + ' mit „nein“: Das sind eure nächsten Aufgaben.' : '.') : 'Noch nichts angekreuzt.'; };
   const pdfB = el('button', {class: 'btn', type: 'button', onclick: () => { const P = TUWD.pdf({}); if (!P) return noPdf(info);
     P.head('Technikunterricht weiterdenken · Modul 3 · Sicherheit', 'Fristenplan der Fachgruppe', 'Erstellt am ' + TUWD.datum()); TUWD.pdfFR(P, f); P.leit(TUWD.LF.fr); pdfDone('fr'); P.finish('Fristenplan_Fachgruppe_' + TUWD.iso() + '.pdf', 'Technikunterricht weiterdenken · Modul 3'); }}, 'Fristenplan als PDF');

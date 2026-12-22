@@ -855,14 +855,16 @@ const G = Object.fromEntries(GRAF.map(g => [g.datei, g]));
 function el(tag, attrs, ...kids) {
   const e = document.createElement(tag);
   for (const k in attrs || {}) { const v = attrs[k]; if (v == null || v === false) continue; if (k.startsWith('on')) e[k] = v; else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v === true ? '' : v); }
-  kids.flat().forEach(c => c != null && e.append(c.nodeType ? c : document.createTextNode(c)));
+  kids.flat(Infinity).forEach(c => c != null && c !== false && e.append(c.nodeType ? c : document.createTextNode(c)));
   return e;
 }
+/* Inhalt ersetzen: verschachtelte Listen auflösen, null und false auslassen */
+function put(node, ...kids) { node.replaceChildren(...kids.flat(Infinity).filter(c => c != null && c !== false).map(c => c.nodeType ? c : document.createTextNode(c))); }
 function gimg(id, extra) {
   const g = G[id]; if (!g) return el('span', {}, '');
   return el('img', Object.assign({src: 'grafiken/' + id + '.webp', width: g.w, height: g.h, alt: g.bildunterschrift, loading: 'lazy', 'data-zoom': '1'}, extra || {}));
 }
-function gfig(fig, id) { fig.replaceChildren(gimg(id), el('figcaption', {}, G[id] ? G[id].bildunterschrift : '')); }
+function gfig(fig, id) { put(fig, gimg(id), el('figcaption', {}, G[id] ? G[id].bildunterschrift : '')); }
 
 /* Kapitel */
 const SCR = $$('.scr');
@@ -918,7 +920,7 @@ function deck(root, items) {
   const prev = el('button', {class: 'btn soft', type: 'button', 'aria-label': 'Vorige Karte'}, '‹'), next = el('button', {class: 'btn soft', type: 'button', 'aria-label': 'Nächste Karte'}, '›');
   function draw() {
     const [g, t, p] = items[i];
-    stage.replaceChildren(el('div', {class: 'dk-card'}, el('div', {class: 'im'}, gimg(g, {loading: 'eager'})),
+    put(stage, el('div', {class: 'dk-card'}, el('div', {class: 'im'}, gimg(g, {loading: 'eager'})),
       el('div', {class: 'tx'}, el('span', {class: 'num'}, (i + 1) + ' / ' + items.length), el('h3', {}, t), p ? el('p', {html: p}) : null,
         G[g] ? el('p', {class: 'dk-cap'}, G[g].bildunterschrift) : null)));
     $$('button', dots).forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
@@ -966,7 +968,7 @@ $$('[data-chkreset]').forEach(b => b.onclick = () => { S.chk = {}; save(); $$('.
 
 /* Großansicht */
 const ov = $('#ov'), ovb = $('#ovb'); let ovBack = null;
-function openOv(node) { ovBack = document.activeElement; ovb.replaceChildren(node); ov.hidden = false; $('#ovx').focus(); }
+function openOv(node) { ovBack = document.activeElement; put(ovb, node); ov.hidden = false; $('#ovx').focus(); }
 function closeOv() { ov.hidden = true; ovb.replaceChildren(); if (ovBack && ovBack.focus) ovBack.focus(); }
 $('#ovx').onclick = closeOv; ov.addEventListener('click', e => { if (e.target === ov) closeOv(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ov.hidden) closeOv(); });
@@ -1011,7 +1013,7 @@ TOOLS.halbjahr = root => {
   const ex = el('select', {'aria-label': 'Beispiel laden'}, el('option', {value: ''}, 'Beispiel laden …'), el('option', {value: 'rs6'}, 'RS Jg. 6, Halbjahr mit Mach3 (Leitfaden S. 4)'), el('option', {value: 'gym8'}, 'Gym Jg. 8, Schuljahr mit Mach7 (Leitfaden S. 16)'), el('option', {value: 'leer'}, 'Leerer Plan'));
   ex.onchange = () => { if (!ex.value) return; hj = S.t.hj = TUWD.hjFix(clone(TUWD.hjEx[ex.value])); sel = -1; ex.value = ''; save(); draw(); say('Beispiel geladen. Du kannst alles ändern.'); };
   function drawEd() {
-    const b = hj.blocks[sel]; if (!b) { ed.replaceChildren(el('p', {class: 'tl-mute'}, 'Tipp auf einen Baustein im Raster, um ihn zu verschieben, zu ändern oder zu entfernen.')); return; }
+    const b = hj.blocks[sel]; if (!b) { put(ed, el('p', {class: 'tl-mute'}, 'Tipp auf einen Baustein im Raster, um ihn zu verschieben, zu ändern oder zu entfernen.')); return; }
     const D = TUWD.HJ[b.t], from = hj.blocks.slice(0, sel).reduce((a, x) => a + TUWD.hjLen(x), 0) + 1, L = TUWD.hjLen(b);
     const kids = [el('b', {}, chip(b.t), D.n + ' · DS ' + from + (L > 1 ? ' bis ' + (from + L - 1) : '')), el('span', {class: 'tl-mute'}, D.l + ' · ' + TUWD.WHO[D.who])];
     if (b.t === 'intro' || b.t === 'fokus') { const t = el('input', {type: 'text', maxlength: 30, value: b.th || '', 'aria-label': 'Thema des Bausteins', placeholder: 'Thema'}); t.oninput = () => { b.th = t.value; save(); drawGrid(); drawHints(); }; kids.push(t); }
@@ -1020,7 +1022,7 @@ TOOLS.halbjahr = root => {
     acts.append(el('button', {class: 'btn soft', type: 'button', disabled: sel === 0, onclick: () => { hj.blocks.splice(sel - 1, 0, hj.blocks.splice(sel, 1)[0]); sel--; norm(); save(); draw(); }}, '‹ früher'),
       el('button', {class: 'btn soft', type: 'button', disabled: sel === hj.blocks.length - 1, onclick: () => { hj.blocks.splice(sel + 1, 0, hj.blocks.splice(sel, 1)[0]); sel++; norm(); save(); draw(); }}, 'später ›'),
       el('button', {class: 'btn soft', type: 'button', onclick: () => { hj.blocks.splice(sel, 1); sel = -1; norm(); save(); draw(); }}, 'Entfernen'));
-    kids.push(acts); ed.replaceChildren.apply(ed, kids);
+    kids.push(acts); put(ed, kids);
   }
   function drawGrid() {
     const sl = TUWD.hjSlots(hj), N = TUWD.hjN(hj), kids = [];
@@ -1031,12 +1033,12 @@ TOOLS.halbjahr = root => {
         'aria-label': 'Doppelstunde ' + (i + 1) + ': ' + D.n + (s.th ? ' ' + s.th : '') + (i >= N ? ', passt nicht mehr in den Kurs' : ''), 'aria-pressed': String(s.i === sel), onclick: () => { sel = sel === s.i ? -1 : s.i; drawGrid(); drawEd(); }},
         el('small', {}, String(i + 1)), el('b', {}, s.lab), s.th && s.k === 0 ? el('em', {}, s.th) : null));
     }
-    grid.replaceChildren.apply(grid, kids); grid.dataset.n = String(hj.n);
+    put(grid, kids); grid.dataset.n = String(hj.n);
   }
   function drawHints() {
-    hints.replaceChildren.apply(hints, TUWD.hjCheck(hj).map(c => el('li', {class: c.s}, c.t)));
+    put(hints, TUWD.hjCheck(hj).map(c => el('li', {class: c.s}, c.t)));
     const w = TUWD.hjWho(hj), tot = w[0] + w[1] + w[2] || 1;
-    who.replaceChildren(el('div', {class: 'hj-bar', role: 'img', 'aria-label': w.map((v, i) => TUWD.WHO[i] + ': ' + v + ' Doppelstunden').join(', ')}, w.map((v, i) => v ? el('i', {class: 'w' + i, style: 'flex:' + v}, String(v)) : null)),
+    put(who, el('div', {class: 'hj-bar', role: 'img', 'aria-label': w.map((v, i) => TUWD.WHO[i] + ': ' + v + ' Doppelstunden').join(', ')}, w.map((v, i) => v ? el('i', {class: 'w' + i, style: 'flex:' + v}, String(v)) : null)),
       el('div', {class: 'hj-leg'}, w.map((v, i) => el('span', {}, el('i', {class: 'w' + i}), TUWD.WHO[i] + ': ' + v + ' DS'))),
       el('p', {class: 'tl-mute'}, 'In ' + Math.round(100 * (w[1] + w[2]) / tot) + ' % der verplanten Zeit arbeiten die Schüler*innen im eigenen Tempo, in ' + Math.round(100 * w[2] / tot) + ' % bestimmen sie auch das Thema.'));
     fillB.hidden = TUWD.hjSum(hj) >= TUWD.hjN(hj);
@@ -1061,13 +1063,13 @@ TOOLS.auftrag = root => {
   const inp = (k, ph, max, area) => { const n = el(area ? 'textarea' : 'input', area ? {rows: 2, maxlength: max || 400, placeholder: ph} : {type: 'text', maxlength: max || 120, placeholder: ph}); n.value = a[k] || ''; n.oninput = () => { a[k] = n.value; save(); preview(); }; return n; };
   function chips(list, key) { return el('div', {class: 'tl-chips', role: 'group'}, list.map(t => el('button', {type: 'button', 'aria-pressed': String(a[key].includes(t)), onclick: e => { const i = a[key].indexOf(t); if (i < 0) a[key].push(t); else a[key].splice(i, 1); e.currentTarget.setAttribute('aria-pressed', String(i < 0)); save(); preview(); }}, t))); }
   const anfBox = el('div', {class: 'auf-anf'});
-  function drawAnf() { anfBox.replaceChildren.apply(anfBox, a.anf.map((x, i) => { const t = el('input', {type: 'text', maxlength: 160, value: x.x, placeholder: 'Was soll es können?', 'aria-label': 'Anforderung ' + (i + 1)}); t.oninput = () => { x.x = t.value; save(); preview(); };
+  function drawAnf() { put(anfBox, a.anf.map((x, i) => { const t = el('input', {type: 'text', maxlength: 160, value: x.x, placeholder: 'Was soll es können?', 'aria-label': 'Anforderung ' + (i + 1)}); t.oninput = () => { x.x = t.value; save(); preview(); };
       return el('div', {class: 'auf-row'}, t, segBtns([['muss', 'muss'], ['soll', 'soll'], ['kann', 'kann']], () => x.a, v => { x.a = v; save(); preview(); }, 'Art der Anforderung ' + (i + 1)),
         el('button', {class: 'btn soft ic', type: 'button', 'aria-label': 'Anforderung ' + (i + 1) + ' entfernen', onclick: () => { a.anf.splice(i, 1); save(); drawAnf(); preview(); }}, '×')); })
       .concat(a.anf.length < 12 ? [el('button', {class: 'btn soft', type: 'button', onclick: () => { a.anf.push({x: '', a: 'muss'}); save(); drawAnf(); const r = $$('.auf-row input', anfBox); r[r.length - 1].focus(); }}, '+ Anforderung')] : [])); }
   function preview() {
     const anf = a.anf.filter(x => x.x.trim()), tech = a.tech.concat(a.techS ? [a.techS] : []);
-    card.replaceChildren(el('span', {class: 'kick'}, 'Auftrag für Mach3 · 3 Doppelstunden und Pitch'), el('h3', {}, a.titel || 'Dein Auftrag'), a.was ? el('p', {}, a.was) : el('p', {class: 'tl-mute'}, 'Beschreib links in zwei Sätzen, was gebraucht wird.'),
+    put(card, el('span', {class: 'kick'}, 'Auftrag für Mach3 · 3 Doppelstunden und Pitch'), el('h3', {}, a.titel || 'Dein Auftrag'), a.was ? el('p', {}, a.was) : el('p', {class: 'tl-mute'}, 'Beschreib links in zwei Sätzen, was gebraucht wird.'),
       el('dl', {}, [['Wer braucht es?', a.wer], ['Wo?', a.wo], ['Bis wann?', a.bis], ['Techniken', tech.join(', ')], ['Material', a.mat]].filter(p => p[1]).map(p => [el('dt', {}, p[0]), el('dd', {}, p[1])])),
       anf.length ? el('table', {class: 'auf-t'}, el('thead', {}, el('tr', {}, el('th', {}, 'Anforderung'), el('th', {}, 'Art'))), el('tbody', {}, anf.map(x => el('tr', {}, el('td', {}, x.x), el('td', {}, x.a))))) : null,
       a.pitch.length ? el('p', {class: 'tl-mute'}, 'Vorschläge für den Pitch: ' + a.pitch.join(', ') + '. Das Format legt die Klasse fest.') : null);
@@ -1082,7 +1084,7 @@ TOOLS.auftrag = root => {
       el('h3', {}, 'Rahmen'), field('Techniken aus dem Maker Campus', chips(TUWD.TECH, 'tech')), field('Sonstige Technik', inp('techS', 'falls eine fehlt', 60)), field('Material', inp('mat', 'z. B. Filament PLA, Restholz', 160)),
       field('Vorschläge für das Format des Pitches', chips(TUWD.PITCHF, 'pitch')), field('Weitere Aufträge zur Auswahl', inp('ideen', 'Bei Mach3 gibt die Lehrkraft zwei oder drei Ideen vor', 300)));
     const plan = el('table', {class: 'auf-t'}, el('thead', {}, el('tr', {}, ['DS', 'Schritt', 'Was entsteht', 'Rückmeldung'].map(h => el('th', {}, h)))), el('tbody', {}, TUWD.M3PLAN.map(r => el('tr', {}, r.map((c, i) => el(i ? 'td' : 'th', {}, c))))));
-    wrap.replaceChildren(form, el('div', {class: 'auf-side'}, card, el('div', {class: 'tl-card'}, el('h3', {}, 'Zeitplan Mach3'), el('div', {class: 'tl-scroll'}, plan), el('p', {class: 'tl-mute'}, 'Nach Leitfaden Teil 2, S. 11. Der Zeitplan steht auch in der PDF.'))));
+    put(wrap, form, el('div', {class: 'auf-side'}, card, el('div', {class: 'tl-card'}, el('h3', {}, 'Zeitplan Mach3'), el('div', {class: 'tl-scroll'}, plan), el('p', {class: 'tl-mute'}, 'Nach Leitfaden Teil 2, S. 11. Der Zeitplan steht auch in der PDF.'))));
     drawAnf(); preview();
   }
   const exB = el('button', {class: 'btn soft', type: 'button', onclick: () => { if (!TUWD.aufEmpty(a) && !exB.dataset.ok) { exB.dataset.ok = '1'; exB.textContent = 'Wirklich ersetzen? Noch einmal tippen'; setTimeout(() => { delete exB.dataset.ok; exB.textContent = 'Beispiel laden: Schaufel für den Roboterarm'; }, 4000); return; }
@@ -1105,15 +1107,15 @@ TOOLS.schaufel = root => {
   const verm = segBtns([['rand', 'Der Rand ist zu niedrig'], ['tempo', 'Der Arm schwenkt zu schnell'], ['klein', 'Die Schaufel ist zu klein']], () => st.verm, v => { st.verm = v; save(); }, 'Meine Vermutung');
   const anf = el('table', {class: 'auf-t sch-anf'});
   function paint() { hOut.textContent = st.h + ' mm'; const ok2 = zeit() < 45;
-    anf.replaceChildren(el('thead', {}, el('tr', {}, el('th', {}, 'Anforderung'), el('th', {}, 'Art'), el('th', {}, 'Stand'))), el('tbody', {},
+    put(anf, el('thead', {}, el('tr', {}, el('th', {}, 'Anforderung'), el('th', {}, 'Art'), el('th', {}, 'Stand'))), el('tbody', {},
       el('tr', {}, el('td', {}, 'Roboterarm schaufelt drei Murmeln in den Becher'), el('td', {}, 'muss'), el('td', {class: 'st'}, st.last == null ? 'noch nicht getestet' : st.last === 3 ? '+ erfüllt' : st.last > 0 ? 'o teilweise' : '− nicht erfüllt')),
       el('tr', {}, el('td', {}, 'Druckzeit unter 45 Minuten'), el('td', {}, 'soll'), el('td', {class: 'st'}, (ok2 ? '+ ' : '− ') + zeit() + ' min'))));
-    logB.replaceChildren.apply(logB, st.log.map(l => el('li', {}, l))); logB.hidden = !st.log.length; }
+    put(logB, st.log.map(l => el('li', {}, l))); logB.hidden = !st.log.length; }
   const VT = {rand: 'Rand zu niedrig', tempo: 'Arm zu schnell', klein: 'Schaufel zu klein'};
   let V = null, busy = false;
   function done(inCup) { st.last = inCup; const t = 'Rand ' + st.h + ' mm, ' + (st.v ? 'schnell' : 'langsam') + (st.verm ? ', Vermutung: ' + VT[st.verm] : '') + ' → ' + inCup + ' von 3 im Becher, Druckzeit ' + zeit() + ' min';
     st.log.push(t); st.log = st.log.slice(-6); save(); paint(); busy = false; goB.disabled = false;
-    res.replaceChildren(el('b', {}, inCup + ' von 3 Murmeln im Becher.'), el('span', {}, inCup === 3 ? (zeit() < 45 ? ' Beide Anforderungen erfüllt. So sieht M3 aus: verbessern, erneut testen, in der Mappe festhalten.' : ' Das Muss ist erfüllt, aber der Druck dauert jetzt zu lang. Das Team entscheidet, was wichtiger ist.')
+    put(res, el('b', {}, inCup + ' von 3 Murmeln im Becher.'), el('span', {}, inCup === 3 ? (zeit() < 45 ? ' Beide Anforderungen erfüllt. So sieht M3 aus: verbessern, erneut testen, in der Mappe festhalten.' : ' Das Muss ist erfüllt, aber der Druck dauert jetzt zu lang. Das Team entscheidet, was wichtiger ist.')
       : ' Beim Schwenken rollen Murmeln heraus. Stell eine Vermutung auf, ändere eine Sache und teste noch einmal.')); }
   const goB = el('button', {class: 'btn big', type: 'button', onclick: () => { if (busy) return; busy = true; goB.disabled = true; res.textContent = 'Der Arm schwenkt …'; const n = 3 - lost(); if (V) V.run(st.h, st.v, n, () => done(n)); else done(n); }}, 'Test am Roboterarm starten');
   root.append(el('div', {class: 'tl-cols sch'}, el('div', {class: 'tl-card'}, stage, el('p', {class: 'cap'}, 'Zum Drehen ziehen. Vereinfachtes Modell, alle Zahlen sind erfunden. Aufgabe nach dem Leitfaden, Teil 2, S. 5.')),

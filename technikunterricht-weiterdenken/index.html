@@ -855,14 +855,16 @@ const G = Object.fromEntries(GRAF.map(g => [g.datei, g]));
 function el(tag, attrs, ...kids) {
   const e = document.createElement(tag);
   for (const k in attrs || {}) { const v = attrs[k]; if (v == null || v === false) continue; if (k.startsWith('on')) e[k] = v; else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v === true ? '' : v); }
-  kids.flat().forEach(c => c != null && e.append(c.nodeType ? c : document.createTextNode(c)));
+  kids.flat(Infinity).forEach(c => c != null && c !== false && e.append(c.nodeType ? c : document.createTextNode(c)));
   return e;
 }
+/* Inhalt ersetzen: verschachtelte Listen auflösen, null und false auslassen */
+function put(node, ...kids) { node.replaceChildren(...kids.flat(Infinity).filter(c => c != null && c !== false).map(c => c.nodeType ? c : document.createTextNode(c))); }
 function gimg(id, extra) {
   const g = G[id]; if (!g) return el('span', {}, '');
   return el('img', Object.assign({src: 'grafiken/' + id + '.webp', width: g.w, height: g.h, alt: g.bildunterschrift, loading: 'lazy', 'data-zoom': '1'}, extra || {}));
 }
-function gfig(fig, id) { fig.replaceChildren(gimg(id), el('figcaption', {}, G[id] ? G[id].bildunterschrift : '')); }
+function gfig(fig, id) { put(fig, gimg(id), el('figcaption', {}, G[id] ? G[id].bildunterschrift : '')); }
 
 /* Kapitel */
 const SCR = $$('.scr');
@@ -918,7 +920,7 @@ function deck(root, items) {
   const prev = el('button', {class: 'btn soft', type: 'button', 'aria-label': 'Vorige Karte'}, '‹'), next = el('button', {class: 'btn soft', type: 'button', 'aria-label': 'Nächste Karte'}, '›');
   function draw() {
     const [g, t, p] = items[i];
-    stage.replaceChildren(el('div', {class: 'dk-card'}, el('div', {class: 'im'}, gimg(g, {loading: 'eager'})),
+    put(stage, el('div', {class: 'dk-card'}, el('div', {class: 'im'}, gimg(g, {loading: 'eager'})),
       el('div', {class: 'tx'}, el('span', {class: 'num'}, (i + 1) + ' / ' + items.length), el('h3', {}, t), p ? el('p', {html: p}) : null,
         G[g] ? el('p', {class: 'dk-cap'}, G[g].bildunterschrift) : null)));
     $$('button', dots).forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
@@ -966,7 +968,7 @@ $$('[data-chkreset]').forEach(b => b.onclick = () => { S.chk = {}; save(); $$('.
 
 /* Großansicht */
 const ov = $('#ov'), ovb = $('#ovb'); let ovBack = null;
-function openOv(node) { ovBack = document.activeElement; ovb.replaceChildren(node); ov.hidden = false; $('#ovx').focus(); }
+function openOv(node) { ovBack = document.activeElement; put(ovb, node); ov.hidden = false; $('#ovx').focus(); }
 function closeOv() { ov.hidden = true; ovb.replaceChildren(); if (ovBack && ovBack.focus) ovBack.focus(); }
 $('#ovx').onclick = closeOv; ov.addEventListener('click', e => { if (e.target === ov) closeOv(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ov.hidden) closeOv(); });
@@ -977,9 +979,9 @@ document.addEventListener('click', e => { const im = e.target.closest('img[data-
 (function () {
   const CH = {1: 5, 2: 5, 3: 5, 4: 5};
   $$('.mod[data-m]').forEach(a => { const m = +a.dataset.m, st = TUWD.status(m), box = $('.mstat', a); if (!box) return;
-    if (!st || !(st.seen || st.tool || st.chk || st.pdf)) { box.replaceChildren(el('span', {class: 'ms off'}, 'noch nicht begonnen')); return; }
+    if (!st || !(st.seen || st.tool || st.chk || st.pdf)) { put(box, el('span', {class: 'ms off'}, 'noch nicht begonnen')); return; }
     const pct = Math.round(100 * ((st.nch ? Math.min(1, st.seen / st.nch) : 0) + (st.tool ? 1 : 0) + Math.min(1, st.chk / CH[m]) + (st.pdf ? 1 : 0)) / 4);
-    box.replaceChildren(el('div', {class: 'mbar', role: 'img', 'aria-label': 'Stand in diesem Browser: ' + pct + ' Prozent'}, el('i', {style: 'width:' + pct + '%'})),
+    put(box, el('div', {class: 'mbar', role: 'img', 'aria-label': 'Stand in diesem Browser: ' + pct + ' Prozent'}, el('i', {style: 'width:' + pct + '%'})),
       el('span', {class: 'ms' + (st.nch && st.seen >= st.nch ? ' on' : '')}, 'Kapitel ' + st.seen + (st.nch ? ' von ' + st.nch : '')), el('span', {class: 'ms' + (st.tool ? ' on' : '')}, 'Werkzeug'),
       el('span', {class: 'ms' + (st.chk >= CH[m] ? ' on' : '')}, 'Selbstcheck ' + Math.min(st.chk, CH[m]) + ' von ' + CH[m]), el('span', {class: 'ms' + (st.pdf ? ' on' : '')}, 'PDF')); });
 })();
@@ -989,7 +991,7 @@ TOOLS.portfolio = root => {
   const inp = (k, ph) => { const n = el('input', {type: 'text', maxlength: 100, placeholder: ph}); n.value = pf[k]; n.oninput = () => { pf[k] = n.value; save(); }; return n; };
   const SLUG = {1: 'fachraumsystem-fortbildung', 2: 'machselbst-fortbildung', 3: 'sicherheit-fortbildung', 4: 'vision-fortbildung'};
   function draw() { const have = TUWD.parts().map(p => p.id);
-    list.replaceChildren.apply(list, TUWD.PARTS.map(p => el('li', {class: have.includes(p.id) ? 'on' : ''}, el('span', {class: 'pf-m'}, 'Modul ' + p.m), el('b', {}, p.t), have.includes(p.id) ? el('span', {class: 'pf-s'}, 'ist dabei') : el('a', {href: '../' + SLUG[p.m] + '/'}, 'noch leer, zum Modul'))));
+    put(list, TUWD.PARTS.map(p => el('li', {class: have.includes(p.id) ? 'on' : ''}, el('span', {class: 'pf-m'}, 'Modul ' + p.m), el('b', {}, p.t), have.includes(p.id) ? el('span', {class: 'pf-s'}, 'ist dabei') : el('a', {href: '../' + SLUG[p.m] + '/'}, 'noch leer, zum Modul'))));
     return have.length; }
   const pdfB = el('button', {class: 'btn big', type: 'button', onclick: () => { const parts = TUWD.parts(), P = TUWD.pdf({}); if (!P) return noPdf(info); const d = P.doc;
     P.box(0, 0, P.W, 96, [3, 85, 145]); P.font(1, 10, [253, 203, 1]); d.text('TECHNIKUNTERRICHT WEITERDENKEN · PORTFOLIO DER FACHGRUPPE', P.M, 30);
