@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script>(function(){try{var q=location.search,on=localStorage.getItem("lp-badges")==="1";if(/[?&]badges=(0|aus)(&|$)/.test(q)){localStorage.removeItem("lp-badges");on=false;}else if(/[?&]badges(=1|=an)?(&|$)/.test(q)){localStorage.setItem("lp-badges","1");on=true;}if(on)document.documentElement.classList.add("lp-badges");}catch(e){}})();</script><style>html:not(.lp-badges) .lpb{display:none!important}html.lp-badges .lpnb{display:none!important}</style><script>/* Lernplattformen auf GitHub Pages: Speichern ohne claude.ai */
+(function(){if(window.claude)return;var T={pdf:'application/pdf',txt:'text/plain;charset=utf-8',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',json:'application/json',csv:'text/csv;charset=utf-8',html:'text/html;charset=utf-8',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',ino:'text/plain;charset=utf-8'};
+var dl={save:function(o){return new Promise(function(res,rej){try{var n=(o&&o.filename)||'datei',x=(n.split('.').pop()||'').toLowerCase(),d=o.data,b=d instanceof Blob?d:new Blob([d],{type:T[x]||'application/octet-stream'});var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u);},4000);res();}catch(e){rej({code:'failed',message:String(e)});}});}};
+window.claude={use:function(n){return Promise.resolve(n==='downloads'?dl:null);}};})();</script><meta property="og:type" content="website"><meta property="og:title" content="Gefährdungsbeurteilung AWT"><meta property="og:description" content="Für Lehrkräfte in Technik, Hauswirtschaft, Textil und Wirtschaft: Gefährdungsbeurteilungen mit Vorschlägen zum Anklicken erstellen, alle an einem Ort sammeln und im Kreislauf mit Wirksamkeitsprüfung fortschreiben. Mit Tätigkeitsbeschränkungen nach RiSU 2023 und Maßnahmen nach S-T-O-P. Ergebnis als PDF mit einer Seite je Gefährdungsbeurteilung."><meta property="og:url" content="https://deintechniklehrer.github.io/Lernplattformen/gefaehrdungsbeurteilung/"><meta property="og:image" content="https://deintechniklehrer.github.io/Lernplattformen/vorschau/Vorschau_Gefaehrdungsbeurteilung.jpg?v=9f1c0b99"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Für Lehrkräfte in Technik, Hauswirtschaft, Textil und Wirtschaft: Gefährdungsbeurteilungen mit Vorschlägen zum Anklicken erstellen, alle an einem Ort sammeln und im Kreislauf mit Wirksamkeitsprüfung fortschreiben. Mit Tätigkeitsbeschränkungen nach RiSU 2023 und Maßnahmen nach S-T-O-P. Ergebnis als PDF mit einer Seite je Gefährdungsbeurteilung."><script>try{var t=localStorage.getItem('lp-theme');if(t)document.documentElement.setAttribute('data-theme',t);var d=localStorage.getItem('lp-design');if(/^[abdfz]$/.test(d||''))document.documentElement.setAttribute('data-design',d)}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gefährdungsbeurteilung AWT</title>
+<meta name="description" content="Für Lehrkräfte in Technik, Hauswirtschaft, Textil und Wirtschaft: Gefährdungsbeurteilungen mit Vorschlägen zum Anklicken erstellen, alle an einem Ort sammeln und im Kreislauf überprüfen. Ergebnis als PDF mit einer Seite je Gefährdungsbeurteilung.">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+/* Gefährdungsbeurteilung AWT (seit 22.12.2026). Farben nur über Variablen, hell und dunkel. */
+:root{--bg:#F3F6F9;--surface:#fff;--surface-2:#EEF2F6;--ink:#17212B;--muted:#56626E;--line:#D5DDE5;--accent:#035591;--accent-2:#57AFDB;--on:#fff;
+  --r1:#2E8B57;--r1bg:#DFF0E5;--r2:#9A6B00;--r2bg:#FFF0C8;--r3:#C23B37;--r3bg:#FADCDA;--warnbg:#FFF6DC;--warnln:#E0A800;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;--font:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;--r:14px}
+:root[data-theme="dark"]{--bg:#0F151C;--surface:#182029;--surface-2:#202A35;--ink:#E8EEF4;--muted:#A6B2BE;--line:#2F3B48;--accent:#57AFDB;--accent-2:#8FD0F0;--on:#0F151C;
+  --r1:#6FCF97;--r1bg:#17352A;--r2:#F2C94C;--r2bg:#3A3010;--r3:#FF8A85;--r3bg:#40201F;--warnbg:#332A0E;--warnln:#E0A800}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F151C;--surface:#182029;--surface-2:#202A35;--ink:#E8EEF4;--muted:#A6B2BE;--line:#2F3B48;--accent:#57AFDB;--accent-2:#8FD0F0;--on:#0F151C;
+  --r1:#6FCF97;--r1bg:#17352A;--r2:#F2C94C;--r2bg:#3A3010;--r3:#FF8A85;--r3bg:#40201F;--warnbg:#332A0E;--warnln:#E0A800}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--font);overflow-wrap:anywhere}
+a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0}
+p{margin:0}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between;max-width:1180px;margin:0 auto;padding:12px 18px}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.gsym{flex:0 0 auto}
+.brand h1{font-size:1.55rem}
+.brand p{color:var(--muted);font-size:.95rem}
+.tools{display:flex;gap:8px;align-items:center}
+main{max-width:1180px;margin:0 auto;padding:6px 18px 30px}
+.scr{display:grid;gap:16px;min-width:0}
+.scr>*{min-width:0}
+h2{font-size:2rem}
+h3{font-size:1.4rem}
+.lead{max-width:62em;font-size:1.08rem}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--accent);color:var(--on);font:600 1rem/1.2 var(--font);cursor:pointer;text-decoration:none}
+.btn.soft{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+.btn.big{min-height:52px;font-size:1.1rem;padding:10px 24px}
+.btn.mini{min-height:38px;padding:4px 12px;font-size:.92rem}
+.btn.danger{background:transparent;color:var(--r3);border:1px solid var(--r3)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;color:var(--muted)}
+.lic{max-width:1180px;margin:0 auto;padding:10px 18px 24px;color:var(--muted);font-size:.9rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px;min-width:0}
+.ic{width:44px;height:44px;flex:0 0 auto;color:var(--accent)}
+.ic svg{width:100%;height:100%;display:block}
+/* Start */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:center;background:#035591;color:#fff;border-radius:18px;padding:22px}
+.hero h2{font-size:2.2rem}
+.hero .kick{font:700 .9rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#FDCB01}
+.hero-t{display:grid;gap:12px}
+.hero .btn{background:#FDCB01;color:#17212B;justify-self:start}
+.hero svg{width:100%;height:auto;max-height:300px}
+@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero h2{font-size:1.8rem}.hero .kreis{max-width:340px;margin:0 auto}}
+.kopf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.kopf{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;gap:4px;min-width:0}
+.f>span{font-weight:600;font-size:.95rem}
+.f input,.f select,.f textarea,.in{width:100%;min-height:44px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:1rem/1.3 var(--font)}
+.f textarea{min-height:70px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;padding:5px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 .95rem/1.2 var(--font);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:0;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{min-height:42px;padding:6px 12px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);font:600 .95rem/1.2 var(--font);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on)}
+/* Ordner */
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.gk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:10px;align-content:start;min-width:0}
+.gk-h{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.gk-h h3{font-size:1.3rem}
+.gk-m{color:var(--muted);font-size:.92rem}
+.st{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font:700 .85rem/1.3 var(--font);border:1.5px solid var(--line);background:var(--surface-2)}
+.st i{width:10px;height:10px;border-radius:50%;background:var(--muted);display:inline-block}
+.st.s-ok{border-color:var(--r1);background:var(--r1bg)}.st.s-ok i{background:var(--r1)}
+.st.s-todo{border-color:var(--r2);background:var(--r2bg)}.st.s-todo i{background:var(--r2)}
+.st.s-due{border-color:var(--r3);background:var(--r3bg)}.st.s-due i{background:var(--r3)}
+.rk{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;border-radius:8px;font:700 1rem/1 var(--display);border:1.5px solid var(--line);background:var(--surface-2)}
+.rk.r1{background:var(--r1bg);border-color:var(--r1);color:var(--r1)}.rk.r2{background:var(--r2bg);border-color:var(--r2);color:var(--r2)}.rk.r3{background:var(--r3bg);border-color:var(--r3);color:var(--r3)}
+.leer{border:2px dashed var(--line);border-radius:var(--r);padding:26px;text-align:center;display:grid;gap:10px;justify-items:center;color:var(--muted)}
+.note{background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.warn{background:var(--warnbg);border:1px solid var(--warnln);border-left-width:6px;border-radius:10px;padding:10px 12px}
+.stop{background:var(--r3bg);border:1px solid var(--r3);border-left-width:6px;border-radius:10px;padding:10px 12px}
+.good{background:var(--r1bg);border:1px solid var(--r1);border-left-width:6px;border-radius:10px;padding:10px 12px}
+/* Assistent */
+.ed-h{display:flex;gap:14px;align-items:center;min-width:0}
+.ed-h .ic{width:56px;height:56px}
+.ed-h h2{font-size:1.8rem}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.steps button{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 5px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 .93rem/1.1 var(--font);cursor:pointer}
+.steps button b{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--surface-2);font:700 1.05rem/1 var(--display)}
+.steps button[aria-current="step"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.steps button[aria-current="step"] b{background:var(--on);color:var(--accent)}
+.steps button.done b{background:var(--r1bg);color:var(--r1)}
+.stp{display:grid;gap:14px;min-width:0}
+.why{display:flex;gap:12px;align-items:flex-start;background:var(--surface-2);border-radius:var(--r);padding:12px 14px}
+.why b{font-family:var(--display);font-size:1.15rem}
+.why .q{color:var(--muted);font-size:.88rem}
+.kat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.kat button{display:grid;gap:6px;justify-items:center;text-align:center;padding:12px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 .92rem/1.2 var(--font);cursor:pointer;min-width:0}
+.kat button .ic{width:46px;height:46px}
+.kat button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.kat button small{font-weight:400;color:var(--muted)}
+.risu{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--surface)}
+.risu .stufe{flex:0 0 auto;min-width:64px;height:54px;padding:0 10px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 1.5rem/1 var(--display);background:var(--accent);color:var(--on)}
+.risu.no .stufe{background:var(--r3);color:#fff}
+.vs{display:grid;gap:8px}
+.vs label{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;min-width:0}
+.vs label:has(input:checked){border-color:var(--accent);background:var(--surface-2)}
+.vs input{margin-top:3px;width:20px;height:20px;flex:0 0 auto;accent-color:var(--accent)}
+.vs .gi{width:26px;height:26px;flex:0 0 auto;color:var(--accent)}
+.vs .gi svg{width:100%;height:100%}
+.vs .tx{min-width:0}
+.vs small{display:block;color:var(--muted)}
+.grp{display:grid;gap:8px}
+.grp>h4{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.sb{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--on);font:700 1.1rem/1 var(--display);flex:0 0 auto}
+.it{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+.it-h{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;min-width:0}
+.it-h>div{min-width:0}
+.it-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.it-g{grid-template-columns:minmax(0,1fr)}}
+.x{flex:0 0 auto;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:1.2rem;cursor:pointer}
+.add{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;gap:8px;align-items:end}
+@media (max-width:640px){.add{grid-template-columns:minmax(0,1fr)}}
+.amp{display:flex;flex-wrap:wrap;gap:8px}
+.amp button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 .95rem/1.2 var(--font);cursor:pointer}
+.amp button i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.amp button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.lgq{display:grid;gap:8px}
+.lgq>div{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.lgq>div>span{flex:1 1 260px;min-width:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.tbl table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:var(--surface-2);font-weight:700}
+.tbl tr:last-child td{border-bottom:0}
+.nav2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
+.mx{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px;max-width:420px;font-size:.85rem}
+.mx div{padding:6px;border-radius:6px;text-align:center}
+.mx .h{color:var(--muted);text-align:left;padding-left:0}
+.mx .c1{background:var(--r1bg);color:var(--r1);font-weight:700}.mx .c2{background:var(--r2bg);color:var(--r2);font-weight:700}.mx .c3{background:var(--r3bg);color:var(--r3);font-weight:700}
+/* Wissen */
+.wg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.wg{grid-template-columns:minmax(0,1fr)}}
+.fig{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;gap:8px}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:.9rem;color:var(--muted)}
+.kr text{font-family:var(--font);fill:var(--ink)}
+.kr .n{font-family:var(--display);font-weight:700;fill:var(--on)}
+.kr .k{fill:var(--accent)}
+.kr .ring{stroke:var(--line)}
+.kr g[role=button]{cursor:pointer}
+.kr g[aria-pressed="true"] .k{fill:#FDCB01}.kr g[aria-pressed="true"] .n{fill:#17212B}
+.hero .kr text{fill:#fff}.hero .kr .k{fill:#fff}.hero .kr .n{fill:#035591}.hero .kr .ring{stroke:rgba(255,255,255,.35)}
+.stopg{display:grid;gap:8px}
+.stopg>div{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.stopg>div:nth-child(1){margin-right:0}.stopg>div:nth-child(2){margin-left:4%}.stopg>div:nth-child(3){margin-left:8%}.stopg>div:nth-child(4){margin-left:12%}
+.src{font-size:.9rem;color:var(--muted)}
+.src li{margin-bottom:4px}
+/* Dialog */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:60}
+.ovb{background:var(--surface);color:var(--ink);border-radius:var(--r);padding:18px;max-width:560px;width:100%;max-height:90vh;overflow:auto;display:grid;gap:12px}
+@media (max-width:480px){main{padding:6px 12px 24px}.top{padding:10px 12px;flex-wrap:wrap;gap:6px}.tools{margin-left:auto}.gsym{width:38px;height:38px}.brand h1{font-size:1.3rem}.brand p{display:none}.hero{padding:16px}.card{padding:12px}h2{font-size:1.7rem}.ed-h h2{font-size:1.45rem}}
+
+.rk{white-space:nowrap;flex:none}
+.pager[hidden]{display:none}
+
+</style>
+<link rel="stylesheet" href="../assets/lp-shell.css"><script src="../assets/lp-shell.js"></script><style id="lp-design">html{--lps-pat-img:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20360%201000%22%20preserveAspectRatio%3D%22xMidYMax%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%22.3%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22/%3E%3Cstop%20offset%3D%22.72%22%20stop-color%3D%22%23fff%22/%3E%3C/linearGradient%3E%3Cmask%20id%3D%22m%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22360%22%20height%3D%221000%22%3E%3Crect%20width%3D%22360%22%20height%3D%221000%22%20fill%3D%22url%28%23f%29%22/%3E%3C/mask%3E%3C/defs%3E%3Cg%20mask%3D%22url%28%23m%29%22%3E%3Cg%20transform%3D%22translate%288%201000%29%20scale%280.8%29%22%3E%3Cpath%20d%3D%22M0%200V-90l38-26v26l38-26v26l38-26V0z%22%20fill%3D%22%23000%22%20fill-opacity%3D%220.35%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28110%201000%29%20scale%280.8%29%22%3E%3Cpath%20d%3D%22M0%200L12-170L24%200M-4-150h32M0-130h24%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28138%201000%29%20scale%280.75%29%22%3E%3Cpath%20d%3D%22M0%200V-158h78V0z%22%20fill%3D%22%23000%22%20fill-opacity%3D%220.35%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22/%3E%3Crect%20x%3D%2210%22%20y%3D%22-144%22%20width%3D%2212%22%20height%3D%2212%22/%3E%3Crect%20x%3D%2210%22%20y%3D%22-118%22%20width%3D%2212%22%20height%3D%2212%22/%3E%3Crect%20x%3D%2210%22%20y%3D%22-92%22%20width%3D%2212%22%20height%3D%2212%22/%3E%3Crect%20x%3D%2210%22%20y%3D%22-66%22%20width%3D%2212%22%20height%3D%2212%22/%3E%3Crect%20x%3D%2210%22%20y%3D%22-40%22%20width%3D%2212%22%20height%3D%2212%22/%3E%3Crect%20x%3D%2232%22%20y%3D%22-144%22%20width%3D%2212%22%20height%3D%2212%22/%3E%3Crect%20x%3D%2232%22%20y%3D%22-118%22%20width%3D%2212%22%20height%3D%2212%22/%3E%3Crect%20x%3D%2232%22%20y%3D%22-92%22%20width%3D%2212%22%20height%3D%2212%22/%3E%3Crect%20x%3D%2232%22%20y%3D%22-66%22%20width%3D%2212%22%20height%3D%2212%22/%3E%3Crect%20x%3D%2232%22%20y%3D%22-40%22%20width%3D%2212%22%20height%3D%2212%22/%3E%3Crect%20x%3D%2254%22%20y%3D%22-144%22%20width%3D%2212%22%20height%3D%2212%22/%3E%3Crect%20x%3D%2254%22%20y%3D%22-118%22%20width%3D%2212%22%20height%3D%2212%22/%3E%3Crect%20x%3D%2254%22%20y%3D%22-92%22%20width%3D%2212%22%20height%3D%2212%22/%3E%3Crect%20x%3D%2254%22%20y%3D%22-66%22%20width%3D%2212%22%20height%3D%2212%22/%3E%3Crect%20x%3D%2254%22%20y%3D%22-40%22%20width%3D%2212%22%20height%3D%2212%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28205%201000%29%20scale%280.72%29%22%3E%3Cpath%20d%3D%22M0%200V-98l56-48%2056%2048V0z%22%20fill%3D%22%23000%22%20fill-opacity%3D%220.35%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22/%3E%3Crect%20x%3D%2244%22%20y%3D%22-42%22%20width%3D%2222%22%20height%3D%2242%22%20fill-opacity%3D%22.6%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28300%201000%29%20scale%280.8%29%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-34%22%20r%3D%2216%22%20fill-opacity%3D%22.5%22/%3E%3Cpath%20d%3D%22M0-18V0%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28338%201000%29%20scale%280.75%29%22%3E%3Cpath%20d%3D%22M-5%200L0-170L5%200M0-170v-44M0-170l38%2022M0-170l-38%2022%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3Cpath%20d%3D%22M0%20999H360%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22/%3E%3C/g%3E%3C/svg%3E")}html:not([data-design]){--lps-panel:#161d24!important;--lps-side-bg:#161d24;--lps-panel-ink:#eef3f6;--lps-pat:#99a3ad;--lps-pat-op:0.5;--lps-layer-on:#a2acb4;--lps-side-edge:none;--lps-wash:rgba(255,255,255,.1);--lps-wash2:rgba(255,255,255,.16);--lps-sep:rgba(255,255,255,.14);--lps-layer:rgba(255,255,255,.18);--lps-mini:rgba(255,255,255,.25)}html:not([data-design])[data-theme="dark"]{--lps-panel:#161d24!important;--lps-side-bg:#161d24;--lps-panel-ink:#eef3f6;--lps-pat:#99a3ad;--lps-pat-op:0.5;--lps-layer-on:#a2acb4;--lps-side-edge:none;--lps-wash:rgba(255,255,255,.1);--lps-wash2:rgba(255,255,255,.16);--lps-sep:rgba(255,255,255,.14);--lps-layer:rgba(255,255,255,.18);--lps-mini:rgba(255,255,255,.25)}@media(prefers-color-scheme:dark){html:not([data-design]):not([data-theme="light"]){--lps-panel:#161d24!important;--lps-side-bg:#161d24;--lps-panel-ink:#eef3f6;--lps-pat:#99a3ad;--lps-pat-op:0.5;--lps-layer-on:#a2acb4;--lps-side-edge:none;--lps-wash:rgba(255,255,255,.1);--lps-wash2:rgba(255,255,255,.16);--lps-sep:rgba(255,255,255,.14);--lps-layer:rgba(255,255,255,.18);--lps-mini:rgba(255,255,255,.25)}}html:not([data-design]){--lps-c1:#46586a;--lps-c1s:#e5e8ea;--lps-c1i:#384655}html:not([data-design]) .st-head,html:not([data-design]) .chead{--c:#46586a;--on-accent:#ffffff;background:#46586a!important;color:#ffffff!important}html:not([data-design]) .lps-st[aria-current],html:not([data-design]) .lps-g[aria-current]{background:#46586a!important;border-color:#46586a!important}html:not([data-design])[data-theme="dark"]{--lps-c1:#99a3ad;--lps-c1s:#1f282b;--lps-c1i:#b9c0c6}html:not([data-design])[data-theme="dark"] .st-head,html:not([data-design])[data-theme="dark"] .chead{--c:#99a3ad;--on-accent:#0f1512;background:#99a3ad!important;color:#0f1512!important}html:not([data-design])[data-theme="dark"] .lps-st[aria-current],html:not([data-design])[data-theme="dark"] .lps-g[aria-current]{background:#99a3ad!important;border-color:#99a3ad!important}@media(prefers-color-scheme:dark){html:not([data-design]):not([data-theme="light"]){--lps-c1:#99a3ad;--lps-c1s:#1f282b;--lps-c1i:#b9c0c6}html:not([data-design]):not([data-theme="light"]) .st-head,html:not([data-design]):not([data-theme="light"]) .chead{--c:#99a3ad;--on-accent:#0f1512;background:#99a3ad!important;color:#0f1512!important}html:not([data-design]):not([data-theme="light"]) .lps-st[aria-current],html:not([data-design]):not([data-theme="light"]) .lps-g[aria-current]{background:#99a3ad!important;border-color:#99a3ad!important}}html[data-design="a"]{--lps-panel:#eceef0!important;--lps-side-bg:#eceef0;--lps-panel-ink:#14232f;--lps-pat:#46586a;--lps-pat-op:0.3;--lps-layer-on:#46586a;--lps-side-edge:inset -4px 0 0 #b9c0c6;--lps-wash:rgba(0,0,0,.06);--lps-wash2:rgba(0,0,0,.09);--lps-sep:rgba(0,0,0,.14);--lps-layer:rgba(0,0,0,.13);--lps-mini:rgba(0,0,0,.22)}html[data-design="a"][data-theme="dark"]{--lps-panel:#161d24!important;--lps-side-bg:#161d24;--lps-panel-ink:#eef3f6;--lps-pat:#b9c0c6;--lps-pat-op:0.42;--lps-layer-on:#b9c0c6;--lps-side-edge:none;--lps-wash:rgba(255,255,255,.1);--lps-wash2:rgba(255,255,255,.16);--lps-sep:rgba(255,255,255,.14);--lps-layer:rgba(255,255,255,.18);--lps-mini:rgba(255,255,255,.25)}@media(prefers-color-scheme:dark){html[data-design="a"]:not([data-theme="light"]){--lps-panel:#161d24!important;--lps-side-bg:#161d24;--lps-panel-ink:#eef3f6;--lps-pat:#b9c0c6;--lps-pat-op:0.42;--lps-layer-on:#b9c0c6;--lps-side-edge:none;--lps-wash:rgba(255,255,255,.1);--lps-wash2:rgba(255,255,255,.16);--lps-sep:rgba(255,255,255,.14);--lps-layer:rgba(255,255,255,.18);--lps-mini:rgba(255,255,255,.25)}}html[data-design="a"]{--lps-c1:#46586a;--lps-c1s:#e5e8ea;--lps-c1i:#384655}html[data-design="a"] .st-head,html[data-design="a"] .chead{--c:#46586a;--on-accent:#ffffff;background:#46586a!important;color:#ffffff!important}html[data-design="a"] .lps-st[aria-current],html[data-design="a"] .lps-g[aria-current]{background:#46586a!important;border-color:#46586a!important}html[data-design="a"][data-theme="dark"]{--lps-c1:#99a3ad;--lps-c1s:#1f282b;--lps-c1i:#b9c0c6}html[data-design="a"][data-theme="dark"] .st-head,html[data-design="a"][data-theme="dark"] .chead{--c:#99a3ad;--on-accent:#0f1512;background:#99a3ad!important;color:#0f1512!important}html[data-design="a"][data-theme="dark"] .lps-st[aria-current],html[data-design="a"][data-theme="dark"] .lps-g[aria-current]{background:#99a3ad!important;border-color:#99a3ad!important}@media(prefers-color-scheme:dark){html[data-design="a"]:not([data-theme="light"]){--lps-c1:#99a3ad;--lps-c1s:#1f282b;--lps-c1i:#b9c0c6}html[data-design="a"]:not([data-theme="light"]) .st-head,html[data-design="a"]:not([data-theme="light"]) .chead{--c:#99a3ad;--on-accent:#0f1512;background:#99a3ad!important;color:#0f1512!important}html[data-design="a"]:not([data-theme="light"]) .lps-st[aria-current],html[data-design="a"]:not([data-theme="light"]) .lps-g[aria-current]{background:#99a3ad!important;border-color:#99a3ad!important}}html[data-design="b"]{--lps-panel:#46586a!important;--lps-side-bg:#46586a;--lps-panel-ink:#ffffff;--lps-pat:#ffffff;--lps-pat-op:0.3;--lps-layer-on:#ffffff;--lps-side-edge:none;--lps-wash:rgba(255,255,255,.1);--lps-wash2:rgba(255,255,255,.16);--lps-sep:rgba(255,255,255,.14);--lps-layer:rgba(255,255,255,.18);--lps-mini:rgba(255,255,255,.25)}html[data-design="b"][data-theme="dark"]{--lps-panel:#384655!important;--lps-side-bg:#384655;--lps-panel-ink:#ffffff;--lps-pat:#ffffff;--lps-pat-op:0.24;--lps-layer-on:#b5bcc3;--lps-side-edge:none;--lps-wash:rgba(255,255,255,.1);--lps-wash2:rgba(255,255,255,.16);--lps-sep:rgba(255,255,255,.14);--lps-layer:rgba(255,255,255,.18);--lps-mini:rgba(255,255,255,.25)}@media(prefers-color-scheme:dark){html[data-design="b"]:not([data-theme="light"]){--lps-panel:#384655!important;--lps-side-bg:#384655;--lps-panel-ink:#ffffff;--lps-pat:#ffffff;--lps-pat-op:0.24;--lps-layer-on:#b5bcc3;--lps-side-edge:none;--lps-wash:rgba(255,255,255,.1);--lps-wash2:rgba(255,255,255,.16);--lps-sep:rgba(255,255,255,.14);--lps-layer:rgba(255,255,255,.18);--lps-mini:rgba(255,255,255,.25)}}html[data-design="b"]{--lps-c1:#46586a;--lps-c1s:#e5e8ea;--lps-c1i:#384655}html[data-design="b"] .st-head,html[data-design="b"] .chead{--c:#46586a;--on-accent:#ffffff;background:#46586a!important;color:#ffffff!important}html[data-design="b"] .lps-st[aria-current],html[data-design="b"] .lps-g[aria-current]{background:#46586a!important;border-color:#46586a!important}html[data-design="b"][data-theme="dark"]{--lps-c1:#99a3ad;--lps-c1s:#1f282b;--lps-c1i:#b9c0c6}html[data-design="b"][data-theme="dark"] .st-head,html[data-design="b"][data-theme="dark"] .chead{--c:#99a3ad;--on-accent:#0f1512;background:#99a3ad!important;color:#0f1512!important}html[data-design="b"][data-theme="dark"] .lps-st[aria-current],html[data-design="b"][data-theme="dark"] .lps-g[aria-current]{background:#99a3ad!important;border-color:#99a3ad!important}@media(prefers-color-scheme:dark){html[data-design="b"]:not([data-theme="light"]){--lps-c1:#99a3ad;--lps-c1s:#1f282b;--lps-c1i:#b9c0c6}html[data-design="b"]:not([data-theme="light"]) .st-head,html[data-design="b"]:not([data-theme="light"]) .chead{--c:#99a3ad;--on-accent:#0f1512;background:#99a3ad!important;color:#0f1512!important}html[data-design="b"]:not([data-theme="light"]) .lps-st[aria-current],html[data-design="b"]:not([data-theme="light"]) .lps-g[aria-current]{background:#99a3ad!important;border-color:#99a3ad!important}}html[data-design="d"]{--lps-panel:#fcf9f2!important;--lps-side-bg:#fcf9f2;--lps-panel-ink:#2a2520;--lps-pat:#46586a;--lps-pat-op:0.3;--lps-layer-on:#46586a;--lps-side-edge:inset 0 12px 0 #46586a;--lps-wash:rgba(0,0,0,.06);--lps-wash2:rgba(0,0,0,.09);--lps-sep:rgba(0,0,0,.14);--lps-layer:rgba(0,0,0,.13);--lps-mini:rgba(0,0,0,.22)}html[data-design="d"][data-theme="dark"]{--lps-panel:#2a2723!important;--lps-side-bg:#2a2723;--lps-panel-ink:#f4eee1;--lps-pat:#8c97a3;--lps-pat-op:0.38;--lps-layer-on:#8c97a3;--lps-side-edge:inset 0 12px 0 #8c97a3;--lps-wash:rgba(255,255,255,.1);--lps-wash2:rgba(255,255,255,.16);--lps-sep:rgba(255,255,255,.14);--lps-layer:rgba(255,255,255,.18);--lps-mini:rgba(255,255,255,.25)}@media(prefers-color-scheme:dark){html[data-design="d"]:not([data-theme="light"]){--lps-panel:#2a2723!important;--lps-side-bg:#2a2723;--lps-panel-ink:#f4eee1;--lps-pat:#8c97a3;--lps-pat-op:0.38;--lps-layer-on:#8c97a3;--lps-side-edge:inset 0 12px 0 #8c97a3;--lps-wash:rgba(255,255,255,.1);--lps-wash2:rgba(255,255,255,.16);--lps-sep:rgba(255,255,255,.14);--lps-layer:rgba(255,255,255,.18);--lps-mini:rgba(255,255,255,.25)}}html[data-design="d"]{--lps-c1:#46586a;--lps-c1s:#e5e8ea;--lps-c1i:#384655}html[data-design="d"] .st-head,html[data-design="d"] .chead{--c:#46586a;--on-accent:#ffffff;background:#46586a!important;color:#ffffff!important}html[data-design="d"] .lps-st[aria-current],html[data-design="d"] .lps-g[aria-current]{background:#46586a!important;border-color:#46586a!important}html[data-design="d"][data-theme="dark"]{--lps-c1:#99a3ad;--lps-c1s:#1f282b;--lps-c1i:#b9c0c6}html[data-design="d"][data-theme="dark"] .st-head,html[data-design="d"][data-theme="dark"] .chead{--c:#99a3ad;--on-accent:#0f1512;background:#99a3ad!important;color:#0f1512!important}html[data-design="d"][data-theme="dark"] .lps-st[aria-current],html[data-design="d"][data-theme="dark"] .lps-g[aria-current]{background:#99a3ad!important;border-color:#99a3ad!important}@media(prefers-color-scheme:dark){html[data-design="d"]:not([data-theme="light"]){--lps-c1:#99a3ad;--lps-c1s:#1f282b;--lps-c1i:#b9c0c6}html[data-design="d"]:not([data-theme="light"]) .st-head,html[data-design="d"]:not([data-theme="light"]) .chead{--c:#99a3ad;--on-accent:#0f1512;background:#99a3ad!important;color:#0f1512!important}html[data-design="d"]:not([data-theme="light"]) .lps-st[aria-current],html[data-design="d"]:not([data-theme="light"]) .lps-g[aria-current]{background:#99a3ad!important;border-color:#99a3ad!important}}html[data-design="f"]{--lps-panel:#ffffff!important;--lps-side-bg:#ffffff;--lps-panel-ink:#14232f;--lps-pat:#46586a;--lps-pat-op:0.24;--lps-layer-on:#46586a;--lps-side-edge:inset -8px 0 0 #46586a;--lps-wash:rgba(0,0,0,.06);--lps-wash2:rgba(0,0,0,.09);--lps-sep:rgba(0,0,0,.14);--lps-layer:rgba(0,0,0,.13);--lps-mini:rgba(0,0,0,.22)}html[data-design="f"][data-theme="dark"]{--lps-panel:#1b1e22!important;--lps-side-bg:#1b1e22;--lps-panel-ink:#f1f3f5;--lps-pat:#7a8794;--lps-pat-op:0.32;--lps-layer-on:#7a8794;--lps-side-edge:inset -8px 0 0 #7a8794;--lps-wash:rgba(255,255,255,.1);--lps-wash2:rgba(255,255,255,.16);--lps-sep:rgba(255,255,255,.14);--lps-layer:rgba(255,255,255,.18);--lps-mini:rgba(255,255,255,.25)}@media(prefers-color-scheme:dark){html[data-design="f"]:not([data-theme="light"]){--lps-panel:#1b1e22!important;--lps-side-bg:#1b1e22;--lps-panel-ink:#f1f3f5;--lps-pat:#7a8794;--lps-pat-op:0.32;--lps-layer-on:#7a8794;--lps-side-edge:inset -8px 0 0 #7a8794;--lps-wash:rgba(255,255,255,.1);--lps-wash2:rgba(255,255,255,.16);--lps-sep:rgba(255,255,255,.14);--lps-layer:rgba(255,255,255,.18);--lps-mini:rgba(255,255,255,.25)}}html[data-design="f"]{--lps-c1:#46586a;--lps-c1s:#e5e8ea;--lps-c1i:#384655}html[data-design="f"] .st-head,html[data-design="f"] .chead{--c:#46586a;--on-accent:#ffffff;background:#46586a!important;color:#ffffff!important}html[data-design="f"] .lps-st[aria-current],html[data-design="f"] .lps-g[aria-current]{background:#46586a!important;border-color:#46586a!important}html[data-design="f"][data-theme="dark"]{--lps-c1:#99a3ad;--lps-c1s:#1f282b;--lps-c1i:#b9c0c6}html[data-design="f"][data-theme="dark"] .st-head,html[data-design="f"][data-theme="dark"] .chead{--c:#99a3ad;--on-accent:#0f1512;background:#99a3ad!important;color:#0f1512!important}html[data-design="f"][data-theme="dark"] .lps-st[aria-current],html[data-design="f"][data-theme="dark"] .lps-g[aria-current]{background:#99a3ad!important;border-color:#99a3ad!important}@media(prefers-color-scheme:dark){html[data-design="f"]:not([data-theme="light"]){--lps-c1:#99a3ad;--lps-c1s:#1f282b;--lps-c1i:#b9c0c6}html[data-design="f"]:not([data-theme="light"]) .st-head,html[data-design="f"]:not([data-theme="light"]) .chead{--c:#99a3ad;--on-accent:#0f1512;background:#99a3ad!important;color:#0f1512!important}html[data-design="f"]:not([data-theme="light"]) .lps-st[aria-current],html[data-design="f"]:not([data-theme="light"]) .lps-g[aria-current]{background:#99a3ad!important;border-color:#99a3ad!important}}html[data-design="z"]{--lps-panel:#161d24!important;--lps-side-bg:radial-gradient(ellipse at 30% 90%,#2a3540 0,#080b0e 78%);--lps-panel-ink:#eef3f6;--lps-pat:#a2acb4;--lps-pat-op:0.85;--lps-layer-on:#a2acb4;--lps-side-edge:none;--lps-wash:rgba(255,255,255,.1);--lps-wash2:rgba(255,255,255,.16);--lps-sep:rgba(255,255,255,.14);--lps-layer:rgba(255,255,255,.18);--lps-mini:rgba(255,255,255,.25)}html[data-design="z"][data-theme="dark"]{--lps-panel:#161d24!important;--lps-side-bg:radial-gradient(ellipse at 30% 90%,#2a3540 0,#080b0e 78%);--lps-panel-ink:#eef3f6;--lps-pat:#a2acb4;--lps-pat-op:0.85;--lps-layer-on:#a2acb4;--lps-side-edge:none;--lps-wash:rgba(255,255,255,.1);--lps-wash2:rgba(255,255,255,.16);--lps-sep:rgba(255,255,255,.14);--lps-layer:rgba(255,255,255,.18);--lps-mini:rgba(255,255,255,.25)}@media(prefers-color-scheme:dark){html[data-design="z"]:not([data-theme="light"]){--lps-panel:#161d24!important;--lps-side-bg:radial-gradient(ellipse at 30% 90%,#2a3540 0,#080b0e 78%);--lps-panel-ink:#eef3f6;--lps-pat:#a2acb4;--lps-pat-op:0.85;--lps-layer-on:#a2acb4;--lps-side-edge:none;--lps-wash:rgba(255,255,255,.1);--lps-wash2:rgba(255,255,255,.16);--lps-sep:rgba(255,255,255,.14);--lps-layer:rgba(255,255,255,.18);--lps-mini:rgba(255,255,255,.25)}}html[data-design="a"]{--bg:#dadee1;--paper:#dadee1;--ground:#dadee1;--board:#dadee1;--lps-bg:#dadee1;--surface:#ffffff;--card:#ffffff;--lps-surface:#ffffff;--surface-2:#c8ced3;--line:#bac0c5;--lps-line:#bac0c5;--line-strong:#9ba2a8}html[data-design="a"] body{border-top:0 none}@media(min-width:561px){html[data-design="a"]::before{content:"";position:fixed;left:0;top:0;bottom:0;width:24px;background:#9ca6af;z-index:1;pointer-events:none}}@media(min-width:561px) and (max-width:1099.98px){html[data-design="a"] body.lps-on{padding-left:max(22px,24px)}}@media(min-width:1100px){html[data-design="a"] body.lps-on{padding-left:24px}html[data-design="a"].lps-open body.lps-on{padding-left:var(--lps-w)}}html[data-design="a"][data-theme="dark"]{--bg:#12171d;--paper:#12171d;--ground:#12171d;--board:#12171d;--lps-bg:#12171d;--surface:#151c22;--card:#151c22;--lps-surface:#151c22;--surface-2:#262d33;--line:#40464b;--lps-line:#40464b;--line-strong:#61656a}html[data-design="a"][data-theme="dark"] body{border-top:0 none}@media(min-width:561px){html[data-design="a"][data-theme="dark"]::before{content:"";position:fixed;left:0;top:0;bottom:0;width:24px;background:#80878d;z-index:1;pointer-events:none}}@media(min-width:561px) and (max-width:1099.98px){html[data-design="a"][data-theme="dark"] body.lps-on{padding-left:max(22px,24px)}}@media(min-width:1100px){html[data-design="a"][data-theme="dark"] body.lps-on{padding-left:24px}html[data-design="a"][data-theme="dark"].lps-open body.lps-on{padding-left:var(--lps-w)}}@media(prefers-color-scheme:dark){html[data-design="a"]:not([data-theme="light"]){--bg:#12171d;--paper:#12171d;--ground:#12171d;--board:#12171d;--lps-bg:#12171d;--surface:#151c22;--card:#151c22;--lps-surface:#151c22;--surface-2:#262d33;--line:#40464b;--lps-line:#40464b;--line-strong:#61656a}html[data-design="a"]:not([data-theme="light"]) body{border-top:0 none}@media(min-width:561px){html[data-design="a"]:not([data-theme="light"])::before{content:"";position:fixed;left:0;top:0;bottom:0;width:24px;background:#80878d;z-index:1;pointer-events:none}}@media(min-width:561px) and (max-width:1099.98px){html[data-design="a"]:not([data-theme="light"]) body.lps-on{padding-left:max(22px,24px)}}@media(min-width:1100px){html[data-design="a"]:not([data-theme="light"]) body.lps-on{padding-left:24px}html[data-design="a"]:not([data-theme="light"]).lps-open body.lps-on{padding-left:var(--lps-w)}}}html[data-design="b"]{--bg:#e9ebed;--paper:#e9ebed;--ground:#e9ebed;--board:#e9ebed;--lps-bg:#e9ebed;--surface:#ffffff;--card:#ffffff;--lps-surface:#ffffff;--surface-2:#dee1e4;--line:#c8cdd2;--lps-line:#c8cdd2;--line-strong:#a2acb4}html[data-design="b"] body{border-top:12px solid #46586a}@media(min-width:561px){html[data-design="b"]::before{content:"";position:fixed;left:0;top:0;bottom:0;width:28px;background:#46586a;z-index:1;pointer-events:none}}@media(min-width:561px) and (max-width:1099.98px){html[data-design="b"] body.lps-on{padding-left:max(22px,28px)}}@media(min-width:1100px){html[data-design="b"] body.lps-on{padding-left:28px}html[data-design="b"].lps-open body.lps-on{padding-left:var(--lps-w)}}html[data-design="b"][data-theme="dark"]{--bg:#0f1418;--paper:#0f1418;--ground:#0f1418;--board:#0f1418;--lps-bg:#0f1418;--surface:#161d24;--card:#161d24;--lps-surface:#161d24;--surface-2:#1b222a;--line:#26303a;--lps-line:#26303a;--line-strong:#344250}html[data-design="b"][data-theme="dark"] body{border-top:10px solid #5c6c7c}@media(min-width:561px){html[data-design="b"][data-theme="dark"]::before{content:"";position:fixed;left:0;top:0;bottom:0;width:28px;background:#5c6c7c;z-index:1;pointer-events:none}}@media(min-width:561px) and (max-width:1099.98px){html[data-design="b"][data-theme="dark"] body.lps-on{padding-left:max(22px,28px)}}@media(min-width:1100px){html[data-design="b"][data-theme="dark"] body.lps-on{padding-left:28px}html[data-design="b"][data-theme="dark"].lps-open body.lps-on{padding-left:var(--lps-w)}}@media(prefers-color-scheme:dark){html[data-design="b"]:not([data-theme="light"]){--bg:#0f1418;--paper:#0f1418;--ground:#0f1418;--board:#0f1418;--lps-bg:#0f1418;--surface:#161d24;--card:#161d24;--lps-surface:#161d24;--surface-2:#1b222a;--line:#26303a;--lps-line:#26303a;--line-strong:#344250}html[data-design="b"]:not([data-theme="light"]) body{border-top:10px solid #5c6c7c}@media(min-width:561px){html[data-design="b"]:not([data-theme="light"])::before{content:"";position:fixed;left:0;top:0;bottom:0;width:28px;background:#5c6c7c;z-index:1;pointer-events:none}}@media(min-width:561px) and (max-width:1099.98px){html[data-design="b"]:not([data-theme="light"]) body.lps-on{padding-left:max(22px,28px)}}@media(min-width:1100px){html[data-design="b"]:not([data-theme="light"]) body.lps-on{padding-left:28px}html[data-design="b"]:not([data-theme="light"]).lps-open body.lps-on{padding-left:var(--lps-w)}}}html[data-design="d"]{--bg:#f3ecdd;--paper:#f3ecdd;--ground:#f3ecdd;--board:#f3ecdd;--lps-bg:#f3ecdd;--surface:#fffdf8;--card:#fffdf8;--lps-surface:#fffdf8;--surface-2:#ece3d0;--line:#ddd4c1;--lps-line:#ddd4c1;--line-strong:#c6baa2;--ink:#2a2520;--lps-ink:#2a2520;--muted:#6b6152;--lps-muted:#6b6152}html[data-design="d"] body{border-top:10px solid #46586a}@media(min-width:561px){html[data-design="d"]::before{content:"";position:fixed;left:0;top:0;bottom:0;width:40px;background:linear-gradient(90deg,transparent 0 30px,#87929e 30px 32px,transparent 32px 36px,#87929e 36px 38px,transparent 38px),#e9dfca;z-index:1;pointer-events:none}}@media(min-width:561px) and (max-width:1099.98px){html[data-design="d"] body.lps-on{padding-left:max(22px,40px)}}@media(min-width:1100px){html[data-design="d"] body.lps-on{padding-left:40px}html[data-design="d"].lps-open body.lps-on{padding-left:var(--lps-w)}}html[data-design="d"][data-theme="dark"]{--bg:#1d1b18;--paper:#1d1b18;--ground:#1d1b18;--board:#1d1b18;--lps-bg:#1d1b18;--surface:#2a2723;--card:#2a2723;--lps-surface:#2a2723;--surface-2:#332f2a;--line:#403b33;--lps-line:#403b33;--line-strong:#5a5348;--ink:#f4eee1;--lps-ink:#f4eee1;--muted:#b5aa97;--lps-muted:#b5aa97}html[data-design="d"][data-theme="dark"] body{border-top:10px solid #8c97a3}@media(min-width:561px){html[data-design="d"][data-theme="dark"]::before{content:"";position:fixed;left:0;top:0;bottom:0;width:40px;background:linear-gradient(90deg,transparent 0 30px,#364049 30px 32px,transparent 32px 36px,#364049 36px 38px,transparent 38px),#24211d;z-index:1;pointer-events:none}}@media(min-width:561px) and (max-width:1099.98px){html[data-design="d"][data-theme="dark"] body.lps-on{padding-left:max(22px,40px)}}@media(min-width:1100px){html[data-design="d"][data-theme="dark"] body.lps-on{padding-left:40px}html[data-design="d"][data-theme="dark"].lps-open body.lps-on{padding-left:var(--lps-w)}}@media(prefers-color-scheme:dark){html[data-design="d"]:not([data-theme="light"]){--bg:#1d1b18;--paper:#1d1b18;--ground:#1d1b18;--board:#1d1b18;--lps-bg:#1d1b18;--surface:#2a2723;--card:#2a2723;--lps-surface:#2a2723;--surface-2:#332f2a;--line:#403b33;--lps-line:#403b33;--line-strong:#5a5348;--ink:#f4eee1;--lps-ink:#f4eee1;--muted:#b5aa97;--lps-muted:#b5aa97}html[data-design="d"]:not([data-theme="light"]) body{border-top:10px solid #8c97a3}@media(min-width:561px){html[data-design="d"]:not([data-theme="light"])::before{content:"";position:fixed;left:0;top:0;bottom:0;width:40px;background:linear-gradient(90deg,transparent 0 30px,#364049 30px 32px,transparent 32px 36px,#364049 36px 38px,transparent 38px),#24211d;z-index:1;pointer-events:none}}@media(min-width:561px) and (max-width:1099.98px){html[data-design="d"]:not([data-theme="light"]) body.lps-on{padding-left:max(22px,40px)}}@media(min-width:1100px){html[data-design="d"]:not([data-theme="light"]) body.lps-on{padding-left:40px}html[data-design="d"]:not([data-theme="light"]).lps-open body.lps-on{padding-left:var(--lps-w)}}}html[data-design="f"]{--bg:#f3f4f6;--paper:#f3f4f6;--ground:#f3f4f6;--board:#f3f4f6;--lps-bg:#f3f4f6;--surface:#ffffff;--card:#ffffff;--lps-surface:#ffffff;--surface-2:#e9ebee;--line:#d9dde2;--lps-line:#d9dde2;--line-strong:#bcc3cb}html[data-design="f"] body{border-top:8px solid #46586a}@media(min-width:561px){html[data-design="f"]::before{content:"";position:fixed;left:0;top:0;bottom:0;width:12px;background:#46586a;z-index:1;pointer-events:none}}@media(min-width:561px) and (max-width:1099.98px){html[data-design="f"] body.lps-on{padding-left:max(22px,12px)}}@media(min-width:1100px){html[data-design="f"] body.lps-on{padding-left:12px}html[data-design="f"].lps-open body.lps-on{padding-left:var(--lps-w)}}html[data-design="f"][data-theme="dark"]{--bg:#111315;--paper:#111315;--ground:#111315;--board:#111315;--lps-bg:#111315;--surface:#1b1e22;--card:#1b1e22;--lps-surface:#1b1e22;--surface-2:#24282d;--line:#30353b;--lps-line:#30353b;--line-strong:#4a5159;--ink:#eef0f2;--lps-ink:#eef0f2;--muted:#a4acb5;--lps-muted:#a4acb5}html[data-design="f"][data-theme="dark"] body{border-top:8px solid #7a8794}@media(min-width:561px){html[data-design="f"][data-theme="dark"]::before{content:"";position:fixed;left:0;top:0;bottom:0;width:12px;background:#7a8794;z-index:1;pointer-events:none}}@media(min-width:561px) and (max-width:1099.98px){html[data-design="f"][data-theme="dark"] body.lps-on{padding-left:max(22px,12px)}}@media(min-width:1100px){html[data-design="f"][data-theme="dark"] body.lps-on{padding-left:12px}html[data-design="f"][data-theme="dark"].lps-open body.lps-on{padding-left:var(--lps-w)}}@media(prefers-color-scheme:dark){html[data-design="f"]:not([data-theme="light"]){--bg:#111315;--paper:#111315;--ground:#111315;--board:#111315;--lps-bg:#111315;--surface:#1b1e22;--card:#1b1e22;--lps-surface:#1b1e22;--surface-2:#24282d;--line:#30353b;--lps-line:#30353b;--line-strong:#4a5159;--ink:#eef0f2;--lps-ink:#eef0f2;--muted:#a4acb5;--lps-muted:#a4acb5}html[data-design="f"]:not([data-theme="light"]) body{border-top:8px solid #7a8794}@media(min-width:561px){html[data-design="f"]:not([data-theme="light"])::before{content:"";position:fixed;left:0;top:0;bottom:0;width:12px;background:#7a8794;z-index:1;pointer-events:none}}@media(min-width:561px) and (max-width:1099.98px){html[data-design="f"]:not([data-theme="light"]) body.lps-on{padding-left:max(22px,12px)}}@media(min-width:1100px){html[data-design="f"]:not([data-theme="light"]) body.lps-on{padding-left:12px}html[data-design="f"]:not([data-theme="light"]).lps-open body.lps-on{padding-left:var(--lps-w)}}}</style></head>
+<body>
+<header class="top" id="gfHead">
+  <div class="brand"><svg class="gsym" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="var(--accent)"/><g fill="none" stroke="var(--on)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="11" width="22" height="27" rx="3"/><path d="M19 11V8.500h10V11"/><path d="M18.500 25l4.500 4.500 7.500-9"/></g></svg><div><h1>Gefährdungsbeurteilung AWT</h1><p>Technik, Hauswirtschaft, Textil und Wirtschaft · für Lehrkräfte</p></div></div>
+  <div class="tools" id="gfTools"></div>
+</header>
+<main id="main">
+<section class="scr" data-label="Mein GFB-Ordner" id="vOrdner"></section>
+<section class="scr" data-label="Wissen kurz" id="vWissen" hidden></section>
+<nav class="pager" aria-label="Bereiche">
+  <button class="btn soft" type="button" id="pPrev">‹ Mein GFB-Ordner</button><span id="pInfo"></span><button class="btn soft" type="button" id="pNext">Wissen kurz ›</button>
+</nav>
+</main>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="ovb" id="ovb"></div></div>
+<footer class="lic">CC BY-NC-SA 4.0 · Daniel Beyrodt · Alle Symbole und Grafiken selbst gezeichnet · Arbeitshilfe, ersetzt keine Rechtsberatung · <a href="../lizenzen/">Lizenzen und Quellen</a></footer>
+
+<script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["gefaehrdungsbeurteilung-v1"], "ziel": false, "feedback": false, "pdfSection": false, "pdfWarn": false, "uploadTitle": "Mit deinem GFB-Ordner weiterarbeiten", "uploadText": "Lade eine PDF, die du hier gespeichert hast. Dann sind alle Gefährdungsbeurteilungen wieder da.", "anchors": [{"sel": "#gfbLoad0", "mode": "append"}, {"sel": "#gfbLoad1", "mode": "append"}], "slug": "gefaehrdungsbeurteilung", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script>
+<script>
+const KEY = 'gefaehrdungsbeurteilung-v1';
+/* Symbole der Badges (Technik-Badges und Badge-Pass AWT; seit 05.12.2026 auch NT, NM und die Wirtschafts-Badges BD, EK, AB, UN, BE, MK), selbst gezeichnet (CC BY-NC-SA 4.0), viewBox 0 0 48 48, Linien in currentColor.
+   Seit 14.12.2026 MA und HA (alle Challenges: Symbol klein mit Fahne wie AC). Stand 28.11.2026 (DO1–DO5 Dobot-Level statt DO; seit 27.11.2026 Access MS, PF, DH, TL = Schlüssel + Raumpiktogramm der Türschilder; RL entfernt). Eingebaut über den Platzhalter BICON in Technik-Badges und Fortbildung, PDF-Downloads über make_badges_fortbildung.py. */
+var BICON = (function () {
+  function lv(n) { return '<circle cx="39" cy="39" r="8" fill="currentColor" stroke="none"/><text x="39" y="43.2" text-anchor="middle" font-size="12" font-weight="700" font-family="Arial,sans-serif" fill="var(--bi-bg,#fff)" stroke="none">' + n + '</text>'; }
+  var drill = '<path d="M9 42h26M13 42V9"/><rect x="13" y="7" width="22" height="10" rx="2"/><path d="M35 11h6M27 17v5"/><rect x="24.5" y="22" width="5" height="5" rx="1"/><path d="M27 27v6"/>';
+  var printer = '<rect x="7" y="5" width="34" height="37" rx="2"/><path d="M7 13h34"/><path d="M20 13v5l4 5 4-5v-5"/><path d="M11 37h26"/><path d="M18 37v-6h12v6M18 34h12"/>';
+  var laser = '<rect x="14" y="5" width="20" height="10" rx="2"/><path d="M21 15h6l-3 5z"/><path d="M24 20v13" stroke-dasharray="3 2"/><path d="M7 37h34"/><path d="M24 33l-4-4M24 33l4-4M24 33h-6M24 33h6"/>';
+  var spark = '<path d="M22 8c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/><path d="M36 6c.4 3 1.6 4.2 4.6 4.6-3 .4-4.2 1.6-4.6 4.6-.4-3-1.6-4.2-4.6-4.6 3-.4 4.2-1.6 4.6-4.6z"/>';
+  var dobot = '<path d="M4 43h22"/><path d="M7 43v-5h16v5"/><rect x="10" y="30" width="10" height="8" rx="2"/><path d="M15 30l5-16" stroke-width="4"/><circle cx="20" cy="13" r="3.5"/><path d="M23 13h10" stroke-width="4"/><circle cx="36" cy="13" r="3"/><path d="M36 16v7"/><path d="M32.5 26.5h7l-1.5-3h-4z"/>';
+  var ardS = '<g transform="translate(1 1) scale(.8)">' + '<rect x="8" y="12" width="34" height="24" rx="2"/><rect x="4" y="16" width="6" height="7" rx="1"/><rect x="21" y="20" width="12" height="9" rx="1"/><path d="M14 15h1M18 15h1M22 15h1M26 15h1M30 15h1M34 15h1M18 33h1M22 33h1M26 33h1M30 33h1"/>' + '</g>';
+  var mbot = '<rect x="13" y="15" width="22" height="27" rx="3"/><rect x="5" y="22" width="7" height="18" rx="2.5"/><rect x="36" y="22" width="7" height="18" rx="2.5"/><rect x="14" y="5" width="20" height="9" rx="3"/><circle cx="19.5" cy="9.5" r="2.6"/><circle cx="28.5" cy="9.5" r="2.6"/><rect x="16" y="31" width="16" height="7" rx="1.5"/><path d="M22 34.5h4"/>';
+  var mbS = '<g transform="translate(1 1) scale(.8)">' + mbot + '</g>';  /* mBot2-Level MB1–MB5 (seit 12.12.2026): Fahrgestell von oben mit Ultraschallsensor, Rädern und CyberPi */
+  var house = '<path d="M7 22L24 8l17 14"/><path d="M11 19v22h26V19"/><path d="M17.5 31a9 9 0 0 1 13 0M20.5 35a4.5 4.5 0 0 1 7 0"/><circle cx="24" cy="38.5" r=".8" fill="currentColor"/>';
+  var houseS = '<g transform="translate(1 1) scale(.8)">' + house + '</g>';
+  var naeh = '<path d="M6 41h36"/><path d="M8 41v-5h34v5"/><path d="M40 36V14a4 4 0 0 0-4-4H12a4 4 0 0 0-4 4v9h10v-6h16v19"/><path d="M13 23v7M10.5 30h5"/><circle cx="43.5" cy="17" r="2.5"/>';
+  var key = function (extra) { return '<circle cx="15" cy="24" r="8"/><circle cx="15" cy="24" r="2.5"/><path d="M23 24h18M35 24v6M40 24v4"/>' + (extra || ''); };
+  var calli = '<path d="M12 9Q24 13 36 9Q34 18 43 24Q34 30 36 39Q24 35 12 39Q14 30 5 24Q14 18 12 9z"/><circle cx="12" cy="9" r="3.3"/><circle cx="36" cy="9" r="3.3"/><circle cx="43" cy="24" r="3.3"/><circle cx="36" cy="39" r="3.3"/><circle cx="12" cy="39" r="3.3"/><circle cx="5" cy="24" r="3.3"/><path d="M19 18.5h.01M21.75 18.5h.01M24.5 18.5h.01M27.25 18.5h.01M30 18.5h.01M19 21.25h.01M21.75 21.25h.01M24.5 21.25h.01M27.25 21.25h.01M30 21.25h.01M19 24h.01M21.75 24h.01M24.5 24h.01M27.25 24h.01M30 24h.01M19 26.75h.01M21.75 26.75h.01M24.5 26.75h.01M27.25 26.75h.01M30 26.75h.01M19 29.5h.01M21.75 29.5h.01M24.5 29.5h.01M27.25 29.5h.01M30 29.5h.01" stroke-width="2.1"/><circle cx="13.5" cy="24" r="1.9"/><circle cx="35.5" cy="24" r="1.9"/><rect x="21" y="11" width="6" height="3" rx=".8"/>';
+  var calliS = '<g transform="translate(1 1) scale(.8)">' + calli + '</g>';  /* Calliope-Level CA1–CA5 (seit 08.12.2026): kleineres Symbol, damit die Ziffer Platz hat */
+  return {
+    BU: drill + '<path d="M17 39h20"/><rect x="23.5" y="34" width="7" height="5" rx="1"/>',
+    BH: drill + '<rect x="6" y="33" width="38" height="6" rx="1"/><path d="M9 36h8M21 36h3M28 36h10"/>',
+    BM: drill + '<rect x="15" y="35" width="24" height="4"/><path d="M23 34c-3 0-5-3-3-5s4 0 2 2M31 34c3 0 5-3 3-5s-4 0-2 2M14 29l-2.5-2M40 29l2.5-2M16 24l-2-1M38 24l2-1"/>',
+    AS: '<rect x="7" y="8" width="24" height="12" rx="4"/><rect x="31" y="10" width="5" height="8" rx="1"/><path d="M36 14h8M41 12l3 2-3 2"/><path d="M15 20l-2.5 13h8L23 20"/><path d="M22 23.5h3"/><rect x="7" y="33" width="20" height="9" rx="2"/><path d="M11 37.5h4"/><path d="M12 12h6"/>',
+    ES: '<rect x="5" y="33" width="32" height="6" rx="3"/><path d="M8 33c0-9 6-14 13-14s13 5 13 14"/><path d="M15 21c0-6 3-11 9-11h12a3 3 0 0 1 0 6h-8"/><path d="M9 42.5h24" stroke-dasharray="3 2.5"/><path d="M40 30a5 5 0 0 1 2 6M43 27a9 9 0 0 1 2.5 11"/>',
+    HK: '<path d="M4 28h40"/><path d="M10 28a13 13 0 0 1 26 0"/><path d="M12 30a11 11 0 0 0 22 0" stroke-dasharray="2.8 2"/><circle cx="23" cy="28" r="2.6"/><path d="M30 17.5l5.5-7.5h5.5a2.5 2.5 0 0 1 .8 4.9L37 22.5"/><rect x="38.5" y="3" width="7" height="8" rx="1.5"/><path d="M16 17h7"/>',
+    DF: '<path d="M5 30c6-2 13-2 19 2 6-4 13-4 19-2v12c-6-2-13-2-19 2-6-4-13-4-19-2z"/><path d="M24 32v12"/><rect x="17" y="5" width="14" height="8" rx="1.5"/><path d="M21 13h6l-3 5z"/><path d="M24 20v6" stroke-dasharray="2 2"/>',
+    EG: '<path d="M16 25v-8a8 8 0 0 1 16 0v8"/><rect x="13" y="25" width="22" height="5" rx="1"/><path d="M20 30v13M28 30v9M28 39l3 3"/><path d="M37 10l4-3M38 17h5M11 10L7 7M10 17H5"/>',
+    EI: '<rect x="7" y="7" width="34" height="34" rx="7"/><circle cx="24" cy="24" r="11"/><circle cx="19.5" cy="24" r="2"/><circle cx="28.5" cy="24" r="2"/><path d="M24 13v3.5M24 31.5V35"/>',
+    AC: '<rect x="4" y="20" width="31" height="21" rx="2"/><rect x="2" y="24" width="5" height="6" rx="1"/><rect x="17" y="27" width="10" height="8" rx="1"/><path d="M10 23h1M14 23h1M18 23h1M22 23h1M26 23h1M30 23h1M14 38h1M18 38h1M22 38h1"/><path d="M38 4v20"/><path d="M38 5h8l-2.5 3.5L46 12h-8"/>',
+    HF: '<rect x="5" y="29" width="38" height="12" rx="1.5"/><path d="M9 33c6-2 10 2 16 0s9-2 14 0M9 37.5c5 1.5 9-1.5 14 0s10 1 15-.5"/><path d="M17 6h14l-2 5H19z"/><path d="M21 11h6v14l-3 4-3-4z"/><path d="M21 15l6 2M21 19l6 2M21 23l6 2"/>',
+    LT: '<rect x="3" y="26" width="23" height="16" rx="2"/><rect x="6.5" y="29.5" width="10" height="5.5" rx="1"/><circle cx="21" cy="33" r="3"/><path d="M8 39h6"/><path d="M29 42h15"/><path d="M33 42l3-6M41 42l-3-6"/><path d="M33 37l8-12M37 39.5l8-12M35 34.5l3.6 2.4M37.2 31.2l3.6 2.4M39.4 27.9l3.6 2.4"/><path d="M43 26.5l3-5" stroke-width="5"/><path d="M46 21.5c-1-6-8-8-14-4s-6 9-6 9"/>',
+    D1: printer + lv(1), D2: printer + lv(2), D3: printer + lv(3),
+    L1: laser + lv(1), L2: laser + lv(2), L3: laser + lv(3),
+    TP: '<rect x="8" y="35" width="32" height="5" rx="1"/><rect x="10" y="20" width="28" height="6" rx="1"/><path d="M36 20l6-12M24 20v-6h12"/><path d="M15 30c1.5 1-1.5 2 0 3M24 30c1.5 1-1.5 2 0 3M33 30c1.5 1-1.5 2 0 3"/>',
+    PL: '<path d="M5 12h38"/><rect x="17" y="8" width="14" height="10" rx="2"/><path d="M24 18v5l-1.5 2"/><rect x="8" y="27" width="32" height="14" rx="1"/><path d="M14 36c3-6 6-6 8 0s5 6 8 0" stroke-dasharray="2.5 2"/>',
+    TC: '<path d="M24 7l15 8v17l-15 9-15-9V15z"/><path d="M9 15l15 9 15-9M24 24v17"/>',
+    SE: '<path d="M22 9l15 8v14l-15 9-15-9V17z"/><path d="M7 17l15 9 15-9M22 26v14"/><ellipse cx="22" cy="17" rx="5" ry="2.6"/><path d="M40 20v18M38 22l2-2 2 2M38 36l2 2 2-2"/>',
+    SM: '<path d="M7 34c0 4 34 4 34 0v-3c0-4-34-4-34 0z"/><ellipse cx="24" cy="18" rx="10" ry="3.5"/><path d="M14 18v9c0 3 20 3 20 0v-9"/><path d="M8 14c2-5 7-8 10-8M40 14c-2-5-7-8-10-8M16 6l2 0 0 2M32 6l-2 0 0 2"/>',
+    RO: '<g transform="translate(0 8) scale(.72)">' + dobot + '</g>' + '<path d="M38 4v20"/><path d="M38 5h8l-2.5 3.5L46 12h-8"/>',  /* Dobot, seit 16.12.2026 wie MA und HA */
+    AR: '<rect x="8" y="12" width="34" height="24" rx="2"/><rect x="4" y="16" width="6" height="7" rx="1"/><rect x="21" y="20" width="12" height="9" rx="1"/><path d="M14 15h1M18 15h1M22 15h1M26 15h1M30 15h1M34 15h1M18 33h1M22 33h1M26 33h1M30 33h1"/>',
+    CA: calli,
+    LVDO: dobot, LVCA: calli, LVAD: ardS.replace('translate(1 1) scale(.8)', 'translate(-1 0) scale(1)'), LVMB: mbot, LVH: house,
+    MA: '<g transform="translate(0 8) scale(.72)">' + mbot + '</g>' + '<path d="M38 4v20"/><path d="M38 5h8l-2.5 3.5L46 12h-8"/>',
+    HA: '<g transform="translate(0 8) scale(.72)">' + house + '</g>' + '<path d="M38 4v20"/><path d="M38 5h8l-2.5 3.5L46 12h-8"/>',
+    CA1: calliS + lv(1), CA2: calliS + lv(2), CA3: calliS + lv(3), CA4: calliS + lv(4), CA5: calliS + lv(5),
+    RT: '<path d="M6 43h18v-5H6z"/><path d="M15 38V26" stroke-width="4.5"/><circle cx="15" cy="25" r="4"/><path d="M15 25l14-10" stroke-width="4"/><circle cx="30" cy="14" r="3.5"/><path d="M30 14l9 9" stroke-width="3.5"/><path d="M37 25l-3 4M41 25l3 4"/><path d="M33 37a8 8 0 0 0 10-6" stroke-dasharray="2 3"/>',
+    MB1: mbS + lv(1), MB2: mbS + lv(2), MB3: mbS + lv(3), MB4: mbS + lv(4), MB5: mbS + lv(5),
+    AD1: ardS + lv(1), AD2: ardS + lv(2), AD3: ardS + lv(3), AD4: ardS + lv(4), AD5: ardS + lv(5),
+    H1: houseS + lv(1), H2: houseS + lv(2), H3: houseS + lv(3), H4: houseS + lv(4), H5: houseS + lv(5),
+    MT: '<rect x="15" y="7" width="18" height="13" rx="2"/><path d="M15 11h18M15 14h18M24 20v11"/><circle cx="24" cy="36" r="6"/><circle cx="24" cy="36" r="1.5"/>',
+    MP: '<rect x="8" y="9" width="14" height="10" rx="2"/><path d="M8 12h14M15 19v8"/><circle cx="15" cy="31" r="4.5"/><path d="M41 11a6 6 0 0 1-8 7L22 29a3 3 0 1 1-4-4l11-11a6 6 0 0 1 7-8l-4 4 1 3 3 1z"/>',
+    K1: spark + lv(1), K2: spark + lv(2), K3: spark + lv(3),
+    DO1: dobot + lv(1), DO2: dobot + lv(2), DO3: dobot + lv(3), DO4: dobot + lv(4), DO5: dobot + lv(5),
+    NT: naeh + '<path d="M26 27c-1.8-1.3-3.6-1.8-5.5-1.8v7.3c1.9 0 3.7.5 5.5 1.8 1.8-1.3 3.6-1.8 5.5-1.8v-7.3c-1.9 0-3.7.5-5.5 1.8zM26 27v7.3"/>',
+    NM: naeh + '<path d="M9 33.5h22" stroke-dasharray="3 2.2"/><path d="M20 26l4 3 4-3"/>',
+    /* seit 15.12.2026: NU Utensilo mit Stiften, KL T-Shirt mit Etikett, KS Topf mit Dampf, LR Apfel mit Blatt und Haken, HC Waschmaschine, GW Pitch-Tafel mit Kurve */
+    NU: '<path d="M11 19h26l-3 22H14z"/><path d="M11 19l2-3h22l2 3"/><path d="M14 25.5h20" stroke-dasharray="2.6 2"/><path d="M18 16V7l2-2.5L22 7v9M27 16V9h4.5v7"/>',
+    KL: '<path d="M17 7L6.5 13l4 7 4-2v23h19V18l4 2 4-7L31 7c-1 3.2-3.8 5-7 5s-6-1.8-7-5z"/><rect x="20.5" y="24" width="7" height="9" rx="1"/><path d="M22.5 27.5h3M22.5 30h3"/>',
+    KS: '<path d="M8 22h32v11a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z"/><path d="M4 22h40"/><path d="M17 7c0 3 2 3 2 6.5M24 5c0 3 2 3 2 6.5M31 7c0 3 2 3 2 6.5"/>',
+    LR: '<path d="M24 15c-4.5-3.5-13-2.5-13 8 0 9.5 6.5 18 13 16 6.5 2 13-6.5 13-16 0-10.5-8.5-11.5-13-8z"/><path d="M24 15c.5-4 3.5-7 8.5-7-.5 4.5-3.5 7-8.5 7z"/><path d="M18.5 26.5l4 4 7-8"/>',
+    HC: '<rect x="9" y="5" width="30" height="38" rx="3"/><path d="M9 13h30"/><circle cx="24" cy="28" r="9.5"/><path d="M17.5 29.5c2.2-2.2 4.3 2.2 6.5 0s4.3-2.2 6.5 0"/><circle cx="14.5" cy="9" r="1.3"/><path d="M27 9h8"/>',
+    GW: '<rect x="7" y="6" width="34" height="24" rx="2"/><path d="M24 30v5M16 42l8-7 8 7"/><path d="M12 25l7-7 5 4 10-10"/><path d="M28 12h6v6"/>',
+    BD: '<path d="M24 6L43 40H5z"/><path d="M14.5 23h19M10 31.5h28"/><circle cx="24" cy="16" r="2"/>',
+    EK: '<rect x="5" y="15" width="34" height="24" rx="3"/><path d="M5 21h34"/><path d="M31 26h12v8H31a4 4 0 0 1 0-8z"/><circle cx="32.5" cy="30" r="1.3"/><path d="M11 15l17-7 4 7"/>',
+    AB: '<rect x="5" y="15" width="38" height="25" rx="3"/><path d="M18 15v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M5 26h38M20 26v4h8v-4"/>',
+    UN: '<path d="M7 41V23l9 5v-5l9 5v-5l8 4.5V8h7v33z"/><path d="M4 41h40M12 35h4M21 35h4M30 35h4"/>',
+    BE: '<rect x="3" y="18" width="11" height="11" rx="1.5"/><rect x="18.5" y="18" width="11" height="11" rx="1.5"/><rect x="34" y="18" width="11" height="11" rx="1.5"/><path d="M14 23.5h4.5M29.5 23.5H34M16.5 21.5l2 2-2 2M32 21.5l2 2-2 2"/><path d="M8.5 33v5h31v-5"/>',
+    MK: '<path d="M7 19h8l18-9v28l-18-9H7z"/><path d="M15 29l3 10h5l-2.5-9.5"/><path d="M38 18c2 2.5 2 9.5 0 12M41.5 14.5c4.5 4.5 4.5 14.5 0 19"/>',
+    MS: '<circle cx="12" cy="37" r="6.5"/><circle cx="12" cy="37" r="2"/><path d="M18.5 37H44M37.5 37v5M42.5 37v4"/><path d="M15 27L29 13"/><path d="M24.5 10.5l4-4 7 7-4 4z" fill="currentColor"/><path d="M33 27L21.5 15.5"/><path d="M21.5 15.5a5.5 5.5 0 0 1-6.6-7.4l3.3 3.3 2.6-.6.6-2.6-3.3-3.3a5.5 5.5 0 0 1 7.4 6.6"/>',
+    PF: '<circle cx="12" cy="37" r="6.5"/><circle cx="12" cy="37" r="2"/><path d="M18.5 37H44M37.5 37v5M42.5 37v4"/><rect x="13" y="3" width="22" height="24" rx="3"/><path d="M13 8.5h22M22 8.5v3h4v-3M23 11.5l1 2 1-2M18.5 23.5h11M19.5 20.5h9M20.5 17.5h7"/>',
+    DH: '<circle cx="12" cy="37" r="6.5"/><circle cx="12" cy="37" r="2"/><path d="M18.5 37H44M37.5 37v5M42.5 37v4"/><path d="M15.5 7.5h15M15.5 24.5h9M13.5 9.5v13M32.5 9.5v6"/><rect x="11.5" y="5.5" width="4" height="4" rx=".5"/><rect x="30.5" y="5.5" width="4" height="4" rx=".5"/><rect x="11.5" y="22.5" width="4" height="4" rx=".5"/><path d="M26 19l3-3 9 9-3 3h-3v-3z"/><path d="M28 21l7 7"/>',
+    TL: '<circle cx="12" cy="37" r="6.5"/><circle cx="12" cy="37" r="2"/><path d="M18.5 37H44M37.5 37v5M42.5 37v4"/><path d="M7 27h14M10.5 27v-3.5h7V27"/><path d="M14 23.5L12 13l11-5"/><circle cx="12" cy="13" r="2.2"/><path d="M23 8l4 2.5M23 8l1.5 4.5"/><path d="M27 16h3.5a2 2 0 1 1 3.5 0H38v4a2 2 0 1 0 0 3.5V27H27v-3.5a2 2 0 1 1 0-3.5z"/>'
+  };
+})();
+
+/* Gefährdungsbeurteilung AWT: Katalog der Vorschläge (seit 22.12.2026).
+   Quellen: RiSU i. d. F. vom 21.09.2023 (I – 0, I – 4, II – 5, II – 6, III – 3.10), DGUV Vorschrift 81, Betriebsanweisungen der KGS Gronau
+   (OneDrive\RLSB\Sicherheit im Technikunterricht und Sicherheit_HW-Textil). Jeder Eintrag ist ein Vorschlag, die Lehrkraft prüft und ergänzt.
+   Stufen (st) nach RiSU I – 4.3.3, Tabelle 4 (S. 48): [Jg. 5/6, Jg. 7/8, ab Jg. 9], Werte '-', 'A', 'TS', 'S'. lk: nur Lehrkräfte (RiSU I – 4.3.2).
+   gef: [Gruppe, Gefährdung, Schutzziel] · mas: [S|T|O|P, Maßnahme] · q: Fundstellen. Schlüssel (id) nie ändern, sie stehen in gespeicherten PDFs. */
+const GFBK = (() => {
+  const EL = ['elek', 'beschädigte Leitung, Stecker oder Gehäuse', 'kein Stromschlag'];
+  const SICHT = ['O', 'Sichtprüfung von Leitung, Stecker und Gehäuse vor der Benutzung durch die Lehrkraft (RiSU I – 4.3.5)'];
+  const EINW = ['O', 'Einweisung am Gerät durch die Fachlehrkraft, Betriebsanweisung hängt in der Nähe aus (RiSU I – 4.3.3)'];
+  const HAAR = ['P', 'lange Haare zusammenbinden, Schmuck ablegen, enge Ärmel'];
+  const BRILLE = ['P', 'Schutzbrille tragen'];
+  const OHNEH = ['P', 'keine Handschuhe an drehenden Teilen'];
+  const STAUB = ['stoff', 'Holzstaub in der Atemluft', 'Staub wird an der Entstehungsstelle erfasst'];
+  const ABS = ['T', 'nur mit Absaugung arbeiten (Entstauber oder Industriesauger der Staubklasse M, RiSU I – 4.2.2)'];
+  const SAUG = ['O', 'Staub und Späne aufsaugen, nicht fegen und nicht abblasen (RiSU I – 4.3.5)'];
+  const NADEL = ['S', 'Fichte, Tanne oder Kiefer statt Buche und Eiche verwenden (RiSU I – 4.2.1)'];
+  const SPANN = ['T', 'Werkstück fest einspannen'];
+  const LUFT = ['O', 'Raum lüften, Fenster auf Kipp oder Querlüftung'];
+  const FI = ['T', 'Steckdosen mit Fehlerstrom-Schutzschalter (RCD), Geräte regelmäßig geprüft'];
+  const KUECHE = ['P', 'Schürze, lange Haare zusammenbinden, Ärmel hochkrempeln, Handschmuck ablegen (RiSU II – 6.2)'];
+  const TOPF = ['P', 'Topflappen oder Backhandschuhe benutzen'];
+  return [
+    /* ---------- Technik ---------- */
+    {id: 't-tischbohr', f: 'technik', t: 'Bohren an der Tisch- oder Ständerbohrmaschine', ic: 'BH', st: ['A', 'TS', 'S'], q: 'RiSU I – 4.3, Tabelle 4; II – 5.1',
+      gef: [['mech', 'Erfassen von Haaren, Ärmeln oder Schmuck durch Bohrer und Spindel', 'niemand wird vom drehenden Werkzeug erfasst'], ['mech', 'Werkstück wird mitgerissen und schlägt herum', 'das Werkstück bleibt sicher gespannt'],
+        ['mech', 'Schnitt an Spänen und Graten', 'keine Schnittverletzungen'], ['sonst', 'wegfliegende Späne treffen die Augen', 'keine Augenverletzungen'], EL, ['sonst', 'unbefugtes Einschalten', 'nur eingewiesene Personen schalten ein']],
+      mas: [['T', 'Werkstück im Maschinenschraubstock spannen, Bohrfutterschutz benutzen'], ['T', 'Schlüsselschalter oder Schloss am Netzstecker gegen unbefugtes Einschalten'], EINW, ['O', 'Späne nur mit dem Pinsel entfernen, Entgraten als fester Arbeitsschritt'],
+        ['O', 'zum Wechseln, Messen und Reinigen die Maschine ausschalten'], SICHT, BRILLE, HAAR, OHNEH]},
+    {id: 't-akku', f: 'technik', t: 'Bohren und Schrauben mit dem Akkubohrschrauber', ic: 'AS', st: ['A', 'TS', 'S'], q: 'RiSU I – 4.3, Tabelle 4',
+      gef: [['mech', 'Abrutschen oder Blockieren des Werkzeugs, Schlag auf das Handgelenk', 'das Gerät wird sicher geführt'], ['mech', 'Erfassen von Haaren oder Kleidung durch das Bohrfutter', 'niemand wird erfasst'],
+        ['sonst', 'wegfliegende Späne oder Splitter treffen die Augen', 'keine Augenverletzungen'], ['brand', 'beschädigter oder überhitzter Akku', 'kein Akkubrand']],
+      mas: [SPANN, ['T', 'Drehmoment und Gang passend einstellen'], EINW, ['O', 'Akkus nicht in der Sonne lagern, beschädigte Akkus aussondern'], ['O', 'auf sicheren Stand achten, Gerät nach der Arbeit sichern'], BRILLE, HAAR, OHNEH]},
+    {id: 't-handbohr', f: 'technik', t: 'Bohren mit der elektrischen Handbohrmaschine', ic: 'AS', st: ['A', 'TS', 'S'], q: 'RiSU I – 4.3, Tabelle 4',
+      gef: [['mech', 'Blockieren des Bohrers, Schlag auf das Handgelenk', 'das Gerät wird sicher geführt'], ['mech', 'Erfassen von Haaren oder Kleidung', 'niemand wird erfasst'], ['sonst', 'wegfliegende Späne treffen die Augen', 'keine Augenverletzungen'], EL, ['sonst', 'Stolpern über die Leitung', 'Leitungen liegen nicht im Weg']],
+      mas: [['S', 'Akkubohrschrauber statt netzbetriebener Maschine prüfen'], SPANN, EINW, SICHT, ['O', 'Leitungen so führen, dass niemand stolpert'], BRILLE, HAAR, OHNEH]},
+    {id: 't-dekupier', f: 'technik', t: 'Sägen mit der Dekupiersäge', ic: 'saege', st: ['A', 'S', 'S'], q: 'RiSU I – 4.3, Tabelle 4; I – 4.2',
+      gef: [['mech', 'Schnitt am laufenden Sägeblatt', 'die Finger bleiben außerhalb des Sägebereichs'], ['mech', 'Sägeblatt reißt', 'niemand wird von Bruchstücken getroffen'], STAUB, EL],
+      mas: [NADEL, ['T', 'Niederhalter und Blattschutz benutzen'], ABS, EINW, ['O', 'nach dem Blattwechsel Probelauf, nicht in den Sägebereich greifen'], SAUG, SICHT, ['P', 'Schutzbrille bei spröden Werkstoffen'], HAAR]},
+    {id: 't-stich', f: 'technik', t: 'Sägen mit der Stichsäge', ic: 'stich', st: ['A', 'TS', 'TS'], q: 'RiSU I – 4.3, Tabelle 4; I – 4.2',
+      gef: [['mech', 'Schnitt am Sägeblatt, auch unter dem Werkstück', 'niemand greift in den Sägebereich'], ['mech', 'Sägeblatt springt aus dem Schnitt oder bricht', 'das Gerät wird sicher geführt'], ['sonst', 'Splitter treffen die Augen', 'keine Augenverletzungen'],
+        STAUB, ['elek', 'Leitung wird angesägt', 'kein Stromschlag'], ['laerm', 'Lärm beim Sägen', 'das Gehör wird geschützt']],
+      mas: [['S', 'Handsäge oder Dekupiersäge prüfen'], SPANN, ABS, EINW, ['O', 'Säge mit beiden Händen führen, nicht mit laufendem Blatt ablegen oder aus dem Schnitt ziehen'], ['O', 'Leitung hinter der Säge führen'], SAUG, BRILLE, HAAR, ['P', 'Gehörschutz bei längerer Arbeit']]},
+    {id: 't-handsaege', f: 'technik', t: 'Sägen, Feilen und Raspeln von Hand', ic: 'saege', st: null, q: 'RiSU II – 5.2',
+      gef: [['mech', 'Schnitt beim Ansägen oder Abrutschen', 'keine Schnittverletzungen'], ['mech', 'Werkstück rutscht weg', 'das Werkstück bleibt fest gespannt'], ['mech', 'Feile ohne Heft verletzt die Hand', 'nur Werkzeuge in einwandfreiem Zustand'], STAUB],
+      mas: [SPANN, ['O', 'Werkzeuge vor der Ausgabe prüfen: festes Heft, scharfes Blatt'], ['O', 'Ansägen mit Führung zeigen, vom Körper weg arbeiten'], NADEL, SAUG, ['O', 'Werkzeuge nicht über die Tischkante ragen lassen']]},
+    {id: 't-stemmen', f: 'technik', t: 'Stemmen, Schnitzen und Schneiden mit dem Cutter', ic: 'cutter', st: null, q: 'RiSU II – 5.2, II – 5.4',
+      gef: [['mech', 'Schnitt oder Stich durch Abrutschen der Klinge', 'beide Hände bleiben hinter der Schneide'], ['mech', 'offene Klinge liegt auf dem Tisch oder steckt in der Tasche', 'Klingen sind gesichert'], ['mech', 'stumpfe Klinge erfordert hohe Kraft', 'nur scharfe Werkzeuge']],
+      mas: [['S', 'Schere oder Sicherheitsmesser mit Klingenrückzug prüfen'], ['T', 'Schneidelineal mit Fingerschutz und Schneidematte'], SPANN, ['O', 'vom Körper und von der haltenden Hand weg arbeiten'], ['O', 'Klingen nach Gebrauch einziehen, Ausgabe und Rückgabe zählen'], ['P', 'schnittfester Handschuh an der haltenden Hand, wenn es die Arbeit zulässt']]},
+    {id: 't-hammer', f: 'technik', t: 'Arbeiten mit Handwerkzeugen (Hammer, Zange, Schraubendreher)', ic: 'hammer', st: null, q: 'RiSU II – 5.2, II – 5.5',
+      gef: [['mech', 'Quetschen oder Schlag auf die Finger', 'keine Handverletzungen'], ['mech', 'lockerer Hammerkopf oder beschädigtes Werkzeug', 'nur Werkzeuge in einwandfreiem Zustand'], ['sonst', 'abspringende Teile treffen die Augen', 'keine Augenverletzungen'], ['mech', 'scharfe Kanten und Grate am Blech', 'keine Schnittverletzungen']],
+      mas: [['O', 'Werkzeuge vor der Ausgabe prüfen und nur bestimmungsgemäß benutzen'], SPANN, ['O', 'Bleche entgraten, spitze Werkzeuge nicht in der Tasche tragen'], ['O', 'Abstand zwischen den Arbeitsplätzen einhalten'], ['P', 'Schutzbrille beim Meißeln, Körnen und Nieten']]},
+    {id: 't-schwing', f: 'technik', t: 'Schleifen mit Schwing- oder Exzenterschleifer', ic: 'ES', st: ['TS', 'S', 'S'], q: 'RiSU I – 4.3, Tabelle 4; I – 4.2',
+      gef: [STAUB, ['laerm', 'Lärm und Vibration', 'Gehör und Hände werden geschützt'], ['mech', 'Abrutschen, Schürfen an der Schleiffläche', 'das Gerät wird sicher geführt'], EL, ['brand', 'Schleifstaub im Staubbeutel entzündet sich', 'kein Brand']],
+      mas: [NADEL, ABS, SPANN, EINW, SAUG, ['O', 'Staubbehälter nach der Arbeit leeren'], SICHT, ['P', 'Gehörschutz und Schutzbrille'], HAAR]},
+    {id: 't-teller', f: 'technik', t: 'Schleifen an der Tellerschleifmaschine', ic: 'teller', st: ['A', 'TS', 'S'], q: 'RiSU I – 4.3, Tabelle 4; I – 4.2',
+      gef: [['mech', 'Werkstück wird mitgerissen, Finger geraten an den Teller', 'die Hände bleiben vom Schleifteller fern'], ['mech', 'Erfassen von Haaren, Ärmeln oder Handschuhen', 'niemand wird erfasst'], STAUB, ['sonst', 'Schleifpartikel treffen die Augen', 'keine Augenverletzungen'], ['laerm', 'Lärm', 'das Gehör wird geschützt'], ['therm', 'Werkstück wird beim Schleifen heiß', 'keine Verbrennungen']],
+      mas: [NADEL, ['T', 'Werkstückauflage dicht am Teller, nur auf der abwärts laufenden Seite schleifen'], ABS, EINW, ['O', 'Schleifmittel wechselt nur die Lehrkraft'], SAUG, BRILLE, ['P', 'Gehörschutz'], HAAR, OHNEH]},
+    {id: 't-bandschl', f: 'technik', t: 'Schleifen mit der Bandschleifmaschine', ic: 'ES', st: ['-', 'TS', 'S'], q: 'RiSU I – 4.3, Tabelle 4; I – 4.2',
+      gef: [['mech', 'Erfassen und Einziehen am laufenden Band', 'niemand wird erfasst'], ['mech', 'Werkstück wird weggeschleudert', 'das Werkstück bleibt sicher gespannt'], STAUB, ['laerm', 'Lärm', 'das Gehör wird geschützt']],
+      mas: [['S', 'Schwingschleifer oder Schleifen von Hand prüfen'], ABS, SPANN, EINW, ['O', 'Maschine mit beiden Händen führen, erst nach dem Stillstand ablegen'], SAUG, ['P', 'Gehörschutz und Schutzbrille'], HAAR, OHNEH]},
+    {id: 't-loeten', f: 'technik', t: 'Weichlöten mit Lötkolben oder Lötstation', ic: 'LT', st: ['TS', 'S', 'S'], q: 'RiSU I – 4.5, II – 5.6, Tabelle 4',
+      gef: [['therm', 'Verbrennung an Lötspitze, Lot oder Bauteil', 'keine Verbrennungen'], ['stoff', 'Lötrauch aus dem Flussmittel', 'Lötrauch wird nicht eingeatmet'], ['sonst', 'Lotspritzer treffen die Augen', 'keine Augenverletzungen'], ['elek', 'Leitung berührt die heiße Lötspitze', 'kein Stromschlag'], ['brand', 'heißer Lötkolben liegt auf brennbarem Material', 'kein Brand']],
+      mas: [['S', 'nur bleifreies Lot verwenden (RiSU I – 4.5)'], ['T', 'Lötstation mit sicherem Ablageständer und hitzefester Unterlage'], ['T', 'Lötrauchabsaugung, wenn häufig oder lange gelötet wird'], LUFT, EINW, ['O', 'Leitung nicht an der Lötstelle vorbeiführen, Platz aufgeräumt halten'], SICHT, BRILLE, ['P', 'nach der Arbeit Hände waschen']]},
+    {id: 't-heisskleber', f: 'technik', t: 'Kleben mit der Heißklebepistole', ic: 'hkleber', st: ['A', 'TS', 'S'], q: 'RiSU I – 4.3, Tabelle 4',
+      gef: [['therm', 'Verbrennung an Düse, Kleber oder Werkstück', 'keine Verbrennungen'], ['brand', 'heiße Pistole liegt auf brennbarem Material', 'kein Brand'], EL, ['stoff', 'Dämpfe bei Überhitzung', 'Dämpfe werden nicht eingeatmet']],
+      mas: [['S', 'Niedertemperatur-Klebepistole oder Holzleim prüfen'], ['T', 'feuerfeste Unterlage, Pistole immer auf den Standbügel stellen'], EINW, ['O', 'flüssigen Kleber nicht berühren, nicht über Kopf arbeiten'], ['O', 'nach Gebrauch Stecker ziehen und abkühlen lassen'], LUFT, SICHT]},
+    {id: 't-heissluft', f: 'technik', t: 'Erwärmen mit dem Heißluftgerät', ic: 'heissluft', st: ['A', 'A', 'TS'], q: 'RiSU I – 4.3, Tabelle 4',
+      gef: [['therm', 'Verbrennung an Düse, Luftstrom oder Werkstück', 'keine Verbrennungen'], ['brand', 'Entzündung von Staub, Papier oder Kunststoff', 'kein Brand'], ['stoff', 'Dämpfe aus erhitztem Kunststoff oder Lack', 'Dämpfe werden nicht eingeatmet'], EL],
+      mas: [['S', 'Kunststoffbiegegerät oder Heizdraht prüfen'], ['T', 'hitzefeste Unterlage, brennbare Stoffe aus dem Arbeitsbereich entfernen'], EINW, LUFT, ['O', 'Hitzestau vermeiden, Gerät zum Abkühlen sicher abstellen'], ['O', 'Feuerlöscher und Löschdecke griffbereit'], SICHT, ['P', 'Schutzbrille und hitzefeste Handschuhe, wenn nötig']]},
+    {id: 't-heizdraht', f: 'technik', t: 'Schneiden mit dem Styropor-Heißdraht-Schneider', ic: 'heizdraht', st: ['TS', 'S', 'S'], q: 'RiSU I – 4.3, Tabelle 4; II – 5.7',
+      gef: [['therm', 'Verbrennung am heißen Draht', 'keine Verbrennungen'], ['stoff', 'Dämpfe beim Schneiden von Hartschaum', 'Dämpfe werden nicht eingeatmet'], EL],
+      mas: [LUFT, EINW, ['O', 'zügig schneiden, Werkstück nicht am Draht verweilen lassen'], ['O', 'nicht über den Draht greifen oder beugen, nach dem Ausschalten abkühlen lassen'], SICHT]},
+    {id: 't-biegen', f: 'technik', t: 'Kunststoff biegen und tiefziehen', ic: 'heizdraht', st: ['TS', 'S', 'S'], q: 'RiSU I – 4.3, Tabelle 4; II – 5.7',
+      gef: [['therm', 'Verbrennung am Heizstab oder am erwärmten Kunststoff', 'keine Verbrennungen'], ['stoff', 'Dämpfe bei überhitztem Kunststoff', 'Dämpfe werden nicht eingeatmet'], EL, ['mech', 'scharfe Kanten am zugeschnittenen Kunststoff', 'keine Schnittverletzungen']],
+      mas: [['S', 'nur geeignete Kunststoffe verwenden, kein PVC erhitzen'], LUFT, EINW, ['O', 'Erwärmzeiten einhalten, Kunststoff nicht überhitzen'], ['O', 'Kanten entgraten'], SICHT, ['P', 'hitzefeste Handschuhe beim Formen']]},
+    {id: 't-3d', f: 'technik', t: '3D-Druck (Schmelzschichtverfahren)', ic: 'D1', st: ['A', 'TS', 'TS'], q: 'RiSU I – 4.7, Tabelle 4; DGUV Information 202-103',
+      gef: [['therm', 'Verbrennung an Düse oder Heizbett', 'niemand greift in den heißen Bauraum'], ['mech', 'Quetschen an bewegten Achsen', 'niemand greift in den laufenden Drucker'], ['stoff', 'ultrafeine Partikel und flüchtige Stoffe beim Schmelzen', 'Emissionen bleiben gering'], ['brand', 'Brand bei langem Druck ohne ständige Aufsicht', 'ein Brand wird verhindert oder früh erkannt'], EL],
+      mas: [['S', 'PLA oder PETG verwenden, auf ABS verzichten (RiSU I – 4.7.1)'], ['T', 'eingehauste Drucker mit CE-Kennzeichnung, möglichst in einem eigenen Raum'], LUFT, EINW, ['O', 'Brandschutz bei Druck ohne Aufsicht mit Schulleitung und Schulträger klären (RiSU I – 4.7.3)'], ['O', 'Druck entnehmen erst nach dem Abkühlen, Spachtel vom Körper weg führen'], SICHT]},
+    {id: 't-laser', f: 'technik', t: 'Schneiden und Gravieren mit dem Lasercutter', ic: 'L1', st: ['A', 'A', 'TS'], q: 'RiSU I – 4.8, Tabelle 4',
+      gef: [['sonst', 'Laserstrahlung bei geöffneter oder manipulierter Einhausung', 'niemand wird Laserstrahlung ausgesetzt'], ['stoff', 'Stäube, Dämpfe und Rauch beim Schneiden', 'Emissionen werden nach außen abgeführt'], ['brand', 'Entzündung des Materials oder von Schnittresten', 'ein Brand wird verhindert oder sofort erkannt'], ['therm', 'heiße Schnittkanten', 'keine Verbrennungen'], EL],
+      mas: [['S', 'kein PVC, kein Polyurethan, keine Metalle bearbeiten (RiSU I – 4.8)'], ['T', 'nur Geräte, die insgesamt als Laserklasse 1 oder 2 eingestuft sind, Deckelverriegelung nicht überbrücken'], ['T', 'Absaugung und Filter laufen, Nachlauf abwarten'], ['O', 'Betrieb nur unter Aufsicht, Gerät nie allein lassen'], ['O', 'vor jeder Nutzung reinigen und Zustand prüfen (fachkundige Lehrkraft)'], ['O', 'Löschmittel griffbereit'], EINW]},
+    {id: 't-plotter', f: 'technik', t: 'Schneiden mit Plotter und Papierschneidegerät', ic: 'PL', st: ['A', 'A', 'TS'], q: 'RiSU I – 4.3, Tabelle 4 (Papier- und Materialschneidegerät); II – 5.4',
+      gef: [['mech', 'Schnitt an Messer oder Klinge', 'keine Schnittverletzungen'], ['mech', 'Quetschen am bewegten Schlitten oder Pressbalken', 'niemand greift in das laufende Gerät'], EL],
+      mas: [['T', 'Messerschutz und Pressbalken benutzen, Klingen wechselt die Lehrkraft'], EINW, ['O', 'immer nur eine Person am Gerät'], ['O', 'Entgittern mit dem Haken vom Körper weg'], SICHT]},
+    {id: 't-presse', f: 'technik', t: 'Arbeiten mit der Transferpresse', ic: 'TP', st: null, q: 'Betriebsanleitung des Herstellers; RiSU I – 4.3.3',
+      gef: [['therm', 'Verbrennung an der Heizplatte', 'keine Verbrennungen'], ['mech', 'Quetschen beim Schließen der Presse', 'niemand greift zwischen die Platten'], EL, ['brand', 'Presse bleibt eingeschaltet', 'kein Brand']],
+      mas: [EINW, ['O', 'immer nur eine Person an der Presse, Griff mit beiden Händen führen'], ['O', 'Presse nach der Arbeit ausschalten und offen abkühlen lassen'], SICHT, ['P', 'hitzefeste Handschuhe beim Abziehen']]},
+    {id: 't-elektronik', f: 'technik', t: 'Schaltungen aufbauen mit Kleinspannung', ic: 'EG', st: null, q: 'RiSU I – 10; DGUV Information 202-039',
+      gef: [['elek', 'Arbeiten an zu hoher Spannung', 'Schüler*innen arbeiten nur mit Schutzkleinspannung'], ['therm', 'Bauteile oder Leitungen werden bei Kurzschluss heiß', 'keine Verbrennungen'], ['brand', 'kurzgeschlossene Akkus oder Batterien', 'kein Brand'], ['mech', 'Stich an Bauteilbeinen, abspringende Drahtenden beim Kürzen', 'keine Augen- und Stichverletzungen']],
+      mas: [['T', 'nur Netzteile und Batterien mit Schutzkleinspannung (höchstens 25 V Wechsel- oder 60 V Gleichspannung, RiSU I – 10)'], ['T', 'strombegrenzte Netzteile oder Batteriehalter mit Sicherung'], ['O', 'Schaltung vor dem Einschalten prüfen lassen'], ['O', 'Drahtenden beim Kürzen festhalten und nach unten richten'], BRILLE]},
+    {id: 't-roboter', f: 'technik', t: 'Programmieren und Betreiben eines Roboterarms', ic: 'RT', st: null, q: 'Betriebsanleitung des Herstellers; RiSU I – 4.3.3',
+      gef: [['mech', 'Stoßen oder Klemmen durch den bewegten Arm', 'niemand greift in den Arbeitsbereich'], ['mech', 'unerwarteter Anlauf nach Programmstart', 'der Start ist für alle erkennbar'], EL],
+      mas: [['T', 'Arbeitsbereich auf dem Tisch markieren, Not-Halt erreichbar'], ['T', 'Geschwindigkeit begrenzen'], EINW, ['O', 'Programm erst starten, wenn alle Hände aus dem Arbeitsbereich sind'], SICHT]},
+    {id: 't-mobilrobo', f: 'technik', t: 'Fahrende Roboter und Mikrocontroller', ic: 'MA', st: null, q: 'RiSU I – 10; Betriebsanleitung des Herstellers',
+      gef: [['brand', 'beschädigter oder falsch geladener Lithium-Akku', 'kein Akkubrand'], ['sonst', 'Stolpern über fahrende Roboter und Leitungen', 'niemand stolpert'], ['mech', 'Einklemmen der Finger an Rädern und Getrieben', 'keine Handverletzungen']],
+      mas: [['T', 'Akkus nur mit dem zugehörigen Ladegerät und unter Aufsicht laden'], ['O', 'Fahrfläche abgrenzen, Taschen und Leitungen aus dem Weg räumen'], ['O', 'beschädigte oder aufgeblähte Akkus sofort aussondern'], EINW]},
+    {id: 't-kompressor', f: 'technik', t: 'Arbeiten mit dem Kompressor', ic: 'kompressor', st: ['A', 'TS', 'S'], q: 'RiSU I – 4.3, Tabelle 4',
+      gef: [['laerm', 'Lärm', 'das Gehör wird geschützt'], ['mech', 'Druckluft trifft Haut oder Augen, Schlauch schlägt', 'Druckluft wird nie auf Personen gerichtet'], ['stoff', 'Aufwirbeln von Staub beim Abblasen', 'Staub wird nicht aufgewirbelt'], EL],
+      mas: [['S', 'Absaugen statt Abblasen (RiSU I – 4.3.5)'], ['T', 'Druck begrenzen, Schläuche und Kupplungen prüfen'], EINW, ['O', 'Druckluft nie auf Personen richten'], BRILLE, ['P', 'Gehörschutz']]},
+    {id: 't-sauger', f: 'technik', t: 'Reinigen mit dem Werkstattsauger', ic: 'sauger', st: ['A', 'TS', 'S'], q: 'RiSU I – 4.3, Tabelle 4; I – 4.2.2',
+      gef: [['stoff', 'Staub tritt beim Leeren oder durch ungeeignete Filter aus', 'Staub bleibt im Sauger'], ['laerm', 'Lärm', 'das Gehör wird geschützt'], ['sonst', 'Stolpern über Schlauch und Leitung', 'niemand stolpert'], EL],
+      mas: [['T', 'Industriesauger der Staubklasse M für Holzstaub'], ['O', 'Behälter und Filter wechselt die Lehrkraft'], EINW, ['O', 'Schlauch und Leitung so führen, dass niemand stolpert'], SICHT]},
+    {id: 't-lehrkraft', f: 'technik', t: 'Zuschnitt an Kreissäge, Bandsäge oder Hobelmaschine (nur Lehrkräfte)', ic: 'kreis', st: null, lk: true, q: 'RiSU I – 4.3.1, I – 4.3.2; Konzept Maschinenschein (MK 2018)',
+      gef: [['mech', 'Schnitt am Sägeblatt, Rückschlag des Werkstücks', 'keine Verletzung an Werkzeug und Werkstück'], STAUB, ['laerm', 'hoher Lärmpegel im Maschinenraum', 'das Gehör wird geschützt'], ['sonst', 'Schüler*innen im Gefahrenbereich oder unbefugtes Einschalten', 'nur die fachkundige Lehrkraft bedient die Maschine'], EL],
+      mas: [['S', 'Zuschnitt vom Händler oder Arbeit mit erlaubten Maschinen prüfen'], ['T', 'Schutzhaube, Spaltkeil, Schiebestock und Absaugung benutzen'], ['T', 'Maschinenraum abschließbar, Schlüsselschalter'], ['O', 'nur Lehrkräfte mit Fachkunde und jährlicher Unterweisung (RiSU I – 4.3.1)'], ['O', 'keine Schüler*innen im Maschinenraum während des Betriebs'], ['O', 'Betriebsanweisung an der Maschine'], ['P', 'Gehörschutz und Schutzbrille, keine Handschuhe']]},
+    /* ---------- Hauswirtschaft ---------- */
+    {id: 'h-messer', f: 'hw', t: 'Schneiden mit Küchenmessern', ic: 'messer', st: null, q: 'RiSU II – 6.3, III – 3.10',
+      gef: [['mech', 'Schnitt- und Stichverletzungen beim Schneiden', 'keine Schnittverletzungen'], ['mech', 'stumpfe Messer rutschen ab', 'nur scharfe Messer mit sicherem Griff'], ['mech', 'Messer fällt herunter oder liegt im Spülwasser', 'Messer werden sicher abgelegt und transportiert'], ['bio', 'Keime über die Klinge', 'Schneidgeräte sind sauber']],
+      mas: [['T', 'rutschfeste Schneidbretter, scharfe Messer mit rutschsicherem Griff'], ['O', 'Krallen- und Tunnelgriff zeigen und üben'], ['O', 'Messer nie in das Spülbecken legen, getrennt spülen, fallende Messer nicht auffangen'], ['O', 'ausreichend Abstand zwischen den Arbeitsplätzen, nicht mit dem Messer herumlaufen'], ['O', 'Pflaster und Fingerlinge im Verbandkasten'], KUECHE]},
+    {id: 'h-herd', f: 'hw', t: 'Kochen und Braten am Herd', ic: 'KS', st: null, q: 'RiSU II – 6.3, III – 3.10',
+      gef: [['therm', 'Verbrennung an Kochfeld, Topf oder Pfanne', 'keine Verbrennungen'], ['therm', 'Verbrühung durch kochendes Wasser, Dampf oder Fettspritzer', 'keine Verbrühungen'], ['brand', 'Fettbrand', 'ein Fettbrand wird verhindert und richtig gelöscht'], ['sonst', 'Ausrutschen auf Fett oder Wasser am Boden', 'der Boden ist trocken'], EL],
+      mas: [['T', 'passende Deckel und Löschdecke griffbereit, geeigneter Feuerlöscher im Raum'], FI, ['O', 'Fettbrand nie mit Wasser löschen: Deckel auflegen, Herd ausschalten'], ['O', 'Pfannenstiele nach innen drehen, Kochfeld nicht als Ablage nutzen'], ['O', 'Verschüttetes sofort aufwischen'], TOPF, KUECHE]},
+    {id: 'h-backofen', f: 'hw', t: 'Backen im Backofen', ic: 'ofen', st: null, q: 'RiSU II – 6.3, III – 3.10',
+      gef: [['therm', 'Verbrennung an Blech, Rost oder Ofentür', 'keine Verbrennungen'], ['therm', 'heißer Dampf beim Öffnen der Tür', 'keine Verbrühungen'], ['brand', 'vergessene Gegenstände oder Backpapier am Heizstab', 'kein Brand'], EL],
+      mas: [FI, ['O', 'Tür erst einen Spalt öffnen und Dampf abziehen lassen'], ['O', 'heiße Bleche nur auf einer festen, hitzefesten Ablage abstellen und ankündigen'], ['O', 'nichts im Backofen lagern'], TOPF, KUECHE]},
+    {id: 'h-kleingeraete', f: 'hw', t: 'Arbeiten mit Handrührgerät, Pürierstab und Küchenmaschine', ic: 'mixer', st: null, q: 'RiSU II – 6.3, III – 3.10',
+      gef: [['mech', 'Schnitt an Messern und Quirlen, auch beim Reinigen', 'niemand greift in laufende Werkzeuge'], ['mech', 'Erfassen von Haaren oder Bändern', 'niemand wird erfasst'], ['elek', 'beschädigte Leitung, Gerät wird nass', 'kein Stromschlag'], ['therm', 'Spritzer beim Pürieren heißer Speisen', 'keine Verbrühungen']],
+      mas: [FI, ['O', 'vor dem Einsetzen, Wechseln und Reinigen den Netzstecker ziehen'], ['O', 'heiße Speisen vor dem Pürieren vom Herd nehmen, hohes Gefäß verwenden'], ['O', 'Sichtprüfung der Geräte vor der Benutzung'], KUECHE]},
+    {id: 'h-wasserkocher', f: 'hw', t: 'Erhitzen mit Wasserkocher und Mikrowelle', ic: 'kocher', st: null, q: 'RiSU II – 6.3, III – 3.10',
+      gef: [['therm', 'Verbrühung durch kochendes Wasser oder Dampf', 'keine Verbrühungen'], ['therm', 'heißes Gargut und Geschirr, Siedeverzug in der Mikrowelle', 'keine Verbrennungen'], ['brand', 'Metall oder ungeeignetes Geschirr in der Mikrowelle', 'kein Brand'], EL],
+      mas: [FI, ['O', 'Wasserkocher nur bis zur Markierung füllen, standsicher und nicht an der Tischkante aufstellen'], ['O', 'nur mikrowellengeeignetes Geschirr, kein Metall'], ['O', 'Flüssigkeiten nach dem Erhitzen kurz stehen lassen und umrühren'], TOPF]},
+    {id: 'h-hygiene', f: 'hw', t: 'Lebensmittel verarbeiten und verkosten', ic: 'LR', st: null, q: 'RiSU II – 6.2, III – 3.9, III – 3.10',
+      gef: [['bio', 'Keime in rohem Fleisch, Geflügel, Fisch und Eiern', 'niemand erkrankt durch Lebensmittel'], ['bio', 'Übertragung von Keimen über Hände, Bretter und Lappen', 'saubere Hände, Geräte und Flächen'], ['bio', 'allergische Reaktion auf Lebensmittel', 'Allergien und Unverträglichkeiten sind bekannt und berücksichtigt'], ['bio', 'verdorbene oder falsch gelagerte Lebensmittel', 'die Kühlkette wird eingehalten']],
+      mas: [['S', 'keine Speisen mit rohen Eiern, kein roher Fisch, keine Rohmilch (RiSU II – 6.2)'], ['T', 'Kühlschrank höchstens 7 °C, Bratenthermometer vorhanden'], ['O', 'Allergien und Unverträglichkeiten vor der Rezeptwahl abfragen, ohne Namen dokumentieren'], ['O', 'Fleisch durchgaren (70 °C im Kern), rohe und gegarte Lebensmittel trennen'], ['O', 'Hände waschen vor Beginn und nach rohen tierischen Lebensmitteln'], ['O', 'saubere Probierlöffel, Reste von Fleisch, Fisch und Eierspeisen nicht aufheben'], KUECHE]},
+    {id: 'h-reinigen', f: 'hw', t: 'Spülen und Reinigen', ic: 'reiniger', st: null, q: 'RiSU I – 3, II – 6.2, III – 3.10',
+      gef: [['stoff', 'Haut- und Augenreizung durch Reinigungsmittel', 'kein Kontakt mit reizenden Stoffen'], ['stoff', 'gefährliche Gase beim Mischen von Reinigern', 'Reinigungsmittel werden nie gemischt'], ['mech', 'Schnitt an Glasbruch oder Messern im Spülwasser', 'keine Schnittverletzungen'], ['therm', 'heißer Dampf aus der Spülmaschine', 'keine Verbrühungen'], ['sonst', 'Ausrutschen auf nassem Boden', 'der Boden ist trocken']],
+      mas: [['S', 'milde Spül- und Reinigungsmittel ohne Gefahrenpiktogramm wählen'], ['O', 'Backofen- und Grillreiniger verwendet nur die Lehrkraft'], ['O', 'Reinigungsmittel in Originalgebinden, getrennt von Lebensmitteln lagern'], ['O', 'Glasbruch mit Handfeger aufnehmen, Messer einzeln spülen'], ['O', 'Spülmaschine nach Programmende langsam öffnen'], ['O', 'Verschüttetes sofort aufwischen'], ['P', 'Haushaltshandschuhe beim Reinigen, Hautschutzplan beachten']]},
+    /* ---------- Textil ---------- */
+    {id: 'x-naehmaschine', f: 'textil', t: 'Nähen mit der Nähmaschine', ic: 'NM', st: null, q: 'RiSU II – 6.4',
+      gef: [['mech', 'Stich durch die Nadel beim Nähen oder Nadelwechsel', 'die Finger bleiben außerhalb des Nadelbereichs'], ['mech', 'Nadel bricht und Splitter fliegen weg', 'keine Augenverletzungen'], ['mech', 'Erfassen von Haaren, Bändern oder Schmuck am Handrad und Fadengeber', 'niemand wird erfasst'], EL, ['sonst', 'Stolpern über Leitungen und Fußanlasser', 'Leitungen liegen nicht im Weg']],
+      mas: [['T', 'Fingerschutz am Nähfuß, Maschinen mit verkleidetem Antrieb'], ['T', 'für Jeans und feste Stoffe Jeansnadeln verwenden (RiSU II – 6.4)'], ['O', 'immer nur eine Person an der Maschine'], ['O', 'bei Nadel-, Faden- und Spulenwechsel die Maschine ausschalten'], ['O', 'Leitungen so führen, dass niemand stolpert, nach der Arbeit Netzstecker ziehen'], ['O', 'Sichtprüfung vor der Benutzung, Einweisung an der Maschine'], HAAR]},
+    {id: 'x-schere', f: 'textil', t: 'Zuschneiden mit Schere, Rollschneider und Nadeln', ic: 'schere', st: null, q: 'RiSU II – 6.4',
+      gef: [['mech', 'Schnitt mit Schere oder Rollschneider', 'keine Schnittverletzungen'], ['mech', 'Stich durch Steck- und Nähnadeln', 'keine Stichverletzungen'], ['mech', 'herunterfallende Scheren, Nadeln am Boden', 'Werkzeuge liegen sicher']],
+      mas: [['S', 'Scheren mit abgerundeten Enden, Stoffklammern statt Stecknadeln prüfen'], ['T', 'Rollschneider mit Klingenschutz, Schneidematte und Lineal mit Fingerschutz'], ['O', 'Schere beim Zuschneiden auf dem Tisch führen, vom Körper weg schneiden'], ['O', 'Nadeln nur im Nadelkissen oder in der Magnetschale, nie im Mund'], ['O', 'Nadeln und Klingen am Ende der Stunde zählen'], ['O', 'Scheren geschlossen und mit dem Griff voran übergeben']]},
+    {id: 'x-buegeln', f: 'textil', t: 'Bügeln', ic: 'buegel', st: null, q: 'RiSU II – 6.4',
+      gef: [['therm', 'Verbrennung an der Bügelsohle', 'keine Verbrennungen'], ['therm', 'Verbrühung durch Dampf oder beim Nachfüllen', 'keine Verbrühungen'], ['brand', 'heißes Bügeleisen bleibt auf dem Stoff stehen', 'kein Brand'], ['elek', 'Leitung berührt die heiße Sohle oder ist beschädigt', 'kein Stromschlag'], ['sonst', 'Stolpern über die Leitung', 'Leitungen liegen nicht im Weg']],
+      mas: [['T', 'Bügeleisen mit Überhitzungsschutz und Temperaturbegrenzer, höchstens etwa 1 kg (RiSU II – 6.4)'], ['T', 'stabile, nicht brennbare Abstellfläche'], ['O', 'Wasser nur bei gezogenem Stecker und unter Aufsicht nachfüllen'], ['O', 'fester Bügelplatz, immer nur eine Person'], ['O', 'nach der Arbeit Stecker ziehen und abkühlen lassen'], ['O', 'Sichtprüfung vor der Benutzung']]},
+    /* ---------- Wirtschaft und Berufsorientierung ---------- */
+    {id: 'w-erkundung', f: 'wirt', t: 'Betriebserkundung', ic: 'UN', st: null, q: 'Erlass „Schulfahrten“ und Erlass „Berufliche Orientierung“ in NI-VORIS prüfen; DGUV Regel 102-601',
+      gef: [['sonst', 'Wege zum Betrieb: Straßenverkehr, Bus und Bahn', 'alle kommen sicher an und zurück'], ['mech', 'Maschinen, Fahrzeuge und Lasten im Betrieb', 'niemand betritt Gefahrenbereiche'], ['laerm', 'Lärm in der Produktion', 'das Gehör wird geschützt'], ['sonst', 'Gruppe verteilt sich, Aufsicht geht verloren', 'die Aufsicht ist jederzeit gesichert']],
+      mas: [['O', 'Vorbesuch oder Absprache mit dem Betrieb: Wege, Gefahrenbereiche, Schutzausrüstung'], ['O', 'Sicherheitsunterweisung durch den Betrieb zu Beginn'], ['O', 'Begleitpersonen und Gruppen einteilen, Treffpunkt und Notfallnummer festlegen'], ['O', 'Genehmigung der Schulleitung und Information der Eltern'], ['P', 'festes Schuhwerk, Schutzausrüstung des Betriebs tragen']]},
+    {id: 'w-verkauf', f: 'wirt', t: 'Verkaufsstand der Schülerfirma', ic: 'GW', st: null, q: 'RiSU II – 6.2, III – 3.9; Infektionsschutzgesetz §§ 42, 43',
+      gef: [['bio', 'Abgabe unverpackter Lebensmittel an Dritte', 'niemand erkrankt durch verkaufte Lebensmittel'], ['bio', 'Allergene sind nicht gekennzeichnet', 'Käufer*innen können Allergene erkennen'], ['therm', 'heiße Getränke und Geräte am Stand', 'keine Verbrühungen'], ['elek', 'Verlängerungen und Mehrfachsteckdosen', 'kein Stromschlag, keine Überlastung'], ['sonst', 'Stolperstellen und Gedränge am Stand', 'Wege bleiben frei']],
+      mas: [['S', 'verpackte oder durchgebackene Waren statt leicht verderblicher Lebensmittel'], ['O', 'bei Abgabe an Dritte Belehrung nach dem Infektionsschutzgesetz mit der Schulleitung klären (RiSU II – 6.2)'], ['O', 'Zutaten- und Allergenliste am Stand'], ['T', 'geprüfte Geräte und Leitungen, Leitungen abkleben'], ['O', 'Standplatz mit der Schulleitung abstimmen, Fluchtwege freihalten'], ['O', 'Kasse zu zweit führen, Geld nicht am Stand lagern']]},
+    {id: 'w-computer', f: 'wirt', t: 'Arbeiten im Computerraum und mit Tablets', ic: 'bildschirm', st: null, q: 'DGUV Regel 102-601; DGUV Vorschrift 81',
+      gef: [['sonst', 'Stolpern über Leitungen, Taschen und Ladekabel', 'Wege bleiben frei'], EL, ['sonst', 'ungünstige Sitzhaltung und Blendung bei langer Bildschirmarbeit', 'Arbeitsplätze sind passend eingestellt'], ['brand', 'beschädigte Akkus und Ladegeräte', 'kein Akkubrand']],
+      mas: [['T', 'Leitungen in Kanälen, Ladewagen oder Ladeschrank mit geprüfter Elektrik'], ['O', 'Taschen an einem festen Platz, Gänge frei'], ['O', 'Bildschirmarbeit durch andere Arbeitsformen unterbrechen'], ['O', 'beschädigte Geräte und Netzteile sofort aussondern und melden']]}
+  ];
+})();
+
+/* Gefährdungsbeurteilung AWT (seit 22.12.2026): Ordner mit allen GFB, Assistent in sieben Schritten, Überprüfen, PDF mit einer Seite je GFB.
+   Stand nur im Browser (localStorage unter KEY). Der gemeinsame Rahmen (lp-support) bettet ihn als LPS0 in jede A4-PDF ein und liefert „PDF laden“
+   an den Ankern #gfbLoad0 und #gfbLoad1. Speicherformat nie brechen: Felder bleiben, neue Felder optional, fix() repariert alte und kaputte Stände.
+   Katalog: katalog.js (GFBK). Symbole: BICON (src_tpl/badge-icons.js) und GI (hier, selbst gezeichnet). */
+const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in attrs || {}) { const v = attrs[k]; if (v == null || v === false) continue; if (k.startsWith('on')) e[k] = v; else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v === true ? '' : v); }
+  kids.flat(Infinity).forEach(c => c != null && c !== false && e.append(c.nodeType ? c : document.createTextNode(c)));
+  return e;
+}
+function put(node, ...kids) { node.replaceChildren(...kids.flat(Infinity).filter(c => c != null && c !== false).map(c => c.nodeType ? c : document.createTextNode(c))); }
+const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const str = v => typeof v === 'string' ? v : v == null ? '' : String(v);
+const arr = v => Array.isArray(v) ? v : [];
+const iso = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const isD = v => /^\d{4}-\d{2}-\d{2}$/.test(v);
+const dde = v => isD(v) ? v.slice(8) + '.' + v.slice(5, 7) + '.' + v.slice(0, 4) : '';
+const uid = () => 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+/* ---------- Daten ---------- */
+const FACH = [['technik', 'Technik'], ['hw', 'Hauswirtschaft'], ['textil', 'Textil'], ['wirt', 'Wirtschaft und Berufsorientierung']];
+const FACHK = {technik: 'Technik', hw: 'Hauswirtschaft', textil: 'Textil', wirt: 'Wirtschaft'};
+const JG = ['Jg. 5/6', 'Jg. 7/8', 'ab Jg. 9'];
+const GK = [['mech', 'mechanische Gefährdung', 'Schneiden, Stechen, Quetschen, Erfassen, wegfliegende Teile'], ['elek', 'elektrische Gefährdung', 'beschädigte Leitung, berührbare Spannung'],
+  ['stoff', 'Gefahrstoffe', 'Holzstaub, Lötrauch, Dämpfe, Reinigungsmittel'], ['therm', 'thermische Gefährdung', 'heiße Oberflächen, Dampf, heiße Flüssigkeiten'],
+  ['brand', 'Brand- und Explosionsgefährdung', 'Staub, Fett, Akkus, brennbare Stoffe'], ['laerm', 'Lärm- und Vibrationsgefährdung', 'Schleifen, Sägen, Absaugung, Kompressor'],
+  ['bio', 'biologische Gefährdung', 'Keime in Lebensmitteln, Allergene, Hygiene'], ['sonst', 'sonstige Gefährdungen', 'Augen, Stolpern, unbefugtes Einschalten, Aufsicht']];
+const GKN = Object.fromEntries(GK.map(k => [k[0], k[1]]));
+const GKP = {mech: 'mechanisch', elek: 'elektrisch', stoff: 'Gefahrstoffe', therm: 'thermisch', brand: 'Brand, Explosion', laerm: 'Lärm, Vibration', bio: 'biologisch', sonst: 'sonstige'};
+const STUFE = {'-': ['—', 'Einsatz nicht vorgesehen', 'In diesem Jahrgang sieht die RiSU das Gerät nicht vor.'], A: ['A', 'unter Aufsicht', 'Die Lehrkraft steht unmittelbar daneben und beaufsichtigt den Vorgang.'],
+  TS: ['TS', 'teilselbstständig', 'Die Schüler*innen arbeiten selbstständig, bleiben aber im Blickfeld der Lehrkraft.'], S: ['S', 'selbstständig', 'Die Schüler*innen arbeiten selbstständig, die Lehrkraft beaufsichtigt im Rahmen ihrer Dienstpflicht.'],
+  L: ['nur Lehrkräfte', 'für Schüler*innen verboten', 'Nur Lehrkräfte mit Fachkunde bedienen diese Maschinen (RiSU I – 4.3.1 und I – 4.3.2).']};
+const STOP = {S: ['Substitution', 'Gefahr ersetzen: anderes Material, anderes Verfahren, anderes Gerät'], T: ['Technik', 'Schutzeinrichtung, Absaugung, Spannvorrichtung, Not-Aus'],
+  O: ['Organisation', 'Einweisung, Teilgruppen, Aufsicht, Regeln, Prüfungen'], P: ['Person', 'Schutzbrille, Gehörschutz, Kleidung, Haare zusammenbinden']};
+const LG = ['Vorkenntnisse mit den Werkzeugen und Geräten sind vorhanden.', 'Regeln, Betriebsanweisungen und Sicherheitsunterweisung werden eingehalten.', 'Die Gruppe arbeitet ruhig und konzentriert.',
+  'Die Gruppengröße passt zu Raum, Arbeitsplätzen und Aufsicht.', 'Unterstützungsbedarf Einzelner ist geklärt und abgesichert.'];
+const AMPEL = {g: ['Grün', 'Tätigkeit wie geplant', '#2E8B57'], y: ['Gelb', 'nur mit zusätzlichen Maßnahmen', '#F0AD00'], r: ['Rot', 'derzeit nicht verantwortbar', '#D64541']};
+const ANLASS = ['neues Halbjahr', 'neue Lerngruppe', 'neues Gerät oder Verfahren', 'Umbau oder neuer Raum', 'Unfall oder Beinaheunfall', 'geänderte Vorschrift', 'Maßnahme wirkt nicht'];
+const STEPS = [['Tätigkeit', 'Tätigkeit festlegen'], ['Gefährdungen', 'Gefährdungen ermitteln'], ['Beurteilen', 'Beurteilen'], ['Maßnahmen', 'Maßnahmen festlegen'], ['Durchführen', 'Durchführen'], ['Wirksamkeit', 'Wirksamkeit prüfen'], ['Fortschreiben', 'Fortschreiben']];
+const SW = [['leicht', 'kleine Verletzung, Pflaster reicht'], ['mittel', 'Arztbesuch nötig'], ['schwer', 'bleibender Schaden möglich']];
+const WK = [['selten', 'nur bei grobem Fehlverhalten'], ['möglich', 'kann im Unterricht vorkommen'], ['wahrscheinlich', 'ohne Maßnahme zu erwarten']];
+const RN = ['', 'gering', 'mittel', 'hoch'];
+const risk = (s, w) => !s || !w ? 0 : s * w <= 2 ? 1 : s * w <= 4 ? 2 : 3;
+const KAT = Object.fromEntries(GFBK.map(k => [k.id, k]));
+
+/* ---------- Symbole (viewBox 0 0 48 48, Linien in currentColor, selbst gezeichnet) ---------- */
+const GI = {
+  saege: '<path d="M5 30L31 15l4 7L9 37z"/><path d="M31 15l7-5 5 8-8 4"/><path d="M9 37l1.500-3.500 2.500 2 1.500-3.500 2.500 2 1.500-3.500 2.500 2 1.500-3.500 2.500 2 1.500-3.500"/>',
+  stich: '<path d="M6 30h36"/><path d="M11 30V20a6 6 0 0 1 6-6h14a6 6 0 0 1 6 6v10"/><path d="M18 21h12"/><path d="M33 30v12l-3-2.500 3-2.500-3-2.500 3-2.500"/>',
+  cutter: '<path d="M9 40L29 12l7 5-20 28z"/><path d="M29 12l5-7 8 9-6 3"/><path d="M15 35l6 4.500"/>',
+  hammer: '<path d="M11 9h19l6 6v5H11z"/><path d="M20 20v22h6V20"/>',
+  teller: '<circle cx="24" cy="19" r="13"/><circle cx="24" cy="19" r="2.500"/><path d="M5 26h38M11 26v16M37 26v16M7 42h34"/>',
+  hkleber: '<path d="M5 13h24l7 5h7"/><path d="M5 13v10h16l3 18h8l-4-18h8v-5"/><path d="M43 23v5"/>',
+  heissluft: '<path d="M5 12h25a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H5z"/><path d="M14 26l2 16h8l-2-16"/><path d="M39 13c3 2 3 4 0 5.500s-3 3.500 0 5.500M44 11c3 3 3 6 0 8s-3 5 0 8"/>',
+  heizdraht: '<path d="M5 41h38M11 41V8h24"/><path d="M35 8v33" stroke-dasharray="3 2.500"/><rect x="19" y="27" width="24" height="14" rx="1.500"/>',
+  kompressor: '<rect x="5" y="22" width="30" height="14" rx="7"/><circle cx="20" cy="13" r="5"/><path d="M20 18v4M20 13l2.500-2.500M35 29h3c4 0 3 8 7 8"/><circle cx="12" cy="40" r="2.500"/><circle cx="28" cy="40" r="2.500"/>',
+  sauger: '<rect x="9" y="22" width="22" height="17" rx="3"/><path d="M9 28h22M15 22v-5h10v5"/><path d="M31 31h6c5 0 5-20 0-20h-7"/><circle cx="14" cy="42" r="2.300"/><circle cx="26" cy="42" r="2.300"/>',
+  kreis: '<path d="M4 28h40M9 28v14M39 28v14"/><path d="M12 28a12 12 0 0 1 24 0"/><path d="M24 16v-3.500M15.500 19.500L13 17M32.500 19.500L35 17"/><circle cx="24" cy="28" r="2"/>',
+  messer: '<path d="M7 29L35 7c4 5 5 10 2 15L19 33z"/><path d="M19 33l-9 9-5-5 8-9"/>',
+  ofen: '<rect x="7" y="6" width="34" height="36" rx="3"/><path d="M7 15h34"/><circle cx="14" cy="10.500" r="1.300"/><circle cx="20" cy="10.500" r="1.300"/><rect x="12" y="20" width="24" height="16" rx="2"/><path d="M16 25h16"/>',
+  mixer: '<path d="M8 9h24a6 6 0 0 1 6 6v3H8z"/><path d="M14 9V6h14"/><path d="M16 18v8M26 18v8"/><path d="M16 26c-4 4-4 10 0 15 4-5 4-11 0-15zM26 26c-4 4-4 10 0 15 4-5 4-11 0-15z"/>',
+  kocher: '<path d="M12 13h20l4 28H8z"/><path d="M33 18h5a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-3"/><path d="M12 13l-4 4M18 9c2-2 2-3.500 0-5.500M25 9c2-2 2-3.500 0-5.500"/>',
+  reiniger: '<path d="M16 21h14l4 21H12z"/><path d="M18 21v-6h10v6M18 15l-8-3v6l8 1.500M28 15h8l-2 5"/><path d="M6 10L4 9M6 14.500H3M6 19l-2 1"/>',
+  schere: '<circle cx="12" cy="36" r="5.500"/><circle cx="36" cy="36" r="5.500"/><path d="M15.500 31.500L36 6M32.500 31.500L12 6"/>',
+  buegel: '<path d="M5 34c0-10 9-16 21-16h12l5 16z"/><path d="M4 39h40M14 18c0-6 4-9 10-9h11v9"/><path d="M29 26h4M29 30h6"/>',
+  bildschirm: '<rect x="5" y="8" width="38" height="24" rx="2"/><path d="M17 41h14M24 32v9"/><path d="M12 15h12M12 20h18M12 25h8"/>',
+  eigen: '<rect x="8" y="8" width="32" height="32" rx="4"/><path d="M24 16v16M16 24h16"/>',
+  mech: '<circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="4"/><path d="M24 4v9M24 35v9M4 24h9M35 24h9M9.900 9.900l6.300 6.300M31.800 31.800l6.300 6.300M9.900 38.100l6.300-6.300M31.800 16.200l6.300-6.300"/>',
+  elek: '<path d="M27 4L10 27h11l-3 17 20-25H26z"/>',
+  stoff: '<path d="M18 6h12M21 6v12L9 38a3 3 0 0 0 2.600 4.500h24.800A3 3 0 0 0 39 38L27 18V6"/><path d="M14.500 30h19"/>',
+  therm: '<path d="M20 28V9a4 4 0 0 1 8 0v19a8 8 0 1 1-8 0z"/><path d="M24 33V15"/><circle cx="24" cy="34.500" r="3" fill="currentColor"/>',
+  brand: '<path d="M25 4c1 9 11 12 11 24a12 12 0 0 1-24 0c0-6 3-9 5-13 1 4 2.500 6 5 6 0-6 0-11 3-17z"/><path d="M24 40a5 5 0 0 1-5-5c0-3.500 5-5.500 5-9.500 3 4 5 6 5 9.500a5 5 0 0 1-5 5z"/>',
+  laerm: '<path d="M5 19h8l10-9v28l-10-9H5z"/><path d="M30 17.500c3 3 3 10 0 13M35.500 12c6 6 6 18 0 24"/>',
+  bio: '<path d="M7 41C7 21 19 8 42 7c0 23-13 35-35 34z"/><path d="M7 41L29 19M18 30v-9M18 30h9"/>',
+  sonst: '<circle cx="24" cy="24" r="18"/><path d="M24 13v14"/><circle cx="24" cy="34" r="1.900" fill="currentColor"/>'
+};
+function icInner(k) {
+  let s = GI[k] || (typeof BICON !== 'undefined' && BICON[k]) || GI.eigen;
+  const i = s.indexOf('<circle cx="39" cy="39"'); if (i > 0) s = s.slice(0, i);   /* Level-Zahl der Badges weglassen */
+  return s;
+}
+const svgStr = (k, col, px) => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="' + (px || 48) + '" height="' + (px || 48) + '" fill="none" stroke="' + (col || 'currentColor') + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color:' + (col || 'currentColor') + '">' + icInner(k) + '</svg>';
+function ic(k, cls) { return el('span', {class: cls || 'ic', 'aria-hidden': 'true', html: svgStr(k)}); }
+const icOf = g => (KAT[g.kat] && KAT[g.kat].ic) || 'eigen';
+
+/* ---------- Stand ---------- */
+let S = {}; try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+function fixG(g) {
+  g = g && typeof g === 'object' && !Array.isArray(g) ? g : {};
+  g.id = str(g.id).slice(0, 24) || uid();
+  ['tat', 'raum', 'kurs', 'von'].forEach(k => { g[k] = str(g[k]).slice(0, 200); });
+  ['erst', 'unterw'].forEach(k => { g[k] = isD(g[k]) ? g[k] : ''; });
+  g.f = FACHK[g.f] ? g.f : 'technik'; g.kat = KAT[g.kat] ? g.kat : '';
+  g.jg = [0, 1, 2].includes(g.jg) ? g.jg : 1; g.durch = ['l', 's', 'ls'].includes(g.durch) ? g.durch : 's';
+  g.step = Math.max(0, Math.min(6, g.step | 0)); g.n = str(g.n).replace(/[^0-9]/g, '').slice(0, 3);
+  g.gef = arr(g.gef).filter(x => x && typeof x === 'object' && GKN[x.k]).slice(0, 24).map(x => ({k: x.k, txt: str(x.txt).slice(0, 300), ziel: str(x.ziel).slice(0, 200), s: [1, 2, 3].includes(x.s) ? x.s : 0, w: [1, 2, 3].includes(x.w) ? x.w : 0}));
+  g.gef.forEach(x => { x.r = risk(x.s, x.w); });
+  g.lg = g.lg && typeof g.lg === 'object' ? g.lg : {}; g.lg = {q: Array.from({length: 5}, (_, i) => ['j', 't', 'n'].includes(arr(g.lg.q)[i]) ? g.lg.q[i] : ''), erg: AMPEL[g.lg.erg] ? g.lg.erg : ''};
+  g.subst = g.subst && typeof g.subst === 'object' ? {j: ['j', 'n'].includes(g.subst.j) ? g.subst.j : '', txt: str(g.subst.txt).slice(0, 240)} : {j: '', txt: ''};
+  g.mas = arr(g.mas).filter(x => x && typeof x === 'object').slice(0, 30).map(x => ({k: STOP[x.k] ? x.k : 'O', x: str(x.x).slice(0, 300), wer: str(x.wer).slice(0, 40), bis: isD(x.bis) ? x.bis : '', ok: !!x.ok}));
+  g.log = arr(g.log).filter(x => x && typeof x === 'object' && isD(x.d)).slice(-40).map(x => ({d: x.d, anlass: str(x.anlass).slice(0, 80), erg: x.erg === 'n' ? 'n' : 'j', txt: str(x.txt).slice(0, 300)}));
+  g.next = g.next && typeof g.next === 'object' ? {d: isD(g.next.d) ? g.next.d : '', anlass: str(g.next.anlass).slice(0, 80)} : {d: '', anlass: ''};
+  g.rev = g.rev && typeof g.rev === 'object' && str(g.rev.anlass) ? {anlass: str(g.rev.anlass).slice(0, 80), d: isD(g.rev.d) ? g.rev.d : iso()} : null;
+  return g;
+}
+function fix() {
+  if (typeof S !== 'object' || Array.isArray(S) || !S) S = {};
+  S.v = 1; S.schule = str(S.schule).slice(0, 120); S.von = str(S.von).slice(0, 40);
+  S.list = arr(S.list).slice(0, 200).map(fixG); const seen = {}; S.list.forEach(g => { while (seen[g.id]) g.id = uid(); seen[g.id] = 1; });
+  S.fil = FACHK[S.fil] ? S.fil : ''; S.ch = S.ch === 1 ? 1 : 0; S.open = S.list.some(g => g.id === S.open) ? S.open : '';
+}
+fix();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const cur = () => S.list.find(g => g.id === S.open);
+const maxR = g => g.gef.reduce((a, x) => Math.max(a, x.r || 0), 0);
+function status(g) {
+  if (!g.tat || !g.gef.length) return ['Entwurf', '', 1];
+  if (g.gef.some(x => !x.r)) return ['Risiko beurteilen', 's-todo', 2];
+  if (!g.mas.length) return ['Maßnahmen festlegen', 's-todo', 3];
+  if (g.rev) return ['Überprüfung läuft', 's-todo', 5];
+  if (g.mas.some(m => !m.ok)) return ['Maßnahmen offen', 's-todo', 4];
+  const last = g.log[g.log.length - 1];
+  if (!last) return ['Wirksamkeit prüfen', 's-todo', 5];
+  if (last.erg === 'n') return ['nicht wirksam, Maßnahmen anpassen', 's-due', 3];
+  if (g.next.d && g.next.d <= iso()) return ['Überprüfung fällig', 's-due', 6];
+  return ['wirksam', 's-ok', 6];
+}
+const stufeOf = g => { const k = KAT[g.kat]; if (!k) return ''; if (k.lk) return 'L'; return k.st ? k.st[g.jg] : ''; };
+
+/* ---------- Bausteine ---------- */
+function tin(obj, key, attrs, after) { const a = Object.assign({class: 'in', type: 'text', value: obj[key] || ''}, attrs || {}); const i = el(a.rows ? 'textarea' : 'input', a); if (a.rows) i.value = obj[key] || ''; i.oninput = () => { obj[key] = i.value; save(); if (after) after(); }; return i; }
+function fld(label, input) { return el('label', {class: 'f'}, el('span', {}, label), input); }
+function seg(opts, get, set, aria) { const w = el('div', {class: 'seg', role: 'group', 'aria-label': aria}); opts.forEach(o => w.append(el('button', {type: 'button', title: o[2] || null, 'aria-pressed': String(o[0] === get()), onclick: () => { set(o[0]); $$('button', w).forEach((b, i) => b.setAttribute('aria-pressed', String(opts[i][0] === get()))); }}, o[1]))); return w; }
+function rk(r) { return el('span', {class: 'rk' + (r ? ' r' + r : ''), title: r ? 'Risikogruppe ' + r + ' (' + RN[r] + ')' : 'noch nicht beurteilt'}, r ? r + ' · ' + RN[r] : '?'); }
+function stBadge(g) { const s = status(g); return el('span', {class: 'st ' + s[1]}, el('i', {}), s[0]); }
+function kreis(o) {
+  o = o || {}; const NS = 'http://www.w3.org/2000/svg', sv = (t, a, ...k) => { const e = document.createElementNS(NS, t); for (const n in a) if (a[n] != null) e.setAttribute(n, a[n]); k.flat().forEach(c => c != null && e.append(c.nodeType ? c : document.createTextNode(c))); return e; };
+  const cx = 230, cy = 172, R = 96, svg = sv('svg', {viewBox: '0 0 460 330', class: 'kr', role: o.pick ? 'group' : 'img', 'aria-label': 'Kreislauf der Gefährdungsbeurteilung in sieben Schritten: ' + STEPS.map((s, i) => (i + 1) + ' ' + s[1]).join(', ')});
+  svg.append(sv('circle', {cx, cy, r: R, fill: 'none', class: 'ring', 'stroke-width': 5}));
+  STEPS.forEach((s, i) => { const a = (-90 + (i + .5) * 360 / 7) * Math.PI / 180, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a), d = (-90 + (i + .5) * 360 / 7) + 90;
+    svg.append(sv('path', {d: 'M-7 -6L6 0L-7 6z', class: 'k', transform: 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + d.toFixed(1) + ')'})); });
+  svg.append(sv('text', {x: cx, y: cy - 4, 'text-anchor': 'middle', 'font-size': 19, 'font-weight': 700}, 'Kreislauf'), sv('text', {x: cx, y: cy + 18, 'text-anchor': 'middle', 'font-size': 17}, 'der GFB'));
+  STEPS.forEach((s, i) => { const a = (-90 + i * 360 / 7) * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a), x = cx + R * c, y = cy + R * sn, lx = cx + (R + 30) * c, ly = cy + (R + 30) * sn;
+    const anchor = c > .3 ? 'start' : c < -.3 ? 'end' : 'middle', w = s[1].split(' '), two = w.length > 1 && anchor !== 'middle';
+    const t = sv('text', {x: lx.toFixed(1), y: (i === 0 ? ly - 2 : ly + (two ? -4 : 6) + (sn > .5 ? 14 : 0)).toFixed(1), 'text-anchor': anchor, 'font-size': 18, 'font-weight': 600});
+    if (two) t.append(sv('tspan', {x: lx.toFixed(1)}, w[0]), sv('tspan', {x: lx.toFixed(1), dy: 20}, w.slice(1).join(' '))); else t.append(s[1]);
+    const g = sv('g', o.pick ? {role: 'button', tabindex: 0, 'aria-pressed': String(o.active === i), 'aria-label': 'Schritt ' + (i + 1) + ': ' + s[1]} : {}, sv('circle', {cx: x.toFixed(1), cy: y.toFixed(1), r: 19, class: 'k'}), sv('text', {x: x.toFixed(1), y: (y + 7).toFixed(1), 'text-anchor': 'middle', 'font-size': 21, class: 'n'}, String(i + 1)), t);
+    if (o.pick) { g.onclick = () => o.pick(i); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); o.pick(i); } }; }
+    svg.append(g); });
+  return svg;
+}
+/* Dialog */
+const ov = $('#ov'), ovb = $('#ovb'); let ovBack = null;
+function dlg(...kids) { ovBack = document.activeElement; put(ovb, kids); ov.hidden = false; const f = $('button,input', ovb); if (f) f.focus(); }
+function dlgX() { ov.hidden = true; ovb.replaceChildren(); if (ovBack && ovBack.focus && document.contains(ovBack)) ovBack.focus(); }
+ov.addEventListener('click', e => { if (e.target === ov) dlgX(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ov.hidden) dlgX(); });
+
+/* ---------- Ordner ---------- */
+const vO = $('#vOrdner'), vW = $('#vWissen');
+function neu(f) { const g = fixG({id: uid(), f: f || S.fil || 'technik', von: S.von, erst: iso()}); S.list.unshift(g); S.open = g.id; save(); draw(); window.scrollTo({top: 0}); }
+function beispiel() {
+  const k = KAT['t-tischbohr'], g = fixG({id: uid(), f: 'technik', kat: k.id, tat: k.t + ' (Beispiel)', raum: 'Werkstatt', kurs: 'Beispielkurs', jg: 1, durch: 's', von: S.von || 'Bsp', erst: iso(), n: '14', unterw: iso(), step: 0,
+    gef: k.gef.map((x, i) => ({k: x[0], txt: x[1], ziel: x[2], s: [3, 2, 1, 2, 3, 2][i] || 2, w: [2, 2, 2, 2, 1, 2][i] || 1})), lg: {q: ['j', 'j', 't', 'j', 'j'], erg: 'g'},
+    subst: {j: 'j', txt: 'Akkubohrschrauber für Holz in Jahrgang 5/6 geprüft, für dieses Werkstück ungeeignet'}, mas: k.mas.map((m, i) => ({k: m[0], x: m[1], wer: i < 2 ? 'FBL' : 'Lehrkraft', ok: i !== 1})), next: {d: '', anlass: 'neues Halbjahr'}});
+  S.list.unshift(g); save(); draw();
+}
+function kopie(g) { const c = fixG(JSON.parse(JSON.stringify(g))); c.id = uid(); c.tat = g.tat + ' (Kopie)'; c.kurs = ''; c.n = ''; c.unterw = ''; c.erst = iso(); c.log = []; c.rev = null; c.lg = {q: ['', '', '', '', ''], erg: ''}; c.mas.forEach(m => { m.ok = false; m.bis = ''; }); c.next = {d: '', anlass: ''}; c.step = 0; S.list.unshift(c); S.open = c.id; save(); draw(); window.scrollTo({top: 0}); }
+function weg(g) { dlg(el('h3', {id: 'ovT'}, 'Diese GFB löschen?'), el('p', {}, '„' + (g.tat || 'ohne Titel') + '“ wird aus dem Ordner auf diesem Gerät entfernt. In einer früher gespeicherten PDF bleibt sie erhalten.'),
+  el('div', {class: 'row'}, el('button', {class: 'btn danger', type: 'button', onclick: () => { S.list = S.list.filter(x => x !== g); save(); dlgX(); draw(); }}, 'Löschen'), el('button', {class: 'btn soft', type: 'button', onclick: dlgX}, 'Abbrechen'))); }
+function pruefen(g) {
+  let a = status(g)[1] === 's-due' && g.next.anlass ? g.next.anlass : ANLASS[0]; const own = el('input', {class: 'in', type: 'text', placeholder: 'oder eigener Anlass', maxlength: 80});
+  const ch = el('div', {class: 'chips', role: 'group', 'aria-label': 'Anlass'}); const paint = () => $$('button', ch).forEach(b => b.setAttribute('aria-pressed', String(b.textContent === a)));
+  ANLASS.forEach(x => ch.append(el('button', {type: 'button', onclick: () => { a = x; own.value = ''; paint(); }}, x))); paint();
+  dlg(el('h3', {id: 'ovT'}, 'GFB überprüfen'), el('p', {}, 'Du gehst den Kreislauf noch einmal durch: Stimmen Gefährdungen und Risiko noch? Sind die Maßnahmen umgesetzt und wirken sie? Die Prüfung steht danach mit Datum und Anlass im Prüfprotokoll.'),
+    el('p', {}, el('b', {}, 'Anlass der Überprüfung')), ch, own,
+    el('div', {class: 'row'}, el('button', {class: 'btn', type: 'button', onclick: () => { g.rev = {anlass: own.value.trim() || a, d: iso()}; g.step = 1; S.open = g.id; save(); dlgX(); draw(); window.scrollTo({top: 0}); }}, 'Überprüfung starten'), el('button', {class: 'btn soft', type: 'button', onclick: dlgX}, 'Abbrechen')));
+}
+function drawOrdner() {
+  const list = S.list.filter(g => !S.fil || g.f === S.fil), due = S.list.filter(g => status(g)[1] === 's-due').length;
+  const fil = el('div', {class: 'chips', role: 'group', 'aria-label': 'Nach Fach filtern'}, [['', 'Alle']].concat(FACH).map(f => el('button', {type: 'button', 'aria-pressed': String(S.fil === f[0]), onclick: () => { S.fil = f[0]; save(); draw(); }}, f[0] ? FACHK[f[0]] : 'Alle', ' (' + S.list.filter(g => !f[0] || g.f === f[0]).length + ')')));
+  const info = el('p', {class: 'muted small', 'aria-live': 'polite'});
+  put(vO,
+    el('div', {class: 'hero'}, el('div', {class: 'hero-t'}, el('span', {class: 'kick'}, 'Für alle AWT-Fächer'), el('h2', {}, 'Alle Gefährdungsbeurteilungen an einem Ort'),
+      el('p', {}, 'Tätigkeit antippen, Vorschläge auswählen, Risiko beurteilen, Maßnahmen festlegen. Beim nächsten Mal gehst du den Kreislauf weiter: Wirksamkeit prüfen und fortschreiben. Am Ende hast du eine PDF mit einer Seite je GFB.'),
+      el('button', {class: 'btn big', type: 'button', onclick: () => neu()}, '+ Neue GFB')), el('div', {class: 'kreis'}, kreis())),
+    el('div', {id: 'gfbLoad0'}),
+    el('div', {class: 'card'}, el('h3', {}, 'Für alle GFB in diesem Ordner'), el('div', {class: 'kopf'}, fld('Schule', tin(S, 'schule', {maxlength: 120, autocomplete: 'off'})), fld('Erstellt von (Kürzel reicht)', tin(S, 'von', {maxlength: 40, autocomplete: 'off'}))),
+      el('p', {class: 'muted small'}, 'Gespeichert wird nur in diesem Browser und in deiner PDF. Trag keine Namen von Schüler*innen ein.')),
+    el('div', {class: 'row', style: 'justify-content:space-between'}, el('h2', {}, 'Mein GFB-Ordner'), due ? el('span', {class: 'st s-due'}, el('i', {}), due + (due === 1 ? ' GFB braucht' : ' GFB brauchen') + ' deine Aufmerksamkeit') : null),
+    S.list.length ? fil : null,
+    list.length ? el('div', {class: 'gl'}, list.map(g => { const s = status(g), r = maxR(g), st = stufeOf(g);
+      return el('article', {class: 'gk'}, el('div', {class: 'gk-h'}, ic(icOf(g)), el('div', {}, el('h3', {}, g.tat || 'Neue GFB'), el('p', {class: 'gk-m'}, [FACHK[g.f], JG[g.jg], g.kurs, g.raum].filter(Boolean).join(' · ')))),
+        el('div', {class: 'row'}, stBadge(g), r ? el('span', {class: 'row small'}, 'höchstes Risiko', rk(r)) : null, st && STUFE[st] ? el('span', {class: 'st'}, 'RiSU: ' + STUFE[st][0]) : null),
+        el('p', {class: 'gk-m'}, g.log.length ? 'Zuletzt geprüft am ' + dde(g.log[g.log.length - 1].d) + '. ' : 'Noch nicht auf Wirksamkeit geprüft. ', g.next.d ? 'Nächste Überprüfung: ' + dde(g.next.d) + '.' : ''),
+        el('div', {class: 'row'}, el('button', {class: 'btn mini', type: 'button', onclick: () => { if (s[1] !== 's-ok') g.step = s[2]; S.open = g.id; save(); draw(); window.scrollTo({top: 0}); }}, s[1] === 's-ok' ? 'Ansehen' : 'Weiterarbeiten'),
+          g.log.length ? el('button', {class: 'btn mini soft', type: 'button', onclick: () => pruefen(g)}, 'Überprüfen') : null,
+          el('button', {class: 'btn mini soft', type: 'button', title: 'Für eine andere Lerngruppe kopieren', onclick: () => kopie(g)}, 'Kopieren'),
+          el('button', {class: 'btn mini soft', type: 'button', onclick: e => pdfSave([g], e.target)}, 'Seite als PDF'),
+          el('button', {class: 'btn mini danger', type: 'button', onclick: () => weg(g)}, 'Löschen'))); }))
+      : el('div', {class: 'leer'}, el('p', {}, S.list.length ? 'In diesem Fach liegt noch keine GFB.' : 'Dein Ordner ist noch leer. Leg die erste GFB an oder sieh dir ein ausgefülltes Beispiel an.'),
+        el('div', {class: 'row'}, el('button', {class: 'btn', type: 'button', onclick: () => neu()}, '+ Neue GFB'), S.list.length ? null : el('button', {class: 'btn soft', type: 'button', onclick: beispiel}, 'Beispiel ansehen'))),
+    el('div', {class: 'card'}, el('h3', {}, 'Sichern und weitergeben'), el('p', {}, 'Die PDF enthält ein Deckblatt mit allen GFB und je GFB eine A4-Seite zum Unterschreiben und Abheften. In der Datei steckt auch dein Arbeitsstand: Mit „PDF laden“ arbeitest du später oder auf einem anderen Gerät weiter. Heb die Original-PDF auf, eine neu exportierte Kopie enthält den Arbeitsstand meist nicht.'),
+      el('div', {class: 'row'}, el('button', {class: 'btn big', type: 'button', disabled: !S.list.length, onclick: e => pdfSave(S.list, e.target, true)}, 'Ordner als PDF speichern'), info), el('div', {id: 'gfbLoad1'})),
+    el('p', {class: 'note'}, 'Die Plattform ist eine Arbeitshilfe. Sie ersetzt weder die Fachkunde noch eine Rechtsberatung. Verantwortlich für die GFB des eigenen Unterrichts ist die Lehrkraft (RiSU I – 0.1), die Gesamtverantwortung trägt die Schulleitung (Erlass „Arbeitsschutz in Schulen“, Nr. 2.1). Den Stand der Erlasse prüfst du in NI-VORIS.'));
+}
+
+/* ---------- Assistent ---------- */
+function why(i, text, q) { return el('div', {class: 'why'}, el('span', {class: 'sb'}, String(i + 1)), el('div', {}, el('b', {}, STEPS[i][1]), el('p', {}, text), q ? el('p', {class: 'q'}, 'Grundlage: ' + q) : null)); }
+function stepTat(g) {
+  const k = KAT[g.kat], st = stufeOf(g), kats = GFBK.filter(x => x.f === g.f);
+  const pick = id => { const o = KAT[g.kat], n = KAT[id]; if (!g.tat || (o && g.tat === o.t)) g.tat = n ? n.t : ''; g.kat = id; save(); draw(); };
+  return [why(0, 'Lege fest, was du beurteilst: eine Tätigkeit, an einem Ort, mit einer Lerngruppe. Du schreibst die GFB nicht vor jeder Stunde neu. Für wiederkehrende Tätigkeiten reicht eine, die du aktuell hältst.', 'RiSU I – 0.2, Abb. 1 (S. 13); I – 3.2.2'),
+    el('div', {class: 'card'}, el('h3', {}, 'Fach'), el('div', {class: 'chips', role: 'group', 'aria-label': 'Fach'}, FACH.map(f => el('button', {type: 'button', 'aria-pressed': String(g.f === f[0]), onclick: () => { g.f = f[0]; if (KAT[g.kat] && KAT[g.kat].f !== g.f) g.kat = ''; save(); draw(); }}, f[1]))),
+      el('h3', {}, 'Tätigkeit wählen'), el('div', {class: 'kat'}, kats.map(x => el('button', {type: 'button', 'aria-pressed': String(g.kat === x.id), onclick: () => pick(x.id)}, ic(x.ic), el('span', {}, x.t), x.lk ? el('small', {}, 'nur Lehrkräfte') : null)),
+        el('button', {type: 'button', 'aria-pressed': String(!g.kat), onclick: () => pick('')}, ic('eigen'), el('span', {}, 'Eigene Tätigkeit'), el('small', {}, 'ohne Vorschläge')))),
+    el('div', {class: 'card'}, el('div', {class: 'kopf'}, fld('Tätigkeit (so steht sie auf der GFB)', tin(g, 'tat', {maxlength: 200})), fld('Raum', tin(g, 'raum', {maxlength: 80, placeholder: 'z. B. Werkstatt, Lehrküche'})),
+      fld('Lerngruppe oder Kurs (Kürzel, keine Namen)', tin(g, 'kurs', {maxlength: 60, placeholder: 'z. B. WPK Technik 8'})), fld('Erstellt von (Kürzel reicht)', tin(g, 'von', {maxlength: 40})),
+      fld('Erstellt am', tin(g, 'erst', {type: 'date'}))),
+      el('div', {class: 'row'}, el('b', {}, 'Jahrgang'), seg(JG.map((j, i) => [i, j]), () => g.jg, v => { g.jg = v; save(); draw(); }, 'Jahrgang'), el('b', {}, 'ausgeführt durch'), seg([['s', 'Schüler*innen'], ['l', 'Lehrkraft'], ['ls', 'beide']], () => g.durch, v => { g.durch = v; save(); }, 'ausgeführt durch'))),
+    st && STUFE[st] ? el('div', {class: 'risu' + (st === '-' || st === 'L' ? ' no' : '')}, el('span', {class: 'stufe'}, STUFE[st][0]), el('div', {}, el('b', {}, 'Tätigkeitsbeschränkung nach RiSU: ' + STUFE[st][1]), el('p', {}, STUFE[st][2]),
+      st === '-' ? el('p', {}, 'Wähle einen anderen Jahrgang oder ein anderes Verfahren.') : null, el('p', {class: 'muted small'}, st === 'L' ? 'RiSU I – 4.3.2 (S. 47)' : 'RiSU I – 4.3.3, Tabelle 4 (S. 48), ' + JG[g.jg] + '. Die Stufe ist die Obergrenze. Deine GFB kann strenger sein, zum Beispiel bei einer unruhigen Lerngruppe.')))
+      : g.f === 'technik' && k ? el('p', {class: 'note'}, 'Für diese Tätigkeit nennt die RiSU in Tabelle 4 keine Stufe. Über die Aufsicht entscheidest du in der GFB nach Alter, Reife und Unterrichtserfahrung (RiSU I – 2).') : null,
+    k ? el('p', {class: 'muted small'}, 'Fundstellen zu dieser Tätigkeit: ' + k.q) : null];
+}
+function stepGef(g) {
+  const k = KAT[g.kat], has = t => g.gef.some(x => x.txt === t);
+  const nk = {k: 'mech', txt: ''};
+  const sel = el('select', {class: 'in', 'aria-label': 'Gefährdungsgruppe'}, GK.map(x => el('option', {value: x[0]}, x[1]))), inp = el('input', {class: 'in', type: 'text', maxlength: 300, placeholder: 'Was kann passieren?', 'aria-label': 'Eigene Gefährdung'});
+  const add = () => { const t = inp.value.trim(); if (!t) { inp.focus(); return; } g.gef.push({k: sel.value, txt: t, ziel: '', s: 0, w: 0, r: 0}); save(); draw(); };
+  return [why(1, 'Was kann bei dieser Tätigkeit passieren? Tipp an, was in deinem Raum und mit deinen Geräten zutrifft, und ergänze, was fehlt. Die Vorschläge ersetzen nicht den Blick in den eigenen Fachraum.', 'RiSU I – 0.2 (alle Gefährdungen ermitteln), I – 4.3.1 (S. 46)'),
+    g.rev ? el('p', {class: 'warn'}, 'Überprüfung, Anlass: ' + g.rev.anlass + '. Stimmen die Gefährdungen noch? Ist etwas dazugekommen, zum Beispiel ein neues Gerät oder ein Beinaheunfall?') : null,
+    k ? el('div', {class: 'card'}, el('h3', {}, 'Vorschläge zu „' + k.t + '“'), el('div', {class: 'vs'}, k.gef.map(x => { const c = el('input', {type: 'checkbox', checked: has(x[1])});
+      c.onchange = () => { if (c.checked) g.gef.push({k: x[0], txt: x[1], ziel: x[2], s: 0, w: 0, r: 0}); else g.gef = g.gef.filter(y => y.txt !== x[1]); save(); draw(); };
+      return el('label', {}, c, ic(x[0], 'gi'), el('span', {class: 'tx'}, x[1], el('small', {}, GKN[x[0]]))); })))
+      : el('p', {class: 'note'}, 'Für eine eigene Tätigkeit gibt es keine Vorschläge. Geh die acht Gefährdungsgruppen der Reihe nach durch und trag ein, was zutrifft.'),
+    el('div', {class: 'card'}, el('h3', {}, 'Eigene Gefährdung ergänzen'), el('div', {class: 'add'}, fld('Gruppe', sel), fld('Gefährdung', inp), el('button', {class: 'btn', type: 'button', onclick: add}, 'Hinzufügen')),
+      el('p', {class: 'muted small'}, GK.map(x => x[1] + ': ' + x[2]).join(' · '))),
+    el('h3', {}, 'Ausgewählt (' + g.gef.length + ')'),
+    g.gef.length ? g.gef.map(x => el('div', {class: 'it'}, el('div', {class: 'it-h'}, el('div', {class: 'row'}, ic(x.k, 'ic'), el('div', {}, el('b', {}, x.txt), el('p', {class: 'muted small'}, GKN[x.k]))), el('button', {class: 'x', type: 'button', 'aria-label': 'Gefährdung entfernen: ' + x.txt, onclick: () => { g.gef = g.gef.filter(y => y !== x); save(); draw(); }}, '×')),
+      fld('Schutzziel: Was soll erreicht werden?', tin(x, 'ziel', {maxlength: 200, placeholder: 'z. B. keine Schnittverletzungen'})))) : el('p', {class: 'muted'}, 'Noch keine Gefährdung ausgewählt.')];
+}
+function stepBeu(g) {
+  return [why(2, 'Wie schwer wäre die Folge, und wie wahrscheinlich ist sie bei dieser Lerngruppe ohne weitere Maßnahmen? Daraus ergibt sich die Risikogruppe 1 bis 3. Die Einschätzung triffst du, die Plattform rechnet nur.', 'RiSU I – 0.2 (beurteilen, ob Handlungsbedarf besteht); I – 0.1 (Reifegrad und Kenntnisstand)'),
+    el('div', {class: 'card'}, el('h3', {}, 'So entsteht die Risikogruppe'), el('div', {class: 'mx', role: 'img', 'aria-label': 'Risikomatrix: Schwere mal Wahrscheinlichkeit ergibt Risikogruppe 1 bis 3'},
+      el('div', {class: 'h'}), WK.map(w => el('div', {class: 'h', style: 'text-align:center'}, w[0])), SW.map((s, si) => [el('div', {class: 'h'}, s[0]), WK.map((w, wi) => { const r = risk(si + 1, wi + 1); return el('div', {class: 'c' + r}, String(r)); })])),
+      el('p', {class: 'muted small'}, '1 = geringes Risiko, 2 = mittleres Risiko, Maßnahmen nötig, 3 = hohes Risiko, Tätigkeit erst nach wirksamen Maßnahmen. Vereinfachte Matrix mit drei Stufen als Arbeitshilfe. Die RiSU schreibt kein bestimmtes Verfahren vor.')),
+    g.gef.length ? g.gef.map(x => { const out = el('span', {}), upd = () => { x.r = risk(x.s, x.w); put(out, rk(x.r)); save(); paintSteps(g); }; put(out, rk(x.r));
+      return el('div', {class: 'it'}, el('div', {class: 'it-h'}, el('div', {class: 'row'}, ic(x.k, 'ic'), el('div', {}, el('b', {}, x.txt), x.ziel ? el('p', {class: 'muted small'}, 'Schutzziel: ' + x.ziel) : null)), out),
+        el('div', {class: 'it-g'}, el('div', {class: 'f'}, el('span', {}, 'Schwere der Folge'), seg(SW.map((s, i) => [i + 1, s[0], s[1]]), () => x.s, v => { x.s = v; upd(); }, 'Schwere der Folge')),
+          el('div', {class: 'f'}, el('span', {}, 'Wahrscheinlichkeit'), seg(WK.map((s, i) => [i + 1, s[0], s[1]]), () => x.w, v => { x.w = v; upd(); }, 'Wahrscheinlichkeit')))); })
+      : el('p', {class: 'warn'}, 'Wähle zuerst in Schritt 2 mindestens eine Gefährdung aus.'),
+    el('div', {class: 'card'}, el('h3', {}, 'Die Lerngruppe gehört dazu'), el('p', {}, 'Dieselbe Tätigkeit ist in einer ruhigen Gruppe ein anderes Risiko als in einer unruhigen. Schätze nach deiner bisherigen Unterrichtserfahrung ein. Keine Namen eintragen, Einzelfälle gehören ins Klassenbuch.'),
+      el('div', {class: 'kopf'}, fld('Anzahl Schüler*innen', tin(g, 'n', {inputmode: 'numeric', maxlength: 3})), fld('Sicherheitsunterweisung am', tin(g, 'unterw', {type: 'date'}))),
+      el('div', {class: 'lgq'}, LG.map((q, i) => el('div', {}, el('span', {}, q), seg([['j', 'ja'], ['t', 'teilweise'], ['n', 'nein']], () => g.lg.q[i], v => { g.lg.q[i] = v; save(); draw(); }, q)))),
+      g.lg.q.includes('n') ? el('p', {class: 'warn'}, 'Mindestens ein „nein“: Leg in Schritt 4 zusätzliche Maßnahmen fest, zum Beispiel Teilgruppen oder eine zweite Aufsicht, oder setz die Tätigkeit aus (RiSU I – 0.1 und I – 2).') : null,
+      el('p', {}, el('b', {}, 'Ergebnis für diese Lerngruppe')), el('div', {class: 'amp', role: 'group', 'aria-label': 'Ergebnis für die Lerngruppe'}, Object.keys(AMPEL).map(a => el('button', {type: 'button', 'aria-pressed': String(g.lg.erg === a), onclick: () => { g.lg.erg = g.lg.erg === a ? '' : a; save(); draw(); }}, el('i', {style: 'background:' + AMPEL[a][2]}), AMPEL[a][0] + ': ' + AMPEL[a][1]))),
+      g.lg.erg === 'r' ? el('p', {class: 'stop'}, 'Rot heißt: Diese Tätigkeit findet mit dieser Gruppe derzeit nicht statt. Informiere Fachbereichsleitung und Schulleitung und plane eine Alternative.') : null)];
+}
+function stepMas(g) {
+  const k = KAT[g.kat], has = t => g.mas.some(x => x.x === t), r3 = g.gef.filter(x => x.r === 3);
+  const sel = el('select', {class: 'in', 'aria-label': 'Art der Maßnahme'}, Object.keys(STOP).map(x => el('option', {value: x}, x + ' · ' + STOP[x][0]))), inp = el('input', {class: 'in', type: 'text', maxlength: 300, placeholder: 'Was wird getan?', 'aria-label': 'Eigene Maßnahme'});
+  const add = () => { const t = inp.value.trim(); if (!t) { inp.focus(); return; } g.mas.push({k: sel.value, x: t, wer: '', bis: '', ok: false}); save(); draw(); };
+  const onlyP = g.mas.length && g.mas.every(m => m.k === 'P');
+  return [why(3, 'Erst prüfen, ob sich die Gefahr ersetzen lässt (S). Dann technische Maßnahmen (T), dann organisatorische (O), zuletzt persönliche Schutzausrüstung (P). Was weiter oben steht, wirkt zuverlässiger, weil es nicht vom Verhalten Einzelner abhängt.', 'RiSU I – 0.3 (S. 13); § 4 Arbeitsschutzgesetz'),
+    r3.length ? el('p', {class: 'stop'}, 'Hohes Risiko (Gruppe 3) bei: ' + r3.map(x => x.txt).join('; ') + '. Hier brauchst du wirksame Maßnahmen, bevor die Tätigkeit stattfindet.') : null,
+    g.log.length && g.log[g.log.length - 1].erg === 'n' ? el('p', {class: 'warn'}, 'Die letzte Prüfung ergab „nicht wirksam“. Pass die Maßnahmen an und prüf danach erneut.') : null,
+    el('div', {class: 'card'}, el('h3', {}, el('span', {class: 'sb'}, 'S'), ' Substitution zuerst'), el('p', {}, 'Lässt sich die Gefahr durch ein anderes Material, Verfahren oder Gerät vermeiden?'),
+      el('div', {class: 'row'}, seg([['j', 'geprüft: ja, möglich'], ['n', 'geprüft: nein']], () => g.subst.j, v => { g.subst.j = v; save(); }, 'Substitution geprüft')), fld('Ergebnis der Prüfung', tin(g.subst, 'txt', {maxlength: 240, placeholder: 'z. B. Nadelholz statt Buche'}))),
+    k ? el('div', {class: 'card'}, el('h3', {}, 'Vorschläge zu „' + k.t + '“'), Object.keys(STOP).map(sk => { const l = k.mas.filter(m => m[0] === sk); if (!l.length) return null;
+      return el('div', {class: 'grp'}, el('h4', {}, el('span', {class: 'sb'}, sk), STOP[sk][0]), el('div', {class: 'vs'}, l.map(m => { const c = el('input', {type: 'checkbox', checked: has(m[1])});
+        c.onchange = () => { if (c.checked) g.mas.push({k: m[0], x: m[1], wer: '', bis: '', ok: false}); else g.mas = g.mas.filter(y => y.x !== m[1]); save(); draw(); }; return el('label', {}, c, el('span', {class: 'tx'}, m[1])); }))); })) : null,
+    el('div', {class: 'card'}, el('h3', {}, 'Eigene Maßnahme ergänzen'), el('div', {class: 'add'}, fld('Art', sel), fld('Maßnahme', inp), el('button', {class: 'btn', type: 'button', onclick: add}, 'Hinzufügen')),
+      el('p', {class: 'muted small'}, Object.keys(STOP).map(x => x + ' = ' + STOP[x][0] + ': ' + STOP[x][1]).join(' · '))),
+    onlyP ? el('p', {class: 'warn'}, 'Bisher stehen hier nur persönliche Schutzmaßnahmen. Prüf zuerst S, T und O (RiSU I – 0.3).') : null,
+    el('h3', {}, 'Festgelegt (' + g.mas.length + '): Wer macht was bis wann?'),
+    g.mas.length ? 'STOP'.split('').map(sk => g.mas.filter(m => m.k === sk).map(m => el('div', {class: 'it'}, el('div', {class: 'it-h'}, el('div', {class: 'row'}, el('span', {class: 'sb'}, m.k), el('b', {style: 'flex:1 1 200px;min-width:0'}, m.x)), el('button', {class: 'x', type: 'button', 'aria-label': 'Maßnahme entfernen: ' + m.x, onclick: () => { g.mas = g.mas.filter(y => y !== m); save(); draw(); }}, '×')),
+      el('div', {class: 'it-g'}, fld('Wer? (Kürzel oder Rolle)', tin(m, 'wer', {maxlength: 40, placeholder: 'z. B. Lehrkraft, FBL, Schulträger'})), fld('Bis wann?', tin(m, 'bis', {type: 'date'})))))) : el('p', {class: 'muted'}, 'Noch keine Maßnahme festgelegt.')];
+}
+function stepTun(g) {
+  const offen = g.mas.filter(m => !m.ok).length;
+  return [why(4, 'Jetzt wird umgesetzt. Hak ab, was erledigt ist. Die Einweisung der Schüler*innen gehört dazu, sie wird regelmäßig wiederholt.', 'RiSU I – 0.2, Abb. 1 („Wer macht was bis wann?“); I – 4.3.3'),
+    g.mas.length ? el('div', {class: 'card'}, el('div', {class: 'vs'}, 'STOP'.split('').map(sk => g.mas.filter(m => m.k === sk).map(m => { const c = el('input', {type: 'checkbox', checked: m.ok}); c.onchange = () => { m.ok = c.checked; save(); draw(); };
+      return el('label', {}, c, el('span', {class: 'sb'}, m.k), el('span', {class: 'tx'}, m.x, el('small', {}, [m.wer && 'wer: ' + m.wer, m.bis && 'bis ' + dde(m.bis)].filter(Boolean).join(' · ') || 'ohne Zuständigkeit und Termin'))); }))),
+      el('div', {class: 'row'}, el('button', {class: 'btn soft mini', type: 'button', onclick: () => { g.mas.forEach(m => { m.ok = true; }); save(); draw(); }}, 'Alle als erledigt markieren')))
+      : el('p', {class: 'warn'}, 'Leg zuerst in Schritt 4 Maßnahmen fest.'),
+    el('div', {class: 'card'}, el('div', {class: 'kopf'}, fld('Sicherheitsunterweisung der Lerngruppe am', tin(g, 'unterw', {type: 'date'}))), el('p', {class: 'muted small'}, 'Die Unterschriften der Schüler*innen gehören in den Sicherheitsordner, nicht in diese Plattform.')),
+    g.mas.length ? el('p', {class: offen ? 'warn' : 'good'}, offen ? offen + (offen === 1 ? ' Maßnahme ist' : ' Maßnahmen sind') + ' noch offen. Solange Maßnahmen zu einem Risiko der Gruppe 3 offen sind, findet die Tätigkeit nicht statt.' : 'Alle Maßnahmen sind umgesetzt. Weiter mit der Wirksamkeitsprüfung.') : null];
+}
+function logTable(g) { return g.log.length ? el('div', {class: 'tbl'}, el('table', {}, el('thead', {}, el('tr', {}, ['Datum', 'Anlass', 'wirksam', 'Bemerkung'].map(h => el('th', {scope: 'col'}, h)))), el('tbody', {}, g.log.map(l => el('tr', {}, el('td', {}, dde(l.d)), el('td', {}, l.anlass), el('td', {}, el('b', {}, l.erg === 'j' ? 'ja' : 'nein')), el('td', {}, l.txt)))))) : el('p', {class: 'muted'}, 'Noch keine Prüfung eingetragen.'); }
+function stepWirk(g) {
+  const n = {d: iso(), erg: '', txt: ''}, msg = el('p', {class: 'small', 'aria-live': 'polite'});
+  const eintragen = () => { if (!n.erg) { msg.textContent = 'Wähl zuerst aus, ob die Maßnahmen wirken.'; return; } if (!isD(n.d)) n.d = iso();
+    g.log.push({d: n.d, anlass: g.rev ? g.rev.anlass : g.log.length ? 'regelmäßige Kontrolle' : 'erste Prüfung', erg: n.erg, txt: n.txt.trim()}); g.rev = null; if (g.next.d && g.next.d <= n.d) g.next.d = ''; save(); draw(); };
+  const last = g.log[g.log.length - 1];
+  return [why(5, 'Wirken die Maßnahmen? Prüf das nach den ersten Stunden: Werden die Regeln eingehalten, funktionieren Absaugung und Schutzeinrichtungen, gab es Beinaheunfälle? Trag das Ergebnis mit Datum ein. So entsteht das Prüfprotokoll.', 'RiSU I – 4.3.1 (S. 46): „Die Wirksamkeit der Schutzmaßnahmen muss überprüft werden.“; GDA-Leitlinie Gefährdungsbeurteilung und Dokumentation, Schritt 6'),
+    g.mas.some(m => !m.ok) ? el('p', {class: 'warn'}, 'Es sind noch Maßnahmen offen (Schritt 5). Prüfen kannst du erst, was umgesetzt ist.') : null,
+    el('div', {class: 'card'}, el('h3', {}, g.rev ? 'Überprüfung eintragen · Anlass: ' + g.rev.anlass : 'Prüfung eintragen'), el('div', {class: 'kopf'}, fld('Geprüft am', tin(n, 'd', {type: 'date'})),
+      el('div', {class: 'f'}, el('span', {}, 'Die Maßnahmen sind wirksam'), seg([['j', 'ja'], ['n', 'nein']], () => n.erg, v => { n.erg = v; msg.textContent = ''; }, 'Die Maßnahmen sind wirksam'))),
+      fld('Bemerkung: Woran hast du es gesehen?', tin(n, 'txt', {maxlength: 300, placeholder: 'z. B. Schutzbrillen werden ohne Aufforderung getragen'})), el('div', {class: 'row'}, el('button', {class: 'btn', type: 'button', onclick: eintragen}, 'Prüfung eintragen'), msg)),
+    last && last.erg === 'n' ? el('div', {class: 'stop'}, el('p', {}, 'Letzte Prüfung: nicht wirksam. Der Kreislauf geht zurück zu den Maßnahmen.'), el('div', {class: 'row', style: 'margin-top:8px'}, el('button', {class: 'btn', type: 'button', onclick: () => { g.step = 3; save(); draw(); window.scrollTo({top: 0}); }}, 'Maßnahmen anpassen'))) : null,
+    last && last.erg === 'j' ? el('p', {class: 'good'}, 'Letzte Prüfung am ' + dde(last.d) + ': wirksam.') : null,
+    el('h3', {}, 'Prüfprotokoll'), logTable(g),
+    g.log.length ? el('div', {class: 'row'}, el('button', {class: 'btn soft mini', type: 'button', onclick: () => { g.log.pop(); save(); draw(); }}, 'Letzten Eintrag entfernen')) : null];
+}
+function stepFort(g) {
+  const s = status(g), ch = el('div', {class: 'chips', role: 'group', 'aria-label': 'Anlass der nächsten Überprüfung'}, ANLASS.slice(0, 4).map(a => el('button', {type: 'button', 'aria-pressed': String(g.next.anlass === a), onclick: () => { g.next.anlass = a; save(); draw(); }}, a)));
+  const info = el('p', {class: 'muted small', 'aria-live': 'polite'});
+  return [why(6, 'Eine GFB ist nie fertig. Einen festen Rhythmus schreibt keine Vorschrift vor. Maßgeblich sind Anlässe: neues Halbjahr oder neue Lerngruppe, neues Gerät, Umbau, Unfall oder Beinaheunfall, geänderte Vorschrift. Leg fest, wann du wieder hinschaust.', 'RiSU I – 0.2, Abb. 1 („unmittelbar und in festgelegten Abständen fortlaufend“); Erlass „Arbeitsschutz in Schulen“, Nr. 2.3 (auf aktuellem Stand halten)'),
+    el('div', {class: 'card'}, el('h3', {}, 'Nächste Überprüfung'), el('div', {class: 'kopf'}, fld('Spätestens am', tin(g.next, 'd', {type: 'date'}, () => paintSteps(g))), fld('Anlass', tin(g.next, 'anlass', {maxlength: 80, placeholder: 'z. B. neues Halbjahr'}))), ch,
+      el('p', {class: 'muted small'}, 'Ist das Datum erreicht, zeigt der Ordner „Überprüfung fällig“. Nach einem Vorfall überprüfst du sofort, unabhängig vom Datum.')),
+    el('div', {class: 'card'}, el('h3', {}, 'Stand dieser GFB'), el('div', {class: 'row'}, stBadge(g), maxR(g) ? el('span', {class: 'row small'}, 'höchstes Risiko', rk(maxR(g))) : null),
+      el('p', {}, g.gef.length + ' Gefährdungen, ' + g.mas.length + ' Maßnahmen (' + g.mas.filter(m => m.ok).length + ' umgesetzt), ' + g.log.length + (g.log.length === 1 ? ' Prüfung' : ' Prüfungen') + ' im Protokoll.'),
+      s[1] !== 's-ok' ? el('p', {class: 'warn'}, 'Noch offen: ' + s[0] + '.') : el('p', {class: 'good'}, 'Der Kreislauf ist einmal durchlaufen. Druck die Seite aus, unterschreib sie und leg sie der Schulleitung zur Kenntnis vor.'),
+      el('div', {class: 'row'}, el('button', {class: 'btn', type: 'button', onclick: e => pdfSave([g], e.target, false, info)}, 'Diese GFB als PDF'), el('button', {class: 'btn soft', type: 'button', onclick: () => { S.open = ''; save(); draw(); window.scrollTo({top: 0}); }}, 'Zurück zum Ordner')), info)];
+}
+const STEPF = [stepTat, stepGef, stepBeu, stepMas, stepTun, stepWirk, stepFort];
+function stepDone(g, i) { return [!!g.tat, g.gef.length > 0, g.gef.length > 0 && g.gef.every(x => x.r), g.mas.length > 0, g.mas.length > 0 && g.mas.every(m => m.ok), g.log.length > 0 && g.log[g.log.length - 1].erg === 'j' && !g.rev, !!g.next.d][i]; }
+function paintSteps(g) { $$('.steps button').forEach((b, i) => b.classList.toggle('done', !!stepDone(g, i))); }
+function drawEd(g) {
+  const go = i => { g.step = Math.max(0, Math.min(6, i)); save(); draw(); window.scrollTo({top: 0, behavior: RM ? 'auto' : 'smooth'}); };
+  const info = el('span', {class: 'muted small', 'aria-live': 'polite'});
+  put(vO, el('div', {class: 'row'}, el('button', {class: 'btn soft mini', type: 'button', onclick: () => { S.open = ''; save(); draw(); window.scrollTo({top: 0}); }}, '‹ Mein GFB-Ordner'), stBadge(g)),
+    el('div', {class: 'ed-h'}, ic(icOf(g)), el('div', {}, el('h2', {}, g.tat || 'Neue GFB'), el('p', {class: 'muted'}, [FACHK[g.f], JG[g.jg], g.kurs, g.raum].filter(Boolean).join(' · ')))),
+    el('nav', {class: 'steps', 'aria-label': 'Sieben Schritte'}, STEPS.map((s, i) => el('button', {type: 'button', class: stepDone(g, i) ? 'done' : null, 'aria-current': g.step === i ? 'step' : null, onclick: () => go(i)}, el('b', {}, String(i + 1)), s[0]))),
+    el('div', {class: 'stp'}, STEPF[g.step](g)),
+    el('div', {class: 'nav2'}, el('button', {class: 'btn soft', type: 'button', disabled: g.step === 0, onclick: () => go(g.step - 1)}, '‹ Zurück'),
+      g.step < 6 ? el('button', {class: 'btn', type: 'button', onclick: () => go(g.step + 1)}, 'Weiter: ' + STEPS[g.step + 1][1] + ' ›') : el('button', {class: 'btn', type: 'button', onclick: () => { S.open = ''; save(); draw(); window.scrollTo({top: 0}); }}, 'Fertig: zurück zum Ordner')),
+    el('div', {class: 'row'}, el('button', {class: 'btn soft mini', type: 'button', onclick: e => pdfSave(S.list, e.target, true, info)}, 'Ordner als PDF speichern'), info));
+  const c = $('.steps [aria-current]'); if (c && c.scrollIntoView) c.scrollIntoView({block: 'nearest', inline: 'center'});
+}
+
+/* ---------- Wissen kurz ---------- */
+const WTXT = [['Du legst fest, was du beurteilst: eine Tätigkeit, einen Raum oder ein Gerät. Die RiSU nennt das Betrachtungseinheit.', 'RiSU I – 0.2, Abb. 1'],
+  ['Du sammelst alle Gefährdungen: mechanische, elektrische, thermische, chemische, biologische und andere.', 'RiSU I – 0.2; I – 4.3.1'],
+  ['Du beurteilst, ob Handlungsbedarf besteht. Dazu gehören Reifegrad und Kenntnisstand der Lerngruppe.', 'RiSU I – 0.1, I – 0.2'],
+  ['Du legst Maßnahmen fest, in der Reihenfolge S-T-O-P, auch für besonders schutzbedürftige Personen.', 'RiSU I – 0.3; § 4 ArbSchG'],
+  ['Die Maßnahmen werden umgesetzt: Wer macht was bis wann?', 'RiSU I – 0.2, Abb. 1'],
+  ['Du überprüfst, ob die Maßnahmen umgesetzt sind und wirken, unmittelbar und danach in festgelegten Abständen.', 'RiSU I – 0.2, Abb. 1; I – 4.3.1'],
+  ['Du hältst die GFB aktuell und passt sie an, wenn sich etwas ändert. Dann beginnt der Kreislauf von vorn.', 'GDA-Leitlinie, Schritt 7; Erlass „Arbeitsschutz in Schulen“, Nr. 2.3']];
+let wAct = 0;
+function drawWissen() {
+  const box = el('div', {class: 'note', 'aria-live': 'polite'}), fig = el('figure', {class: 'fig'});
+  const show = i => { wAct = i; put(fig, kreis({pick: show, active: i}), el('figcaption', {}, 'Kreislauf der Gefährdungsbeurteilung. Eigene Darstellung nach RiSU I – 0.2, Abb. 1 (S. 13) und den sieben Prozessschritten der GDA-Leitlinie. Tipp einen Schritt an.'));
+    put(box, el('b', {}, (i + 1) + ' · ' + STEPS[i][1]), el('p', {}, WTXT[i][0]), el('p', {class: 'muted small'}, 'Grundlage: ' + WTXT[i][1])); };
+  show(wAct);
+  put(vW, el('h2', {}, 'Wissen kurz'), el('p', {class: 'lead'}, 'Das Wichtigste zur Gefährdungsbeurteilung im Unterricht, auch wenn du das Fach fachfremd unterrichtest.'),
+    el('div', {class: 'wg'}, el('div', {class: 'card'}, el('h3', {}, 'Ein Kreislauf in sieben Schritten'), fig, box),
+      el('div', {class: 'card'}, el('h3', {}, 'Maßnahmen nach S-T-O-P'), el('p', {}, 'Die Reihenfolge ist verbindlich: Erst oben prüfen, dann nach unten gehen. Persönliche Schutzausrüstung ist die letzte Stufe, nicht die erste.'),
+        el('div', {class: 'stopg'}, Object.keys(STOP).map(k => el('div', {}, el('span', {class: 'sb'}, k), el('div', {}, el('b', {}, STOP[k][0]), el('p', {class: 'small'}, STOP[k][1]))))), el('p', {class: 'muted small'}, 'RiSU I – 0.3 (S. 13), § 4 Arbeitsschutzgesetz.'),
+        el('h3', {}, 'Wer ist verantwortlich?'), el('p', {}, 'Für die GFB des eigenen Unterrichts bist du als Lehrkraft verantwortlich und musst dafür fachkundig sein. Die Fachkunde muss nicht in einer Person liegen: Hol dir Unterstützung in der Fachgruppe oder beim Beratungssystem AuG des RLSB. Die Gesamtverantwortung trägt die Schulleitung. Sie kann Aufgaben schriftlich übertragen.'),
+        el('p', {class: 'muted small'}, 'RiSU I – 0.1 und I – 0.2 (S. 12); Erlass „Arbeitsschutz in Schulen“ vom 06.02.2025, Nr. 2.1 bis 2.3.'))),
+    el('div', {class: 'wg'}, el('div', {class: 'card'}, el('h3', {}, 'Drei Ebenen'), el('div', {class: 'vs'}, [['bildschirm', 'Raum', 'Fluchtwege, Abstände, Not-Aus, Erste Hilfe, Absaugung. Neu beurteilen bei Umbau oder neuer Ausstattung.'], ['mech', 'Tätigkeit', 'Was kann an diesem Gerät oder bei dieser Arbeit passieren? Das leistet diese Plattform.'], ['sonst', 'Lerngruppe', 'Reifegrad, Kenntnisstand, Verhalten, Gruppengröße. Neu beurteilen jedes Halbjahr und nach Vorfällen.']].map(x => el('div', {class: 'it'}, el('div', {class: 'row'}, ic(x[0]), el('div', {style: 'flex:1 1 200px;min-width:0'}, el('b', {}, x[1]), el('p', {class: 'small'}, x[2])))))),
+        el('p', {class: 'muted small'}, 'Die Aufteilung in drei Ebenen ist eine Arbeitshilfe aus dem Leitfaden „Sicherheit im Technikunterricht“ (Beyrodt 2026), keine Vorgabe der RiSU.')),
+      el('div', {class: 'card'}, el('h3', {}, 'Form und Aufbewahrung'), el('p', {}, 'Die Form der Dokumentation ist der Schule freigestellt, sie darf auch digital sein. Vorhandene Dokumente wie Betriebsanweisungen zählen mit. Wichtig ist, dass diese Punkte erkennbar sind:'),
+        el('ul', {}, ['Beurteilung der Gefährdungen', 'festgelegte Maßnahmen mit Verantwortlichen und Terminen', 'Durchführung und Überprüfung der Wirksamkeit', 'Datum der Erstellung und der Aktualisierung'].map(x => el('li', {}, x))),
+        el('p', {class: 'muted small'}, 'RiSU I – 0.2 (S. 12); § 6 Arbeitsschutzgesetz; GDA-Leitlinie Gefährdungsbeurteilung und Dokumentation (Stand 22.05.2017), S. 11.'),
+        el('h3', {}, 'Wann überprüfen?'), el('div', {class: 'chips'}, ANLASS.map(a => el('span', {class: 'st'}, a))))),
+    el('div', {class: 'card'}, el('h3', {}, 'Quellen'), el('ul', {class: 'src'}, ['KMK: Richtlinie zur Sicherheit im Unterricht (RiSU), Beschluss vom 09.09.1994 i. d. F. vom 21.09.2023. Verwendet: I – 0, I – 2, I – 4, I – 10, II – 5, II – 6, III – 3.10, Tabelle 4.',
+      'MK und MU Niedersachsen: Sicherheit im Unterricht. Gem. RdErl. vom 19.03.2014, zuletzt geändert am 29.10.2019 (SVBl. 12/2019, S. 621), VORIS 22410. Aktuelle Geltung in NI-VORIS prüfen.',
+      'MK Niedersachsen: Sicherheit und Gesundheitsschutz bei der Arbeit der Beschäftigten in Schulen und Studienseminaren (Arbeitsschutz in Schulen). RdErl. vom 06.02.2025, SVBl. 6/2025, S. 327, VORIS 81600.',
+      'Nationale Arbeitsschutzkonferenz: Leitlinie Gefährdungsbeurteilung und Dokumentation, Stand 22.05.2017.', 'Arbeitsschutzgesetz (ArbSchG), §§ 3 bis 6.',
+      'DGUV Vorschrift 81 „Schulen“, DGUV Regel 102-601 „Branche Schule“, DGUV Information 202-122 zur Gefährdungsbeurteilung im Unterricht (Ausgabe 08/2024, nur Übersichtsseite ausgewertet).',
+      'Beyrodt, D. (2026): Vorlagen „Gefährdungsbeurteilung allgemeinbildende Schule“ und Leitfaden „Sicherheit im Technikunterricht“. Betriebsanweisungen der Fachgruppen als Grundlage der Vorschläge.'].map(x => el('li', {}, x))),
+      el('p', {class: 'muted small'}, 'Stand: 22.12.2026. Die Vorschläge im Katalog sind eine Arbeitshilfe und ersetzen keine Rechtsberatung. Text und Symbole sind mit KI-Unterstützung entstanden (Claude von Anthropic), verantwortlich ist Daniel Beyrodt.')));
+}
+
+/* ---------- PDF: Deckblatt und eine A4-Seite je GFB ---------- */
+const cl = t => str(t).replace(/→/g, '->').replace(/−/g, '-').replace(/≥/g, 'mind.').replace(/≤/g, 'höchstens').replace(/[✓✔]/g, 'x').replace(/\*/g, '*').replace(/[^\x09\x0a\x20-\x7e\u00a0-\u00ff„“”‚‘’–—…•€]/g, '');
+const PNG = {};
+function iconPng(k, col) { const id = k + col; if (PNG[id]) return Promise.resolve(PNG[id]);
+  return new Promise(res => { const im = new Image(); im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 144; c.getContext('2d').drawImage(im, 0, 0, 144, 144); PNG[id] = c.toDataURL('image/png'); res(PNG[id]); } catch (e) { res(null); } }; im.onerror = () => res(null);
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr(k, col, 144)); }); }
+const AC = [3, 85, 145], INK = [23, 33, 43], MU = [90, 102, 114], LN = [200, 208, 216], RF = [null, [223, 240, 229], [255, 240, 200], [250, 220, 218]], RT = [null, [30, 110, 66], [130, 90, 0], [170, 45, 42]];
+function pdfDoc(list, cover, imgs) {
+  const J = window.jspdf && window.jspdf.jsPDF; if (!J) return null;
+  const d = new J({unit: 'mm', format: 'a4'}), M = 14, W = 210, PW = W - 2 * M, BOT = 281; let y = 0, first = true;
+  const font = (b, s, c) => { d.setFont('helvetica', b ? 'bold' : 'normal'); d.setFontSize(s); c = c || INK; d.setTextColor(c[0], c[1], c[2]); };
+  const page = () => { if (first) first = false; else d.addPage('a4', 'portrait'); y = 12; };
+  const tx = (t, x, w, o) => { o = o || {}; const s = o.s || 9; font(o.b, s, o.c); const ls = d.splitTextToSize(cl(t), w), lh = s * 0.41; ls.forEach((l, i) => d.text(l, x, y + i * lh)); return ls.length * lh; };
+  const kv = pairs => { const cw = PW / 2; for (let i = 0; i < pairs.length; i += 2) { let h = 0; [pairs[i], pairs[i + 1]].forEach((p, c) => { if (!p) return; font(0, 7.5, MU); d.text(cl(p[0]).toUpperCase(), M + c * cw, y); const yy = y; y += 3.6; h = Math.max(h, 3.6 + tx(p[1] || '—', M + c * cw, cw - 4, {s: 9.5, b: 1})); y = yy; }); y += h + 1.6; } };
+  /* Tabelle: cols [{t, w}], rows [[Text oder {t, b, fill, c}]], bricht auf eine Folgeseite um */
+  const table = (cols, rows, title, o) => { o = o || {}; const s = o.s || 8.3, lh = s * 0.41, pad = 1.4, tw = cols.reduce((a, c) => a + c.w, 0), ws = cols.map(c => c.w * PW / tw);
+    const head = cont => { if (title) { font(1, 10.5, AC); d.text(cl(title + (cont ? ' (Fortsetzung)' : '')), M, y + 3.2); y += 5; } d.setFillColor(AC[0], AC[1], AC[2]); d.rect(M, y, PW, 5.6, 'F'); font(1, 7.2, [255, 255, 255]); let x = M; cols.forEach((c, i) => { d.text(cl(c.t), x + pad, y + 3.8); x += ws[i]; }); y += 5.6; };
+    if (y + 5 + 5.6 + 8 > BOT) page(); head(false);
+    rows.forEach(r => { const cells = r.map((c, i) => { const o2 = typeof c === 'object' && c ? c : {t: c}; font(o2.b, s); return Object.assign({ls: d.splitTextToSize(cl(o2.t), ws[i] - 2 * pad)}, o2); });
+      const h = Math.max(o.minH || 0, Math.max.apply(null, cells.map(c => c.ls.length)) * lh + 2 * pad - 0.4);
+      if (y + h > BOT) { page(); head(true); }
+      let x = M; cells.forEach((c, i) => { if (c.fill) { d.setFillColor(c.fill[0], c.fill[1], c.fill[2]); d.rect(x, y, ws[i], h, 'F'); } d.setDrawColor(LN[0], LN[1], LN[2]); d.setLineWidth(0.2); d.rect(x, y, ws[i], h, 'S'); font(c.b, s, c.c); c.ls.forEach((l, k) => d.text(l, x + pad, y + pad + 2.3 + k * lh)); x += ws[i]; });
+      y += h; }); y += 3; };
+  const band = (kick, title, sub, img) => { font(1, 15); const tl = d.splitTextToSize(cl(title), PW - 30), h = 15 + tl.length * 6.2 + (sub ? 4.5 : 0); d.setFillColor(AC[0], AC[1], AC[2]); d.roundedRect(M, y, PW, h, 2.5, 2.5, 'F');
+    if (img) { try { d.addImage(img, 'PNG', M + 4, y + 4, 16, 16); } catch (e) {} }
+    const x = M + (img ? 24 : 6); font(0, 8, [253, 203, 1]); d.text(cl(kick).toUpperCase(), x, y + 6.5); font(1, 15, [255, 255, 255]); tl.forEach((l, i) => d.text(l, x, y + 13 + i * 6.2)); if (sub) { font(0, 9, [220, 232, 242]); d.text(cl(sub), x, y + 13 + tl.length * 6.2 + 0.5); } y += h + 5; };
+  const DU = {l: 'Lehrkraft', s: 'Schüler*innen', ls: 'Lehrkraft und Schüler*innen'};
+  if (cover) { page();
+    band('Gefährdungsbeurteilungen · Arbeit, Wirtschaft, Technik', 'GFB-Ordner' + (S.schule ? ' · ' + S.schule : ''), 'Stand ' + dde(iso()) + (S.von ? ' · erstellt von ' + S.von : '') + ' · ' + list.length + (list.length === 1 ? ' Gefährdungsbeurteilung' : ' Gefährdungsbeurteilungen'));
+    /* Kreislauf als Grafik */
+    const cx = M + 46, cy = y + 40, R = 22; d.setDrawColor(LN[0], LN[1], LN[2]); d.setLineWidth(1.2); d.circle(cx, cy, R, 'S');
+    font(1, 9, AC); d.text('Kreislauf', cx, cy - 0.5, {align: 'center'}); font(0, 8, MU); d.text('der GFB', cx, cy + 3.5, {align: 'center'});
+    STEPS.forEach((s, i) => { const a = (-90 + i * 360 / 7) * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a), x = cx + R * c, yy = cy + R * sn; d.setFillColor(AC[0], AC[1], AC[2]); d.circle(x, yy, 4.2, 'F'); font(1, 9.5, [255, 255, 255]); d.text(String(i + 1), x, yy + 1.2, {align: 'center'});
+      font(0, 7.6, INK); const lx = cx + (R + 6.5) * c, ly = cy + (R + 6.5) * sn + 1; d.text(cl(s[1]), lx, i === 0 ? ly - 1.5 : ly + (sn > .5 ? 2 : 0), {align: c > .3 ? 'left' : c < -.3 ? 'right' : 'center'}); });
+    const tx0 = M + 100, yy0 = y; y += 4; font(1, 10.5, AC); d.text('So liest du diesen Ordner', tx0, y); y += 5;
+    ['Jede Seite ist eine Gefährdungsbeurteilung für eine Tätigkeit.', 'Risikogruppe 1 = gering, 2 = mittel, 3 = hoch (Schwere mal Wahrscheinlichkeit).', 'Maßnahmen stehen in der Reihenfolge S-T-O-P: Substitution, Technik, Organisation, Person.', 'Das Prüfprotokoll zeigt, wann und aus welchem Anlass die Wirksamkeit geprüft wurde.', 'In dieser PDF steckt der Arbeitsstand. Mit „PDF laden“ auf der Plattform arbeitest du weiter.'].forEach(t => { d.setFillColor(AC[0], AC[1], AC[2]); d.circle(tx0 + 1, y - 1, 0.8, 'F'); y += tx(t, tx0 + 4, PW - 104, {s: 8.6}) + 1.6; });
+    y = Math.max(y, yy0 + 80) + 4;
+    table([{t: 'NR.', w: 6}, {t: 'FACH', w: 22}, {t: 'TÄTIGKEIT', w: 48}, {t: 'JG.', w: 9}, {t: 'RISIKO', w: 13}, {t: 'STAND IM KREISLAUF', w: 28}, {t: 'NÄCHSTE PRÜFUNG', w: 26}],
+      list.map((g, i) => { const r = maxR(g), s = status(g); return [String(i + 1), FACHK[g.f], g.tat || 'ohne Titel', JG[g.jg].replace('Jg. ', '').replace('ab ', 'ab '), {t: r ? r + ' ' + RN[r] : '—', b: 1, fill: RF[r], c: RT[r]}, {t: s[0], b: s[1] === 's-due', c: s[1] === 's-due' ? RT[3] : null}, [dde(g.next.d), g.next.anlass].filter(Boolean).join(', ') || '—']; }), 'Alle Gefährdungsbeurteilungen', {minH: 6});
+    y += 1; y += tx('Arbeitshilfe. Verantwortlich für die GFB des eigenen Unterrichts ist die Lehrkraft (RiSU I – 0.1), die Gesamtverantwortung trägt die Schulleitung (Erlass „Arbeitsschutz in Schulen“, Nr. 2.1). Den Stand der Erlasse prüfst du in NI-VORIS. Das Dokument ersetzt keine Rechtsberatung.', M, PW, {s: 7.6, c: MU});
+  }
+  const one = (g, gi, lv) => { page(); const k = KAT[g.kat], st = stufeOf(g), s = status(g), r = maxR(g), FS = [8.3, 7.7, 7.1][lv], MH = [6, 5, 4.3][lv];
+    band('Gefährdungsbeurteilung · ' + FACHK[g.f] + (cover ? ' · Nr. ' + (gi + 1) : ''), g.tat || 'ohne Titel', [g.raum, JG[g.jg], g.kurs].filter(Boolean).join(' · '), imgs[icOf(g)]);
+    kv([['Schule', S.schule], ['Erstellt von / am', [g.von || S.von, dde(g.erst)].filter(Boolean).join(' · ')], ['Ausgeführt durch', DU[g.durch]], ['Stand im Kreislauf', s[0] + (r ? ' · höchstes Risiko: ' + r + ' (' + RN[r] + ')' : '')]]);
+    if (st && STUFE[st]) { const t = 'Tätigkeitsbeschränkung nach RiSU ' + (st === 'L' ? '(I – 4.3.2)' : '(Tabelle 4, ' + JG[g.jg] + ')') + ': ' + STUFE[st][0] + ' = ' + STUFE[st][1] + '. ' + STUFE[st][2]; font(0, 8.6); const ls = d.splitTextToSize(cl(t), PW - 6), h = ls.length * 3.55 + 3; d.setFillColor(238, 242, 246); d.rect(M, y - 1, PW, h, 'F'); d.setFillColor(AC[0], AC[1], AC[2]); d.rect(M, y - 1, 1.4, h, 'F'); ls.forEach((l, i) => d.text(l, M + 4, y + 2.4 + i * 3.55)); y += h + 2.5; }
+    if (g.lg.erg || g.lg.q.some(Boolean) || g.n || g.unterw) { const A = AMPEL[g.lg.erg], miss = LG.filter((q, i) => g.lg.q[i] === 'n' || g.lg.q[i] === 't').map((q, i) => q.replace(/\.$/, ''));
+      const t = 'Lerngruppe: ' + [g.n && g.n + ' Schüler*innen', g.unterw && 'Sicherheitsunterweisung am ' + dde(g.unterw), A && 'Einschätzung ' + A[0] + ' (' + A[1] + ')'].filter(Boolean).join(' · ') + (g.lg.q.some(v => v === 'n' || v === 't') ? '. Nicht oder nur teilweise erfüllt: ' + LG.filter((q, i) => g.lg.q[i] === 'n' || g.lg.q[i] === 't').map(q => q.replace(/\.$/, '')).join('; ') + '.' : '');
+      if (A) { const c = A[2]; d.setFillColor(parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)); d.circle(M + 1.8, y + 0.2, 1.7, 'F'); }
+      y += 1.4; y += tx(t, M + (A ? 5.5 : 0), PW - 6, {s: 8.6}) + 1.8; y -= 1.4; }
+    table([{t: 'GRUPPE', w: 25}, {t: 'GEFÄHRDUNG', w: 68}, {t: 'SCHUTZZIEL', w: 58}, {t: 'S', w: 6}, {t: 'W', w: 6}, {t: 'RISIKO', w: 17}],
+      (g.gef.length ? g.gef : [{k: '', txt: '', ziel: ''}]).map(x => [GKP[x.k] || '', x.txt, x.ziel || '', x.s ? String(x.s) : '', x.w ? String(x.w) : '', {t: x.r ? x.r + ' ' + RN[x.r] : '', b: 1, fill: RF[x.r || 0], c: RT[x.r || 0]}]), '1  Gefährdungen und Risiko', {minH: MH, s: FS});
+    y += tx('S = Schwere der Folge (1 leicht, 2 mittel, 3 schwer) · W = Wahrscheinlichkeit (1 selten, 2 möglich, 3 wahrscheinlich) · Risikogruppe 1 gering, 2 mittel, 3 hoch.', M, PW, {s: 7, c: MU}) + 2.5;
+    const ms = 'STOP'.split('').map(sk => g.mas.filter(m => m.k === sk)).flat();
+    if (y + 20 > BOT) page();
+    font(1, 10.5, AC); d.text('2  Maßnahmen nach S-T-O-P', M, y + 3.2); y += 6.5; y += tx('Substitution geprüft: ' + (g.subst.j === 'j' ? 'ja' : g.subst.j === 'n' ? 'nein' : 'noch offen') + (g.subst.txt ? ' · ' + g.subst.txt : ''), M, PW, {s: 8.6}) + 0.5;
+    table([{t: 'ART', w: 27}, {t: 'MASSNAHME', w: 95}, {t: 'WER', w: 22}, {t: 'BIS WANN', w: 19}, {t: 'UMGESETZT', w: 19}], (ms.length ? ms : [{k: '', x: '', wer: '', bis: ''}]).map(m => [{t: m.k ? m.k + ' ' + STOP[m.k][0] : '', b: 1}, m.x, m.wer || '', dde(m.bis), m.k ? (m.ok ? 'ja' : {t: 'offen', b: 1, c: RT[3]}) : '']), '', {minH: MH, s: FS});
+    table([{t: 'DATUM', w: 22}, {t: 'ANLASS', w: 46}, {t: 'WIRKSAM', w: 18}, {t: 'BEMERKUNG', w: 96}], (g.log.length ? g.log.slice(lv ? -6 : -40) : [{d: '', anlass: '', erg: '', txt: ''}, {d: '', anlass: '', erg: '', txt: ''}].slice(lv ? 1 : 0)).map(l => [dde(l.d), l.anlass, l.erg ? {t: l.erg === 'j' ? 'ja' : 'nein', b: 1, c: l.erg === 'n' ? RT[3] : null} : '', l.txt]), '3  Wirksamkeit und Prüfprotokoll', {minH: MH + .5, s: FS});
+    if (y + 30 > BOT) page();
+    y += 1; y += tx('Nächste Überprüfung: ' + ([dde(g.next.d) && 'spätestens am ' + dde(g.next.d), g.next.anlass && 'Anlass: ' + g.next.anlass].filter(Boolean).join(' · ') || 'noch nicht festgelegt') + '. Sofort überprüfen nach Unfall oder Beinaheunfall, bei neuem Gerät, neuer Lerngruppe oder Umbau.', M, PW, {s: 8.8, b: 1}) + (lv ? 8 : 11);
+    d.setDrawColor(MU[0], MU[1], MU[2]); d.setLineWidth(0.25); d.line(M, y, M + 78, y); d.line(M + 96, y, M + PW, y); y += 3.4; font(0, 7.6, MU); d.text('Datum, Unterschrift Lehrkraft', M, y); d.text('Kenntnis genommen: Schulleitung', M + 96, y); y += 4.5;
+    y += tx((k ? 'Fundstellen: ' + k.q + '. ' : '') + 'Arbeitshilfe, Aufbau nach der Vorlage „Gefährdungsbeurteilung allgemeinbildende Schule“ (Beyrodt 2026), RiSU I – 0.2 und GDA-Leitlinie. Vorschläge prüfen und an den eigenen Fachraum anpassen. Ersetzt keine Rechtsberatung, Stand der Erlasse in NI-VORIS prüfen.', M, PW, {s: 7, c: MU});
+  };
+  /* Eine Seite je GFB: passt sie nicht, wird sie in zwei Stufen dichter gesetzt. Erst danach gibt es eine Folgeseite. */
+  list.forEach((g, gi) => { const n0 = first ? 0 : d.internal.getNumberOfPages();
+    for (let lv = 0; lv < 3; lv++) { one(g, gi, lv); const nn = d.internal.getNumberOfPages(); if (nn - n0 <= 1 || lv === 2) break;
+      if (n0 === 0) { while (d.internal.getNumberOfPages() > 1) d.deletePage(d.internal.getNumberOfPages()); d.addPage('a4', 'portrait'); d.deletePage(1); first = true; }
+      else while (d.internal.getNumberOfPages() > n0) d.deletePage(d.internal.getNumberOfPages()); } });
+  const n = d.internal.getNumberOfPages(); for (let i = 1; i <= n; i++) { d.setPage(i); font(0, 7.5, MU); d.text('Gefährdungsbeurteilung AWT · CC BY-NC-SA 4.0 · Daniel Beyrodt', M, 290); d.text('Seite ' + i + ' von ' + n, W - M, 290, {align: 'right'}); }
+  d.setProperties({title: cover ? 'GFB-Ordner' : 'Gefährdungsbeurteilung: ' + cl(list[0].tat), subject: 'Gefährdungsbeurteilung AWT'});
+  return d;
+}
+const slug = t => str(t).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'GFB';
+async function pdfSave(list, btn, cover, info) {
+  info = info || (btn && btn.parentNode && btn.parentNode.querySelector('[aria-live]')); if (!list.length) return;
+  const keys = Array.from(new Set(list.map(icOf))), imgs = {}; await Promise.all(keys.map(k => iconPng(k, '#ffffff').then(p => { if (p) imgs[k] = p; })));
+  let d = null; try { d = pdfDoc(list, !!cover, imgs); } catch (e) { if (window.console) console.error(e); }
+  if (!d) { if (info) info.textContent = 'PDF geht gerade nicht. Lade die Seite neu und versuch es noch einmal.'; return; }
+  const name = cover ? 'GFB-Ordner_' + iso() + '.pdf' : 'GFB_' + slug(list[0].tat) + '_' + iso() + '.pdf'; d.save(name);
+  if (info) info.textContent = 'Gespeichert: ' + name + (cover ? ' (' + list.length + (list.length === 1 ? ' GFB' : ' GFB') + ', mit Arbeitsstand).' : ' (mit Arbeitsstand des ganzen Ordners).');
+}
+window.GFBT = {pdfDoc, status, fix: () => { fix(); return S; }};   /* für Tests */
+
+/* ---------- Ansicht ---------- */
+function draw() { const g = cur(); if (g) drawEd(g); else drawOrdner(); $('.pager').hidden = !!g; if (window.LPShell && LPShell.refresh) setTimeout(() => LPShell.refresh(), 0); }
+function go(i, noScroll) { S.ch = i ? 1 : 0; save(); vO.hidden = S.ch !== 0; vW.hidden = S.ch !== 1; $('#pPrev').disabled = S.ch === 0; $('#pNext').disabled = S.ch === 1; $('#pInfo').textContent = S.ch ? 'Wissen kurz' : 'Mein GFB-Ordner';
+  if (S.ch === 1 && !vW.dataset.built) { vW.dataset.built = '1'; drawWissen(); } if (!noScroll) window.scrollTo({top: 0}); if (window.LPShell && LPShell.refresh) setTimeout(() => LPShell.refresh(), 0); }
+$('#pPrev').onclick = () => go(0); $('#pNext').onclick = () => go(1);
+window.LPH = {nav: null, bar: '#gfHead', tools: '#gfTools', unit: 'Bereich', chapters: () => [{id: '0', label: 'Mein GFB-Ordner', num: '1', done: 0, total: 0}, {id: '1', label: 'Wissen kurz', num: '2', done: 0, total: 0}], current: () => String(S.ch), go: id => go(+id)};
+draw(); go(S.ch, true);
+
+</script>
+<script>window.LPH_DOM={"counted": false};
+/* lp-shell-Adapter für Plattformen, die window.LPH bereitstellen (seit 19.11.2026):
+   LPH.chapters() → [{id, label, num, done, total, group?}], LPH.current() → id, LPH.go(id).
+   Optional: LPH.nav (Selektor der bisherigen Kapitelleiste, wird ausgeblendet), LPH.bar (Element/Selektor, hinter dem die neue Leiste steht),
+   LPH.tools (Selektor, in den der Hell/Dunkel-Knopf kommt), LPH.hide (Selektoren, die ausgeblendet werden, z. B. eigener Theme-Knopf),
+   LPH.cls (zusätzliche Körperklasse). */
+(function () {
+  var tries = 0;
+  function q(s) { return typeof s === 'string' ? document.querySelector(s) : s; }
+  /* Kapitel aus der bisherigen Kapitelleiste lesen (ältere Plattformen ohne eigenes LPH):
+     LPH_DOM = {nav, btn (Standard .st-btn), done (Klasse für erledigt, Standard 'done'), unit, tools, hide, cls} */
+  function fromDom(D) {
+    function btns() { return Array.prototype.slice.call(document.querySelectorAll(D.nav + ' ' + (D.btn || '.st-btn'))); }
+    function label(b) { var c = b.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('.n,svg,.ok'), function (x) { x.remove(); }); return c.textContent.replace(/\s+/g, ' ').trim(); }
+    return { nav: D.nav, tools: D.tools, hide: D.hide, cls: D.cls, color: D.color, unit: D.unit || 'Stationen',
+      chapters: function () { return btns().map(function (b, i) { var n = b.querySelector('.n'); var t = D.counted === false ? 0 : 1; return { id: String(i), label: label(b), num: n ? n.textContent.trim() : String(i + 1), done: t && b.classList.contains(D.done || 'done') ? 1 : 0, total: t }; }); },
+      current: function () { var i = btns().findIndex(function (b) { return b.hasAttribute('aria-current'); }); return String(Math.max(0, i)); },
+      go: function (id) { var b = btns()[+id]; if (b) b.click(); } };
+  }
+  function start() {
+    if (!window.LPH && window.LPH_DOM && document.querySelector(window.LPH_DOM.nav)) window.LPH = fromDom(window.LPH_DOM);
+    var H = window.LPH;
+    if (!H || !window.LPShell) { if (++tries < 200) setTimeout(start, 50); return; }
+    var nav = H.nav === null ? null : q(H.nav || '#nav');
+    var css = (H.hide || []).concat(H.nav === null ? [] : [H.nav || '#nav']).filter(Boolean).map(function (s) { return 'body.lps-on ' + s; }).join(',');
+    if (css) { var st = document.createElement('style'); st.textContent = css + '{display:none!important}'; document.head.appendChild(st); }
+    LPShell.init({
+      bodyClass: 'lps-lph' + (H.cls ? ' ' + H.cls : ''), unit: H.unit, color: H.color,
+      chapters: function () { return H.chapters(); },
+      current: function () { return String(H.current()); },
+      go: function (id) { H.go(id); },
+      beforeSave: function () { return H.beforeSave ? H.beforeSave() : null; },
+      mountBar: function (b) { var a = q(H.bar) || nav; if (a) a.after(b); else document.body.prepend(b); },
+      mountTools: function (t) { var w = q(H.tools || '.top .brand'); if (!w) return document.querySelector('.lps-in').prepend(t); if (/spacer/.test(w.className)) w.after(t); else w.appendChild(t); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
+})();
+</script><style>.lp-legal{font:13px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:20px 16px calc(96px + env(safe-area-inset-bottom,0px));opacity:.8;clear:both}.lp-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}</style><div class="lp-legal">Privates Angebot von Daniel Beyrodt · Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt · <a href="../ueber-mich/">Über mich</a> · <a href="../impressum/">Impressum</a> · <a href="../datenschutz/">Datenschutz</a></div><script>(function(){var H="../",L='Zur Übersicht '+"AWT",RX=/logo|technik ?lehrer|piktogramm|symbol der/i;function top(e){var x=e;while(x&&x.getBoundingClientRect&&!x.getBoundingClientRect().height)x=x.parentElement;return x?x.getBoundingClientRect().top+scrollY:1e9}function go(v){if(v.type==='keydown'&&v.key!=='Enter'&&v.key!==' ')return;v.preventDefault();location.href=H}function run(){document.querySelectorAll('img,svg').forEach(function(e){if(e.getAttribute('data-lph')||e.closest('a,button,.lp-legal'))return;var c=e.getAttribute('class')||'',t=(e.getAttribute('alt')||'')+' '+c;if(e.tagName.toLowerCase()==='svg'?!/(^|\s)logo(\s|$)/.test(c):!RX.test(t))return;if(top(e)>320)return;e.setAttribute('data-lph','1');e.style.cursor='pointer';e.setAttribute('role','link');e.setAttribute('tabindex','0');e.setAttribute('aria-label',L);e.setAttribute('title',L);e.addEventListener('click',go);e.addEventListener('keydown',go)})}document.addEventListener('DOMContentLoaded',run);addEventListener('load',run);[600,2000,4000].forEach(function(t){setTimeout(run,t)})})();</script></body>
+</html>
