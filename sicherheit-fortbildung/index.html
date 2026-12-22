@@ -160,6 +160,44 @@ main{max-width:1240px;margin:0 auto;padding:6px 18px 30px}
 .take.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:900px){.take.three{grid-template-columns:minmax(0,1fr)}}
 .tool{display:grid;gap:14px;min-width:0}
+/* Erklärtexte nach den Abschnitten des Leitfadens (seit 23.12.2026) */
+.lf-k{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.lf-k span{padding:3px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font:700 .8rem/1.4 var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.lf-k span:first-child{background:#035591;border-color:#035591;color:#fff}
+.lf-s{display:grid;gap:12px;padding-top:16px;margin-top:6px;border-top:2px solid var(--line);min-width:0}
+.lf-s>h3{font-size:1.55rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.lf-fs{font:600 .8rem/1.3 var(--font);color:var(--muted);letter-spacing:0;text-transform:none}
+.lf-x{display:grid;gap:10px;max-width:62em;min-width:0}
+.lf-x p,.lf-x ul,.lf-b p,.lf-b ul,.lf-c p,.lf-c ul{margin:0}
+.lf-x a{color:var(--accent)}
+.lf-ul{padding-left:1.2em;display:grid;gap:4px}
+.lf-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.lf-duo{grid-template-columns:minmax(0,1fr)}}
+.lf-b{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:var(--r);padding:12px 16px;display:grid;gap:6px;min-width:0;max-width:62em}
+.lf-b>b{font:700 .85rem/1.2 var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.lf-b.grenze{border-left-color:#D64541}.lf-b.bsp{border-left-color:#2E8B57}.lf-b.kurz{border-left-color:#FDCB01}.lf-b.recht{border-left-color:#8E44AD}
+.lf-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.lf-g.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.lf-c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;gap:6px;align-content:start;min-width:0}
+.lf-c>b{font:700 1.15rem/1.2 var(--display)}
+.lf-c .mk{font:700 .82rem/1.2 var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.lf-d{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0 16px;min-width:0}
+.lf-d>summary{cursor:pointer;padding:12px 0;font:700 1.1rem/1.2 var(--display);min-height:44px}
+.lf-d[open]{padding-bottom:14px}
+.begr{margin:0;display:grid;grid-template-columns:minmax(120px,max-content) minmax(0,1fr);gap:6px 16px}
+.begr dt{font-weight:700}.begr dd{margin:0}
+@media (max-width:640px){.begr{grid-template-columns:minmax(0,1fr);gap:2px}.begr dd{margin-bottom:8px}}
+.lf-tw{display:grid;gap:6px;min-width:0}
+.lf-tw .tl-scroll{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:4px 10px}
+.lf-t{min-width:620px}
+.lf-t tbody th{font-weight:700;white-space:nowrap}
+.lf-t tbody tr:last-child th,.lf-t tbody tr:last-child td{border-bottom:0}
+.lf-tw .cap{margin:0;font-size:.9rem;color:var(--muted)}
+.lf-in{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px;counter-reset:lfi}
+.lf-go{width:100%;height:100%;text-align:left;display:grid;gap:2px;padding:10px 14px 10px 46px;position:relative;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;min-height:56px}
+.lf-go::before{counter-increment:lfi;content:counter(lfi);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;background:#035591;color:#fff;font:700 .95rem/24px var(--display);text-align:center}
+.lf-go b{font:700 1.1rem/1.2 var(--display)}.lf-go span{font-size:.9rem;color:var(--muted)}
+.lf-go:hover{border-color:var(--accent)}
 
 /* Werkzeuge der Reihe „Technikunterricht weiterdenken“ (seit 22.12.2026) */
 .tl-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px;align-content:start;min-width:0}
@@ -241,12 +279,32 @@ main{max-width:1240px;margin:0 auto;padding:6px 18px 30px}
 .auf-t{border-collapse:collapse;width:100%;font-size:.95rem}
 .auf-t th,.auf-t td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .auf-t thead th{font:700 .8rem/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-/* Modul 2: Schaufel */
-.sch-stage{border-radius:10px;overflow:hidden;background:linear-gradient(#DCE9F2,#F3F7FA);min-height:260px;display:grid}
-.sch-stage canvas{display:block;width:100%;height:auto}
-.sch-res{padding:10px 12px;border-radius:10px;background:var(--surface-2);min-height:3em}
-.sch-log{margin:0;padding-left:1.3em;display:grid;gap:4px;font-size:.92rem;color:var(--muted)}
-.sch-anf .st{white-space:nowrap;font-weight:700}
+/* Modul 2: Mach3 in Beispielen */
+.bs-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.bs-wrap{grid-template-columns:minmax(0,1fr)}}
+.bs-fig{margin:0;display:grid;gap:6px}
+.bs-fig figcaption{font-size:.9rem;color:var(--muted)}
+.bs-svg{display:block;width:100%;height:auto;background:var(--surface-2);border-radius:10px}
+.bs-svg text{font:600 19px var(--font);fill:var(--ink)}
+.bs-svg .b-sm{font-size:17px;fill:var(--muted)}
+.bs-svg .b-res{font-weight:700}.bs-svg .b-res.ok{fill:#2E8B57}.bs-svg .b-res.bad{fill:#D64541}
+.b-fl{stroke:var(--muted);stroke-width:2;fill:none}
+.b-base{fill:#5B6B7A}.b-arm{stroke:#5B6B7A;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;fill:none}.b-j{fill:#9FB1C1;stroke:#5B6B7A;stroke-width:2}
+.b-part{fill:#F39200}.b-part-l{stroke:#F39200;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.b-leg{stroke:#F39200;stroke-width:4;fill:none}.b-grip{stroke:#5B6B7A;stroke-width:6;stroke-linecap:round;fill:none}
+.b-cup{stroke:var(--ink);stroke-width:3;fill:none;stroke-linejoin:round}.b-tray{stroke:#57AFDB;stroke-width:7;stroke-linecap:round}
+.b-ball{fill:#2E8B57}.b-big{fill:#8E44AD}.b-pp{fill:#FDCB01;stroke:#9A7400;stroke-width:1.5}
+.b-paper{stroke:#57AFDB;stroke-width:5;stroke-linecap:round}.b-sheet{fill:#fff;stroke:#5B6B7A;stroke-width:2}.b-line{fill:none;stroke:#035591;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.b-pen{stroke:#035591;stroke-width:8;stroke-linecap:round}.b-tip{stroke:#17212B;stroke-width:4;stroke-linecap:round}
+.b-sk{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.b-sk2{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5}
+.b-dim{stroke:var(--accent);stroke-width:2;fill:none}.b-dd{fill:var(--accent)}
+.bs-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bs-ctl input[type=range]{flex:1 1 160px;min-width:0;height:32px;accent-color:var(--accent)}
+.bs-side{display:grid;gap:10px}.bs-side h3{font-size:1.5rem}.bs-side p{margin:0}
+.bs-b{border-left:5px solid var(--line);padding:2px 0 2px 12px;display:grid;gap:2px}
+.bs-b b{font:700 .82rem/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bs-b.bad{border-left-color:#D64541}.bs-b.ok{border-left-color:#2E8B57}.bs-b.lk{border-left-color:#035591}.bs-b.ent{border-left-color:#FDCB01}
+.bs-bw .bw{text-align:center;font-weight:700;white-space:nowrap}
 /* Modul 3: Abstände */
 .ab-fig svg{display:block;width:100%;height:auto;max-height:70vh}
 .ab-room{fill:var(--surface-2);stroke:var(--line);stroke-width:2}
