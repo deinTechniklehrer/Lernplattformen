@@ -2299,7 +2299,7 @@ function wOpen(id,t,w,art){
   upd();
 }
 function wGap(id,t,w,art){
-  const v=S.a[id]=S.a[id]||t.gaps.map(()=>-1);
+  let v=S.a[id];if(!Array.isArray(v)||v.length!==t.gaps.length||v.some((x,i)=>!Number.isInteger(x)||x<-1||x>=t.gaps[i][0].length))v=S.a[id]=t.gaps.map(()=>-1);
   const p=el('p',{class:'cloze'});const sels=[];
   t.text.split(/\{(\d+)\}/).forEach((part,i)=>{if(i%2===0){if(part)p.append(part);return;}const gi=+part,g=t.gaps[gi];
     const sel=el('select',{'aria-label':'Lücke '+(gi+1)},el('option',{value:'-1'},'…'),...g[0].map((o,oi)=>el('option',{value:String(oi)},o)));sel.value=String(v[gi]);

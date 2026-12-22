@@ -992,8 +992,8 @@ path.lg-ledg,path.lg-ledo,path.lg-ledy{stroke:var(--lg-ink);stroke-width:3}
     <div class="w" data-t="t1"></div>
   </article>
   <article class="task">
-    <header><span class="num"></span><h3>Leons Notiz zu den Bauteilen</h3><button class="op" data-op="überprüfen" type="button">überprüfen</button></header>
-    <p class="q">Überprüfe Leons Notiz zu den Bauteilen: Tippe alle Sätze an, die nicht stimmen.</p>
+    <header><span class="num"></span><h3>Die Bauteile im Überblick</h3><button class="op" data-op="beschreiben" type="button">beschreiben</button></header>
+    <p class="q">Beschreibe die Bauteile: Wähle in jeder Lücke das passende Wort.</p>
     <div class="w" data-t="t2"></div>
   </article>
 </section>
@@ -2265,7 +2265,7 @@ t7:{type:'drill',kind:'farb',need:3,kc:'PT21-F',help:{tip:'Leg den Widerstand so
 };
 const TV=
 {
-t2:{type:'mark',kc:'RS22-F2',parts:[['Ein LDR hat im Dunkeln einen großen Widerstand.',false],['Beim LDR ist es egal, wie herum du ihn einsteckst.',false],['Eine LED leuchtet in beiden Richtungen.',true],['Die Anode der LED, das lange Bein, kommt an Plus.',false],['Der Transistor ist in dieser Schaltung ein elektronischer Schalter.',false],['Alle drei LEDs teilen sich einen gemeinsamen Vorwiderstand.',true],['Im Hellen wird der Widerstand des LDR größer.',true]],help:{tip:'Lies noch einmal, wie sich der LDR im Hellen und im Dunkeln verhält, welches Bein der LED an Plus kommt und wie die LEDs geschaltet sind.',teil:'Drei Sätze stimmen nicht. Einer davon betrifft die Vorwiderstände.'}},
+t2:{type:'gap',kc:'RS22-F2',text:'Ein LDR hat im Dunkeln einen {0} Widerstand. Im Hellen wird sein Widerstand {1}. Eine LED leuchtet {2}: Ihr {3} Bein, die Anode, kommt an Plus. Der Transistor ist in dieser Schaltung {4}. Jede der drei LEDs bekommt {5}.',gaps:[[['kleinen','großen'],1],[['kleiner','größer'],0],[['in beiden Richtungen','nur in eine Richtung'],1],[['langes','kurzes'],0],[['eine Spannungsquelle','ein elektronischer Schalter','ein Verstärker für Töne'],1],[['keinen Vorwiderstand','einen gemeinsamen Vorwiderstand','einen eigenen Vorwiderstand'],2]],help:{tip:'Lies noch einmal, wie sich der LDR im Hellen und im Dunkeln verhält, welches Bein der LED an Plus kommt und was der Transistor in der Schaltung macht.',teil:'Der Transistor ist ein elektronischer Schalter, und das lange Bein der LED ist die Anode.'}},
 t3:{type:'order',kc:'RS22-F3',items:['Es wird dunkel.','Der Widerstand des LDR wird größer.','Die Spannung am LDR und an der Basis steigt über etwa 0,7 V.','Über R2 fließt ein kleiner Strom in die Basis.','Der Transistor leitet zwischen Kollektor und Emitter.','Strom fließt durch die Vorwiderstände und die drei LEDs, sie leuchten.'],start:[3,0,5,2,4,1]},
 t4:{type:'gap',kc:'RS22-F3',text:'Im Hellen ist der Widerstand des LDR {0}. Die Spannung an der Basis bleibt dann {1} 0,7 V, und der Transistor {2}. R2 begrenzt den Strom in die {3}. Die drei LEDs sind {4} geschaltet, darum hat jede einen eigenen Vorwiderstand.',gaps:[[['klein','groß'],0],[['unter','über'],0],[['sperrt','leitet'],0],[['Basis','LED','Batterie'],0],[['parallel','in Reihe'],0]]},
 t17:{type:'seg',kc:'RS22-F3',cats:['leuchten','leuchten nicht'],items:[['Der LDR hat 400 Ω (helles Licht).',1],['Der LDR hat 1 MΩ (dunkel).',0],['Der LDR hat 100 kΩ (Dämmerung).',0],['Der LDR steckt nicht in den Steckkontakten, es ist hell.',0],['Es ist dunkel, aber der Schalter S1 ist aus.',1],['Ein Draht verbindet Bahn 6 mit Bahn 12, es ist dunkel.',1]],help:{tip:'Der Transistor leitet, wenn der LDR größer als etwa 1,7 kΩ ist. Fehlt der LDR ganz, ist sein Widerstand unendlich groß. Ein Draht von Bahn 6 nach Bahn 12 überbrückt den LDR mit 0 Ω.',teil:'Bei 1 MΩ und bei 100 kΩ leuchten die LEDs. Bei 400 Ω leuchten sie nicht.'}},
@@ -2416,7 +2416,7 @@ function wOpen(id,t,w,art){
   upd();
 }
 function wGap(id,t,w,art){
-  const v=S.a[id]=S.a[id]||t.gaps.map(()=>-1);
+  let v=S.a[id];if(!Array.isArray(v)||v.length!==t.gaps.length||v.some((x,i)=>!Number.isInteger(x)||x<-1||x>=t.gaps[i][0].length))v=S.a[id]=t.gaps.map(()=>-1);
   const p=el('p',{class:'cloze'});const sels=[];
   t.text.split(/\{(\d+)\}/).forEach((part,i)=>{if(i%2===0){if(part)p.append(part);return;}const gi=+part,g=t.gaps[gi];
     const sel=el('select',{'aria-label':'Lücke '+(gi+1)},el('option',{value:'-1'},'…'),...g[0].map((o,oi)=>el('option',{value:String(oi)},o)));sel.value=String(v[gi]);
