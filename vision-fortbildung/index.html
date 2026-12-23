@@ -208,6 +208,18 @@ main{max-width:1240px;margin:0 auto;padding:6px 18px 30px}
 .take.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:700px){.take.four{grid-template-columns:minmax(0,1fr)}}
 
+/* Haltung (23.12.2026): Fahne in der Fußzeile und Unterseite */
+.halt{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:bottom}
+.halt .fl{width:22px;height:14px;border-radius:2px;flex:none;box-shadow:0 0 0 1px var(--line)}
+.halt-kopf{display:flex;gap:20px;align-items:center;margin:6px 0 16px}
+.halt-fl{width:120px;height:80px;border-radius:8px;flex:none;box-shadow:0 0 0 1px var(--line)}
+.halt-kopf .lf-x p{font-size:1.12rem;margin:0}
+.halt-q li{margin-bottom:6px}
+.halt-back{margin-top:22px}
+.tuw-haltung main{max-width:860px}
+@media (max-width:560px){.halt-kopf{flex-direction:column;align-items:flex-start;gap:12px}.halt-fl{width:90px;height:60px}}
+.lf-g.halt-g{grid-template-columns:1fr}
+
 /* Werkzeuge der Reihe „Technikunterricht weiterdenken“ (seit 22.12.2026) */
 .tl-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px;align-content:start;min-width:0}
 .tl-card h3{font-size:1.35rem}
@@ -538,7 +550,7 @@ main{max-width:1240px;margin:0 auto;padding:6px 18px 30px}
 </main>
 
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="Großansicht"><div class="ovb" id="ovb"></div><button class="ovx" type="button" id="ovx" aria-label="Schließen">×</button></div>
-<footer class="lic">CC BY-NC-SA 4.0 · Daniel Beyrodt, dein Technik Lehrer · Alle Grafiken aus dem Leitfaden „Technikunterricht weiterdenken“, selbst erstellt · <a href="../lizenzen/">Lizenzen</a></footer>
+<footer class="lic">CC BY-NC-SA 4.0 · Daniel Beyrodt, dein Technik Lehrer · Alle Grafiken aus dem Leitfaden „Technikunterricht weiterdenken“, selbst erstellt · <a href="../lizenzen/">Lizenzen</a> · <a class="halt" href="../technikunterricht-weiterdenken/haltung/"><svg class="fl" viewBox="0 0 9 6" width="22" height="14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect y="0" width="9" height="1" fill="#E40303"/><rect y="1" width="9" height="1" fill="#FF8C00"/><rect y="2" width="9" height="1" fill="#FFED00"/><rect y="3" width="9" height="1" fill="#008026"/><rect y="4" width="9" height="1" fill="#004DFF"/><rect y="5" width="9" height="1" fill="#750787"/></svg>Haltung</a></footer>
 
 <script src="../assets/jspdf.umd.min.js"></script><link rel="stylesheet" href="../assets/lp-support.css"><script>window.LP_CFG={"keys": ["tuw-vision-fortbildung-v1"], "ziel": false, "feedback": false, "pdfSection": false, "uploadTitle": "Mit deinem Ergebnis weiterarbeiten", "uploadText": "Lade eine PDF, die du in diesem Modul gespeichert hast. Dann sind deine Eingaben wieder da.", "anchors": [{"sel": "#tuwLoad0", "mode": "append"}, {"sel": "#tuwLoad1", "mode": "append"}], "slug": "vision-fortbildung", "tally": "https://tally.so/r/7XxDk6"};</script><script src="../assets/lp-support.js"></script>
 <script>
