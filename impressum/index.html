@@ -3,31 +3,48 @@
 <head><script>(function(){try{var q=location.search,on=localStorage.getItem("lp-badges")==="1";if(/[?&]badges=(0|aus)(&|$)/.test(q)){localStorage.removeItem("lp-badges");on=false;}else if(/[?&]badges(=1|=an)?(&|$)/.test(q)){localStorage.setItem("lp-badges","1");on=true;}if(on)document.documentElement.classList.add("lp-badges");}catch(e){}})();</script><style>html:not(.lp-badges) .lpb{display:none!important}html.lp-badges .lpnb{display:none!important}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Impressum · Lernplattformen Technik</title>
+<title>Impressum · Lernplattformen von Daniel Beyrodt</title>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
-:root{--bg:#f4f6f9;--paper:#ffffff;--ink:#16202b;--muted:#566472;--line:#d6dde5;--blue:#035591;--link:#035591;--fh:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--fb:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#10161d;--paper:#18212b;--ink:#e7edf3;--muted:#a3b1bf;--line:#2c3947;--blue:#6fb2ea;--link:#8cc3f0;color-scheme:dark}}
+:root{--bg:#f4f6f9;--paper:#ffffff;--ink:#16202b;--muted:#566472;--line:#d6dde5;--blue:#035591;--link:#035591;--soft:#e8f1f8;--fh:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--fb:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#10161d;--paper:#18212b;--ink:#e7edf3;--muted:#a3b1bf;--line:#2c3947;--blue:#6fb2ea;--link:#8cc3f0;--soft:#1f2c3a;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--fb)}
-.wrap{max-width:46rem;margin:0 auto;padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.back{font-size:.95rem;color:var(--link);text-decoration:none}
+.wrap{max-width:50rem;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.back{display:inline-block;font-size:.95rem;color:var(--link);text-decoration:none;padding:6px 0}
 .back:hover{text-decoration:underline}
-h1{font:700 clamp(2.2rem,7vw,3.2rem)/1 var(--fh);color:var(--blue);margin:18px 0 18px;text-wrap:balance}
+.inav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px;padding:0;list-style:none}
+.inav a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600;font-size:.98rem;text-decoration:none}
+.inav a:hover{border-color:var(--blue)}
+.inav a[aria-current="page"]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.inav svg{width:22px;height:14px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(128,128,128,.5)}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px clamp(18px,4vw,36px) 30px}
+h1{font:700 clamp(2.1rem,6.5vw,3rem)/1.02 var(--fh);color:var(--blue);margin:0 0 16px;text-wrap:balance}
 h2{font:600 1.5rem/1.2 var(--fh);margin:30px 0 6px}
-p,li{max-width:65ch}
+p,li{max-width:68ch}
 p{margin:.5em 0}
 a{color:var(--link)}
-address{font-style:normal;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:4px;padding:12px 16px;margin:10px 0}
+address{font-style:normal;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:4px;padding:12px 16px;margin:10px 0}
 .note{color:var(--muted);font-size:.95rem}
 .todo{background:#fff3c4;color:#4a3b00;padding:0 4px;border-radius:3px}
 @media (prefers-color-scheme:dark){.todo{background:#5a4a10;color:#fff3c4}}
-footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:.9rem}
+.lead-row{display:flex;gap:20px;align-items:center;margin:4px 0 18px}
+.lead-row svg{width:120px;height:80px;border-radius:8px;flex:none;box-shadow:0 0 0 1px var(--line)}
+.lead{font-size:1.14rem;margin:0}
+.cards{display:grid;gap:12px;margin:0 0 8px}
+.card{background:var(--soft);border-radius:10px;padding:14px 18px}
+.card h2{margin:0 0 4px;font-size:1.3rem;color:var(--blue)}
+.card p{margin:0;max-width:none}
+.src li{margin-bottom:6px;font-size:.97rem}
+.stand{margin-top:30px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:.9rem}
+@media (max-width:560px){body{font-size:17px}.lead-row{flex-direction:column;align-items:flex-start;gap:12px}.lead-row svg{width:90px;height:60px}.inav a{padding:6px 13px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <a class="back" href="../">← Zur Übersicht der Lernplattformen</a>
+<nav aria-label="Über dieses Angebot"><ul class="inav"><li><a href="../ueber-mich/">Über mich</a></li><li><a aria-current="page" href="../impressum/">Impressum</a></li><li><a href="../datenschutz/">Datenschutz</a></li><li><a href="../lizenzen/">Lizenzen</a></li><li><a class="lp-halt" href="../haltung/"><svg viewBox="0 0 9 6" width="20" height="13" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect y="0" width="9" height="1" fill="#E40303"/><rect y="1" width="9" height="1" fill="#FF8C00"/><rect y="2" width="9" height="1" fill="#FFED00"/><rect y="3" width="9" height="1" fill="#008026"/><rect y="4" width="9" height="1" fill="#004DFF"/><rect y="5" width="9" height="1" fill="#750787"/></svg>Haltung</a></li></ul></nav>
+<main class="sheet">
 <h1>Impressum</h1>
 
 <h2>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</h2>
@@ -55,7 +72,8 @@ Schriften und Software anderer Urheber stehen unter ihren eigenen Lizenzen, sieh
 <p>Die Plattformen verweisen auf Angebote anderer Anbieter, zum Beispiel Tinkercad, fobizz oder AIS.chat. Für deren Inhalte sind die jeweiligen Anbieter verantwortlich.
 Wenn mir ein rechtswidriger Inhalt auf einer verlinkten Seite bekannt wird, entferne ich den Link.</p>
 
-<footer>Stand: November 2026</footer>
+<p class="stand">Stand: November 2026</p>
+</main>
 </div>
-<style>.lp-legal{font:13px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:20px 16px calc(96px + env(safe-area-inset-bottom,0px));opacity:.8;clear:both}.lp-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}</style><div class="lp-legal">Privates Angebot von Daniel Beyrodt · Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt · <a href="../ueber-mich/">Über mich</a> · <a href="../impressum/">Impressum</a> · <a href="../datenschutz/">Datenschutz</a></div></body>
+<style>.lp-legal{font:13px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;max-width:1100px;margin:28px auto 0;padding:16px 16px calc(96px + env(safe-area-inset-bottom,0px));clear:both;border-top:1px solid rgba(128,128,128,.35)}.lp-legal p{margin:0 auto 6px;max-width:none;opacity:.8}.lp-legal .lp-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 18px;margin:0 0 6px;font-size:14px;font-weight:600}.lp-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}.lp-legal .lp-nav a{display:inline-flex;align-items:center;gap:6px;min-height:32px;white-space:nowrap}.lp-legal .lp-halt svg{width:20px;height:13px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(128,128,128,.5)}</style><div class="lp-legal"><p>Privates Angebot von Daniel Beyrodt · Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt</p></div></body>
 </html>
