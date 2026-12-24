@@ -547,7 +547,7 @@ const MODNR = 3;
 const GRAF = [{"datei":"titel","w":1488,"h":295,"bildunterschrift":"Sicherheit im Technikunterricht: Regeln, Gefährdungsbeurteilung, Unterweisung, Aufsicht, Erste Hilfe.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 1"},{"datei":"rangfolge","w":1263,"h":494,"bildunterschrift":"Rangfolge der Regeln. Eigene Darstellung nach dem Erlass „Sicherheit im Unterricht“.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 3"},{"datei":"verantwortung","w":1283,"h":659,"bildunterschrift":"Wer ist verantwortlich? Arbeitsschutz ist Chefsache, der Unterricht ist deine Sache.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 4"},{"datei":"kreislauf","w":821,"h":584,"bildunterschrift":"Die Gefährdungsbeurteilung als Kreislauf in sieben Schritten. Eigene Darstellung nach RiSU I – 0.2, Abb. 1.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 5"},{"datei":"stop","w":1248,"h":311,"bildunterschrift":"Maßnahmen nach dem S-T-O-P-Prinzip: zuerst wirksamer, dann schwächer (RiSU I – 0.3, § 4 ArbSchG).","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 5"},{"datei":"ebenen","w":1251,"h":267,"bildunterschrift":"Drei Ebenen: Raum, Tätigkeit, Lerngruppe. Jede Ebene hat ihren eigenen Anlass zur Überprüfung.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 6"},{"datei":"beispiel","w":1283,"h":425,"bildunterschrift":"Beispiel Tischbohrmaschine im Jahrgang 7, verkürzt. Ersetzt nicht die Gefährdungsbeurteilung deiner Schule.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 6"},{"datei":"ampel","w":1255,"h":203,"bildunterschrift":"Beurteilung der Lerngruppe als Ampel. Keine Namen von Schüler*innen eintragen.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 7"},{"datei":"abstaende","w":1259,"h":473,"bildunterschrift":"Abstände und Fluchtwege. Mindestabstände nach RiSU III – 1.1 und DGUV Vorschrift 81, § 25, nicht maßstäblich.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 7"},{"datei":"tabelle","w":1283,"h":1040,"bildunterschrift":"Was Schüler*innen dürfen: Auszug aus Tabelle 4 der RiSU nach Jahrgang (A unter Aufsicht, TS teilselbstständig, S selbstständig).","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 8"},{"datei":"schloss","w":561,"h":207,"bildunterschrift":"Ein Schloss am Netzstecker verhindert das Einstecken.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 9"},{"datei":"strom","w":1260,"h":185,"bildunterschrift":"Elektrischer Strom: grün, gelb, rot nach RiSU I – 10.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 11"},{"datei":"unterweisung","w":1186,"h":280,"bildunterschrift":"Unterweisung und Betriebsanweisung im Schuljahr.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 12"},{"datei":"aufsicht","w":1255,"h":263,"bildunterschrift":"Aufsicht im offenen Unterricht: unter Aufsicht, teilselbstständig, selbstständig (nach RiSU).","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 13"},{"datei":"erstehilfe","w":1270,"h":378,"bildunterschrift":"Sicherheit in der Werkstatt der KGS Gronau, vereinfacht.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 14"},{"datei":"fristen","w":1283,"h":605,"bildunterschrift":"Fristen für den Jahresplan der Fachgruppe mit Fundstellen.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 16"}];
 /* Reihe „Technikunterricht weiterdenken“: gemeinsame Daten, Prüfregeln und PDF-Bausteine (seit 22.12.2026, Selbstlern-Fassung).
    Steht auf allen Seiten der Reihe (Module 2 bis 4 und Startseite). Kein Zugriff auf die Seite, nur auf Daten:
-   So baut die Startseite aus den gespeicherten Eingaben aller Module das Portfolio. Inhalte nach dem Leitfaden (Entwurf 25, Stand 24.12.2026). */
+   So baut die Startseite aus den gespeicherten Eingaben aller Module das Portfolio. Inhalte nach dem Leitfaden (Entwurf 26, Stand 24.12.2026). */
 const TUWD = {};
 TUWD.KEYS = {0: 'tuw-technikunterricht-weiterdenken-v1', 1: 'fachraumsystem-fortbildung-v2', 2: 'tuw-machselbst-fortbildung-v1', 3: 'tuw-sicherheit-fortbildung-v1', 4: 'tuw-vision-fortbildung-v1'};
 TUWD.SUM1 = 'tuw-modul1-zusammenfassung-v1';
@@ -701,17 +701,22 @@ TUWD.frEmpty = f => !f || !(Object.values(f.rows || {}).some(r => r.wer || r.wan
 /* Monate eines Eintrags im Schuljahr (Index 0 = August) */
 TUWD.frMon = (id, m) => m < 0 ? [] : id === 'rcd' || id === 'halb' ? [m, (m + 6) % 12] : id === 'monat' ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] : [m];
 
-/* ---------- Modul 4: Beteiligungs-Check, Roadmap ---------- */
+/* ---------- Beteiligungs-Check (seit 24.12.2026 in Modul 2 ausgefüllt, Modul 4 zeigt das Ergebnis), Roadmap (Modul 4) ---------- */
 TUWD.BCS = ['keine', 'informiert', 'gefragt', 'entscheiden mit', 'entscheiden selbst'];
-/* Bereiche und Werte des Tech Lab nach Leitfaden Teil 2, S. 8 (B = bewusst keine Beteiligung) */
+/* Bereiche und Werte des Tech Lab nach Leitfaden Teil 2, S. 8 (B = bewusst keine Beteiligung).
+   Die Rückmeldung ist dort eine Zeile („Rückmeldung: Unterricht, Material“, Stufe 2), hier zwei: Unterricht nach Introstunden, Material nach Fokusstunden (Daniel, 24.12.2026). */
 TUWD.BC = [['sich', 'Sicherheit, Maschinen, Access', 'B'], ['themen', 'Themen von Intro und Fokus', 1], ['tempo', 'Tempo in Fokus und Lernzeit', 4], ['badges', 'Themen und Badges in der Lernzeit', 4], ['m3', 'Projektthema bei Mach3', 3],
-  ['m7', 'Projektthema bei Mach7', 4], ['anf', 'Anforderungskatalog des Teams', 3], ['pitch', 'Format des Pitches', 3], ['bew', 'Bewertung', 2], ['rueck', 'Rückmeldung zum Kurs', 2]];
+  ['m7', 'Projektthema bei Mach7', 4], ['anf', 'Anforderungskatalog des Teams', 3], ['pitch', 'Format des Pitches', 3], ['bew', 'Bewertung', 2], ['rueckU', 'Rückmeldung zum Unterricht (Introstunden)', 2], ['rueckM', 'Rückmeldung zum Material (Fokusstunden)', 2]];
 TUWD.bcFix = b => {
   b = b && typeof b === 'object' ? b : {}; b.rows = b.rows && typeof b.rows === 'object' ? b.rows : {};
+  /* Stände vor dem 24.12.2026 hatten eine Zeile „Rückmeldung zum Kurs“: Wert für beide neuen Zeilen übernehmen */
+  if (b.rows.rueck && typeof b.rows.rueck === 'object') { ['rueckU', 'rueckM'].forEach(k => { if (!b.rows[k]) b.rows[k] = Object.assign({}, b.rows.rueck); }); delete b.rows.rueck; }
   TUWD.BC.forEach(r => { const o = b.rows[r[0]] && typeof b.rows[r[0]] === 'object' ? b.rows[r[0]] : {}; const v = x => Number.isInteger(x) && x >= 0 && x <= 4 ? x : -1; b.rows[r[0]] = {h: v(o.h), z: v(o.z), b: !!o.b}; });
-  b.note = TUWD.str(b.note).slice(0, 400); return b;
+  b.note = TUWD.str(b.note).slice(0, 400); b.aend = TUWD.str(b.aend).slice(0, 400); return b;
 };
-TUWD.bcEmpty = b => !b || !Object.values(b.rows || {}).some(r => r.h >= 0 || r.z >= 0 || r.b);
+TUWD.bcEmpty = b => !b || !(Object.values(b.rows || {}).some(r => r.h >= 0 || r.z >= 0 || r.b) || TUWD.str(b.aend).trim());
+/* Der Check steht im Speicher von Modul 2. Wer ihn vor dem 24.12.2026 in Modul 4 ausgefüllt hat, behält ihn: Dann wird von dort gelesen. */
+TUWD.bcGet = () => { for (const m of [2, 4]) { const s = TUWD.read(TUWD.KEYS[m]); if (s && s.t && s.t.bc) { const d = TUWD.bcFix(s.t.bc); if (!TUWD.bcEmpty(d)) return d; } } return null; };
 TUWD.bcTop = b => TUWD.BC.map(r => [r, b.rows[r[0]]]).filter(x => !x[1].b && x[1].h >= 0 && x[1].z > x[1].h).sort((a, c) => (c[1].z - c[1].h) - (a[1].z - a[1].h)).slice(0, 3);
 TUWD.RF = [['raum', 'Raum', 'Modul 1', [47, 139, 219]], ['unt', 'Unterricht', 'Modul 2', [200, 150, 0]], ['sich', 'Sicherheit', 'Modul 3', [46, 139, 87]], ['vis', 'Vision', 'Modul 4', [103, 65, 176]]];
 TUWD.RV = {raum: ['Schränke nach Lerneinheiten ordnen und nummerieren', 'Schlüssel, Kasten und Protokoll festlegen', 'Badges für einen Raum einführen', 'Türschilder und Aufräumplan aushängen'],
@@ -886,7 +891,8 @@ TUWD.LF = {
     P.y += TUWD.BC.length * rh + 4;
     P.tx('Gefüllter Punkt: heute. Ring: Ziel. Stufen vereinfacht nach Hart (1992) und Straßburger & Rieger (2014), Bereiche nach Leitfaden Teil 2, S. 8.', {s: 8, c: 90}); P.y += 2;
     const top = TUWD.bcTop(b);
-    if (top.length) { P.tx('Hier wollt ihr weitergehen', {b: 1, s: 11}); top.forEach(x => P.tx(x[0][1] + ': von „' + TUWD.BCS[x[1].h] + '“ zu „' + TUWD.BCS[x[1].z] + '“', {s: 10, i: 2})); P.y += 2; }
+    if (top.length) { P.tx('Hier geht es weiter', {b: 1, s: 11}); top.forEach(x => P.tx(x[0][1] + ': von „' + TUWD.BCS[x[1].h] + '“ zu „' + TUWD.BCS[x[1].z] + '“', {s: 10, i: 2})); P.y += 2; }
+    if (b.aend) { P.tx('Was hat sich nach der Rückmeldung geändert?', {b: 1, s: 11}); P.tx(b.aend, {s: 10}); P.y += 2; }
     if (b.note) { P.tx('Notiz', {b: 1, s: 11}); P.tx(b.note, {s: 10}); P.y += 2; }
     P.tx('B heißt: Hier wird bewusst nicht beteiligt, zum Beispiel bei Sicherheit, Maschinen und Access. Das zählt nicht als Lücke.', {s: 8, c: 90});
   };
@@ -924,18 +930,19 @@ TUWD.MODN = {1: 'Modul 1 · Raum', 2: 'Modul 2 · Unterricht', 3: 'Modul 3 · Si
     {m: 1, id: 'm1', t: 'Mein Fachraumsystem', land: false, draw: TUWD.pdfM1, get: () => { const s = TUWD.read(TUWD.SUM1); return s && TUWD.arr(s.rooms).length ? s : null; }},
     {m: 2, id: 'hj', t: 'Mein Halbjahr', land: true, draw: TUWD.pdfHJ, get: t(2, 'hj', TUWD.hjFix, d => d.blocks.length < 2)},
     {m: 2, id: 'auf', t: 'Projektauftrag Mach3', land: false, draw: TUWD.pdfAUF, get: t(2, 'auf', TUWD.aufFix, TUWD.aufEmpty)},
+    /* also: 4 heißt: Der Teil steht auch in der Ergebnis-PDF von Modul 4, weil die Roadmap darauf aufbaut */
+    {m: 2, also: 4, id: 'bc', t: 'Beteiligungs-Check', land: false, draw: TUWD.pdfBC, get: TUWD.bcGet},
     {m: 3, id: 'gbu', t: 'Gefährdungsbeurteilung', land: true, draw: TUWD.pdfGBU, get: t(3, 'gbu', TUWD.gbuFix, TUWD.gbuEmpty)},
     {m: 3, id: 'fr', t: 'Fristenplan der Fachgruppe', land: false, draw: TUWD.pdfFR, get: t(3, 'fr', TUWD.frFix, TUWD.frEmpty)},
-    {m: 4, id: 'bc', t: 'Beteiligungs-Check', land: false, draw: TUWD.pdfBC, get: t(4, 'bc', TUWD.bcFix, TUWD.bcEmpty)},
     {m: 4, id: 'rm', t: 'Roadmap der Fachgruppe', land: true, draw: TUWD.pdfRM, get: t(4, 'rm', TUWD.rmFix, TUWD.rmEmpty)}];
-  TUWD.parts = mod => TUWD.PARTS.filter(p => mod == null || p.m === mod).map(p => Object.assign({}, p, {data: p.get()})).filter(p => p.data);
+  TUWD.parts = (mod, strict) => TUWD.PARTS.filter(p => mod == null || p.m === mod || (!strict && p.also === mod)).map(p => Object.assign({}, p, {data: p.get()})).filter(p => p.data);
   /* Teile nacheinander ins PDF: jeder Teil beginnt auf einer neuen Seite in seinem Format und endet mit seiner Leitfrage */
   TUWD.pdfParts = (P, parts, firstOnOpenPage) => parts.forEach((p, i) => { if (!(firstOnOpenPage && i === 0)) P.page(!!p.land);
     P.head('Technikunterricht weiterdenken · ' + TUWD.MODN[p.m], p.t, 'Stand ' + TUWD.datum()); p.draw(P, p.data); P.leit(TUWD.LF[p.id]); });
   /* Stand eines Moduls für die Startseite: [Kapitel gesehen, Kapitel gesamt, Werkzeug begonnen, Selbstcheck beantwortet, PDF gespeichert] */
   TUWD.status = m => { const s = TUWD.read(TUWD.KEYS[m]); if (!s) return null;
     const seen = s.seen && typeof s.seen === 'object' ? Object.keys(s.seen).length : 0, nch = s.nch | 0, chk = s.chk && typeof s.chk === 'object' ? Object.keys(s.chk).length : 0, pdf = s.pdf && typeof s.pdf === 'object' ? Object.keys(s.pdf).length > 0 : false;
-    const tool = m === 1 ? !!(s.plan && typeof s.plan === 'object' && (TUWD.arr(s.plan.rooms).length > 1 || TUWD.arr(s.plan.obj).length || TUWD.str(s.plan.note).trim())) : TUWD.parts(m).length > 0;
+    const tool = m === 1 ? !!(s.plan && typeof s.plan === 'object' && (TUWD.arr(s.plan.rooms).length > 1 || TUWD.arr(s.plan.obj).length || TUWD.str(s.plan.note).trim())) : TUWD.parts(m, true).length > 0;
     return {seen, nch, chk, tool, pdf}; };
 })();
 
@@ -1376,7 +1383,24 @@ TOOLS.vorlage = root => {
   build();
 };
 
-go(cur, true);
+/* Sprung aus einem anderen Modul: …/#k2 öffnet Kapitel 2, …/#k2-beteiligung rollt dort zum Werkzeug */
+(function () { const m = /^#k(\d+)(?:-([a-z0-9]+))?$/.exec(location.hash); if (!m) return go(cur, true); go(+m[1], true);
+  if (m[2]) setTimeout(() => { const t = document.querySelector('.tool[data-tool="' + m[2] + '"]'); if (t) t.scrollIntoView({block: 'start'}); }, 150); })();
+
+/* Beteiligungs-Check: Diagramm und Auswertung. Modul 2 füllt aus (du), Modul 4 zeigt das Ergebnis (ihr). */
+function bcDraw(chart, sum, b, ref, ihr) {
+  const head = el('div', {class: 'bc-head', 'aria-hidden': 'true'}, el('span', {}), el('div', {class: 'bc-tr'}, TUWD.BCS.map((s, i) => el('span', {class: 'c' + i}, el('b', {}, String(i)), s))));
+  put(chart, [head].concat(TUWD.BC.map(r => { const o = b.rows[r[0]], kids = [];
+    if (o.b) kids.push(el('span', {class: 'bc-b'}, 'B · bewusst keine Beteiligung'));
+    else { if (o.h >= 0 && o.z >= 0 && o.h !== o.z) kids.push(el('i', {class: 'ln', style: 'left:' + (Math.min(o.h, o.z) * 20 + 10) + '%;width:' + Math.abs(o.z - o.h) * 20 + '%'}));
+      if (o.z >= 0) kids.push(el('i', {class: 'z', style: 'left:' + (o.z * 20 + 10) + '%'})); if (o.h >= 0) kids.push(el('i', {class: 'h', style: 'left:' + (o.h * 20 + 10) + '%'})); }
+    if (ref) kids.push(r[2] === 'B' ? el('i', {class: 'rf rb', style: 'left:10%'}, 'B') : el('i', {class: 'rf', style: 'left:' + (r[2] * 20 + 10) + '%'}));
+    const lab = o.b ? 'bewusst keine Beteiligung' : (o.h >= 0 ? 'heute ' + TUWD.BCS[o.h] : 'heute offen') + ', ' + (o.z >= 0 ? 'Ziel ' + TUWD.BCS[o.z] : 'Ziel offen');
+    return el('div', {class: 'bc-row', role: 'img', 'aria-label': r[1] + ': ' + lab}, el('span', {class: 'bc-l'}, r[1]), el('div', {class: 'bc-tr'}, [0, 1, 2, 3, 4].map(i => el('span', {class: 'c' + i})), kids)); })));
+  const act = TUWD.BC.filter(r => !b.rows[r[0]].b), eh = act.filter(r => b.rows[r[0]].h >= 3).length, ez = act.filter(r => b.rows[r[0]].z >= 3).length, top = TUWD.bcTop(b), done = act.filter(r => b.rows[r[0]].h >= 0).length;
+  put(sum, el('p', {}, done ? 'Echte Beteiligung (Stufe 3 oder 4) gibt es heute in ' + eh + ' von ' + act.length + ' Bereichen' + (act.some(r => b.rows[r[0]].z >= 0) ? ', als Ziel in ' + ez + '.' : '.') : (ihr ? 'Der Check ist noch nicht ausgefüllt.' : 'Schätz unten ein, wo dein Kurs heute steht und wohin du willst.')),
+    top.length ? el('div', {}, el('b', {}, ihr ? 'Hier wollt ihr weitergehen' : 'Hier willst du weitergehen'), el('ul', {}, top.map(x => el('li', {}, x[0][1] + ': von „' + TUWD.BCS[x[1].h] + '“ zu „' + TUWD.BCS[x[1].z] + '“')))) : '');
+}
 
 </script>
 <script>window.LPH_DOM={"counted": false};
