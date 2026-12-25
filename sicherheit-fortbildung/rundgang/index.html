@@ -321,6 +321,7 @@ function select(n) {
 function resetView() {
   const R = cur;
   orbit.theta = Math.PI / 4; orbit.phi = 0.92; touched = false;
+  if (orbit.target) orbit.target.set(R.L / 2, 0.7, R.W / 2);
   fitOrbit();
   const s = START[R.id] || [1, 1];
   fp.x = s[0]; fp.y = s[1]; fp.to = null; fp.pitch = -0.12;
@@ -343,7 +344,7 @@ function fitOrbit() {
 function setMode(m) {
   mode = m;
   $("#m-orbit").setAttribute("aria-pressed", m === "orbit"); $("#m-fp").setAttribute("aria-pressed", m === "fp");
-  $("#hint").textContent = m === "orbit" ? "Ziehen dreht den Raum, zwei Finger oder Mausrad zoomen." : "Ziehen: umsehen. Auf den Boden tippen: dorthin gehen.";
+  $("#hint").textContent = m === "orbit" ? (matchMedia("(pointer:coarse)").matches ? "Ein Finger dreht, zwei Finger zoomen und verschieben." : "Ziehen dreht, Mausrad zoomt, rechte Maustaste verschiebt.") : "Ziehen: umsehen. Auf den Boden tippen: dorthin gehen.";
   if (camera) { camera.fov = m === "orbit" ? 38 : 72; camera.updateProjectionMatrix(); }
   dirty = true;
 }
@@ -403,7 +404,7 @@ function tap(x, y) {
 function bind(cv) {
   cv.addEventListener("pointerdown", e => {
     cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, {x: e.clientX, y: e.clientY});
-    if (pts.size === 1) down = {x: e.clientX, y: e.clientY, t: performance.now(), moved: 0};
+    if (pts.size === 1) down = {x: e.clientX, y: e.clientY, t: performance.now(), moved: 0, pan: e.button === 2 || e.button === 1 || e.shiftKey};
     if (pts.size === 2) { const a = [...pts.values()]; pinch = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); down = null; }
   });
   cv.addEventListener("pointermove", e => {
@@ -411,25 +412,29 @@ function bind(cv) {
     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; touched = true;
     if (pts.size === 1) {
       if (down) down.moved += Math.abs(dx) + Math.abs(dy);
-      if (mode === "orbit") { orbit.theta += dx * 0.008; orbit.phi = Math.min(1.5, Math.max(0.12, orbit.phi - dy * 0.006)); }
+      if (mode === "orbit" && down && down.pan) pan(dx, dy);
+      else if (mode === "orbit") { orbit.theta += dx * 0.008; orbit.phi = Math.min(1.5, Math.max(0.12, orbit.phi - dy * 0.006)); }
       else { fp.yaw -= dx * 0.005; fp.pitch = Math.min(1.1, Math.max(-1.1, fp.pitch + dy * 0.004)); }
     } else if (pts.size === 2) {
       const a = [...pts.values()], d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
       if (pinch > 0 && d > 0) zoom(pinch / d);
+      if (mode === "orbit") pan(dx / 2, dy / 2);
       pinch = d;
     }
     dirty = true;
   });
   const up = e => {
-    if (pts.size === 1 && down && down.moved < 8 && performance.now() - down.t < 450) tap(e.clientX, e.clientY);
+    if (pts.size === 1 && down && !down.pan && down.moved < 8 && performance.now() - down.t < 450) tap(e.clientX, e.clientY);
     pts.delete(e.pointerId); if (pts.size < 2) pinch = 0; if (!pts.size) down = null;
   };
   cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", e => { pts.delete(e.pointerId); pinch = 0; down = null; });
   cv.addEventListener("wheel", e => { e.preventDefault(); zoom(Math.exp(e.deltaY * 0.0012)); }, {passive: false});
+  cv.addEventListener("contextmenu", e => e.preventDefault());
   cv.tabIndex = 0; cv.setAttribute("role", "img");
   cv.addEventListener("keydown", e => {
     const k = e.key, s = 0.09;
-    if (mode === "orbit") {
+    if (mode === "orbit" && e.shiftKey && k.startsWith("Arrow")) pan(k === "ArrowLeft" ? 40 : k === "ArrowRight" ? -40 : 0, k === "ArrowUp" ? 40 : k === "ArrowDown" ? -40 : 0);
+    else if (mode === "orbit") {
       if (k === "ArrowLeft") orbit.theta += s; else if (k === "ArrowRight") orbit.theta -= s;
       else if (k === "ArrowUp") orbit.phi = Math.max(0.12, orbit.phi - s); else if (k === "ArrowDown") orbit.phi = Math.min(1.5, orbit.phi + s);
       else if (k === "+" || k === "=") zoom(0.9); else if (k === "-") zoom(1.1); else return;
@@ -441,6 +446,14 @@ function bind(cv) {
     }
     e.preventDefault(); dirty = true;
   });
+}
+/* Blickpunkt auf dem Boden verschieben: dx, dy in Pixeln, der Raum folgt dem Finger */
+function pan(dx, dy) {
+  const R = cur, t = orbit.target; if (!R || !t) return;
+  const k = orbit.r * 2 * Math.tan(camera.fov * Math.PI / 360) / Math.max(1, renderer.domElement.clientHeight), f = k / Math.max(0.35, Math.cos(orbit.phi));
+  const c = Math.cos(orbit.theta), s = Math.sin(orbit.theta);
+  t.x = Math.min(R.L, Math.max(0, t.x - s * dx * k - c * dy * f)); t.z = Math.min(R.W, Math.max(0, t.z + c * dx * k - s * dy * f));
+  touched = true; dirty = true;
 }
 function zoom(f) {
   touched = true;
@@ -468,7 +481,7 @@ function zoom(f) {
     renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     stage.insertBefore(renderer.domElement, over);
-    renderer.domElement.setAttribute("aria-label", "3D-Modell des Raums. Mit den Pfeiltasten drehen oder gehen.");
+    renderer.domElement.setAttribute("aria-label", "3D-Modell des Raums. Mit den Pfeiltasten drehen oder gehen, mit Umschalt und Pfeiltasten verschieben.");
     scene = new THREE.Scene();
     camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
     scene.add(new THREE.AmbientLight(0xffffff, 2.1));
