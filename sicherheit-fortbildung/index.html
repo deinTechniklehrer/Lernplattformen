@@ -441,6 +441,7 @@ main{max-width:1240px;margin:0 auto;padding:6px 18px 30px}
 .bc-sl input{width:100%;height:32px;accent-color:#7B3FA0;min-width:0}
 .bc-sl input.unset{opacity:.45}
 .bc-sl output{font-size:.88rem;color:var(--muted)}
+.bc-st{display:grid;gap:3px;font-size:.9rem}.bc-st[hidden]{display:none}.bc-st input{width:100%;min-height:40px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
 .bc-bw{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--muted);min-height:32px}
 .bc-bw input{width:18px;height:18px;accent-color:var(--accent)}
 @media (max-width:560px){.bc-head,.bc-row{grid-template-columns:minmax(0,1fr)}.bc-l{padding:8px 0 2px;font-weight:600}.bc-head>span:first-child{display:none}}
@@ -547,7 +548,7 @@ const MODNR = 3;
 const GRAF = [{"datei":"titel","w":1488,"h":295,"bildunterschrift":"Sicherheit im Technikunterricht: Regeln, Gefährdungsbeurteilung, Unterweisung, Aufsicht, Erste Hilfe.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 1"},{"datei":"rangfolge","w":1263,"h":494,"bildunterschrift":"Rangfolge der Regeln. Eigene Darstellung nach dem Erlass „Sicherheit im Unterricht“.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 3"},{"datei":"verantwortung","w":1283,"h":659,"bildunterschrift":"Wer ist verantwortlich? Arbeitsschutz ist Chefsache, der Unterricht ist deine Sache.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 4"},{"datei":"kreislauf","w":821,"h":584,"bildunterschrift":"Die Gefährdungsbeurteilung als Kreislauf in sieben Schritten. Eigene Darstellung nach RiSU I – 0.2, Abb. 1.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 5"},{"datei":"stop","w":1248,"h":311,"bildunterschrift":"Maßnahmen nach dem S-T-O-P-Prinzip: zuerst wirksamer, dann schwächer (RiSU I – 0.3, § 4 ArbSchG).","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 5"},{"datei":"ebenen","w":1251,"h":267,"bildunterschrift":"Drei Ebenen: Raum, Tätigkeit, Lerngruppe. Jede Ebene hat ihren eigenen Anlass zur Überprüfung.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 6"},{"datei":"beispiel","w":1283,"h":425,"bildunterschrift":"Beispiel Tischbohrmaschine im Jahrgang 7, verkürzt. Ersetzt nicht die Gefährdungsbeurteilung deiner Schule.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 6"},{"datei":"ampel","w":1255,"h":203,"bildunterschrift":"Beurteilung der Lerngruppe als Ampel. Keine Namen von Schüler*innen eintragen.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 7"},{"datei":"abstaende","w":1259,"h":473,"bildunterschrift":"Abstände und Fluchtwege. Mindestabstände nach RiSU III – 1.1 und DGUV Vorschrift 81, § 25, nicht maßstäblich.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 7"},{"datei":"tabelle","w":1283,"h":1040,"bildunterschrift":"Was Schüler*innen dürfen: Auszug aus Tabelle 4 der RiSU nach Jahrgang (A unter Aufsicht, TS teilselbstständig, S selbstständig).","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 8"},{"datei":"schloss","w":561,"h":207,"bildunterschrift":"Ein Schloss am Netzstecker verhindert das Einstecken.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 9"},{"datei":"strom","w":1260,"h":185,"bildunterschrift":"Elektrischer Strom: grün, gelb, rot nach RiSU I – 10.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 11"},{"datei":"unterweisung","w":1186,"h":280,"bildunterschrift":"Unterweisung und Betriebsanweisung im Schuljahr.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 12"},{"datei":"aufsicht","w":1255,"h":263,"bildunterschrift":"Aufsicht im offenen Unterricht: unter Aufsicht, teilselbstständig, selbstständig (nach RiSU).","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 13"},{"datei":"erstehilfe","w":1270,"h":378,"bildunterschrift":"Sicherheit in der Werkstatt der KGS Gronau, vereinfacht.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 14"},{"datei":"fristen","w":1283,"h":605,"bildunterschrift":"Fristen für den Jahresplan der Fachgruppe mit Fundstellen.","quelle":"Sicherheit-im-Technikunterricht_Teil3.pdf, S. 16"}];
 /* Reihe „Technikunterricht weiterdenken“: gemeinsame Daten, Prüfregeln und PDF-Bausteine (seit 22.12.2026, Selbstlern-Fassung).
    Steht auf allen Seiten der Reihe (Module 2 bis 4 und Startseite). Kein Zugriff auf die Seite, nur auf Daten:
-   So baut die Startseite aus den gespeicherten Eingaben aller Module das Portfolio. Inhalte nach dem Leitfaden (Entwurf 27, Stand 24.12.2026). */
+   So baut die Startseite aus den gespeicherten Eingaben aller Module das Portfolio. Inhalte nach dem Leitfaden (Entwurf 29, Stand 25.12.2026). */
 const TUWD = {};
 TUWD.KEYS = {0: 'tuw-technikunterricht-weiterdenken-v1', 1: 'fachraumsystem-fortbildung-v2', 2: 'tuw-machselbst-fortbildung-v1', 3: 'tuw-sicherheit-fortbildung-v1', 4: 'tuw-vision-fortbildung-v1'};
 TUWD.SUM1 = 'tuw-modul1-zusammenfassung-v1';
@@ -711,7 +712,7 @@ TUWD.bcFix = b => {
   b = b && typeof b === 'object' ? b : {}; b.rows = b.rows && typeof b.rows === 'object' ? b.rows : {};
   /* Stände vor dem 24.12.2026 hatten eine Zeile „Rückmeldung zum Kurs“: Wert für beide neuen Zeilen übernehmen */
   if (b.rows.rueck && typeof b.rows.rueck === 'object') { ['rueckU', 'rueckM'].forEach(k => { if (!b.rows[k]) b.rows[k] = Object.assign({}, b.rows.rueck); }); delete b.rows.rueck; }
-  TUWD.BC.forEach(r => { const o = b.rows[r[0]] && typeof b.rows[r[0]] === 'object' ? b.rows[r[0]] : {}; const v = x => Number.isInteger(x) && x >= 0 && x <= 4 ? x : -1; b.rows[r[0]] = {h: v(o.h), z: v(o.z), b: !!o.b}; });
+  TUWD.BC.forEach(r => { const o = b.rows[r[0]] && typeof b.rows[r[0]] === 'object' ? b.rows[r[0]] : {}; const v = x => Number.isInteger(x) && x >= 0 && x <= 4 ? x : -1; b.rows[r[0]] = {h: v(o.h), z: v(o.z), b: !!o.b, s: TUWD.str(o.s).slice(0, 140)}; });   /* s: erster Schritt mit Termin (Leitfaden Entwurf 29, S. 30) */
   b.note = TUWD.str(b.note).slice(0, 400); b.aend = TUWD.str(b.aend).slice(0, 400); return b;
 };
 TUWD.bcEmpty = b => !b || !(Object.values(b.rows || {}).some(r => r.h >= 0 || r.z >= 0 || r.b) || TUWD.str(b.aend).trim());
@@ -889,6 +890,8 @@ TUWD.LF = {
       if (o.z >= 0) { d.setDrawColor(123, 63, 160); d.setLineWidth(0.7); d.setFillColor(255, 255, 255); d.circle(cx(o.z), y + 4.3, 2.4, 'FD'); }
       if (o.h >= 0) { d.setFillColor(123, 63, 160); d.circle(cx(o.h), y + 4.3, 2.4, 'F'); } });
     P.y += TUWD.BC.length * rh + 4;
+    const zs = TUWD.BC.filter(r => { const o = b.rows[r[0]]; return !o.b && o.z >= 0 && o.z !== o.h && o.s.trim(); });
+    if (zs.length) { P.tx('Erster Schritt mit Termin', {s: 10, b: 1}); zs.forEach(r => P.tx(r[1] + ': ' + b.rows[r[0]].s.trim(), {s: 9})); P.y += 2; }
     P.tx('Gefüllter Punkt: heute. Ring: Ziel. Stufen vereinfacht nach Hart (1992) und Straßburger & Rieger (2014), Bereiche nach Leitfaden Teil 2, S. 8.', {s: 8, c: 90}); P.y += 2;
     const top = TUWD.bcTop(b);
     if (top.length) { P.tx('Hier geht es weiter', {b: 1, s: 11}); top.forEach(x => P.tx(x[0][1] + ': von „' + TUWD.BCS[x[1].h] + '“ zu „' + TUWD.BCS[x[1].z] + '“', {s: 10, i: 2})); P.y += 2; }
@@ -1399,7 +1402,7 @@ function bcDraw(chart, sum, b, ref, ihr) {
     return el('div', {class: 'bc-row', role: 'img', 'aria-label': r[1] + ': ' + lab}, el('span', {class: 'bc-l'}, r[1]), el('div', {class: 'bc-tr'}, [0, 1, 2, 3, 4].map(i => el('span', {class: 'c' + i})), kids)); })));
   const act = TUWD.BC.filter(r => !b.rows[r[0]].b), eh = act.filter(r => b.rows[r[0]].h >= 3).length, ez = act.filter(r => b.rows[r[0]].z >= 3).length, top = TUWD.bcTop(b), done = act.filter(r => b.rows[r[0]].h >= 0).length;
   put(sum, el('p', {}, done ? 'Echte Beteiligung (Stufe 3 oder 4) gibt es heute in ' + eh + ' von ' + act.length + ' Bereichen' + (act.some(r => b.rows[r[0]].z >= 0) ? ', als Ziel in ' + ez + '.' : '.') : (ihr ? 'Der Check ist noch nicht ausgefüllt.' : 'Schätz unten ein, wo dein Kurs heute steht und wohin du willst.')),
-    top.length ? el('div', {}, el('b', {}, ihr ? 'Hier wollt ihr weitergehen' : 'Hier willst du weitergehen'), el('ul', {}, top.map(x => el('li', {}, x[0][1] + ': von „' + TUWD.BCS[x[1].h] + '“ zu „' + TUWD.BCS[x[1].z] + '“')))) : '');
+    top.length ? el('div', {}, el('b', {}, ihr ? 'Hier wollt ihr weitergehen' : 'Hier willst du weitergehen'), el('ul', {}, top.map(x => el('li', {}, x[0][1] + ': von „' + TUWD.BCS[x[1].h] + '“ zu „' + TUWD.BCS[x[1].z] + '“' + (x[1].s && x[1].s.trim() ? '. Erster Schritt: ' + x[1].s.trim() : ''))))) : '');
 }
 
 </script>
