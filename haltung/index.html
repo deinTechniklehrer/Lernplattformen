@@ -18,7 +18,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--fb)}
 .inav a:hover{border-color:var(--blue)}
 .inav a[aria-current="page"]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
 .inav svg{width:22px;height:14px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(128,128,128,.5)}
-.inav svg.lp-nd{width:29px;height:14px;border-radius:0;box-shadow:none}
 .sheet{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px clamp(18px,4vw,36px) 30px}
 h1{font:700 clamp(2.1rem,6.5vw,3rem)/1.02 var(--fh);color:var(--blue);margin:0 0 16px;text-wrap:balance}
 .sub{font:600 clamp(1.4rem,4vw,1.8rem)/1.15 var(--fh);color:var(--ink);margin:-10px 0 18px}
@@ -32,8 +31,9 @@ address{font-style:normal;background:var(--bg);border:1px solid var(--line);bord
 @media (prefers-color-scheme:dark){.todo{background:#5a4a10;color:#fff3c4}}
 .lead-row{display:flex;gap:20px;align-items:center;margin:4px 0 18px}
 .lead-row svg{width:120px;height:80px;border-radius:8px;flex:none;box-shadow:0 0 0 1px var(--line)}
-.lead-row .zeichen{display:flex;flex-direction:column;align-items:center;gap:10px;flex:none}
-.lead-row svg.lp-nd{width:104px;height:50px;border-radius:0;box-shadow:none}
+.nd-row{display:flex;gap:20px;align-items:center;margin:.5em 0}
+.nd-row svg{width:104px;height:50px;flex:none}
+.nd-row p{margin:0}
 .lead{font-size:1.14rem;margin:0}
 .cards{display:grid;gap:12px;margin:0 0 8px}
 .card{background:var(--soft);border-radius:10px;padding:14px 18px}
@@ -41,17 +41,17 @@ address{font-style:normal;background:var(--bg);border:1px solid var(--line);bord
 .card p{margin:0;max-width:none}
 .src li{margin-bottom:6px;font-size:.97rem}
 .stand{margin-top:30px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:.9rem}
-@media (max-width:560px){body{font-size:17px}.lead-row{flex-direction:column;align-items:flex-start;gap:12px}.lead-row svg{width:90px;height:60px}.lead-row .zeichen{flex-direction:row;gap:14px}.lead-row svg.lp-nd{width:78px;height:38px}.inav a{padding:6px 13px}}
+@media (max-width:560px){body{font-size:17px}.lead-row{flex-direction:column;align-items:flex-start;gap:12px}.lead-row svg{width:90px;height:60px}.nd-row{flex-direction:column;align-items:flex-start;gap:10px}.nd-row svg{width:78px;height:38px}.inav a{padding:6px 13px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <a class="back" href="../">← Zur Übersicht der Lernplattformen</a>
-<nav aria-label="Über dieses Angebot"><ul class="inav"><li><a href="../ueber-mich/">Über mich</a></li><li><a href="../impressum/">Impressum</a></li><li><a href="../datenschutz/">Datenschutz</a></li><li><a href="../lizenzen/">Lizenzen</a></li><li><a class="lp-halt" aria-current="page" href="../haltung/"><svg viewBox="0 0 9 6" width="20" height="13" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect y="0" width="9" height="1" fill="#E40303"/><rect y="1" width="9" height="1" fill="#FF8C00"/><rect y="2" width="9" height="1" fill="#FFED00"/><rect y="3" width="9" height="1" fill="#008026"/><rect y="4" width="9" height="1" fill="#004DFF"/><rect y="5" width="9" height="1" fill="#750787"/></svg><svg class="lp-nd" viewBox="0 0 100 48" width="27" height="13" aria-hidden="true" focusable="false"><defs><linearGradient id="lpNdN" x1="0" x2="1" y1="0" y2="0"><stop offset="0.0" stop-color="#E40303"/><stop offset="0.2" stop-color="#FF8C00"/><stop offset="0.4" stop-color="#FFED00"/><stop offset="0.6" stop-color="#008026"/><stop offset="0.8" stop-color="#004DFF"/><stop offset="1.0" stop-color="#750787"/></linearGradient></defs><path d="M50 24C40 8 12 6 12 24C12 42 40 40 50 24C60 8 88 6 88 24C88 42 60 40 50 24Z" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="12.5" stroke-linejoin="round"/><path d="M50 24C40 8 12 6 12 24C12 42 40 40 50 24C60 8 88 6 88 24C88 42 60 40 50 24Z" fill="none" stroke="url(#lpNdN)" stroke-width="10" stroke-linejoin="round"/></svg>Haltung</a></li></ul></nav>
+<nav aria-label="Über dieses Angebot"><ul class="inav"><li><a href="../ueber-mich/">Über mich</a></li><li><a href="../impressum/">Impressum</a></li><li><a href="../datenschutz/">Datenschutz</a></li><li><a href="../lizenzen/">Lizenzen</a></li><li><a class="lp-halt" aria-current="page" href="../haltung/"><svg viewBox="0 0 9 6" width="20" height="13" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect y="0" width="9" height="1" fill="#E40303"/><rect y="1" width="9" height="1" fill="#FF8C00"/><rect y="2" width="9" height="1" fill="#FFED00"/><rect y="3" width="9" height="1" fill="#008026"/><rect y="4" width="9" height="1" fill="#004DFF"/><rect y="5" width="9" height="1" fill="#750787"/></svg>Haltung</a></li></ul></nav>
 <main class="sheet">
 <h1>Meine Haltung</h1>
 <p class="sub">Technikunterricht für alle</p>
-<div class="lead-row"><div class="zeichen"><svg viewBox="0 0 9 6" width="20" height="13" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect y="0" width="9" height="1" fill="#E40303"/><rect y="1" width="9" height="1" fill="#FF8C00"/><rect y="2" width="9" height="1" fill="#FFED00"/><rect y="3" width="9" height="1" fill="#008026"/><rect y="4" width="9" height="1" fill="#004DFF"/><rect y="5" width="9" height="1" fill="#750787"/></svg><svg class="lp-nd" viewBox="0 0 100 48" width="27" height="13" aria-hidden="true" focusable="false"><defs><linearGradient id="lpNdL" x1="0" x2="1" y1="0" y2="0"><stop offset="0.0" stop-color="#E40303"/><stop offset="0.2" stop-color="#FF8C00"/><stop offset="0.4" stop-color="#FFED00"/><stop offset="0.6" stop-color="#008026"/><stop offset="0.8" stop-color="#004DFF"/><stop offset="1.0" stop-color="#750787"/></linearGradient></defs><path d="M50 24C40 8 12 6 12 24C12 42 40 40 50 24C60 8 88 6 88 24C88 42 60 40 50 24Z" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="12.5" stroke-linejoin="round"/><path d="M50 24C40 8 12 6 12 24C12 42 40 40 50 24C60 8 88 6 88 24C88 42 60 40 50 24Z" fill="none" stroke="url(#lpNdL)" stroke-width="10" stroke-linejoin="round"/></svg></div><p class="lead">Unten auf jeder Seite stehen eine kleine Regenbogenfahne und eine liegende Acht in Regenbogenfarben. Beide stehen für eine Haltung, die mir wichtig ist: Technikunterricht ist für alle Schüler*innen da.
+<div class="lead-row"><svg viewBox="0 0 9 6" width="20" height="13" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect y="0" width="9" height="1" fill="#E40303"/><rect y="1" width="9" height="1" fill="#FF8C00"/><rect y="2" width="9" height="1" fill="#FFED00"/><rect y="3" width="9" height="1" fill="#008026"/><rect y="4" width="9" height="1" fill="#004DFF"/><rect y="5" width="9" height="1" fill="#750787"/></svg><p class="lead">Unten auf jeder Seite steht eine kleine Regenbogenfahne. Sie steht für eine Haltung, die mir wichtig ist: Technikunterricht ist für alle Schüler*innen da.
 Es spielt keine Rolle, wer jemand ist, woher jemand kommt, wen jemand liebt oder wie jemand wahrnimmt und lernt.</p></div>
 
 <div class="cards">
@@ -77,8 +77,8 @@ die Räume sind grau und von Maschinen geprägt, und die Themen kreisen um Motor
 Ich setze deshalb auf sichtbare Vielfalt: in der Farbgebung von Räumen und Material und in thematisch breit angelegten Unterrichtseinheiten, vom Konstruieren über das Programmieren bis zum Gestalten.</p>
 
 <h2>Jeder Kopf arbeitet anders</h2>
-<p>Menschen nehmen unterschiedlich wahr, denken und lernen unterschiedlich. Der Begriff Neurodiversität dafür wurde in den 1990er-Jahren von neurodivergenten Menschen gemeinsam entwickelt (Botha et al. 2024).
-Neurodivergent heißt: Das Wahrnehmen und Lernen weicht deutlich von dem ab, was als üblich gilt, zum Beispiel bei Autismus, ADHS, Legasthenie, Dyskalkulie oder dem Tourette-Syndrom. Das Zeichen dafür ist die liegende Acht in Regenbogenfarben.</p>
+<div class="nd-row"><svg class="lp-nd" viewBox="0 0 100 48" width="27" height="13" aria-hidden="true" focusable="false"><defs><linearGradient id="lpNdL" x1="0" x2="1" y1="0" y2="0"><stop offset="0.0" stop-color="#E40303"/><stop offset="0.2" stop-color="#FF8C00"/><stop offset="0.4" stop-color="#FFED00"/><stop offset="0.6" stop-color="#008026"/><stop offset="0.8" stop-color="#004DFF"/><stop offset="1.0" stop-color="#750787"/></linearGradient></defs><path d="M50 24C40 8 12 6 12 24C12 42 40 40 50 24C60 8 88 6 88 24C88 42 60 40 50 24Z" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="12.5" stroke-linejoin="round"/><path d="M50 24C40 8 12 6 12 24C12 42 40 40 50 24C60 8 88 6 88 24C88 42 60 40 50 24Z" fill="none" stroke="url(#lpNdL)" stroke-width="10" stroke-linejoin="round"/></svg><p>Menschen nehmen unterschiedlich wahr, denken und lernen unterschiedlich. Der Begriff Neurodiversität dafür wurde in den 1990er-Jahren von neurodivergenten Menschen gemeinsam entwickelt (Botha et al. 2024).
+Neurodivergent heißt: Das Wahrnehmen und Lernen weicht deutlich von dem ab, was als üblich gilt, zum Beispiel bei Autismus, ADHS, Legasthenie, Dyskalkulie oder dem Tourette-Syndrom. Das Zeichen dafür ist die liegende Acht in Regenbogenfarben.</p></div>
 <p>In Deutschland haben nach Angaben der Eltern 4,4 % der 3- bis 17-Jährigen eine ADHS-Diagnose (Göbel et al. 2018). Für das Autismus-Spektrum nennt die medizinische Leitlinie rund 1 % (AWMF 2016, S. 22).
 Viele haben keine Diagnose, und Mädchen im Autismus-Spektrum werden seltener erkannt als Jungen (Loomes, Hull &amp; Mandy 2017).</p>
 <p>Technikräume verlangen viel: Maschinen sind laut, und viele arbeiten gleichzeitig an Verschiedenem. Für Schüler*innen im Autismus-Spektrum empfiehlt das Niedersächsische Kultusministerium feste Ordnung, sichtbare Abläufe, Piktogramme,
@@ -113,5 +113,5 @@ Fällt dir etwas auf, das dazu nicht passt, schreib mir über den Kontakt im <a 
 <p class="stand">Stand: Dezember 2026</p>
 </main>
 </div>
-<style>.lp-legal{font:13px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;max-width:1100px;margin:28px auto 0;padding:16px 16px calc(96px + env(safe-area-inset-bottom,0px));clear:both;border-top:1px solid rgba(128,128,128,.35)}.lp-legal p{margin:0 auto 6px;max-width:none;opacity:.8}.lp-legal .lp-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 18px;margin:0 0 6px;font-size:14px;font-weight:600}.lp-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}.lp-legal .lp-nav a{display:inline-flex;align-items:center;gap:6px;min-height:32px;white-space:nowrap}.lp-legal .lp-halt svg{width:20px;height:13px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(128,128,128,.5)}.lp-legal .lp-halt svg.lp-nd{width:27px;height:13px;border-radius:0;box-shadow:none}</style><div class="lp-legal"><p>Privates Angebot von Daniel Beyrodt · Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt</p></div></body>
+<style>.lp-legal{font:13px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;max-width:1100px;margin:28px auto 0;padding:16px 16px calc(96px + env(safe-area-inset-bottom,0px));clear:both;border-top:1px solid rgba(128,128,128,.35)}.lp-legal p{margin:0 auto 6px;max-width:none;opacity:.8}.lp-legal .lp-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 18px;margin:0 0 6px;font-size:14px;font-weight:600}.lp-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}.lp-legal .lp-nav a{display:inline-flex;align-items:center;gap:6px;min-height:32px;white-space:nowrap}.lp-legal .lp-halt svg{width:20px;height:13px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(128,128,128,.5)}</style><div class="lp-legal"><p>Privates Angebot von Daniel Beyrodt · Erstellt mit Unterstützung von KI, geprüft von Daniel Beyrodt</p></div></body>
 </html>
