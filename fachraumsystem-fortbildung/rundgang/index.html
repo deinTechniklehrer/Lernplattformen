@@ -71,6 +71,11 @@ button.tag{text-decoration:underline;padding:3px 8px}
 #marken i{border-color:#7B3FA0;color:#7B3FA0;font-family:Georgia,serif}
 #marken[aria-pressed="false"] span,#marken[aria-pressed="false"] i{opacity:.35;text-decoration:line-through}
 #over.aus .hot{display:none!important}
+#rein{position:absolute;right:10px;top:52px;height:34px;padding:0 12px;border-radius:17px;border:1.5px solid var(--line);background:var(--card);color:inherit;font-size:13px;font-weight:700}
+#rein[aria-pressed="true"]{background:#035591;border-color:#035591;color:#fff}
+#joy{position:absolute;left:16px;bottom:16px;width:104px;height:104px;border-radius:50%;background:color-mix(in srgb,var(--card) 70%,transparent);border:2px solid var(--line);touch-action:none;z-index:3}
+#joy[hidden]{display:none}
+#joy i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#035591;box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
 #reset{position:absolute;right:10px;top:8px;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:18px;line-height:1}
 #nogl{position:absolute;inset:0;display:none;place-items:center;padding:24px;text-align:center;color:var(--mute)}
 </style>
@@ -80,6 +85,8 @@ button.tag{text-decoration:underline;padding:3px 8px}
     <div id="hint"></div>
     <button id="reset" aria-label="Ansicht zurücksetzen" title="Ansicht zurücksetzen">⟲</button>
     <button id="marken" aria-pressed="true" aria-label="Nummern und i anzeigen" title="Nummern und i ein- oder ausblenden"><span>1</span><i>i</i></button>
+    <button id="rein" aria-pressed="false">Reingehen</button>
+    <div id="joy" hidden role="application" aria-label="Laufen: Kreis in die Richtung ziehen"><i></i></div>
     <div id="nogl">Dein Browser zeigt hier kein 3D an. Die Liste nennt trotzdem, was im Raum steht.</div>
   </div>
 
@@ -773,6 +780,49 @@ function logoHolz(r) {
   t.position.set(xc + (x0 + x1) / 2 * f, zc + (q0 + q1) / 2 * f, AB + 4 * (D + AB) + D + 0.0008); t.renderOrder = 2; G.add(t);
   return G;
 }
+/* Durch den Raum laufen (Daniel, 26.12.2026): „Reingehen“ stellt einen in Augenhöhe an die Tür des offenen Raums, der Kreis unten
+   links ist ein Daumen-Joystick (nach oben = vorwärts, zur Seite = seitlich gehen). Ziehen im Bild sieht sich um, Geräte bleiben
+   antippbar. Möbel und Geräte halten einen auf (Trefferflächen und große Kästen des Raums), ein zweiter Tipp führt zurück nach oben. */
+let lauf = {x: 0, y: 0, an: false, t: 0, box: null, raum: null};
+function laufBoxen() {
+  if (lauf.raum === cur) return lauf.box;
+  const B = cur.hits.filter(h => h[5] < 1.45 && h[8] > 0.2).map(h => [h[3], h[4], h[6], h[7]]);
+  let tief = 0, rot = false;
+  cur.rec.forEach(r => { if (r[0] === "g") tief++; else if (r[0] === "e") tief--; else if (r[0] === "rot") rot = !!r[3];
+    else if (r[0] === "b" && !tief && !rot && r[4] >= 0.3 && r[5] >= 0.3 && r[3] < 1.45 && r[3] + r[6] > 0.3 && r[6] < 2.6) B.push([r[1], r[2], r[1] + r[4], r[2] + r[5]]); });
+  lauf.raum = cur; lauf.box = B; return B;
+}
+function laufFrei(x, y, x0, y0) {
+  const a = 0.22;
+  if (x < 0.3 || y < 0.3 || x > cur.L - 0.3 || y > cur.W - 0.3) return false;
+  return laufBoxen().every(b => { const drin = (u, v) => u > b[0] - a && u < b[2] + a && v > b[1] - a && v < b[3] + a; return !drin(x, y) || drin(x0, y0); });
+}
+function laufTakt(t) {
+  if (!lauf.an || mode !== "fp") { lauf.an = false; return; }
+  const dt = Math.min(0.05, (t - lauf.t) / 1000 || 0.016); lauf.t = t;
+  const v = 1.5 * dt, f = -lauf.y, s = lauf.x, c = Math.cos(fp.yaw), n = Math.sin(fp.yaw);
+  const nx = fp.x + (c * f - n * s) * v, ny = fp.y + (n * f + c * s) * v;
+  fp.to = null;
+  if (laufFrei(nx, fp.y, fp.x, fp.y)) fp.x = nx;
+  if (laufFrei(fp.x, ny, fp.x, fp.y)) fp.y = ny;
+  dirty = true; requestAnimationFrame(laufTakt);
+}
+function laufStart() {
+  const J = $("#joy"), K = J.firstElementChild, setze = (x, y) => { lauf.x = x; lauf.y = y; K.style.transform = "translate(" + (x * 30).toFixed(1) + "px," + (y * 30).toFixed(1) + "px)"; };
+  const zieh = e => { const r = J.getBoundingClientRect(); let x = (e.clientX - r.left - r.width / 2) / 30, y = (e.clientY - r.top - r.height / 2) / 30; const d = Math.hypot(x, y); if (d > 1) { x /= d; y /= d; } setze(x, y); };
+  J.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); try { J.setPointerCapture(e.pointerId); } catch (e2) {} zieh(e); if (!lauf.an) { lauf.an = true; lauf.t = performance.now(); requestAnimationFrame(laufTakt); } });
+  J.addEventListener("pointermove", e => { if (lauf.an) zieh(e); });
+  ["pointerup", "pointercancel"].forEach(n => J.addEventListener(n, () => { lauf.an = false; setze(0, 0); }));
+  const alt = setMode;
+  setMode = m => {
+    alt(m);
+    const drin = m === "fp"; J.hidden = !drin; lauf.an = false; setze(0, 0);
+    $("#rein").setAttribute("aria-pressed", drin ? "true" : "false"); $("#rein").textContent = drin ? "Nach oben" : "Reingehen";
+    $("#reset").style.visibility = $("#marken").style.visibility = drin ? "hidden" : "";
+    if (drin) { resetView(); $("#hint").textContent = "Ziehen: umsehen. Kreis unten links: laufen. Geräte antippen zeigt die Beschreibung."; }
+  };
+  $("#rein").onclick = () => setMode(mode === "fp" ? "orbit" : "fp");
+}
 /* Höhenverstellbare Tische (Daniel, 26.12.2026): „+“ fährt den Tisch hoch, „−“ wieder herunter. Die Tischplatte und alles, was darauf
    steht, ist je Tisch eine eigene Gruppe (R.lift aus make_rundgang.hubtische); Füße und Säulen bleiben stehen. */
 let hub = [];
@@ -959,6 +1009,7 @@ addEventListener("keydown", e => {
   $("#m-orbit").onclick = () => setMode("orbit"); $("#m-fp").onclick = () => setMode("fp");
   $("#reset").onclick = resetView;
   $("#marken").onclick = () => { const an = $("#marken").getAttribute("aria-pressed") !== "true"; $("#marken").setAttribute("aria-pressed", an ? "true" : "false"); over.classList.toggle("aus", !an); };
+  laufStart();
   $("#toggle").onclick = () => { const c = $("#side").classList.toggle("closed"); $("#toggle").setAttribute("aria-expanded", !c); $("#toggle").textContent = c ? "Liste" : "Schließen"; setTimeout(resize, 0); };
   try {
     if (!window.THREE) throw new Error("three");
@@ -973,7 +1024,7 @@ addEventListener("keydown", e => {
     bind(renderer.domElement);
     new ResizeObserver(resize).observe(stage);
     resize();
-  } catch (e) { renderer = null; $("#nogl").style.display = "grid"; $("#hint").style.display = "none"; $("#reset").style.display = "none"; $("#marken").style.display = "none"; $("#side").classList.remove("closed"); }
+  } catch (e) { renderer = null; $("#nogl").style.display = "grid"; $("#hint").style.display = "none"; $("#reset").style.display = "none"; $("#marken").style.display = "none"; $("#rein").style.display = "none"; $("#side").classList.remove("closed"); }
   setMode("orbit");
   const fromHash = () => show((location.hash || "").replace("#", "") || ROOMS[0].id, true);
   addEventListener("hashchange", fromHash);
