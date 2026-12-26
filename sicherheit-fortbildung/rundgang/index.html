@@ -129,6 +129,24 @@ footer a{color:inherit}
 #hint{border-radius:14px;max-width:calc(100% - 160px);box-sizing:border-box}
 .hot.inf{width:20px;height:20px;border-width:2px;border-color:#7B3FA0;color:#7B3FA0;font-size:12px;font-style:italic;font-family:Georgia,serif}
 .hot.inf::after{inset:-10px}
+#pop-kz{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:14px}
+#pop-kz[hidden]{display:none}
+#pop-k{font:inherit;font-weight:600;min-height:40px;padding:8px 14px;border-radius:10px;border:1.5px solid #6B4226;background:#6B4226;color:#fff;cursor:pointer}
+#pop-k:disabled{opacity:.6;cursor:default}
+#pop-a{position:absolute;inset:0;width:100%;height:100%;background:var(--stage)}
+#pop-a[hidden]{display:none}
+#pop-a .fl{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+#pop-a .st,#pop-a .da{opacity:0}
+#pop-a.an .fl{animation:kfl 3.6s .4s linear forwards}
+#pop-a.an .st{animation:kst 4s .2s linear forwards}
+#pop-a.an .da{animation:kda 1.6s 4.2s ease-in-out 3}
+#pop-a.an .da.b{animation-delay:4.6s}
+#pop-a.an .da.c{animation-delay:5s}
+#pop-a.fe .fl{transform:scaleY(1)}
+#pop-a.fe .da{opacity:.8}
+@keyframes kfl{to{transform:scaleY(1)}}
+@keyframes kst{0%{opacity:0}6%,92%{opacity:1}100%{opacity:0}}
+@keyframes kda{0%{opacity:0;transform:translateY(6px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
 #pop-q{font-size:12px;color:var(--mute);margin-top:8px;margin-bottom:0}
 #pop-l{font-size:13px;color:var(--mute);margin-top:10px;margin-bottom:0}
 .pc.solo{grid-template-columns:1fr;width:min(460px,100%)}
@@ -136,8 +154,8 @@ footer a{color:inherit}
 </style>
 <div id="pop" hidden>
   <div class="pc" role="dialog" aria-modal="true" aria-labelledby="pop-t">
-    <div class="pi" id="pop-i"><canvas id="pop-cv" role="img" aria-label="Bild des Objekts"></canvas><small>Ziehen dreht das Bild.</small></div>
-    <div class="pt"><p id="pop-o"></p><h2 id="pop-t"></h2><p id="pop-d"></p><p id="pop-h"></p><p id="pop-l"></p><p id="pop-q"></p></div>
+    <div class="pi" id="pop-i"><canvas id="pop-cv" role="img" aria-label="Bild des Objekts"></canvas><small>Ziehen dreht das Bild.</small><svg id="pop-a" hidden viewBox="0 0 200 200" role="img" aria-label="Animation: Kaffee läuft in eine Tasse"><rect x="52" y="18" width="96" height="46" rx="8" fill="#2B2F36"/><rect x="88" y="64" width="24" height="10" rx="2" fill="#55606E"/><circle cx="132" cy="40" r="6" fill="#2FB36B"/><rect class="st" x="97" y="74" width="6" height="92" fill="#6B4226"/><path d="M62 108h76v40a22 22 0 0 1-22 22H84a22 22 0 0 1-22-22z" fill="#F4F5F6" stroke="#16202B" stroke-width="3"/><path d="M138 118h10a14 14 0 0 1 0 28h-10" fill="none" stroke="#16202B" stroke-width="5"/><clipPath id="pop-ac"><path d="M66 112h68v36a18 18 0 0 1-18 18H84a18 18 0 0 1-18-18z"/></clipPath><g clip-path="url(#pop-ac)"><rect class="fl" x="66" y="118" width="68" height="50" fill="#6B4226"/></g><rect x="44" y="172" width="112" height="6" rx="3" fill="#8E99A5"/><g fill="none" stroke="#8E99A5" stroke-width="4" stroke-linecap="round"><path class="da" d="M84 100c-6-8 6-12 0-20"/><path class="da b" d="M100 100c-6-8 6-12 0-20"/><path class="da c" d="M116 100c-6-8 6-12 0-20"/></g></svg></div>
+    <div class="pt"><p id="pop-o"></p><h2 id="pop-t"></h2><p id="pop-d"></p><p id="pop-h"></p><p id="pop-l"></p><p id="pop-q"></p><p id="pop-kz" hidden><button id="pop-k" type="button">Kaffee kochen</button><span id="pop-ks" aria-live="polite"></span></p></div>
     <button id="pop-x" aria-label="Schließen" title="Schließen">×</button>
   </div>
 </div>
@@ -619,13 +637,30 @@ function openPop(h, n) {
   const zeile = !!inf && !!n && !moebel && !!tx;
   $("#pop-q").textContent = inf && tx && qu && (!(moebel && leg) || zus) ? "Quelle: Leitfaden „Technikunterricht weiterdenken“, " + qu : ""; $("#pop-q").hidden = !$("#pop-q").textContent;
   $("#pop-l").textContent = zeile ? "In der Liste: " + leg : ""; $("#pop-l").hidden = !zeile;
+  kaffeeAus(); $("#pop-kz").hidden = !(h && h[0] === "coffee");
   popLast = document.activeElement; $("#pop").hidden = false;
   $("#pop-i").hidden = !inf; document.querySelector(".pc").classList.toggle("solo", !inf);
   if (inf) try { popBuild(h); } catch (e) { $("#pop-i").hidden = true; document.querySelector(".pc").classList.add("solo"); }
   $("#pop-x").focus();
 }
+/* Kaffeemaschine im Design Hub (Daniel, 26.12.2026): Knopf „Kaffee kochen“ zeigt, wie eine Tasse vollläuft. */
+let kaffeeT = [];
+function kaffeeAus() {
+  kaffeeT.forEach(clearTimeout); kaffeeT = [];
+  const a = $("#pop-a"); a.setAttribute("hidden", ""); a.classList.remove("an", "fe"); $("#pop-k").disabled = false; $("#pop-ks").textContent = "";
+}
+$("#pop-k").onclick = () => {
+  kaffeeAus();
+  const a = $("#pop-a"), ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  a.removeAttribute("hidden"); $("#pop-k").disabled = true;
+  const fertig = () => { a.classList.remove("an"); a.classList.add("fe"); $("#pop-ks").textContent = "Fertig. Der Kaffee steht bereit."; $("#pop-k").disabled = false; };
+  if (ruhig) { fertig(); return; }
+  void a.getBoundingClientRect(); a.classList.add("an"); $("#pop-ks").textContent = "Der Kaffee läuft …";
+  kaffeeT.push(setTimeout(fertig, 9000));
+};
 function closePop() {
   if ($("#pop").hidden) return;
+  kaffeeAus();
   $("#pop").hidden = true; popDrop();
   if (popLast && popLast.focus) try { popLast.focus(); } catch (e) {}
 }
