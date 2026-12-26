@@ -685,7 +685,7 @@ function kaffeeBild(t) {
   const a1 = sm(t / 1.8), a2 = sm((t - 1.8) / 0.8), a3 = sm((t - 2.7) / 0.9);                   // heranführen, anheben, festdrehen
   k.P.position.set(mix(-0.3, 0, a1), mix(0.13, 0.19, a1) + 0.046 * a2, mix(0.52, 0.11, a1));
   k.P.rotation.y = mix(-1.25, -0.8, a1) + 0.8 * a3;
-  const c1 = sm((t - 3.0) / 1.1); k.T.position.set(mix(0.42, 0, c1), 0.071, mix(0.3, 0.116, c1));  // Tasse fährt unter den Auslauf
+  const c1 = sm((t - 3.0) / 1.1); k.T.position.set(mix(0.42, 0, c1), 0.0765, mix(0.3, 0.116, c1));  // Tasse fährt unter den Auslauf
   k.T.rotation.y = mix(1.2, 0.5, c1);
   const an = t >= 4.3 && t < 9.2, f = cl((t - 4.6) / 4.6), h = 0.008 + 0.04 * f, r = 0.0247 + (0.0325 - 0.0247) * (h - 0.006) / 0.052;
   k.taste.position.z = 0.224 - (t >= 4.2 && t < 4.5 ? 0.005 : 0);
@@ -693,11 +693,11 @@ function kaffeeBild(t) {
   k.zeiger.rotation.z = 2.2 - 3.3 * (an ? sm((t - 4.3) / 0.8) : t >= 9.2 ? sm((10 - t) / 0.8) : 0);
   k.spiegel.visible = f > 0; k.spiegel.scale.set(r, 1, r); k.spiegel.position.y = h;
   k.crema.visible = f > 0.15; k.crema.scale.set(r * 0.96, 1, r * 0.96); k.crema.position.y = h + 0.0012;
-  const oben = 0.236 - 0.038, unten = 0.071 + h, fall = cl((t - 4.4) / 0.25), ab = cl((9.2 - t) / 0.2);
+  const oben = 0.236 - 0.038, unten = 0.0765 + h, fall = cl((t - 4.4) / 0.25), ab = cl((9.2 - t) / 0.2);
   k.strahl.forEach((s, i) => { s.visible = t >= 4.4 && t < 9.4; const o = ab < 1 ? oben - (oben - unten) * (1 - ab) : oben, u = oben - (oben - unten) * fall;
     const L = Math.max(0.001, o - u); s.scale.set(1 + 0.25 * Math.sin(t * 9 + i * 2), L, 1); s.position.y = (o + u) / 2; });
   k.wolke.forEach((w, i) => { const p = ((t - 9.3) / 1.9 + i * 0.2) % 1, da = t >= 9.3;
-    w.material.opacity = da ? 0.55 * Math.sin(Math.PI * p) : 0; w.position.set(0.012 * Math.sin(i * 2.1 + p * 5), 0.135 + 0.11 * p, 0.116 + 0.01 * Math.cos(i * 1.7)); w.scale.setScalar(0.6 + 1.3 * p); });
+    w.material.opacity = da ? 0.55 * Math.sin(Math.PI * p) : 0; w.position.set(0.012 * Math.sin(i * 2.1 + p * 5), 0.141 + 0.11 * p, 0.116 + 0.01 * Math.cos(i * 1.7)); w.scale.setScalar(0.6 + 1.3 * p); });
   if (!k.zieh) popView.th = 1.2 + 0.45 * Math.sin(t * 0.3 - 0.5);
   popDraw();
 }
