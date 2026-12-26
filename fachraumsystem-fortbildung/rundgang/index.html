@@ -133,20 +133,6 @@ footer a{color:inherit}
 #pop-kz[hidden]{display:none}
 #pop-k{font:inherit;font-weight:600;min-height:40px;padding:8px 14px;border-radius:10px;border:1.5px solid #6B4226;background:#6B4226;color:#fff;cursor:pointer}
 #pop-k:disabled{opacity:.6;cursor:default}
-#pop-a{position:absolute;inset:0;width:100%;height:100%;background:var(--stage)}
-#pop-a[hidden]{display:none}
-#pop-a .fl{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
-#pop-a .st,#pop-a .da{opacity:0}
-#pop-a.an .fl{animation:kfl 3.6s .4s linear forwards}
-#pop-a.an .st{animation:kst 4s .2s linear forwards}
-#pop-a.an .da{animation:kda 1.6s 4.2s ease-in-out 3}
-#pop-a.an .da.b{animation-delay:4.6s}
-#pop-a.an .da.c{animation-delay:5s}
-#pop-a.fe .fl{transform:scaleY(1)}
-#pop-a.fe .da{opacity:.8}
-@keyframes kfl{to{transform:scaleY(1)}}
-@keyframes kst{0%{opacity:0}6%,92%{opacity:1}100%{opacity:0}}
-@keyframes kda{0%{opacity:0;transform:translateY(6px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
 #pop-q{font-size:12px;color:var(--mute);margin-top:8px;margin-bottom:0}
 #pop-l{font-size:13px;color:var(--mute);margin-top:10px;margin-bottom:0}
 .pc.solo{grid-template-columns:1fr;width:min(460px,100%)}
@@ -154,7 +140,7 @@ footer a{color:inherit}
 </style>
 <div id="pop" hidden>
   <div class="pc" role="dialog" aria-modal="true" aria-labelledby="pop-t">
-    <div class="pi" id="pop-i"><canvas id="pop-cv" role="img" aria-label="Bild des Objekts"></canvas><small>Ziehen dreht das Bild.</small><svg id="pop-a" hidden viewBox="0 0 200 200" role="img" aria-label="Animation: Kaffee läuft in eine Tasse"><rect x="52" y="18" width="96" height="46" rx="8" fill="#2B2F36"/><rect x="88" y="64" width="24" height="10" rx="2" fill="#55606E"/><circle cx="132" cy="40" r="6" fill="#2FB36B"/><rect class="st" x="97" y="74" width="6" height="92" fill="#6B4226"/><path d="M62 108h76v40a22 22 0 0 1-22 22H84a22 22 0 0 1-22-22z" fill="#F4F5F6" stroke="#16202B" stroke-width="3"/><path d="M138 118h10a14 14 0 0 1 0 28h-10" fill="none" stroke="#16202B" stroke-width="5"/><clipPath id="pop-ac"><path d="M66 112h68v36a18 18 0 0 1-18 18H84a18 18 0 0 1-18-18z"/></clipPath><g clip-path="url(#pop-ac)"><rect class="fl" x="66" y="118" width="68" height="50" fill="#6B4226"/></g><rect x="44" y="172" width="112" height="6" rx="3" fill="#8E99A5"/><g fill="none" stroke="#8E99A5" stroke-width="4" stroke-linecap="round"><path class="da" d="M84 100c-6-8 6-12 0-20"/><path class="da b" d="M100 100c-6-8 6-12 0-20"/><path class="da c" d="M116 100c-6-8 6-12 0-20"/></g></svg></div>
+    <div class="pi" id="pop-i"><canvas id="pop-cv" role="img" aria-label="Bild des Objekts"></canvas><small>Ziehen dreht das Bild.</small></div>
     <div class="pt"><p id="pop-o"></p><h2 id="pop-t"></h2><p id="pop-d"></p><p id="pop-h"></p><p id="pop-l"></p><p id="pop-q"></p><p id="pop-kz" hidden><button id="pop-k" type="button">Kaffee kochen</button><span id="pop-ks" aria-live="polite"></span></p></div>
     <button id="pop-x" aria-label="Schließen" title="Schließen">×</button>
   </div>
@@ -594,7 +580,7 @@ function popDrop() {
 }
 function popDraw() {
   const v = popView; if (!v || !v.obj) return;
-  const cv = v.r.domElement, w = Math.max(40, cv.clientWidth), h = Math.max(40, cv.clientHeight), ph = 1.05;
+  const cv = v.r.domElement, w = Math.max(40, cv.clientWidth), h = Math.max(40, cv.clientHeight), ph = v.ph || 1.05;
   v.r.setSize(w, h, false); v.cam.aspect = w / h; v.cam.updateProjectionMatrix();
   const R = v.d * (w < h ? 2.05 * h / w : 2.05);
   v.cam.position.set(v.c.x + R * Math.sin(ph) * Math.cos(v.th), v.c.y + R * Math.cos(ph), v.c.z + R * Math.sin(ph) * Math.sin(v.th));
@@ -609,7 +595,7 @@ function popBuild(h) {
     const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(6, 12, 3); sc.add(sun);
     popView = {r, sc, cam: new THREE.PerspectiveCamera(30, 1, 0.02, 100), th: 0.8, obj: null};
     let px = null;
-    cv.addEventListener("pointerdown", e => { px = e.clientX; try { cv.setPointerCapture(e.pointerId); } catch (e2) {} });
+    cv.addEventListener("pointerdown", e => { px = e.clientX; if (kaffee) kaffee.zieh = true; try { cv.setPointerCapture(e.pointerId); } catch (e2) {} });
     cv.addEventListener("pointermove", e => { if (px === null) return; popView.th += (e.clientX - px) * 0.012; px = e.clientX; popDraw(); });
     ["pointerup", "pointercancel"].forEach(t => cv.addEventListener(t, () => { px = null; }));
     cv.tabIndex = 0;
@@ -621,7 +607,7 @@ function popBuild(h) {
   glow = g0;
   v.obj = B.g; v.sc.add(B.g);
   const box = h.length > 9 ? new THREE.Box3(new THREE.Vector3(h[9] - 0.25, h[11], h[10] - 0.25), new THREE.Vector3(h[12] + 0.25, h[14], h[13] + 0.25)) : new THREE.Box3().setFromObject(B.g);
-  v.c = box.getCenter(new THREE.Vector3()); v.d = Math.max(0.2, box.getSize(new THREE.Vector3()).length()); v.th = 0.8;
+  v.c = box.getCenter(new THREE.Vector3()); v.d = Math.max(0.2, box.getSize(new THREE.Vector3()).length()); v.th = 0.8; v.ph = 0;
   popDraw();
 }
 /* h: Trefferfläche oder null (Nummer ohne Gerät: nur der Text aus der Liste). n: Nummer, über die das Popup geöffnet wurde. */
@@ -643,21 +629,101 @@ function openPop(h, n) {
   if (inf) try { popBuild(h); } catch (e) { $("#pop-i").hidden = true; document.querySelector(".pc").classList.add("solo"); }
   $("#pop-x").focus();
 }
-/* Kaffeemaschine im Design Hub (Daniel, 26.12.2026): Knopf „Kaffee kochen“ zeigt, wie eine Tasse vollläuft. */
-let kaffeeT = [];
-function kaffeeAus() {
-  kaffeeT.forEach(clearTimeout); kaffeeT = [];
-  const a = $("#pop-a"); a.setAttribute("hidden", ""); a.classList.remove("an", "fe"); $("#pop-k").disabled = false; $("#pop-ks").textContent = "";
+/* Kaffeemaschine im Design Hub (Daniel, 26.12.2026): „Kaffee kochen“ als 3D-Animation im Bild des Popups. Der Siebträger
+   wird eingehängt und festgedreht, die Tasse fährt unter den Auslauf, der Kaffee läuft, am Ende dampft die Tasse. */
+let kaffee = null;
+function kaffeeBau() {
+  const G = new THREE.Group(), ink = new THREE.LineBasicMaterial({color: 0x0F1E2B, transparent: true, opacity: 0.45});
+  const M = (c, o) => new THREE.MeshLambertMaterial(Object.assign({color: c}, o || {}));
+  const add = (p, geo, mat, x, y, z, kante) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); if (kante) m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), ink)); p.add(m); return m; };
+  const box = (p, w, h, d, c, x, y, z) => add(p, new THREE.BoxGeometry(w, h, d), M(c), x, y, z, true);
+  const cyl = (p, r1, r2, h, c, x, y, z, n) => add(p, new THREE.CylinderGeometry(r1, r2, h, n || 28), M(c), x, y, z, true);
+  const CH = "#C9D1D9", DK = "#2B2F36", BR = "#6B4226";
+  box(G, 0.36, 0.035, 0.44, DK, 0, 0.0375, 0.01);                                  // Sockel mit Abtropfschale
+  box(G, 0.30, 0.012, 0.19, "#8E99A5", 0, 0.061, 0.115);
+  for (let i = -3; i <= 3; i++) box(G, 0.006, 0.004, 0.18, DK, i * 0.04, 0.069, 0.115);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(G, 0.018, 0.018, 0.02, DK, sx * 0.15, 0.01, 0.01 + sz * 0.18, 14);
+  box(G, 0.36, 0.33, 0.21, CH, 0, 0.22, -0.105);                                   // Gehäuse
+  box(G, 0.36, 0.105, 0.22, CH, 0, 0.3325, 0.11);                                  // Kopf über der Tasse
+  box(G, 0.33, 0.012, 0.40, DK, 0, 0.391, 0.01);                                   // Tassenablage
+  for (const sx of [-1, 1]) box(G, 0.008, 0.03, 0.40, CH, sx * 0.172, 0.405, 0.01);
+  box(G, 0.33, 0.03, 0.008, CH, 0, 0.405, -0.186);
+  for (const [x, z] of [[-0.09, -0.08], [0.02, -0.08], [-0.03, 0.05]]) cyl(G, 0.034, 0.026, 0.05, "#FFFFFF", x, 0.422, z);
+  cyl(G, 0.045, 0.045, 0.03, "#AEB6BD", 0, 0.265, 0.11);                           // Brühgruppe
+  cyl(G, 0.05, 0.05, 0.012, "#8E99A5", 0, 0.283, 0.11);
+  const uhr = cyl(G, 0.03, 0.03, 0.012, "#FFFFFF", -0.11, 0.335, 0.222); uhr.rotation.x = Math.PI / 2;      // Manometer
+  const zeiger = box(G, 0.003, 0.022, 0.002, "#C8372D", -0.11, 0.335, 0.2295); zeiger.geometry.translate(0, 0.009, 0); zeiger.rotation.z = 2.2;
+  const lampe = add(G, new THREE.SphereGeometry(0.011, 14, 10), new THREE.MeshBasicMaterial({color: 0x55606E}), 0.11, 0.345, 0.222);
+  const taste = box(G, 0.03, 0.03, 0.012, DK, 0.11, 0.305, 0.224);
+  const dampf = cyl(G, 0.006, 0.006, 0.17, "#AEB6BD", 0.15, 0.2, 0.2, 10); dampf.rotation.z = 0.25; dampf.rotation.x = -0.2;   // Dampflanze
+  cyl(G, 0.012, 0.012, 0.03, DK, 0.181, 0.295, 0.17, 12).rotation.z = Math.PI / 2;
+  // Siebträger: Drehpunkt in der Mitte des Siebs
+  const P = new THREE.Group(); G.add(P);
+  cyl(P, 0.04, 0.034, 0.032, "#D5DBE1", 0, 0, 0);
+  cyl(P, 0.046, 0.046, 0.006, "#AEB6BD", 0, 0.017, 0);
+  for (const sx of [-1, 1]) { box(P, 0.012, 0.006, 0.02, "#AEB6BD", sx * 0.052, 0.017, 0); cyl(P, 0.006, 0.005, 0.022, "#AEB6BD", sx * 0.016, -0.027, 0.006, 10); }
+  box(P, 0.03, 0.012, 0.02, "#AEB6BD", 0, -0.02, 0.004);
+  const hals = cyl(P, 0.009, 0.009, 0.05, "#AEB6BD", 0, -0.002, 0.06, 12); hals.rotation.x = Math.PI / 2;
+  const griff = add(P, new THREE.CapsuleGeometry(0.016, 0.1, 6, 14), M(DK), 0, -0.006, 0.15, false); griff.rotation.x = Math.PI / 2 - 0.08;
+  cyl(P, 0.031, 0.031, 0.004, "#3B2416", 0, 0.019, 0, 20);
+  // Tasse mit Henkel, Kaffee und Crema
+  const T = new THREE.Group(); G.add(T);
+  const prof = [[0.0, 0.0], [0.026, 0.0], [0.036, 0.058], [0.033, 0.058], [0.0245, 0.006], [0.0, 0.006]].map(p => new THREE.Vector2(p[0], p[1]));
+  add(T, new THREE.LatheGeometry(prof, 32), M("#FFFFFF", {side: THREE.DoubleSide}), 0, 0, 0, false);
+  const henkel = add(T, new THREE.TorusGeometry(0.017, 0.0045, 8, 18, Math.PI * 1.25), M("#FFFFFF"), 0.036, 0.031, 0, false); henkel.rotation.z = -Math.PI * 0.62;
+  cyl(T, 0.05, 0.05, 0.004, "#FFFFFF", 0, -0.002, 0, 30);
+  const spiegel = add(T, new THREE.CylinderGeometry(1, 1, 0.002, 28), M(BR), 0, 0.008, 0, false);
+  const crema = add(T, new THREE.CylinderGeometry(1, 1, 0.0012, 28), M("#C68B4E"), 0, 0.009, 0, false); crema.visible = false;
+  const strahl = [-1, 1].map(sx => add(G, new THREE.CylinderGeometry(0.0028, 0.0022, 1, 8), M(BR), sx * 0.016, 0, 0.116, false));
+  const wolke = [0, 1, 2, 3, 4].map(i => add(G, new THREE.SphereGeometry(0.012, 10, 8), new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0, depthWrite: false}), 0, 0, 0, false));
+  return {G, P, T, spiegel, crema, strahl, wolke, lampe, taste, zeiger};
 }
-$("#pop-k").onclick = () => {
-  kaffeeAus();
-  const a = $("#pop-a"), ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  a.removeAttribute("hidden"); $("#pop-k").disabled = true;
-  const fertig = () => { a.classList.remove("an"); a.classList.add("fe"); $("#pop-ks").textContent = "Fertig. Der Kaffee steht bereit."; $("#pop-k").disabled = false; };
-  if (ruhig) { fertig(); return; }
-  void a.getBoundingClientRect(); a.classList.add("an"); $("#pop-ks").textContent = "Der Kaffee läuft …";
-  kaffeeT.push(setTimeout(fertig, 9000));
-};
+/* Ein Bild der Animation zur Zeit t (Sekunden, ab etwa 9,4 dampft die volle Tasse). */
+function kaffeeBild(t) {
+  const k = kaffee; if (!k) return;
+  const cl = x => Math.max(0, Math.min(1, x)), sm = x => { x = cl(x); return x * x * (3 - 2 * x); }, mix = (a, b, x) => a + (b - a) * x;
+  const a1 = sm(t / 1.8), a2 = sm((t - 1.8) / 0.8), a3 = sm((t - 2.7) / 0.9);                   // heranführen, anheben, festdrehen
+  k.P.position.set(mix(-0.3, 0, a1), mix(0.13, 0.19, a1) + 0.046 * a2, mix(0.52, 0.11, a1));
+  k.P.rotation.y = mix(-1.25, -0.8, a1) + 0.8 * a3;
+  const c1 = sm((t - 3.0) / 1.1); k.T.position.set(mix(0.42, 0, c1), 0.071, mix(0.3, 0.116, c1));  // Tasse fährt unter den Auslauf
+  k.T.rotation.y = mix(1.2, 0.5, c1);
+  const an = t >= 4.3 && t < 9.2, f = cl((t - 4.6) / 4.6), h = 0.008 + 0.04 * f, r = 0.0247 + (0.0325 - 0.0247) * (h - 0.006) / 0.052;
+  k.taste.position.z = 0.224 - (t >= 4.2 && t < 4.5 ? 0.005 : 0);
+  k.lampe.material.color.set(t < 4.3 ? 0x55606E : t < 9.2 ? (Math.floor(t * 3) % 2 ? 0x2FB36B : 0x1E8A5A) : 0x2FB36B);
+  k.zeiger.rotation.z = 2.2 - 3.3 * (an ? sm((t - 4.3) / 0.8) : t >= 9.2 ? sm((10 - t) / 0.8) : 0);
+  k.spiegel.visible = f > 0; k.spiegel.scale.set(r, 1, r); k.spiegel.position.y = h;
+  k.crema.visible = f > 0.15; k.crema.scale.set(r * 0.96, 1, r * 0.96); k.crema.position.y = h + 0.0012;
+  const oben = 0.236 - 0.038, unten = 0.071 + h, fall = cl((t - 4.4) / 0.25), ab = cl((9.2 - t) / 0.2);
+  k.strahl.forEach((s, i) => { s.visible = t >= 4.4 && t < 9.4; const o = ab < 1 ? oben - (oben - unten) * (1 - ab) : oben, u = oben - (oben - unten) * fall;
+    const L = Math.max(0.001, o - u); s.scale.set(1 + 0.25 * Math.sin(t * 9 + i * 2), L, 1); s.position.y = (o + u) / 2; });
+  k.wolke.forEach((w, i) => { const p = ((t - 9.3) / 1.9 + i * 0.2) % 1, da = t >= 9.3;
+    w.material.opacity = da ? 0.55 * Math.sin(Math.PI * p) : 0; w.position.set(0.012 * Math.sin(i * 2.1 + p * 5), 0.135 + 0.11 * p, 0.116 + 0.01 * Math.cos(i * 1.7)); w.scale.setScalar(0.6 + 1.3 * p); });
+  if (!k.zieh) popView.th = 1.2 + 0.45 * Math.sin(t * 0.3 - 0.5);
+  popDraw();
+}
+function kaffeeAus() {
+  if (kaffee && kaffee.raf) cancelAnimationFrame(kaffee.raf);
+  kaffee = null; $("#pop-k").disabled = false; $("#pop-ks").textContent = "";
+}
+/* fest: Zeit in Sekunden für ein einzelnes Bild (Tests), sonst läuft die Animation. */
+function kaffeeStart(fest) {
+  if (!popView) return;
+  kaffeeAus(); popDrop();
+  const v = popView; kaffee = kaffeeBau(); v.obj = kaffee.G; v.sc.add(kaffee.G);
+  v.c = new THREE.Vector3(0, 0.2, 0.12); v.d = 0.4; v.th = 1.05; v.ph = 1.3;
+  const k = kaffee, ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fertig = () => { $("#pop-ks").textContent = "Fertig. Der Kaffee steht bereit."; $("#pop-k").disabled = false; };
+  if (typeof fest === "number") { kaffeeBild(fest); return; }
+  if (ruhig) { kaffeeBild(9.9); fertig(); return; }
+  $("#pop-k").disabled = true; $("#pop-ks").textContent = "Siebträger einhängen …";
+  const t0 = performance.now();
+  const takt = now => { if (kaffee !== k) return; const t = (now - t0) / 1000;
+    if (t >= 4.3 && t < 9.2 && $("#pop-ks").textContent[0] === "S") $("#pop-ks").textContent = "Der Kaffee läuft …";
+    kaffeeBild(t); if (t >= 9.4 && $("#pop-k").disabled) fertig();
+    k.raf = t < 20 ? requestAnimationFrame(takt) : 0; };
+  k.raf = requestAnimationFrame(takt);
+}
+$("#pop-k").onclick = () => kaffeeStart();
 function closePop() {
   if ($("#pop").hidden) return;
   kaffeeAus();
