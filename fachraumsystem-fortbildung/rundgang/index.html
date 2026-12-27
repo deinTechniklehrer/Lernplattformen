@@ -139,6 +139,8 @@ footer a{color:inherit}
 .hot.plus{width:17px;height:17px;border-width:2px;border-color:#1E7A58;color:#1E7A58;font-size:14px;font-weight:800;line-height:1;padding:0}
 .hot.plus::after{inset:-9px}
 .hot.plus.pf{font-size:9px;border-color:#1F7A8C;color:#1F7A8C}
+.hot.los{width:17px;height:17px;border-width:2px;border-color:#B5541A;color:#B5541A;font-size:8px;font-weight:800;line-height:1;padding:0 0 0 1px}
+.hot.los::after{inset:-9px}
 #pop-kz{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:14px}
 #pop-kz[hidden]{display:none}
 #pop-k{font:inherit;font-weight:600;min-height:40px;padding:8px 14px;border-radius:10px;border:1.5px solid #6B4226;background:#6B4226;color:#fff;cursor:pointer}
@@ -417,6 +419,7 @@ function show(id, keepHash) {
       el.className = "hot inf"; el.textContent = "i"; el.setAttribute("aria-label", "Beschreibung: " + (R.ht[p[0]] || INFO[h[0]][0]));
       el.onclick = () => openPop(h); over.appendChild(el);
       labels.push({el, v: new THREE.Vector3(p[1], p[3] + 0.03, p[2]), wall: -1, inf: true}); });
+    labels.push(...aktLabs);                                   // Startzeichen nach den „i“: Sie suchen sich den Platz daneben
     orbit.target = new THREE.Vector3(R.L / 2, 0.7, R.W / 2);
     resetView();
   }
@@ -1005,9 +1008,9 @@ function aussenBau(kasten) {                  // erfundene Grünanlage: Rasen, B
    laufen an ihrem Platz. Nummern und „i“ zeigen weiter die Beschreibung, Pfeile und „+“ gab es im Raum schon.
    Technik: R.akt nennt die Trefferflächen, die als eigene Gruppen gebaut werden (make_rundgang.py); der Raum lässt ihre Einträge aus.
    Bewegliche Teile kommen wie bei den Animationen aus ["A", Name, Angaben]: w = Drehwinkel der Tür, auf = Weg der Schublade. */
-let akt = [];
+let akt = [], aktLabs = [];
 function aktBau(R) {
-  akt = [];
+  akt = []; aktLabs = []; const gesehen = new Set();
   (R.akt || []).forEach(hi => {
     const h = R.hits[hi], a = {h, hi, art: ANIM[h[0]] ? "anim" : h[0] === "coffee" ? "kaffee" : "tuer"};
     if (a.art === "kaffee") {
@@ -1022,6 +1025,16 @@ function aktBau(R) {
       else { a.A.G.updateMatrixWorld(true); Object.values(a.A.T).forEach(t => { t.y = t.to = 0; t.box = new THREE.Box3().setFromObject(t.o); }); }
     }
     akt.push(a);
+    /* Daniel, 27.12.2026: „bei den Aktionen wie Kaffeemaschine ein kleines Symbol zum Draufklicken“. Ein „▶“ je Art und Raum,
+       neben dem „i“ (es weicht im Bild aus wie die „i“, siehe make_rundgang.py); es startet die Maschine an ihrem Platz, von oben wie beim Durchlaufen. Schränke bekommen keins. */
+    if (a.art !== "tuer" && !gesehen.has(h[0])) {
+      gesehen.add(h[0]);
+      const p = (R.pd || []).find(q => q[0] === hi), el = document.createElement("button");
+      el.className = "hot los"; el.textContent = "\u25B6";
+      el.setAttribute("aria-label", (a.art === "kaffee" ? "Kaffee kochen" : ANIM[h[0]][0]) + ": " + (R.ht[hi] || INFO[h[0]][0]));
+      el.onclick = () => aktLos(a); over.appendChild(el);
+      aktLabs.push({el, v: p ? new THREE.Vector3(p[1], p[3] + 0.03, p[2]) : new THREE.Vector3((h[3] + h[6]) / 2, h[8] + 0.06, (h[4] + h[7]) / 2), wall: -1, inf: true});
+    }
   });
 }
 /* an: Teile, die es nur in der Animation gibt (Werkstück), sind da, störende Teile (Schlauch) weg. Sonst der Zustand im Raum. */
@@ -1083,7 +1096,7 @@ function laufStart() {
     $("#rein").setAttribute("aria-pressed", drin ? "true" : "false"); $("#rein").textContent = drin ? "Nach oben" : "Reingehen";
     $("#reset").style.visibility = $("#marken").style.visibility = drin ? "hidden" : "";
     lauf.weg = null;
-    if (drin) { resetView(); const q = naechstFrei(fp.x, fp.y); fp.x = q[0]; fp.y = q[1]; $("#hint").textContent = "Ziehen: umsehen. Kreis unten links oder Boden antippen: laufen, auch durch offene Türen. Schränke und Schubladen antippen: öffnen. Maschinen antippen: sie laufen. Nummern und i zeigen die Beschreibung."; }
+    if (drin) { resetView(); const q = naechstFrei(fp.x, fp.y); fp.x = q[0]; fp.y = q[1]; $("#hint").textContent = "Ziehen: umsehen. Kreis unten links oder Boden antippen: laufen, auch durch offene Türen. Schränke und Schubladen antippen: öffnen. Maschinen antippen oder ▶: sie laufen. Nummern und i zeigen die Beschreibung."; }
     nebenBau();
   };
   const zeig = show; show = (id, kh) => { nebenWeg(); zeig(id, kh); nebenBau(); };
